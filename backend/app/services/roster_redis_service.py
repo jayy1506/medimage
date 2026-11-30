@@ -152,6 +152,152 @@ class RosterRedisService:
             print(f"[REDIS] Notice: Background Redis sync deferred for {key}: {e}")
         return False
 
+    async def _sync_to_postgres(self, roster: List[Dict[str, Any]]) -> bool:
+        """
+        Persists and synchronizes all users from roster into PostgreSQL users table.
+        """
+        try:
+            from app.db.session import AsyncSessionLocal
+            from app.models.user import User
+            from sqlalchemy import select
+            import uuid
+
+            async with AsyncSessionLocal() as session:
+                for u in roster:
+                    if not isinstance(u, dict):
+                        continue
+                    email = (u.get("email") or "").strip().lower()
+                    if not email:
+                        continue
+                    stmt = select(User).where(User.email == email)
+                    res = await session.execute(stmt)
+                    existing_user = res.scalar_one_or_none()
+                    if existing_user:
+                        existing_user.full_name = u.get("full_name") or existing_user.full_name
+                        existing_user.role = u.get("role") or existing_user.role
+                        existing_user.status = u.get("status") or existing_user.status
+                    else:
+                        new_user = User(
+                            id=uuid.uuid4(),
+                            firebase_uid=str(u.get("id") or uuid.uuid4()),
+                            email=email,
+                            full_name=u.get("full_name") or email.split("@")[0],
+                            role=u.get("role") or "student",
+                            status=u.get("status") or "active",
+                            force_password_change=bool(u.get("force_password_change", False))
+                        )
+                        session.add(new_user)
+                await session.commit()
+                print(f"[DATABASE] Synced {len(roster)} users into PostgreSQL users table")
+                return True
+        except Exception as e:
+            print(f"[DATABASE] PostgreSQL sync notice: {e}")
+            return False
+
+    async def _sync_to_mongodb(self, roster: List[Dict[str, Any]]) -> bool:
+        """
+        Persists and synchronizes all users from roster into MongoDB if MONGODB_URI is configured.
+        """
+        mongo_uri = os.getenv("MONGODB_URI") or os.getenv("MONGO_URI") or ""
+        if not mongo_uri:
+            return False
+        try:
+            import pymongo
+            client = pymongo.MongoClient(mongo_uri, serverSelectionTimeoutMS=2500)
+            db_name = "medimage"
+            if "/" in mongo_uri.split("?")[0].split("://")[-1]:
+                parsed_name = mongo_uri.split("?")[0].split("/")[-1]
+                if parsed_name:
+                    db_name = parsed_name
+            db = client[db_name]
+            users_col = db["users"]
+            from datetime import datetime
+            now_iso = datetime.utcnow().isoformat()
+            for u in roster:
+                if not isinstance(u, dict):
+                    continue
+                email = (u.get("email") or "").strip().lower()
+                if not email:
+                    continue
+                users_col.update_one(
+                    {"email": email},
+                    {"$set": {
+                        "id": u.get("id"),
+                        "email": email,
+                        "full_name": u.get("full_name"),
+                        "role": u.get("role", "student"),
+                        "status": u.get("status", "active"),
+                        "temporary_password": u.get("temporary_password"),
+                        "force_password_change": u.get("force_password_change", False),
+                        "synced_at": now_iso
+                    }},
+                    upsert=True
+                )
+            print(f"[MONGODB] Synced {len(roster)} users to MongoDB collection 'users'")
+            return True
+        except Exception as e:
+            print(f"[MONGODB] MongoDB sync notice: {e}")
+            return False
+
+    async def sync_to_database(self, users: Optional[List[Dict[str, Any]]] = None, actor_email: str = "jthakre62@gmail.com") -> Dict[str, Any]:
+        """
+        Full synchronization routine:
+        1. Merges supplied users list with current roster
+        2. Persists to Upstash Redis
+        3. Backs up to local JSON disk file
+        4. Upserts into PostgreSQL users table
+        5. Upserts into MongoDB (if configured)
+        6. Records an audit trail log
+        Returns status and sync details.
+        """
+        from datetime import datetime
+        if users and isinstance(users, list) and len(users) > 0:
+            roster = self._merge_rosters(users, self._in_memory_roster)
+        else:
+            roster = await self.get_roster()
+
+        self._in_memory_roster = roster
+
+        # 1. Upstash Redis & local backup
+        await self._redis_set(self.roster_key, roster)
+
+        # 2. PostgreSQL sync
+        pg_synced = await self._sync_to_postgres(roster)
+
+        # 3. MongoDB sync
+        mongo_synced = await self._sync_to_mongodb(roster)
+
+        # 4. Audit entry
+        now_time_str = datetime.now().strftime("%I:%M:%S %p")
+        now_iso = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+
+        databases = ["Upstash Redis", "Local Cloud Disk Backup"]
+        if pg_synced:
+            databases.append("PostgreSQL")
+        if mongo_synced:
+            databases.append("MongoDB")
+
+        await self.add_audit_log({
+            "id": f"aud-sync-db-{int(id(roster))}",
+            "actor_email": actor_email,
+            "action": "SYNC_DATABASE",
+            "target": f"roster_{len(roster)}_users",
+            "timestamp": "Just now",
+            "ip": "127.0.0.1",
+            "details": f"Synchronized all {len(roster)} users to database ({', '.join(databases)}) at {now_time_str}"
+        })
+
+        return {
+            "status": "success",
+            "message": f"Successfully synchronized all {len(roster)} users to database ({', '.join(databases)})",
+            "synced_count": len(roster),
+            "users": roster,
+            "audit_logs": await self.get_audit_logs(),
+            "timestamp": now_iso,
+            "time_str": now_time_str,
+            "databases": databases
+        }
+
     async def get_roster(self) -> List[Dict[str, Any]]:
         success, data, key_exists = await self._redis_get_safe(self.roster_key)
 
@@ -320,6 +466,10 @@ class RosterRedisService:
         # Persist to Upstash Redis & local backup
         await self._redis_set(self.roster_key, updated_roster)
 
+        # Automatically sync into PostgreSQL & MongoDB databases
+        await self._sync_to_postgres(self._in_memory_roster)
+        await self._sync_to_mongodb(self._in_memory_roster)
+
         # Provision into Firebase Console & dispatch setup email
         await self._sync_to_firebase(user["email"], user["temporary_password"])
 
@@ -362,6 +512,8 @@ class RosterRedisService:
             updated_roster = added + roster
             self._in_memory_roster = updated_roster
             await self._redis_set(self.roster_key, updated_roster)
+            await self._sync_to_postgres(self._in_memory_roster)
+            await self._sync_to_mongodb(self._in_memory_roster)
             await self.add_audit_log({
                 "id": f"aud-bulk-{len(added)}",
                 "actor_email": actor_email,
@@ -389,6 +541,8 @@ class RosterRedisService:
                 break
         self._in_memory_roster = roster
         await self._redis_set(self.roster_key, roster)
+        await self._sync_to_postgres(self._in_memory_roster)
+        await self._sync_to_mongodb(self._in_memory_roster)
         if target_email:
             await self.add_audit_log({
                 "id": f"aud-status-{user_id}",
@@ -416,6 +570,8 @@ class RosterRedisService:
                 break
         self._in_memory_roster = roster
         await self._redis_set(self.roster_key, roster)
+        await self._sync_to_postgres(self._in_memory_roster)
+        await self._sync_to_mongodb(self._in_memory_roster)
         if target_email:
             await self.add_audit_log({
                 "id": f"aud-role-{user_id}-{int(id(new_role))}",
@@ -440,6 +596,8 @@ class RosterRedisService:
                 break
         self._in_memory_roster = roster
         await self._redis_set(self.roster_key, roster)
+        await self._sync_to_postgres(self._in_memory_roster)
+        await self._sync_to_mongodb(self._in_memory_roster)
         if target_email:
             # Trigger Firebase password reset email to user inbox
             api_key = settings.FIREBASE_API_KEY
@@ -476,6 +634,8 @@ class RosterRedisService:
         if matched:
             self._in_memory_roster = roster
             await self._redis_set(self.roster_key, roster)
+            await self._sync_to_postgres(self._in_memory_roster)
+            await self._sync_to_mongodb(self._in_memory_roster)
             
             # Sync new password directly to Firebase Auth Console
             await self._update_firebase_password(email, old_password, new_password)
@@ -513,6 +673,8 @@ class RosterRedisService:
         ]
         self._in_memory_roster = roster
         await self._redis_set(self.roster_key, roster)
+        await self._sync_to_postgres(self._in_memory_roster)
+        await self._sync_to_mongodb(self._in_memory_roster)
 
         # Remove from Firebase Auth directly using Identity Toolkit REST API
         if target_email:

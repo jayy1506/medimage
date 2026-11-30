@@ -51,6 +51,19 @@ async def update_username(payload: UpdateUsernameRequest):
     return {"status": "success" if success else "updated", "username": payload.username}
 
 
+class SyncDatabaseRequest(BaseModel):
+    users: Optional[List[Dict[str, Any]]] = None
+    actor_email: Optional[str] = "jthakre62@gmail.com"
+
+
+@router.post("/sync-database", summary="Synchronize all users to persistent database (PostgreSQL, MongoDB & Redis)")
+async def sync_database(payload: Optional[SyncDatabaseRequest] = None):
+    users = payload.users if payload else None
+    actor_email = payload.actor_email if payload else "jthakre62@gmail.com"
+    result = await roster_redis_service.sync_to_database(users=users, actor_email=actor_email)
+    return result
+
+
 @router.get("", summary="Get all students, faculty, and admins from Redis cache")
 async def get_roster():
     users = await roster_redis_service.get_roster()
