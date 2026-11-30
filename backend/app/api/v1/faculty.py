@@ -194,3 +194,120 @@ async def get_class_analytics(
             "CO4_3D_Reconstruction_Rendering": "80.2%"
         }
     }
+
+
+DUMMY_STUDENT_EMAILS = {
+    "prof.radiology@adani.edu.in",
+    "dr.patel@adani.edu.in",
+    "aarav.p@adani.edu.in",
+    "diya.s@adani.edu.in",
+    "kabir.m@adani.edu.in",
+    "ananya.i@adani.edu.in",
+    "rohan.d@adani.edu.in",
+}
+
+
+def _derive_roll_no(email: str, idx: int) -> str:
+    import re
+    local_part = email.split("@")[0].upper()
+    match_fe = re.search(r'(20\d{2}[A-Z]{2}\d+)', local_part)
+    if match_fe:
+        return match_fe.group(1)
+    digits = re.findall(r'\d+', local_part)
+    if digits:
+        return f"24FET{digits[-1].zfill(4)[-4:]}"
+    return f"24FET{str(1000 + idx)}"
+
+
+@router.get("/students-progress", summary="Get all real registered students with live course progress")
+async def get_students_progress():
+    from app.services.roster_redis_service import roster_redis_service
+
+    roster = await roster_redis_service.get_roster()
+
+    # Filter to real registered students, excluding dummy names and faculty/admins
+    registered_students = [
+        u for u in roster
+        if isinstance(u, dict)
+        and u.get("role", "student") == "student"
+        and u.get("email", "").strip().lower() not in DUMMY_STUDENT_EMAILS
+        and not u.get("email", "").lower().startswith("prof.")
+        and not u.get("email", "").lower().startswith("dr.")
+    ]
+
+    student_records = []
+    total_scores = []
+    cleared_count = 0
+    remediation_count = 0
+
+    for idx, u in enumerate(registered_students):
+        email = u.get("email", "").strip().lower()
+        progress = await roster_redis_service.get_user_progress(email)
+
+        cleared_mods = progress.get("cleared_modules", [])
+        module_scores = progress.get("module_scores", {})
+        attempts = progress.get("attempts", {})
+        completed_topics = progress.get("completed_topics", [])
+        last_updated = progress.get("last_updated") or "Enrolled"
+
+        # Module breakdown for 6 modules
+        breakdown = []
+        score_sum = 0.0
+        scores_present = 0
+
+        for m_idx in range(1, 7):
+            m_code = f"mod-{m_idx}"
+            m_code_alt = f"m{m_idx}"
+            sc = float(module_scores.get(m_code, module_scores.get(m_code_alt, 0.0)))
+            att = int(attempts.get(m_code, attempts.get(m_code_alt, 0)))
+            passed = m_code in cleared_mods or m_code_alt in cleared_mods or sc >= 75.0
+
+            if sc > 0:
+                score_sum += sc
+                scores_present += 1
+
+            breakdown.append({
+                "moduleCode": f"MOD {str(m_idx).zfill(2)}",
+                "scorePct": round(sc, 1),
+                "attempts": att,
+                "isPassed": passed
+            })
+
+        avg_score = round(score_sum / scores_present, 1) if scores_present > 0 else 0.0
+        total_scores.append(avg_score)
+
+        if len(cleared_mods) >= 5 or (scores_present >= 3 and avg_score >= 75.0):
+            st_status = "cleared"
+            cleared_count += 1
+        elif any(b["attempts"] > 0 and not b["isPassed"] for b in breakdown):
+            st_status = "needs_remediation"
+            remediation_count += 1
+        else:
+            st_status = "in_progress"
+
+        student_records.append({
+            "id": u.get("id") or f"st-{idx+1}",
+            "rollNo": _derive_roll_no(email, idx + 1),
+            "fullName": u.get("full_name") or u.get("username") or email.split("@")[0].replace(".", " ").title(),
+            "email": email,
+            "clearedModules": len(cleared_mods),
+            "totalModules": 6,
+            "averageScorePct": avg_score,
+            "status": st_status,
+            "lastActive": last_updated if last_updated != "2026-10-30T00:00:00Z" else "Enrolled",
+            "moduleBreakdown": breakdown,
+            "completedTopics": len(completed_topics)
+        })
+
+    class_avg = round(sum(total_scores) / len(total_scores), 1) if total_scores else 0.0
+
+    return {
+        "students": student_records,
+        "metrics": {
+            "totalStudents": len(student_records),
+            "clearedStudents": cleared_count,
+            "remediationStudents": remediation_count,
+            "inProgressStudents": len(student_records) - cleared_count - remediation_count,
+            "avgClassMastery": class_avg
+        }
+    }

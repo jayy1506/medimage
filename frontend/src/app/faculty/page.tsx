@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { UserNav } from "@/components/UserNav";
@@ -28,7 +28,8 @@ import {
   Shield,
   LogOut,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  RefreshCw
 } from "lucide-react";
 
 interface CurriculumTopic {
@@ -57,7 +58,7 @@ interface StudentProgress {
   clearedModules: number;
   totalModules: number;
   averageScorePct: number;
-  status: "cleared" | "needs_remediation";
+  status: "cleared" | "needs_remediation" | "in_progress";
   lastActive: string;
   moduleBreakdown: {
     moduleCode: string;
@@ -153,103 +154,29 @@ const INITIAL_MODULES: CurriculumModule[] = [
   }
 ];
 
-const INITIAL_STUDENTS: StudentProgress[] = [
-  {
-    id: "st-1",
-    rollNo: "21FET01042",
-    fullName: "Aarav Patel",
-    email: "aarav.p@adani.edu.in",
-    clearedModules: 6,
-    totalModules: 6,
-    averageScorePct: 88.5,
-    status: "cleared",
-    lastActive: "15 mins ago",
-    moduleBreakdown: [
-      { moduleCode: "MOD 01", scorePct: 92.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 02", scorePct: 86.5, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 03", scorePct: 88.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 04", scorePct: 82.5, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 05", scorePct: 90.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 06", scorePct: 92.0, attempts: 1, isPassed: true }
-    ]
-  },
-  {
-    id: "st-2",
-    rollNo: "21FET01058",
-    fullName: "Diya Sharma",
-    email: "diya.s@adani.edu.in",
-    clearedModules: 5,
-    totalModules: 6,
-    averageScorePct: 81.2,
-    status: "cleared",
-    lastActive: "1 hour ago",
-    moduleBreakdown: [
-      { moduleCode: "MOD 01", scorePct: 84.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 02", scorePct: 82.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 03", scorePct: 80.0, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 04", scorePct: 78.5, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 05", scorePct: 82.5, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 06", scorePct: 68.0, attempts: 1, isPassed: false }
-    ]
-  },
-  {
-    id: "st-3",
-    rollNo: "21FET01083",
-    fullName: "Kabir Mehta",
-    email: "kabir.m@adani.edu.in",
-    clearedModules: 2,
-    totalModules: 6,
-    averageScorePct: 69.4,
-    status: "needs_remediation",
-    lastActive: "3 hours ago",
-    moduleBreakdown: [
-      { moduleCode: "MOD 01", scorePct: 78.0, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 02", scorePct: 76.5, attempts: 3, isPassed: true },
-      { moduleCode: "MOD 03", scorePct: 62.0, attempts: 2, isPassed: false },
-      { moduleCode: "MOD 04", scorePct: 61.0, attempts: 1, isPassed: false },
-      { moduleCode: "MOD 05", scorePct: 0.0, attempts: 0, isPassed: false },
-      { moduleCode: "MOD 06", scorePct: 0.0, attempts: 0, isPassed: false }
-    ]
-  },
-  {
-    id: "st-4",
-    rollNo: "21FET01102",
-    fullName: "Ananya Iyer",
-    email: "ananya.i@adani.edu.in",
-    clearedModules: 6,
-    totalModules: 6,
-    averageScorePct: 94.2,
-    status: "cleared",
-    lastActive: "Just now",
-    moduleBreakdown: [
-      { moduleCode: "MOD 01", scorePct: 96.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 02", scorePct: 92.5, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 03", scorePct: 94.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 04", scorePct: 91.0, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 05", scorePct: 96.5, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 06", scorePct: 95.0, attempts: 1, isPassed: true }
-    ]
-  },
-  {
-    id: "st-5",
-    rollNo: "21FET01115",
-    fullName: "Rohan Deshmukh",
-    email: "rohan.d@adani.edu.in",
-    clearedModules: 3,
-    totalModules: 6,
-    averageScorePct: 71.8,
-    status: "needs_remediation",
-    lastActive: "Yesterday",
-    moduleBreakdown: [
-      { moduleCode: "MOD 01", scorePct: 76.0, attempts: 2, isPassed: true },
-      { moduleCode: "MOD 02", scorePct: 72.0, attempts: 2, isPassed: false },
-      { moduleCode: "MOD 03", scorePct: 78.5, attempts: 1, isPassed: true },
-      { moduleCode: "MOD 04", scorePct: 60.5, attempts: 1, isPassed: false },
-      { moduleCode: "MOD 05", scorePct: 0.0, attempts: 0, isPassed: false },
-      { moduleCode: "MOD 06", scorePct: 0.0, attempts: 0, isPassed: false }
-    ]
+const DUMMY_STUDENT_EMAILS = new Set([
+  "prof.radiology@adani.edu.in",
+  "dr.patel@adani.edu.in",
+  "aarav.p@adani.edu.in",
+  "diya.s@adani.edu.in",
+  "kabir.m@adani.edu.in",
+  "ananya.i@adani.edu.in",
+  "rohan.d@adani.edu.in"
+]);
+
+const deriveRollNo = (email: string, idx: number): string => {
+  const localPart = email.split("@")[0].toUpperCase();
+  const matchFe = localPart.match(/(20\d{2}[A-Z]{2}\d+)/);
+  if (matchFe) return matchFe[1];
+  const digits = localPart.match(/\d+/g);
+  if (digits && digits.length > 0) {
+    const lastDigits = digits[digits.length - 1];
+    return `24FET${lastDigits.padStart(4, "0").slice(-4)}`;
   }
-];
+  return `24FET${1000 + idx}`;
+};
+
+const INITIAL_STUDENTS: StudentProgress[] = [];
 
 const INITIAL_VISUALS: DraftVisual[] = [
   {
@@ -294,9 +221,96 @@ export default function FacultyStudioPage() {
 
   // Student Progress State
   const [students, setStudents] = useState<StudentProgress[]>(INITIAL_STUDENTS);
+  const [isLoadingStudents, setIsLoadingStudents] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "cleared" | "needs_remediation">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "cleared" | "needs_remediation" | "in_progress">("all");
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(null);
+
+  const fetchRegisteredStudents = async () => {
+    setIsLoadingStudents(true);
+    const api = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1");
+
+    // 1. Try dedicated endpoint first
+    try {
+      const res = await fetch(`${api}/faculty/students-progress`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.students && Array.isArray(data.students) && data.students.length > 0) {
+          const clean = data.students.filter((s: StudentProgress) => !DUMMY_STUDENT_EMAILS.has(s.email.toLowerCase()));
+          setStudents(clean);
+          setIsLoadingStudents(false);
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn("Faculty progress endpoint notice:", e);
+    }
+
+    // 2. Fallback to /admin/roster
+    let rosterList: any[] = [];
+    try {
+      const rRes = await fetch(`${api}/admin/roster`);
+      if (rRes.ok) {
+        const rData = await rRes.json();
+        if (rData.users && Array.isArray(rData.users)) {
+          rosterList = rData.users;
+        }
+      }
+    } catch (e) {
+      console.warn("Admin roster fetch notice:", e);
+    }
+
+    // 3. Fallback to localStorage permanent cache
+    if (rosterList.length === 0 && typeof window !== "undefined") {
+      try {
+        const cached = localStorage.getItem("medimage_permanent_roster_cache_v3");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed)) rosterList = parsed;
+        }
+      } catch (e) {}
+    }
+
+    // Map roster users with role === 'student'
+    if (rosterList.length > 0) {
+      const registered = rosterList.filter(
+        (u: any) =>
+          u?.email &&
+          (u.role === "student" || !u.role) &&
+          !DUMMY_STUDENT_EMAILS.has(u.email.toLowerCase()) &&
+          !u.email.toLowerCase().startsWith("prof.") &&
+          !u.email.toLowerCase().startsWith("dr.")
+      );
+
+      const mapped: StudentProgress[] = registered.map((u: any, idx: number) => {
+        const email = u.email.toLowerCase().trim();
+        return {
+          id: u.id || `st-${idx + 1}`,
+          rollNo: deriveRollNo(email, idx + 1),
+          fullName: u.full_name || u.username || email.split("@")[0].replace(".", " ").replace(/\b\w/g, (c: string) => c.toUpperCase()),
+          email: email,
+          clearedModules: 0,
+          totalModules: 6,
+          averageScorePct: 0.0,
+          status: "in_progress",
+          lastActive: "Enrolled",
+          moduleBreakdown: [1, 2, 3, 4, 5, 6].map((m) => ({
+            moduleCode: `MOD 0${m}`,
+            scorePct: 0.0,
+            attempts: 0,
+            isPassed: false
+          }))
+        };
+      });
+
+      setStudents(mapped);
+    }
+    setIsLoadingStudents(false);
+  };
+
+  useEffect(() => {
+    fetchRegisteredStudents();
+  }, []);
 
   // Visuals State
   const [visuals, setVisuals] = useState<DraftVisual[]>(INITIAL_VISUALS);
@@ -406,9 +420,10 @@ export default function FacultyStudioPage() {
   const totalStudents = students.length;
   const clearedStudents = students.filter((s) => s.status === "cleared").length;
   const remediationStudents = students.filter((s) => s.status === "needs_remediation").length;
-  const avgClassMastery = Math.round(
-    students.reduce((acc, s) => acc + s.averageScorePct, 0) / (totalStudents || 1)
-  );
+  const inProgressStudents = students.filter((s) => s.status === "in_progress").length;
+  const avgClassMastery = totalStudents > 0
+    ? Math.round(students.reduce((acc, s) => acc + s.averageScorePct, 0) / totalStudents)
+    : 0;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
@@ -835,16 +850,16 @@ export default function FacultyStudioPage() {
                 </p>
               </div>
 
-              {/* Filters */}
+              {/* Filters & Actions */}
               <div className="flex items-center gap-2">
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
                   <input
                     type="text"
-                    placeholder="Search name or roll no..."
+                    placeholder="Search student, email, or roll no..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-adani-purple"
+                    className="pl-8 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-adani-purple w-48 sm:w-60"
                   />
                 </div>
 
@@ -853,10 +868,20 @@ export default function FacultyStudioPage() {
                   onChange={(e) => setStatusFilter(e.target.value as any)}
                   className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-adani-purple"
                 >
-                  <option value="all">All Statuses</option>
-                  <option value="cleared">Cleared (&gt;75%)</option>
-                  <option value="needs_remediation">Needs Remediation</option>
+                  <option value="all">All Registered ({totalStudents})</option>
+                  <option value="cleared">Cleared (&gt;75%) ({clearedStudents})</option>
+                  <option value="in_progress">Enrolled / Active ({inProgressStudents})</option>
+                  <option value="needs_remediation">Needs Remediation ({remediationStudents})</option>
                 </select>
+
+                <button
+                  onClick={() => fetchRegisteredStudents()}
+                  disabled={isLoadingStudents}
+                  className="p-1.5 text-slate-600 hover:text-adani-purple bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1 text-xs"
+                  title="Refresh Live Student Progress"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingStudents ? "animate-spin text-adani-purple" : ""}`} />
+                </button>
               </div>
             </div>
 
@@ -876,6 +901,25 @@ export default function FacultyStudioPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
+                    {isLoadingStudents && students.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
+                          <div className="flex items-center justify-center gap-2">
+                            <RefreshCw className="w-4 h-4 animate-spin text-adani-purple" />
+                            <span>Loading registered students and live progress...</span>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+
+                    {!isLoadingStudents && filteredStudents.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
+                          No registered students found matching your search.
+                        </td>
+                      </tr>
+                    )}
+
                     {filteredStudents.map((st) => {
                       const isExpanded = expandedStudentId === st.id;
                       return (
@@ -911,10 +955,15 @@ export default function FacultyStudioPage() {
                                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                                   Cleared (&gt;75%)
                                 </span>
-                              ) : (
+                              ) : st.status === "needs_remediation" ? (
                                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold border border-amber-200">
                                   <AlertCircle className="w-3 h-3 text-amber-600" />
                                   Needs Remediation
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold border border-sky-200">
+                                  <Clock className="w-3 h-3 text-sky-600" />
+                                  Enrolled (Active)
                                 </span>
                               )}
                             </td>

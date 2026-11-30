@@ -64,6 +64,12 @@ async def sync_database(payload: Optional[SyncDatabaseRequest] = None):
     return result
 
 
+@router.get("/students-progress", summary="Get all real registered students with live course progress")
+async def get_roster_students_progress():
+    from app.api.v1.faculty import get_students_progress
+    return await get_students_progress()
+
+
 @router.get("", summary="Get all students, faculty, and admins from Redis cache")
 async def get_roster():
     users = await roster_redis_service.get_roster()
