@@ -6,7 +6,7 @@ import { GamificationProvider } from "@/context/GamificationContext";
 import { LexiChatProvider } from "@/context/LexiChatContext";
 import { AppShell } from "@/components/lexi/AppShell";
 
-const SITE_URL = "https://medimage-v4of.onrender.com";
+const SITE_URL = "https://medimage-v4of.onrender.com/";
 
 export const viewport: Viewport = {
   themeColor: "#0B2545",
@@ -17,32 +17,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GyaanLab",
+    default: "GyaanLab | AI-Powered Learning Platform",
     template: "%s | GyaanLab",
   },
   description:
-    "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing (AIDS 12605.1). Features clinical DICOM studios, interactive image processing playgrounds, and AI tutor.",
+    "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
   keywords: [
     "GyaanLab",
     "GyanLab",
+    "AI-Powered Learning Platform",
+    "Interactive Learning",
+    "Intelligent Education",
     "Medical Image Processing",
-    "Medical Text Processing",
     "Adani University",
-    "DICOM Viewer",
-    "Bioimage Processing",
-    "AI Clinical Tutor",
-    "AIDS 12605.1",
   ],
-  authors: [{ name: "Faculty of Engineering and Technology, Adani University" }],
-  creator: "Adani Institute of Higher Education and Research",
-  publisher: "Adani University",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     title: "GyaanLab",
     description:
-      "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing.",
+      "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
     url: SITE_URL,
     siteName: "GyaanLab",
     locale: "en_US",
@@ -58,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GyaanLab",
+    title: "GyaanLab | AI-Powered Learning Platform",
     description:
-      "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing.",
+      "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
     images: ["/assets/logo.png"],
   },
   robots: {
@@ -85,18 +80,9 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOccupationalProgram",
+  "@type": "WebSite",
   "name": "GyaanLab",
-  "alternateName": "GyanLab",
-  "description":
-    "GyaanLab - Academic learning platform for Medical Text and Image Processing featuring clinical DICOM analysis and AI tutoring.",
-  "provider": {
-    "@type": "CollegeOrUniversity",
-    "name": "Faculty of Engineering and Technology, Adani Institute of Higher Education and Research",
-    "url": SITE_URL,
-  },
   "url": SITE_URL,
-  "educationalCredentialAwarded": "B.Tech Semester VI Coursework",
 };
 
 export default function RootLayout({

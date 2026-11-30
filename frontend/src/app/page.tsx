@@ -82,9 +82,11 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
-                Next-Generation Interactive <br />
                 <span className="bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta bg-clip-text text-transparent">
-                  GyaanLab Learning Portal
+                  GyaanLab
+                </span>
+                <span className="block text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 mt-2">
+                  AI-Powered Learning Platform
                 </span>
               </h1>
 
