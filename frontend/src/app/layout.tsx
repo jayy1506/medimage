@@ -17,23 +17,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MedImage GyaanLab | Medical Text & Image Processing | Adani University",
-    template: "%s | MedImage GyaanLab",
+    default: "GyaanLab",
+    template: "%s | GyaanLab",
   },
   description:
-    "Interactive academic learning platform for Medical Text and Image Processing (AIDS 12605.1). Features clinical DICOM studios, interactive Fourier & convolution playgrounds, AI tutor Lexi, and course assessments at Faculty of Engineering & Technology, Adani University.",
+    "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing (AIDS 12605.1). Features clinical DICOM studios, interactive image processing playgrounds, and AI tutor.",
   keywords: [
+    "GyaanLab",
+    "GyanLab",
     "Medical Image Processing",
     "Medical Text Processing",
-    "GyaanLab",
     "Adani University",
     "DICOM Viewer",
     "Bioimage Processing",
-    "Convolution Playground",
-    "Fourier Transform Medical",
     "AI Clinical Tutor",
     "AIDS 12605.1",
-    "Healthcare AI",
   ],
   authors: [{ name: "Faculty of Engineering and Technology, Adani University" }],
   creator: "Adani Institute of Higher Education and Research",
@@ -42,11 +40,11 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "MedImage GyaanLab | Medical Text & Image Processing Platform",
+    title: "GyaanLab",
     description:
-      "Interactive academic learning platform for Medical Text and Image Processing with in-browser DICOM analysis, image playgrounds, and AI tutoring at Adani University.",
+      "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing.",
     url: SITE_URL,
-    siteName: "MedImage GyaanLab",
+    siteName: "GyaanLab",
     locale: "en_US",
     type: "website",
     images: [
@@ -54,15 +52,15 @@ export const metadata: Metadata = {
         url: "/assets/logo.png",
         width: 800,
         height: 600,
-        alt: "MedImage GyaanLab - Adani University",
+        alt: "GyaanLab",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MedImage GyaanLab | Medical Text & Image Processing Platform",
+    title: "GyaanLab",
     description:
-      "Interactive learning platform for Medical Text and Image Processing at Adani University.",
+      "GyaanLab (GyanLab) - Academic learning platform for Medical Text and Image Processing.",
     images: ["/assets/logo.png"],
   },
   robots: {
@@ -88,9 +86,10 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOccupationalProgram",
-  "name": "Medical Text and Image Processing (AIDS 12605.1)",
+  "name": "GyaanLab",
+  "alternateName": "GyanLab",
   "description":
-    "Interactive academic learning platform for Medical Text and Image Processing featuring clinical DICOM analysis, image filtering, and AI tutoring.",
+    "GyaanLab - Academic learning platform for Medical Text and Image Processing featuring clinical DICOM analysis and AI tutoring.",
   "provider": {
     "@type": "CollegeOrUniversity",
     "name": "Faculty of Engineering and Technology, Adani Institute of Higher Education and Research",
