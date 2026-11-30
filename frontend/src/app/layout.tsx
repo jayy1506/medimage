@@ -17,14 +17,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GyaanLab | AI-Powered Learning Platform",
-    template: "%s | GyaanLab",
+    default: "GyaanLab EduVerse | AI-Powered Learning Platform",
+    template: "%s | GyaanLab EduVerse",
   },
   description:
-    "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
+    "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
   keywords: [
+    "GyaanLab EduVerse",
     "GyaanLab",
     "GyanLab",
+    "EduVerse",
     "AI-Powered Learning Platform",
     "Interactive Learning",
     "Intelligent Education",
@@ -35,9 +37,9 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "GyaanLab",
+    title: "GyaanLab EduVerse",
     description:
-      "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
+      "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
     url: SITE_URL,
     siteName: "GyaanLab",
     locale: "en_US",
@@ -47,15 +49,15 @@ export const metadata: Metadata = {
         url: "/assets/logo.png",
         width: 800,
         height: 600,
-        alt: "GyaanLab",
+        alt: "GyaanLab EduVerse",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GyaanLab | AI-Powered Learning Platform",
+    title: "GyaanLab EduVerse | AI-Powered Learning Platform",
     description:
-      "GyaanLab is an AI-powered learning platform for interactive and intelligent education.",
+      "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
     images: ["/assets/logo.png"],
   },
   robots: {
@@ -81,8 +83,10 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "GyaanLab",
+  "name": "GyaanLab EduVerse",
+  "alternateName": "GyaanLab",
   "url": SITE_URL,
+  "description": "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
 };
 
 export default function RootLayout({

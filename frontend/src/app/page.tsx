@@ -44,7 +44,7 @@ export default function HomePage() {
                 Faculty of Engineering &amp; Technology
               </span>
               <span className="text-sm font-bold text-adani-cyan">
-                GyaanLab
+                GyaanLab EduVerse
               </span>
             </div>
           </div>
@@ -78,19 +78,24 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-adani-cyan/10 border border-adani-cyan/20 text-adani-cyan text-xs font-bold uppercase tracking-wider">
                 <Activity className="w-3.5 h-3.5" />
-                <span>GyaanLab Academic Platform • Institutional Learning Workstation</span>
+                <span>GyaanLab EduVerse Academic Platform • Institutional Learning Workstation</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
+                Welcome to{" "}
                 <span className="bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta bg-clip-text text-transparent">
-                  GyaanLab
+                  GyaanLab EduVerse
                 </span>
                 <span className="block text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 mt-2">
                   AI-Powered Learning Platform
                 </span>
               </h1>
 
-              <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-lg text-slate-700 font-semibold leading-relaxed max-w-2xl">
+                GyaanLab EduVerse — Where Knowledge Meets Innovation. Explore interactive education and intelligent learning.
+              </p>
+
+              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
                 A purpose-built interactive academic learning workstation. Master complex engineering and scientific curricula through real-time synchronized visual workstations, in-browser simulations, and rigorous competency assessments.
               </p>
 
