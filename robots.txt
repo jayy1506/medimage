@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://medimage-v4of.onrender.com/sitemap.xml
