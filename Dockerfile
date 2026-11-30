@@ -13,6 +13,8 @@ RUN npm ci
 COPY frontend/ ./
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+ENV NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSyDummyKeyForStaticPrerenderingBuild123
+ENV NEXT_PUBLIC_FIREBASE_PROJECT_ID=medimage-build
 RUN npm run build
 
 # Stage 2: Unified Python 3.11 + Node.js 20 Runner

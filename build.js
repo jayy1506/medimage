@@ -16,6 +16,19 @@ console.log('====================================================');
 console.log('🚀 Running GyaanLab Unified Production Build');
 console.log('====================================================');
 
+// Ensure safe build-time environment variables for Next.js static prerendering
+if (!process.env.NEXT_PUBLIC_API_URL) {
+  process.env.NEXT_PUBLIC_API_URL = '/api/v1';
+}
+if (!process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
+  process.env.NEXT_PUBLIC_FIREBASE_API_KEY =
+    process.env.FIREBASE_API_KEY || 'AIzaSyDummyKeyForStaticPrerenderingBuild123';
+}
+if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
+  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID =
+    process.env.FIREBASE_PROJECT_ID || 'medimage-build';
+}
+
 // 1. Install frontend dependencies
 console.log('📦 [1/4] Installing frontend dependencies...');
 execSync('npm --prefix frontend install', { stdio: 'inherit' });
@@ -46,7 +59,14 @@ try {
 
 // 3. Build Next.js frontend
 console.log('🏗️  [3/4] Building Next.js production frontend...');
-execSync('npm --prefix frontend run build', { stdio: 'inherit' });
+execSync('npm --prefix frontend run build', {
+  stdio: 'inherit',
+  env: {
+    ...process.env,
+    NEXT_PUBLIC_FIREBASE_API_KEY: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    NEXT_PUBLIC_FIREBASE_PROJECT_ID: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  }
+});
 
 // 4. Sync standalone assets if standalone build was created
 console.log('📋 [4/4] Verifying standalone static assets...');
