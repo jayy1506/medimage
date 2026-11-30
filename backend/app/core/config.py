@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres"
     DIRECT_DATABASE_URL: str = ""
 
+    # MongoDB Database (Persistent Roster & User Storage)
+    MONGODB_URI: str = ""
+    MONGO_URI: str = ""
+
     # Firebase Admin SDK & Web Auth
     FIREBASE_SERVICE_ACCOUNT_B64: str = ""
     FIREBASE_PROJECT_ID: str = ""

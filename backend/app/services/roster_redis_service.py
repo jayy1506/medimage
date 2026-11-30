@@ -46,7 +46,37 @@ INITIAL_ROSTER = [
         "temporary_password": "Cheeku1523",
         "force_password_change": False,
         "created_at": "2026-10-30T00:00:00Z"
-    }
+    },
+    {"id": "u-101", "email": "sohamgaul@gmail.com", "full_name": "Soham Gaul", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-102", "email": "daraut4118@gmail.com", "full_name": "Darshan Raut", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-103", "email": "sc2024fe00085@dmiher.edu.in", "full_name": "Alfiya Anjum Qureshi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-104", "email": "gauravpohane2712@gmail.com", "full_name": "Gaurav Pohane", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-105", "email": "sc2024fe00089@dmiher.edu.in", "full_name": "Daksh Dhanjode", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-106", "email": "saadkamp21@gmail.com", "full_name": "Saad Amin Rizwan", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-107", "email": "ap7571762@gmail.com", "full_name": "Anand tale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-108", "email": "krutikakale06@gmail.com", "full_name": "Krutika Surendra Kale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-109", "email": "dhanshree1426@gmail.com", "full_name": "Dhanshree Nardelwar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-110", "email": "saipraveenanulu17@gmail.com", "full_name": "Saipraveena Nulu", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-111", "email": "sc2024fe00173@dmiher.edu.in", "full_name": "Tejaswini P. Khelkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-112", "email": "freeu5306@gmail.com", "full_name": "PRIYANSHU LOKHANDE", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-113", "email": "bsawarbande@gmail.com", "full_name": "Bhavini Murlidhar Sawarbande", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-114", "email": "vasundhararatnaparkhi487@gmail.com", "full_name": "Wasundhara Ratnaparkhi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-115", "email": "tejaswasuryawanshi@gmail.com", "full_name": "Tejaswa Premkumar Suryawanshi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-116", "email": "thomaresayali@gmail.com", "full_name": "Sayali Thomare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-117", "email": "sc2024fe00118@dmiher.edu.in", "full_name": "Tushar Sanjay Agrawal", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-118", "email": "ruthvikajampana@gmail.com", "full_name": "Jampana Ruthvika", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-119", "email": "anaskhan2006k@gmail.com", "full_name": "Mohammad Anas Amanullah Khan", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-120", "email": "palaknandane10@gmail.com", "full_name": "Palak Vitthal Nandane", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-121", "email": "yashpalsodkar@gmail.com", "full_name": "Yash Palsodkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-122", "email": "thakareharshal200@gmail.com", "full_name": "Harshal Thakare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-123", "email": "sc2024fe00008@dmiher.edu.in", "full_name": "Phalguni Pund", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-124", "email": "devmaskar01@gmail.com", "full_name": "Dev Maskar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-125", "email": "sanikasakhale03@gmail.com", "full_name": "Sanika Sakhale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-126", "email": "rg228321@gmail.com", "full_name": "Rishabh Gupta", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-127", "email": "sc2024fe00018@dmiher.edu.in", "full_name": "Saloni Sawarkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-128", "email": "thakareswaraj18@gmail.com", "full_name": "Swaraj Rajendra Thakare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-129", "email": "amansheikh9451@gmail.com", "full_name": "Aman Sheikh", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
+    {"id": "u-130", "email": "ishantpuri1312@gmail.com", "full_name": "Ishant A Puri", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"}
 ]
 
 INITIAL_AUDIT_LOGS = [
@@ -75,6 +105,7 @@ class RosterRedisService:
         self.redis_url = settings.UPSTASH_REDIS_REST_URL
         self.redis_token = settings.UPSTASH_REDIS_REST_TOKEN
         self.roster_key = "medimage:roster:users"
+        self.deleted_emails_key = "medimage:roster:deleted_emails"
         self.audit_key = "medimage:roster:audit_logs"
         self.curriculum_key = "medimage:curriculum:modules"
         self._in_memory_roster: List[Dict[str, Any]] = []
@@ -194,67 +225,139 @@ class RosterRedisService:
             print(f"[DATABASE] PostgreSQL sync notice: {e}")
             return False
 
-    async def _sync_to_mongodb(self, roster: List[Dict[str, Any]]) -> bool:
+    def _get_mongo_collection(self):
         """
-        Persists and synchronizes all users from roster into MongoDB if MONGODB_URI is configured.
+        Returns (client, collection) for MongoDB 'users' collection if MONGODB_URI is configured.
         """
-        mongo_uri = os.getenv("MONGODB_URI") or os.getenv("MONGO_URI") or ""
+        mongo_uri = (
+            getattr(settings, "MONGODB_URI", "")
+            or getattr(settings, "MONGO_URI", "")
+            or os.getenv("MONGODB_URI")
+            or os.getenv("MONGO_URI")
+            or ""
+        ).strip()
         if not mongo_uri:
-            return False
+            return None, None
         try:
             import pymongo
-            client = pymongo.MongoClient(mongo_uri, serverSelectionTimeoutMS=2500)
+            client = pymongo.MongoClient(mongo_uri, serverSelectionTimeoutMS=3000)
             db_name = "medimage"
-            if "/" in mongo_uri.split("?")[0].split("://")[-1]:
-                parsed_name = mongo_uri.split("?")[0].split("/")[-1]
+            path_part = mongo_uri.split("?")[0].split("://")[-1]
+            if "/" in path_part:
+                parsed_name = path_part.split("/", 1)[1].strip("/")
                 if parsed_name:
                     db_name = parsed_name
             db = client[db_name]
-            users_col = db["users"]
+            return client, db["users"]
+        except Exception as e:
+            print(f"[MONGODB] Connection notice: {e}")
+            return None, None
+
+    async def _mongo_get_roster(self) -> List[Dict[str, Any]]:
+        """
+        Loads all persisted users from MongoDB 'users' collection.
+        """
+        client, users_col = self._get_mongo_collection()
+        if users_col is None:
+            return []
+        try:
+            docs = list(users_col.find({}, {"_id": 0}))
+            return [d for d in docs if isinstance(d, dict) and d.get("email")]
+        except Exception as e:
+            print(f"[MONGODB] Read notice: {e}")
+            return []
+        finally:
+            try:
+                if client:
+                    client.close()
+            except Exception:
+                pass
+
+    async def _mongo_delete_user(self, email: str) -> bool:
+        """
+        Deletes a single user from MongoDB 'users' collection.
+        """
+        client, users_col = self._get_mongo_collection()
+        if users_col is None or not email:
+            return False
+        try:
+            users_col.delete_one({"email": email.strip().lower()})
+            return True
+        except Exception as e:
+            print(f"[MONGODB] Delete notice: {e}")
+            return False
+        finally:
+            try:
+                if client:
+                    client.close()
+            except Exception:
+                pass
+
+    async def _sync_to_mongodb(self, roster: List[Dict[str, Any]]) -> bool:
+        """
+        Persists and synchronizes all users from roster into MongoDB using atomic bulk_write upserts.
+        """
+        client, users_col = self._get_mongo_collection()
+        if users_col is None:
+            return False
+        try:
+            from pymongo import UpdateOne
             from datetime import datetime
             now_iso = datetime.utcnow().isoformat()
+            ops = []
             for u in roster:
                 if not isinstance(u, dict):
                     continue
                 email = (u.get("email") or "").strip().lower()
                 if not email:
                     continue
-                users_col.update_one(
-                    {"email": email},
-                    {"$set": {
-                        "id": u.get("id"),
-                        "email": email,
-                        "full_name": u.get("full_name"),
-                        "role": u.get("role", "student"),
-                        "status": u.get("status", "active"),
-                        "temporary_password": u.get("temporary_password"),
-                        "force_password_change": u.get("force_password_change", False),
-                        "synced_at": now_iso
-                    }},
-                    upsert=True
+                ops.append(
+                    UpdateOne(
+                        {"email": email},
+                        {"$set": {
+                            "id": u.get("id"),
+                            "email": email,
+                            "full_name": u.get("full_name"),
+                            "role": u.get("role", "student"),
+                            "status": u.get("status", "active"),
+                            "temporary_password": u.get("temporary_password"),
+                            "force_password_change": u.get("force_password_change", False),
+                            "created_at": u.get("created_at") or now_iso,
+                            "synced_at": now_iso
+                        }},
+                        upsert=True
+                    )
                 )
-            print(f"[MONGODB] Synced {len(roster)} users to MongoDB collection 'users'")
+            if ops:
+                users_col.bulk_write(ops, ordered=False)
+            print(f"[MONGODB] Synced {len(ops)} users to MongoDB collection 'users'")
             return True
         except Exception as e:
             print(f"[MONGODB] MongoDB sync notice: {e}")
             return False
+        finally:
+            try:
+                if client:
+                    client.close()
+            except Exception:
+                pass
 
     async def sync_to_database(self, users: Optional[List[Dict[str, Any]]] = None, actor_email: str = "jthakre62@gmail.com") -> Dict[str, Any]:
         """
         Full synchronization routine:
-        1. Merges supplied users list with current roster
-        2. Persists to Upstash Redis
-        3. Backs up to local JSON disk file
+        1. Loads existing roster from MongoDB + Upstash Redis + cohort defaults
+        2. Safely merges supplied users list (NEVER shrinks/wipes existing users!)
+        3. Persists to Upstash Redis & local backup
         4. Upserts into PostgreSQL users table
-        5. Upserts into MongoDB (if configured)
+        5. Upserts into MongoDB users collection
         6. Records an audit trail log
-        Returns status and sync details.
         """
         from datetime import datetime
+        existing_roster = await self.get_roster()
         if users and isinstance(users, list) and len(users) > 0:
-            roster = self._merge_rosters(users, self._in_memory_roster)
+            roster = self._merge_rosters(users, existing_roster)
         else:
-            roster = await self.get_roster()
+            roster = existing_roster
 
         self._in_memory_roster = roster
 
@@ -295,61 +398,72 @@ class RosterRedisService:
             "audit_logs": await self.get_audit_logs(),
             "timestamp": now_iso,
             "time_str": now_time_str,
-            "databases": databases
+            "databases": databases,
+            "mongodb_synced": mongo_synced
         }
 
+    async def _get_deleted_emails(self) -> set:
+        success, data, key_exists = await self._redis_get_safe(self.deleted_emails_key)
+        if success and key_exists and isinstance(data, list):
+            return {str(e).strip().lower() for e in data if e}
+        return set()
+
     async def get_roster(self) -> List[Dict[str, Any]]:
-        success, data, key_exists = await self._redis_get_safe(self.roster_key)
+        deleted_emails = await self._get_deleted_emails()
+        success, redis_data, key_exists = await self._redis_get_safe(self.roster_key)
+        mongo_data = await self._mongo_get_roster()
 
-        if success and key_exists and isinstance(data, list) and len(data) > 0:
-            # Successfully read existing roster from Redis
-            # Merge with any local in-memory users to guarantee zero loss
-            merged = self._merge_rosters(data, self._in_memory_roster)
-            has_changes = False
-            for u in merged:
-                if "temporary_password" not in u:
-                    u["temporary_password"] = "Jay1523" if "jthakre" in u.get("email", "") else "Feat@123"
-                    has_changes = True
-                if "force_password_change" not in u:
-                    u["force_password_change"] = False
-                    has_changes = True
-                if u.get("status") != "active" and u.get("status") != "disabled":
-                    u["status"] = "active"
-                    has_changes = True
+        redis_list = redis_data if (success and key_exists and isinstance(redis_data, list)) else []
 
-            self._in_memory_roster = merged
-            if has_changes or len(merged) > len(data):
-                await self._redis_set(self.roster_key, merged)
-            return self._in_memory_roster
-
-        # Check local disk backup if Redis was empty or temporarily unreachable
+        # Check local disk backup if available
+        disk_list = []
         if os.path.exists(BACKUP_FILE):
             try:
                 with open(BACKUP_FILE, "r", encoding="utf-8") as bf:
                     b_data = json.load(bf)
-                    if isinstance(b_data, list) and len(b_data) > 0:
-                        merged = self._merge_rosters(b_data, self._in_memory_roster)
-                        self._in_memory_roster = merged
-                        if success:
-                            await self._redis_set(self.roster_key, merged)
-                        return self._in_memory_roster
+                    if isinstance(b_data, list):
+                        disk_list = b_data
             except Exception:
                 pass
 
-        if success and not key_exists:
-            # Key confirmed NOT in Redis (brand new fresh instance)
-            if self._in_memory_roster:
-                await self._redis_set(self.roster_key, self._in_memory_roster)
-                return self._in_memory_roster
-            # First initialization seed
-            await self._redis_set(self.roster_key, INITIAL_ROSTER)
-            self._in_memory_roster = list(INITIAL_ROSTER)
-            return self._in_memory_roster
+        # Union across all persistent layers (MongoDB + Redis + Disk + Memory + Cohort Seed)
+        # while respecting explicitly deleted users.
+        # Priority order: Redis/MongoDB override defaults, preserving custom passwords & edits.
+        merged = self._merge_rosters(self._in_memory_roster, INITIAL_ROSTER)
+        if disk_list:
+            merged = self._merge_rosters(disk_list, merged)
+        if mongo_data:
+            merged = self._merge_rosters(mongo_data, merged)
+        if redis_list:
+            merged = self._merge_rosters(redis_list, merged)
 
-        # If network/timeout failed (success=False), NEVER overwrite Redis with INITIAL_ROSTER!
-        print("[REDIS] Warning: Using in-memory roster fallback due to transient Redis read issue.")
-        if not self._in_memory_roster:
-            self._in_memory_roster = list(INITIAL_ROSTER)
+        # Filter out explicitly deleted accounts (except root super-admin)
+        merged = [
+            u for u in merged
+            if (u.get("email") or "").strip().lower() not in deleted_emails
+            or (u.get("email") or "").strip().lower() == "jthakre62@gmail.com"
+        ]
+
+        has_changes = False
+        for u in merged:
+            if "temporary_password" not in u or u.get("temporary_password") is None:
+                u["temporary_password"] = "Jay1523" if "jthakre" in u.get("email", "") else "Feat@123"
+                has_changes = True
+            if "force_password_change" not in u:
+                u["force_password_change"] = False
+                has_changes = True
+            if u.get("status") != "active" and u.get("status") != "disabled":
+                u["status"] = "active"
+                has_changes = True
+
+        self._in_memory_roster = merged
+
+        # Auto-heal Redis & MongoDB if either was missing records
+        if success and (has_changes or len(merged) > len(redis_list)):
+            await self._redis_set(self.roster_key, merged)
+        if len(merged) > len(mongo_data):
+            await self._sync_to_mongodb(merged)
+
         return self._in_memory_roster
 
     async def _sync_to_firebase(self, email: str, password: str = "Feat@123") -> bool:
@@ -457,6 +571,10 @@ class RosterRedisService:
 
         # Merge new user into roster (deduplicating by email)
         email_clean = user["email"].strip().lower()
+        deleted = await self._get_deleted_emails()
+        if email_clean in deleted:
+            deleted.discard(email_clean)
+            await self._redis_set(self.deleted_emails_key, list(deleted))
         updated_roster = [u for u in roster if u["email"].strip().lower() != email_clean]
         updated_roster.insert(0, user)
 
@@ -509,6 +627,11 @@ class RosterRedisService:
             added.append(u)
 
         if added:
+            added_emails = {(u.get("email") or "").strip().lower() for u in added}
+            deleted = await self._get_deleted_emails()
+            if deleted & added_emails:
+                deleted -= added_emails
+                await self._redis_set(self.deleted_emails_key, list(deleted))
             updated_roster = added + roster
             self._in_memory_roster = updated_roster
             await self._redis_set(self.roster_key, updated_roster)
@@ -672,6 +795,11 @@ class RosterRedisService:
             if str(u.get("id", "")).lower() != user_id_clean and str(u.get("email", "")).lower() != user_id_clean
         ]
         self._in_memory_roster = roster
+        if target_email:
+            deleted = await self._get_deleted_emails()
+            deleted.add(target_email.strip().lower())
+            await self._redis_set(self.deleted_emails_key, list(deleted))
+            await self._mongo_delete_user(target_email)
         await self._redis_set(self.roster_key, roster)
         await self._sync_to_postgres(self._in_memory_roster)
         await self._sync_to_mongodb(self._in_memory_roster)

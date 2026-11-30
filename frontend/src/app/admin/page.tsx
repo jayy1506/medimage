@@ -154,11 +154,13 @@ export default function AdminDashboardPage() {
     customList?: ManagedUser[]
   ) => {
     const listToSync = customList || usersList;
+    let finalSyncedList = listToSync;
+    let backendSynced = false;
     setIsSyncingDatabase(true);
     const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
     try {
-      // 1. Backend sync endpoint (syncs PostgreSQL, MongoDB, Redis and audit log)
+      // 1. Backend sync endpoint (merges safely and syncs MongoDB, PostgreSQL, Redis and audit log)
       const res = await fetch(`${API_BASE}/admin/roster/sync-database`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -170,13 +172,10 @@ export default function AdminDashboardPage() {
 
       if (res.ok) {
         const data = await res.json();
-        if (data.users && Array.isArray(data.users)) {
-          setUsersList(data.users);
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(data.users));
-            } catch (e) {}
-          }
+        if (data.users && Array.isArray(data.users) && data.users.length > 0) {
+          finalSyncedList = data.users;
+          setUsersList(finalSyncedList);
+          backendSynced = true;
         }
         if (data.audit_logs) {
           setAuditLogs(data.audit_logs);
@@ -186,17 +185,30 @@ export default function AdminDashboardPage() {
       console.warn("Backend database sync notice, persisting directly:", e);
     }
 
-    // 2. Direct Upstash Redis sync fallback
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
+    // 2. Direct Upstash Redis sync fallback (only if backend wasn't reached, and always merge first so we never shrink roster)
+    if (!backendSynced && UPSTASH_URL && UPSTASH_TOKEN) {
       try {
+        const getRes = await fetch(`${UPSTASH_URL}/get/medimage:roster:users`, {
+          headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
+        });
+        if (getRes.ok) {
+          const gJson = await getRes.json();
+          if (gJson.result) {
+            const existing = JSON.parse(gJson.result);
+            if (Array.isArray(existing)) {
+              finalSyncedList = mergeRosterLists(listToSync, existing);
+            }
+          }
+        }
         await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${UPSTASH_TOKEN}`,
             "Content-Type": "text/plain"
           },
-          body: JSON.stringify(listToSync)
+          body: JSON.stringify(finalSyncedList)
         });
+        setUsersList(finalSyncedList);
       } catch (err) {
         console.warn("Direct Upstash sync notice:", err);
       }
@@ -205,7 +217,7 @@ export default function AdminDashboardPage() {
     // 3. Update localStorage
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(listToSync));
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(finalSyncedList));
         localStorage.setItem("medimage_last_db_sync", nowStr);
       } catch (e) {}
     }
@@ -214,11 +226,11 @@ export default function AdminDashboardPage() {
     setIsSyncingDatabase(false);
 
     // 4. Update sync notification banner shown after all updates
-    const msg = customMessage || `All ${listToSync.length} users successfully synchronized to Database (PostgreSQL, MongoDB & Upstash Redis)`;
+    const msg = customMessage || `All ${finalSyncedList.length} users successfully synchronized to Database (MongoDB, PostgreSQL & Upstash Redis)`;
     setSyncNotification({
       message: msg,
       time: nowStr,
-      details: `${listToSync.length} records verified and synced.`
+      details: `${finalSyncedList.length} records verified and synced.`
     });
   };
 
