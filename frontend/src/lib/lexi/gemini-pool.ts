@@ -38,14 +38,27 @@ function loadEnvLocalIfNeeded() {
 let cachedClients: GoogleGenAI[] | null = null;
 let roundRobinIndex = 0;
 
-function getClients(): GoogleGenAI[] {
+async function getClients(): Promise<GoogleGenAI[]> {
   if (cachedClients && cachedClients.length > 0) {
     return cachedClients;
   }
 
   loadEnvLocalIfNeeded();
 
-  const envKeys = process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "";
+  let envKeys = process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "";
+
+  // Also check Cloudflare Workers runtime bindings/secrets if running in OpenNext
+  if (!envKeys) {
+    try {
+      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+      const ctx = await getCloudflareContext({ async: true });
+      const cfEnv = (ctx?.env || {}) as Record<string, any>;
+      envKeys = cfEnv.GEMINI_API_KEYS || cfEnv.GEMINI_API_KEY || "";
+    } catch {
+      // Not in Cloudflare Workers context
+    }
+  }
+
   const keys = envKeys.split(",").map((k) => k.trim()).filter(Boolean);
   if (keys.length === 0) {
     throw new Error("No GEMINI_API_KEYS configured on server");
@@ -55,14 +68,14 @@ function getClients(): GoogleGenAI[] {
   return cachedClients;
 }
 
-export function getClientPoolSize(): number {
-  return getClients().length;
+export async function getClientPoolSize(): Promise<number> {
+  return (await getClients()).length;
 }
 
 export async function withGeminiRetry<T>(
   action: (client: GoogleGenAI, keyIndex: number) => Promise<T>
 ): Promise<T> {
-  const clients = getClients();
+  const clients = await getClients();
   const maxAttempts = Math.max(clients.length, 3);
   let lastError: any = null;
 

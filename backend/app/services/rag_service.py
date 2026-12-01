@@ -221,14 +221,6 @@ class RAGService:
         ]
         if any(kw in lower for kw in diagnostic_keywords):
             return MANDATORY_CLINICAL_REFUSAL
-
-        unrelated_keywords = [
-            "cryptocurrency", "bitcoin", "ipl", "bollywood", "cricket match",
-            "weather in", "capital of", "recipe", "song", "actor", "actress",
-            "president of", "stock price", "election"
-        ]
-        if any(kw in lower for kw in unrelated_keywords):
-            return OFF_SYLLABUS_REFUSAL
         return None
 
     async def get_cached_response(self, topic_id: str, prompt: str) -> Optional[Dict[str, Any]]:
@@ -335,10 +327,10 @@ class RAGService:
 
         # 6. Attempt Gemini API with candidate models using provided API keys
         gemini_models = [
-            "gemini-2.5-flash",
-            "gemini-flash-latest",
-            "gemini-2.5-flash-lite",
-            "gemini-3-flash-preview"
+            "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-3.1-flash-lite",
+            "gemma-4-31b-it"
         ]
         if self.gemini_keys:
             for _ in range(min(len(self.gemini_keys), 4)):
