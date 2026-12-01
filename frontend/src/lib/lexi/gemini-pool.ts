@@ -3,10 +3,12 @@ import fs from "fs";
 import path from "path";
 
 function loadEnvLocalIfNeeded() {
-  if (process.env.GEMINI_API_KEYS) return;
+  if (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY) return;
   const candidatePaths = [
     path.join(process.cwd(), ".env.local"),
     path.join(process.cwd(), "frontend", ".env.local"),
+    path.join(process.cwd(), "backend", ".env"),
+    path.join(process.cwd(), "..", "backend", ".env"),
     path.join(__dirname, "..", "..", "..", ".env.local"),
   ];
 

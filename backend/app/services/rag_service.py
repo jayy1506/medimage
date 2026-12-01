@@ -327,10 +327,10 @@ class RAGService:
 
         # 6. Attempt Gemini API with candidate models using provided API keys
         gemini_models = [
-            "gemini-2.0-flash",
-            "gemini-1.5-flash",
-            "gemini-1.5-flash-8b",
-            "gemini-1.5-pro"
+            "gemini-2.5-flash",
+            "gemini-flash-latest",
+            "gemini-2.5-flash-lite",
+            "gemini-3-flash-preview"
         ]
         if self.gemini_keys:
             for _ in range(min(len(self.gemini_keys), 4)):

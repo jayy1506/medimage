@@ -123,11 +123,50 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      // Project Knowledge Retrieval
-      const chunks = await searchKnowledge(userQuery, 5, 0.45);
+      // Project Knowledge Retrieval (safe fallback if embedding fails)
+      let chunks: Awaited<ReturnType<typeof searchKnowledge>> = [];
+      try {
+        chunks = await searchKnowledge(userQuery, 5, 0.45);
+      } catch (searchErr) {
+        console.warn("Knowledge search fallback triggered:", searchErr);
+      }
+
+      const fallbackToBackendTutor = async (): Promise<boolean> => {
+        try {
+          const backendBase = process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000/api/v1";
+          const tutorRes = await fetch(`${backendBase}/tutor/ask`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: userQuery }),
+            signal: req.signal,
+          });
+          if (tutorRes.ok) {
+            const tutorData = await tutorRes.json();
+            if (tutorData?.response) {
+              if (Array.isArray(tutorData.citations) && tutorData.citations.length > 0) {
+                await sendEvent({
+                  type: "sources",
+                  items: tutorData.citations.map((c: any) => ({
+                    file: c.reference_code || "AIDS-12605.1",
+                    section: c.topic_title || "Course Syllabus",
+                  })),
+                });
+              }
+              await sendEvent({ type: "token", text: tutorData.response });
+              return true;
+            }
+          }
+        } catch (tutorErr) {
+          console.warn("Backend tutor fallback error:", tutorErr);
+        }
+        return false;
+      };
 
       if (chunks.length === 0) {
-        await sendEvent({ type: "token", text: NOT_FOUND_REPLY });
+        const handled = await fallbackToBackendTutor();
+        if (!handled) {
+          await sendEvent({ type: "token", text: NOT_FOUND_REPLY });
+        }
         await sendEvent({ type: "done" });
         await writer.close();
         return;
@@ -163,35 +202,67 @@ STRICT ANSWER RULES:
 RETRIEVED DOCUMENTATION CHUNKS:
 ${contextText}`;
 
-      // Call Gemini model
-      await withGeminiRetry(async (client) => {
-        const modelName = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
-        const responseStream = await client.models.generateContentStream({
-          model: modelName,
-          contents: [
-            ...messages.slice(0, -1).map((m) => ({
-              role: m.role === "user" ? "user" : "model",
-              parts: [{ text: m.content }],
-            })),
-            {
-              role: "user",
-              parts: [{ text: userQuery }],
-            },
-          ],
-          config: {
-            systemInstruction,
-            temperature: 0.3,
-          },
-        });
+      // Call Gemini model with automatic model fallback & backend tutor safety net
+      let streamSucceeded = false;
+      try {
+        await withGeminiRetry(async (client) => {
+          const candidateModels = [
+            process.env.GEMINI_MODEL,
+            "gemini-2.5-flash",
+            "gemini-flash-latest",
+            "gemini-2.5-flash-lite",
+            "gemini-3-flash-preview",
+          ].filter(Boolean) as string[];
 
-        for await (const chunk of responseStream) {
-          if (req.signal.aborted) break;
-          const token = chunk.text;
-          if (token) {
-            await sendEvent({ type: "token", text: token });
+          let lastModelErr: any = null;
+          for (const modelName of candidateModels) {
+            try {
+              const responseStream = await client.models.generateContentStream({
+                model: modelName,
+                contents: [
+                  ...messages.slice(0, -1).map((m) => ({
+                    role: m.role === "user" ? "user" : "model",
+                    parts: [{ text: m.content }],
+                  })),
+                  {
+                    role: "user",
+                    parts: [{ text: userQuery }],
+                  },
+                ],
+                config: {
+                  systemInstruction,
+                  temperature: 0.3,
+                },
+              });
+
+              for await (const chunk of responseStream) {
+                if (req.signal.aborted) break;
+                const token = chunk.text;
+                if (token) {
+                  await sendEvent({ type: "token", text: token });
+                }
+              }
+              streamSucceeded = true;
+              return;
+            } catch (mErr: any) {
+              lastModelErr = mErr;
+            }
           }
+          throw lastModelErr || new Error("All Gemini models failed");
+        });
+      } catch (geminiErr) {
+        console.warn("Gemini stream failed, falling back to backend tutor:", geminiErr);
+      }
+
+      if (!streamSucceeded) {
+        const handled = await fallbackToBackendTutor();
+        if (!handled) {
+          await sendEvent({
+            type: "error",
+            message: "An error occurred while generating a response. Please try again.",
+          });
         }
-      });
+      }
 
       await sendEvent({ type: "done" });
     } catch (err: any) {

@@ -40,7 +40,7 @@ Respond with JSON ONLY in this format: {"scope": "project" | "off_topic" | "gree
 
   try {
     const rawResult = await withGeminiRetry(async (client) => {
-      const modelName = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+      const modelName = process.env.GEMINI_MODEL || "gemini-2.5-flash";
       try {
         const res = await client.models.generateContent({
           model: modelName,
@@ -53,9 +53,9 @@ Respond with JSON ONLY in this format: {"scope": "project" | "off_topic" | "gree
         });
         return res.text;
       } catch (err: any) {
-        // Fallback to gemini-3.5-flash-lite if model has temporary 503 spike
+        // Fallback to gemini-flash-latest if model has temporary 503 spike
         const fallbackRes = await client.models.generateContent({
-          model: "gemini-3.5-flash-lite",
+          model: "gemini-flash-latest",
           contents: query,
           config: {
             systemInstruction,

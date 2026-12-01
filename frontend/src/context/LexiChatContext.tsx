@@ -327,6 +327,22 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                       };
                     })
                   );
+                } else if (event.type === "error" && event.message && !accumulatedText) {
+                  setStatusText("");
+                  accumulatedText = event.message;
+                  setSessions((prev) =>
+                    prev.map((s) => {
+                      if (s.id !== updatedSession.id) return s;
+                      return {
+                        ...s,
+                        messages: s.messages.map((m) =>
+                          m.id === assistantMessageId
+                            ? { ...m, content: accumulatedText, isCallout: true }
+                            : m
+                        ),
+                      };
+                    })
+                  );
                 }
               } catch {
                 // ignore non-json
