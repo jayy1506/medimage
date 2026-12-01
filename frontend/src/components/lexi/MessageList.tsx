@@ -25,7 +25,14 @@ export const MessageList: React.FC = () => {
     setShowScrollBottom(!atBottom && messages.length > 2);
   };
 
-  // Auto-scroll when new messages/tokens arrive if user is at bottom
+  // Auto-scroll when a new message is added or streaming starts
+  useEffect(() => {
+    setIsAtBottom(true);
+    setShowScrollBottom(false);
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages.length]);
+
+  // Auto-scroll when new tokens arrive if user is at bottom
   useEffect(() => {
     if (isAtBottom) {
       bottomRef.current?.scrollIntoView({ behavior: "smooth" });

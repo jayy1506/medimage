@@ -589,7 +589,7 @@ class RAGService:
                     f"📚 Course Reference: {clean_ref}"
                 )
 
-            elif re.search(r"\bradiology\b|medical\s+imaging\s+modalit", p_lower):
+            elif re.search(r"\bradiolog|radiogy|medical\s+imaging\s+modalit", p_lower):
                 response_text = (
                     "### Radiology & Medical Imaging\n\n"
                     "**Radiology** is the branch of medicine and bioengineering that uses non-invasive imaging technologies to visualize internal human anatomy, physiology, and pathology for clinical diagnosis, screening, and treatment guidance.\n\n"

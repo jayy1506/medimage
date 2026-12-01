@@ -46,6 +46,17 @@ class TutorGeneralAskResponse(BaseModel):
     highlight_diagram_node: Optional[str] = None
 
 
+@router.get("/health", summary="Check AI Tutor LLM provider configuration status")
+async def tutor_health():
+    return {
+        "gemini_keys_configured": len(rag_service.gemini_keys),
+        "ollama_configured": bool(rag_service.ollama_key),
+        "ollama_base_url": rag_service.ollama_base_url,
+        "ollama_model": rag_service.ollama_model,
+        "groq_configured": bool(rag_service.groq_key),
+    }
+
+
 @router.post("/ask", response_model=TutorGeneralAskResponse)
 async def ask_tutor_general(payload: TutorGeneralAskRequest):
     """
