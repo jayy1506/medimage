@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import DualPanelViewer from "@/components/topic/DualPanelViewerLoader";
 import type { TopicPayload } from "@/components/topic/DualPanelViewer";
 import { TOPICS_DATA_REGISTRY, ALL_MODULES } from "@/data/curriculumData";
+import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 
 // Comprehensive mapping from short topic codes and slug aliases to registered registry keys
@@ -66,6 +68,31 @@ const CODE_TO_SLUG_MAP: Record<string, string> = {
   "6.6": "m6-t6-raycasting-volume",
   "6.7": "m6-t7-surface-rendering-marching-cubes"
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ moduleId: string; topicSlug: string }> | { moduleId: string; topicSlug: string };
+}): Promise<Metadata> {
+  const { moduleId, topicSlug } = await params;
+  const resolvedKey = CODE_TO_SLUG_MAP[topicSlug] || topicSlug;
+  const registered = TOPICS_DATA_REGISTRY[resolvedKey] || TOPICS_DATA_REGISTRY[topicSlug];
+  const mod = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
+  const matchedTopic =
+    mod.topics.find((t) => t.slug === resolvedKey || t.slug === topicSlug) || mod.topics[0];
+
+  const title = registered?.title || matchedTopic.title;
+  const description = registered?.sections?.[0]?.title
+    ? `${title} — ${registered.sections[0].title}. Interactive GyaanLab study module (${mod.title}) with theory, diagrams, and quizzes.`
+    : `Interactive GyaanLab study module on ${title} (${mod.title}) with theory, diagrams, and quizzes.`;
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/course/${moduleId}/${topicSlug}`,
+    keywords: [title, mod.title, "Interactive Radiology Learning"],
+  });
+}
 
 export default async function TopicPage({
   params
@@ -191,5 +218,19 @@ export default async function TopicPage({
     next_topic_slug: null
   };
 
-  return <DualPanelViewer topic={dynamicPayload} />;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/course" },
+    { name: matchedModule.title, path: `/course/${moduleId}/${matchedTopic.slug}` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <DualPanelViewer topic={dynamicPayload} />
+    </>
+  );
 }

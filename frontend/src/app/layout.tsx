@@ -5,8 +5,14 @@ import { ProgressProvider } from "@/context/ProgressContext";
 import { GamificationProvider } from "@/context/GamificationContext";
 import { LexiChatProvider } from "@/context/LexiChatContext";
 import { AppShell } from "@/components/lexi/AppShell";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://gyaanlab.edunexus.workers.dev/";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  CORE_KEYWORDS,
+} from "@/lib/seo";
 
 export const viewport: Viewport = {
   themeColor: "#0B2545",
@@ -17,31 +23,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GyaanLab EduVerse | AI-Powered Learning Platform",
-    template: "%s | GyaanLab EduVerse",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
-  keywords: [
-    "GyaanLab EduVerse",
-    "GyaanLab",
-    "GyanLab",
-    "EduVerse",
-    "AI-Powered Learning Platform",
-    "Interactive Learning",
-    "Intelligent Education",
-    "Medical Image Processing",
-    "Adani University",
-  ],
+  description: SITE_DESCRIPTION,
+  keywords: CORE_KEYWORDS,
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "GyaanLab EduVerse",
-    description:
-      "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
-    siteName: "GyaanLab",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [
@@ -49,15 +43,14 @@ export const metadata: Metadata = {
         url: "/assets/logo.png",
         width: 800,
         height: 600,
-        alt: "GyaanLab EduVerse",
+        alt: "GyaanLab — AI-Powered Medical Image Processing & Virtual Lab",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GyaanLab EduVerse | AI-Powered Learning Platform",
-    description:
-      "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/assets/logo.png"],
   },
   robots: {
@@ -76,17 +69,26 @@ export const metadata: Metadata = {
     apple: "/assets/logo.png",
   },
   verification: {
-    google: "513bf8255334618c",
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "513bf8255334618c",
   },
 };
 
-const jsonLd = {
+const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "GyaanLab EduVerse",
-  "alternateName": "GyaanLab",
-  "url": SITE_URL,
-  "description": "GyaanLab EduVerse is an innovative AI-powered learning platform for interactive education and intelligent learning.",
+  name: SITE_NAME,
+  alternateName: ["GyaanLab AI", "GyaanLab Virtual Lab"],
+  url: `${SITE_URL}/`,
+  description: SITE_DESCRIPTION,
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/assets/logo.png`,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -99,10 +101,15 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
       <body className="min-h-screen antialiased flex flex-col">
+        <GoogleAnalytics />
         <AuthProvider>
           <ProgressProvider>
             <GamificationProvider>

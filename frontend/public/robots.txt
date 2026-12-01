@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://gyaanlab.edunexus.workers.dev/sitemap.xml

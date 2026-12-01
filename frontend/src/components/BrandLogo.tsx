@@ -16,7 +16,7 @@ export function BrandLogo({ className = "w-10 h-10", size = 40 }: BrandLogoProps
       {!hasError ? (
         <Image
           src="/assets/logo.png"
-          alt="Adani University"
+          alt="GyaanLab — Medical Image Processing Virtual Lab Logo"
           width={size}
           height={size}
           className="w-full h-full object-contain"

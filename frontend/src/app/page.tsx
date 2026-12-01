@@ -51,10 +51,22 @@ export default function HomePage() {
 
           <div className="flex items-center space-x-3">
             <Link
-              href="/dashboard"
+              href="/course"
               className="hidden sm:inline-flex items-center text-xs font-bold text-slate-700 hover:text-adani-navy px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors"
             >
-              Curriculum Dashboard
+              Courses
+            </Link>
+            <Link
+              href="/playground"
+              className="hidden sm:inline-flex items-center text-xs font-bold text-slate-700 hover:text-adani-navy px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors"
+            >
+              Virtual Lab
+            </Link>
+            <Link
+              href="/lexi"
+              className="hidden md:inline-flex items-center text-xs font-bold text-slate-700 hover:text-adani-navy px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors"
+            >
+              Lexi AI
             </Link>
             {user || profile ? (
               <UserNav />
@@ -84,19 +96,19 @@ export default function HomePage() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
                 Welcome to{" "}
                 <span className="bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta bg-clip-text text-transparent">
-                  GyaanLab EduVerse
+                  GyaanLab
                 </span>
                 <span className="block text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 mt-2">
-                  AI-Powered Learning Platform
+                  AI-Powered Medical Image Processing &amp; Virtual Lab
                 </span>
               </h1>
 
               <p className="text-lg text-slate-700 font-semibold leading-relaxed max-w-2xl">
-                GyaanLab EduVerse — Where Knowledge Meets Innovation. Explore interactive education and intelligent learning.
+                GyaanLab Virtual Lab — Interactive Radiology Learning, DICOM Image Processing Simulator, and GyaanLab Lexi AI Tutor.
               </p>
 
               <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-                A purpose-built interactive academic learning workstation. Master complex engineering and scientific curricula through real-time synchronized visual workstations, in-browser simulations, and rigorous competency assessments.
+                Master medical image processing, CT windowing, 2D Fourier transforms, and clinical segmentation through structured courses, real-time in-browser medical imaging simulators, and mastery assessments.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
@@ -117,29 +129,29 @@ export default function HomePage() {
 
             {/* Interactive Feature Badge Grid */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <Link href="/course" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow block">
                 <Layers className="w-8 h-8 text-adani-cyan mb-3" />
-                <h3 className="font-bold text-slate-900 text-sm">Dual-Panel Sync</h3>
+                <h2 className="font-bold text-slate-900 text-sm">Structured Courses</h2>
                 <p className="text-xs text-slate-500 mt-1">Theory and derivations dynamically synchronize with sticky interactive diagrams and visual workstations on scroll.</p>
-              </div>
+              </Link>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <Link href="/playground/dicom" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow block">
                 <Binary className="w-8 h-8 text-adani-purple mb-3" />
-                <h3 className="font-bold text-slate-900 text-sm">Client Playgrounds</h3>
-                <p className="text-xs text-slate-500 mt-1">Interactive visual simulations, dynamic algorithmic controls, and real-time canvas tools executing 100% in-browser at 60 FPS.</p>
-              </div>
+                <h2 className="font-bold text-slate-900 text-sm">Medical Imaging Simulators</h2>
+                <p className="text-xs text-slate-500 mt-1">DICOM Image Processing Simulator, 2D FFT k-space, CT windowing, and segmentation executing in-browser at 60 FPS.</p>
+              </Link>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <Link href="/lexi" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow block">
                 <FileCode2 className="w-8 h-8 text-adani-magenta mb-3" />
-                <h3 className="font-bold text-slate-900 text-sm">In-Browser Sandbox</h3>
-                <p className="text-xs text-slate-500 mt-1">Client-side code execution and scientific computation via WebAssembly with zero server compute overhead.</p>
-              </div>
+                <h2 className="font-bold text-slate-900 text-sm">GyaanLab Lexi AI Tutor</h2>
+                <p className="text-xs text-slate-500 mt-1">AI-powered medical education assistant with syllabus-grounded answers, KaTeX physics equations, and citations.</p>
+              </Link>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <Link href="/playground" className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow block">
                 <Cpu className="w-8 h-8 text-amber-600 mb-3" />
-                <h3 className="font-bold text-slate-900 text-sm">Mastery Assessments</h3>
-                <p className="text-xs text-slate-500 mt-1">Rigorous formative assessments with randomized question pools, server-side grading, and enforced mastery thresholds.</p>
-              </div>
+                <h2 className="font-bold text-slate-900 text-sm">Virtual Lab &amp; Quizzes</h2>
+                <p className="text-xs text-slate-500 mt-1">In-browser WebAssembly sandbox, clinical missions, and mastery assessments with server-side grading.</p>
+              </Link>
             </div>
           </div>
         </div>
