@@ -31,6 +31,11 @@ yarn-error.log*
 .next/
 .open-next/
 .wrangler/
+.knowledge-cache.json
+*.tsbuildinfo
+audit-*.json
+backend/app/services/roster_backup.json
+*.log
 out/
 build/
 dist/
@@ -95,5 +100,10 @@ content-source/
 *.xlsx
 *.pdf
 
-# Temporary extraction dumps
+# Temporary extraction dumps & build/audit artifacts
 scripts/*_extracted_raw.json
+*.tsbuildinfo
+.knowledge-cache.json
+audit-*.json
+backend/app/services/roster_backup.json
+*.log
