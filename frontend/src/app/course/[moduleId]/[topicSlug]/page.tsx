@@ -1,21 +1,6 @@
-import dynamic from "next/dynamic";
+import DualPanelViewer from "@/components/topic/DualPanelViewerLoader";
 import type { TopicPayload } from "@/components/topic/DualPanelViewer";
 import { TOPICS_DATA_REGISTRY, ALL_MODULES } from "@/data/curriculumData";
-
-const DualPanelViewer = dynamic(
-  () => import("@/components/topic/DualPanelViewer"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-        <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-adani-cyan border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-slate-600">Initializing Dual-Panel Clinical Study Suite...</p>
-        </div>
-      </div>
-    )
-  }
-);
 
 
 // Comprehensive mapping from short topic codes and slug aliases to registered registry keys
@@ -82,12 +67,12 @@ const CODE_TO_SLUG_MAP: Record<string, string> = {
   "6.7": "m6-t7-surface-rendering-marching-cubes"
 };
 
-export default function TopicPage({
+export default async function TopicPage({
   params
 }: {
-  params: { moduleId: string; topicSlug: string };
+  params: Promise<{ moduleId: string; topicSlug: string }> | { moduleId: string; topicSlug: string };
 }) {
-  const { moduleId, topicSlug } = params;
+  const { moduleId, topicSlug } = await params;
 
   // 1. Resolve canonical registry key from short code, alias, or direct slug
   const resolvedKey = CODE_TO_SLUG_MAP[topicSlug] || topicSlug;
