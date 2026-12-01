@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_API_KEYS: str = ""
     GROQ_API_KEY: str = ""
+    OLLAMA_API_KEY: str = ""
+    OLLAMA_BASE_URL: str = "https://ollama.com"
+    OLLAMA_MODEL: str = "llama3.2"
 
     # Sentry Monitoring
     SENTRY_DSN: str = ""

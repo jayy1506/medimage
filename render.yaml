@@ -36,6 +36,16 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: OLLAMA_API_KEY
+        sync: false
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: MONGODB_URI

@@ -119,6 +119,9 @@ class RAGService:
         self.gemini_keys = settings.gemini_keys_list
         self.current_key_idx = 0
         self.groq_key = settings.GROQ_API_KEY
+        self.ollama_key = settings.OLLAMA_API_KEY
+        self.ollama_base_url = (settings.OLLAMA_BASE_URL or "https://ollama.com").rstrip("/")
+        self.ollama_model = settings.OLLAMA_MODEL or "llama3.2"
         self.redis_url = settings.UPSTASH_REDIS_REST_URL
         self.redis_token = settings.UPSTASH_REDIS_REST_TOKEN
 
@@ -241,7 +244,11 @@ class RAGService:
                 if res.status_code == 200:
                     val = res.json().get("result")
                     if val:
-                        return json.loads(val)
+                        parsed = json.loads(val)
+                        # Ignore stale generic fallback cache entries
+                        if isinstance(parsed, dict) and str(parsed.get("response", "")).startswith("In this area of **"):
+                            return None
+                        return parsed
         except Exception:
             pass
         return None
@@ -323,6 +330,7 @@ class RAGService:
 
         user_content = f"QUESTION: {prompt}"
         response_text = ""
+        used_llm = False
         node_highlight = active_diagram_node
 
         # 6. Attempt Gemini API with candidate models using provided API keys
@@ -351,13 +359,48 @@ class RAGService:
                                 candidates = data.get("candidates", [])
                                 if candidates:
                                     response_text = candidates[0]["content"]["parts"][0]["text"]
+                                    used_llm = True
                                     break
                     except Exception:
                         pass
                 if response_text:
                     break
 
-        # 7. Fallback to Groq Cloud (Llama 3.3 70B)
+        # 7. Fallback to Ollama API (Ollama Cloud or local Ollama server)
+        if not response_text and (self.ollama_key or "localhost" in self.ollama_base_url or "127.0.0.1" in self.ollama_base_url):
+            ollama_headers = {"Content-Type": "application/json"}
+            if self.ollama_key:
+                ollama_headers["Authorization"] = f"Bearer {self.ollama_key}"
+            candidate_ollama_models = []
+            for m in [self.ollama_model, "llama3.2", "llama3.1", "gpt-oss:120b", "qwen2.5:7b"]:
+                if m and m not in candidate_ollama_models:
+                    candidate_ollama_models.append(m)
+
+            for o_model in candidate_ollama_models:
+                try:
+                    url = f"{self.ollama_base_url}/api/chat"
+                    payload = {
+                        "model": o_model,
+                        "messages": [
+                            {"role": "system", "content": system_instruction},
+                            {"role": "user", "content": user_content}
+                        ],
+                        "stream": False,
+                        "options": {"temperature": 0.3 if not is_greeting else 0.7}
+                    }
+                    async with httpx.AsyncClient(timeout=12.0) as client:
+                        res = await client.post(url, headers=ollama_headers, json=payload)
+                        if res.status_code == 200:
+                            data = res.json()
+                            msg = data.get("message", {}).get("content") or data.get("response")
+                            if msg:
+                                response_text = msg
+                                used_llm = True
+                                break
+                except Exception:
+                    pass
+
+        # 8. Fallback to Groq Cloud (Llama 3.3 70B)
         if not response_text and self.groq_key:
             try:
                 url = "https://api.groq.com/openai/v1/chat/completions"
@@ -376,6 +419,7 @@ class RAGService:
                     if res.status_code == 200:
                         data = res.json()
                         response_text = data["choices"][0]["message"]["content"]
+                        used_llm = True
             except Exception:
                 pass
 
@@ -545,6 +589,19 @@ class RAGService:
                     f"📚 Course Reference: {clean_ref}"
                 )
 
+            elif re.search(r"\bradiology\b|medical\s+imaging\s+modalit", p_lower):
+                response_text = (
+                    "### Radiology & Medical Imaging\n\n"
+                    "**Radiology** is the branch of medicine and bioengineering that uses non-invasive imaging technologies to visualize internal human anatomy, physiology, and pathology for clinical diagnosis, screening, and treatment guidance.\n\n"
+                    "#### 1. Major Diagnostic Modalities\n"
+                    "- **Ionizing Radiation Modalities:** X-Ray Radiography and **Computed Tomography (CT)** measure tissue X-ray attenuation ($I(x) = I_0 e^{-\\mu x}$).\n"
+                    "- **Non-Ionizing Modalities:** **Magnetic Resonance Imaging (MRI)** uses strong magnetic fields ($B_0$) and radiofrequency pulses to map $^1\\text{H}$ proton spin relaxation ($T_1, T_2$), while **Ultrasound (USG)** uses high-frequency acoustic waves ($2\\text{–}18\\text{ MHz}$).\n"
+                    "- **Molecular / Nuclear Medicine:** **PET** and **SPECT** use radiotracers (e.g., $^{18}\\text{F}$-FDG) to image metabolic activity.\n\n"
+                    "#### 2. Role in AIDS 12605.1\n"
+                    "In Medical Text & Image Processing, radiology images are digitized into **DICOM** files, enhanced via **Hounsfield Unit (HU) windowing** and spatial/frequency filtering, segmented with **Otsu's method** or **U-Net**, and reconstructed into 3D volumes.\n\n"
+                    f"📚 Course Reference: {clean_ref}"
+                )
+
             elif is_greeting:
                 response_text = (
                     "Hey! What's up? I'm Lexi, your academic AI Clinical Tutor for "
@@ -573,8 +630,9 @@ class RAGService:
             "highlight_diagram_node": None if is_greeting else node_highlight
         }
 
-        # Cache in Redis
-        await self.set_cached_response(topic_id, prompt, result_payload)
+        # Cache in Redis only if generated by a live LLM (never cache static fallbacks)
+        if used_llm:
+            await self.set_cached_response(topic_id, prompt, result_payload)
         return result_payload
 
 
