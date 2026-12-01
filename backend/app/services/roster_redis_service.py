@@ -566,7 +566,7 @@ class RosterRedisService:
         # Fetch current roster safely
         roster = await self.get_roster()
         user["temporary_password"] = user.get("temporary_password") or "Feat@123"
-        user["force_password_change"] = user.get("force_password_change", False)
+        user["force_password_change"] = user.get("force_password_change", user.get("role") != "admin")
         user["status"] = "active"
 
         # Merge new user into roster (deduplicating by email)
@@ -622,7 +622,7 @@ class RosterRedisService:
             existing_emails.add(email_clean)
             u["status"] = "active"
             u["temporary_password"] = u.get("temporary_password") or "Feat@123"
-            u["force_password_change"] = False
+            u["force_password_change"] = u.get("force_password_change", u.get("role") != "admin")
             u["created_at"] = u.get("created_at") or "2026-10-30T00:00:00Z"
             added.append(u)
 

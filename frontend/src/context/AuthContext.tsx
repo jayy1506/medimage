@@ -66,8 +66,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // In-memory instant roster cache (< 1ms lookup)
   const [inMemoryRoster, setInMemoryRoster] = useState<any[]>([]);
 
-  const fetchRosterFast = async (): Promise<any[]> => {
-    if (inMemoryRoster.length > 0) return inMemoryRoster;
+  const fetchRosterFast = async (forceRefresh = false): Promise<any[]> => {
+    if (!forceRefresh && inMemoryRoster.length > 0) return inMemoryRoster;
 
     try {
       const controller = new AbortController();
@@ -242,11 +242,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return adminProf;
     }
 
-    // 2. Fast Course Roster Lookup (uses prefetched in-memory roster)
+    // 2. Fast Course Roster Lookup (refresh from backend/Redis so recent password changes are always respected)
     let backendUsers: any[] = inMemoryRoster;
     try {
+      backendUsers = await fetchRosterFast(true);
       if (backendUsers.length === 0) {
-        backendUsers = await fetchRosterFast();
+        backendUsers = inMemoryRoster;
       }
 
       const rosterList = backendUsers;
@@ -256,35 +257,68 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           throw new Error("This institutional account has been disabled by the administrator.");
         }
 
-        const isCommonDefault = found.role !== "admin" && (pass === "Feat@123" || pass.trim().toLowerCase() === "feat@123");
-        const isCustomMatch =
-          (found.role === "admin" && pass === "Jay@1523") ||
-          (found.role !== "admin" && found.temporary_password && pass === found.temporary_password);
+        const hasChangedPassword =
+          found.role !== "admin" &&
+          found.force_password_change === false &&
+          Boolean(found.temporary_password) &&
+          found.temporary_password !== "Feat@123";
 
-        if (isCommonDefault || isCustomMatch) {
-          const mustChange = found.role !== "admin" && found.force_password_change !== false && (isCommonDefault || found.status === "pending_first_login");
-          const chosenName = trimmedUsername || found.full_name || found.username || email.split("@")[0];
-          const userProf: UserProfile = {
-            id: found.id,
-            firebase_uid: found.id,
-            email: found.email,
-            full_name: chosenName,
-            username: chosenName,
-            role: found.role,
-            status: found.status === "disabled" ? "disabled" : "active",
-            force_password_change: mustChange
-          };
+        const isUsingDefaultFeat = pass === "Feat@123" || pass.trim().toLowerCase() === "feat@123";
 
-          setProfile(userProf);
-          setRole(userProf.role);
-          setToken("user-roster-session-token");
-          setIsLoading(false);
-          return userProf;
+        if (hasChangedPassword) {
+          if (isUsingDefaultFeat) {
+            throw new Error("You have already changed your password. Please sign in with your new personal password.");
+          }
+          if (found.temporary_password && pass === found.temporary_password) {
+            const chosenName = trimmedUsername || found.full_name || found.username || email.split("@")[0];
+            const userProf: UserProfile = {
+              id: found.id,
+              firebase_uid: found.id,
+              email: found.email,
+              full_name: chosenName,
+              username: chosenName,
+              role: found.role,
+              status: "active",
+              force_password_change: false
+            };
+            setProfile(userProf);
+            setRole(userProf.role);
+            setToken("user-roster-session-token");
+            setIsLoading(false);
+            return userProf;
+          }
+          // Fall through to Firebase Auth if password doesn't match cached temporary_password
+        } else {
+          // First-time login or admin-reset account: allow default Feat@123 or assigned temporary_password
+          const isInitialMatch =
+            (found.role !== "admin" && isUsingDefaultFeat) ||
+            (found.role === "admin" && pass === "Jay@1523") ||
+            (found.role !== "admin" && found.temporary_password && pass === found.temporary_password);
+
+          if (isInitialMatch) {
+            const mustChange = found.role !== "admin";
+            const chosenName = trimmedUsername || found.full_name || found.username || email.split("@")[0];
+            const userProf: UserProfile = {
+              id: found.id,
+              firebase_uid: found.id,
+              email: found.email,
+              full_name: chosenName,
+              username: chosenName,
+              role: found.role,
+              status: mustChange ? "pending_first_login" : "active",
+              force_password_change: mustChange
+            };
+
+            setProfile(userProf);
+            setRole(userProf.role);
+            setToken("user-roster-session-token");
+            setIsLoading(false);
+            return userProf;
+          }
         }
-        // If password is not Feat@123, fall through to Firebase Auth to verify their personal updated password!
       }
     } catch (e: any) {
-      if (e.message && e.message.includes("disabled")) {
+      if (e.message && (e.message.includes("disabled") || e.message.includes("already changed your password"))) {
         throw e;
       }
     }
@@ -396,6 +430,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.warn("Direct Firebase password update notice:", fbErr);
       }
     }
+
+    // Update in-memory roster cache immediately so re-login in same tab enforces new password
+    setInMemoryRoster((prev) =>
+      prev.map((u: any) =>
+        u.email?.toLowerCase() === email.toLowerCase()
+          ? { ...u, temporary_password: newPass, force_password_change: false, status: "active" }
+          : u
+      )
+    );
 
     // Update in active session
     if (profile) {

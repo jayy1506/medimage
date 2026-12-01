@@ -517,7 +517,7 @@ export default function AdminDashboardPage() {
       status: "active",
       created_at: new Date().toISOString(),
       temporary_password: payload.temporary_password,
-      force_password_change: false
+      force_password_change: payload.role !== "admin"
     };
     const updated = [tempUser, ...usersList.filter((u) => u.email.toLowerCase() !== payload.email.toLowerCase())];
     setUsersList(updated);
@@ -772,7 +772,7 @@ export default function AdminDashboardPage() {
           status: "active", // Direct active access, no enablement required!
           created_at: new Date().toISOString(),
           temporary_password: "Feat@123",
-          force_password_change: false
+          force_password_change: role !== "admin"
         });
       }
     }
@@ -1256,6 +1256,11 @@ export default function AdminDashboardPage() {
                                     ? (u.temporary_password || (u.email === "jthakre62@gmail.com" ? "Jay@1523" : u.email === "aryagawate5@gmail.com" ? "Arya@2006" : "Feat@123"))
                                     : "••••••••••••"}
                                 </span>
+                                {u.role !== "admin" && u.temporary_password && u.temporary_password !== "Feat@123" && u.force_password_change === false && (
+                                  <span className="text-[9px] font-sans font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200" title="User has updated their password">
+                                    Updated
+                                  </span>
+                                )}
                                 <button
                                   type="button"
                                   onClick={() => togglePasswordVisibility(u.id)}

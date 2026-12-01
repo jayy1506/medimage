@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, ArrowRight, ShieldAlert, CheckCircle2, Eye, EyeOff, RotateCcw, User } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { Lock, Mail, ArrowRight, ShieldAlert, CheckCircle2, Eye, EyeOff, RotateCcw, User, KeyRound } from "lucide-react";
+import { useAuth, UserProfile } from "@/context/AuthContext";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { signIn, resetPassword, signOut } = useAuth();
+  const { signIn, resetPassword, signOut, updateUserPassword } = useAuth();
 
   const [username, setUsername] = useState(() => (typeof window !== "undefined" ? sessionStorage.getItem("gyaanlab_username") || "" : ""));
   const [email, setEmail] = useState("");
@@ -66,6 +66,13 @@ export default function LoginPage() {
     }
   }, [email]);
 
+  // First-time password change state
+  const [pendingFirstLoginUser, setPendingFirstLoginUser] = useState<UserProfile | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+
   // First-time email activation state
   const [showCheckEmail, setShowCheckEmail] = useState(false);
   const [checkEmailAddress, setCheckEmailAddress] = useState("");
@@ -120,16 +127,13 @@ export default function LoginPage() {
           return;
         }
 
-        // If user logged in with default Feat@123 or has force_password_change flag
+        // If user logged in for the first time with default password or has force_password_change flag
         if (userProf?.force_password_change) {
-          // Immediately show the Check Email screen and stop loading
-          setCheckEmailAddress(email);
-          setShowCheckEmail(true);
+          setPendingFirstLoginUser(userProf);
+          setNewPassword("");
+          setConfirmNewPassword("");
+          setErrorMessage("");
           setIsLoading(false);
-
-          // Dispatch password reset email asynchronously without blocking UI
-          resetPassword(email).catch((e) => console.warn("Notice during email dispatch:", e));
-          signOut().catch(() => {});
           return;
         }
 
@@ -155,6 +159,41 @@ export default function LoginPage() {
       }
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleFirstLoginPasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pendingFirstLoginUser) return;
+    setErrorMessage("");
+
+    if (newPassword.length < 6) {
+      setErrorMessage("Your new password must be at least 6 characters long.");
+      return;
+    }
+    if (newPassword.trim().toLowerCase() === "feat@123") {
+      setErrorMessage("Please choose a personal password different from the default Feat@123.");
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setErrorMessage("New password and confirm password do not match.");
+      return;
+    }
+
+    setIsUpdatingPassword(true);
+    try {
+      await updateUserPassword(pendingFirstLoginUser.email, newPassword);
+      // Grant immediate first-time access to their portal after changing password
+      if (pendingFirstLoginUser.role === "admin") {
+        router.push("/admin");
+      } else if (pendingFirstLoginUser.role === "faculty") {
+        router.push("/faculty");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || "Failed to update password. Please try again.");
+      setIsUpdatingPassword(false);
     }
   };
 
@@ -203,7 +242,100 @@ export default function LoginPage() {
             </div>
           )}
 
-          {showCheckEmail ? (
+          {pendingFirstLoginUser ? (
+            <form onSubmit={handleFirstLoginPasswordChange} className="space-y-4 animate-in fade-in zoom-in-95 duration-200">
+              <div className="text-center space-y-2 pb-2">
+                <div className="w-14 h-14 rounded-2xl bg-purple-50 text-adani-purple flex items-center justify-center mx-auto border border-purple-200 shadow-sm">
+                  <KeyRound className="w-7 h-7" />
+                </div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                  First-Time Login Security
+                </span>
+                <h3 className="font-extrabold text-slate-900 text-lg">
+                  Change Your Password
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Welcome, <span className="font-bold text-slate-900">{pendingFirstLoginUser.full_name}</span>. Please set a new personal password for <span className="font-mono font-semibold text-adani-cyan">{pendingFirstLoginUser.email}</span> to access the platform. Next time, you will only be able to sign in with this new password.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  New Personal Password
+                </label>
+                <div className="relative rounded-lg shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <input
+                    type={showNewPassword ? "text" : "password"}
+                    required
+                    minLength={6}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimum 6 characters"
+                    className="block w-full pl-10 pr-10 py-2.5 sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-adani-cyan focus:border-adani-cyan bg-white text-slate-900 placeholder-slate-400 font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword(!showNewPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                    title={showNewPassword ? "Hide password" : "Show password"}
+                  >
+                    {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  Confirm New Password
+                </label>
+                <div className="relative rounded-lg shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <input
+                    type={showNewPassword ? "text" : "password"}
+                    required
+                    minLength={6}
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    placeholder="Re-enter your new password"
+                    className="block w-full pl-10 pr-3 py-2.5 sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-adani-cyan focus:border-adani-cyan bg-white text-slate-900 placeholder-slate-400 font-mono"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isUpdatingPassword}
+                className="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-adani-navy hover:bg-adani-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adani-cyan transition-colors disabled:opacity-50"
+              >
+                {isUpdatingPassword ? (
+                  "Saving Password & Signing In..."
+                ) : (
+                  <>
+                    Save Password & Access Platform
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingFirstLoginUser(null);
+                  setPassword("");
+                  setErrorMessage("");
+                  signOut().catch(() => {});
+                }}
+                className="w-full text-center text-xs font-semibold text-slate-500 hover:text-slate-700 pt-1"
+              >
+                Cancel and return to sign in
+              </button>
+            </form>
+          ) : showCheckEmail ? (
             <div className="text-center space-y-4 py-2 animate-in fade-in zoom-in-95 duration-200">
               <div className="w-16 h-16 rounded-2xl bg-sky-50 text-adani-cyan flex items-center justify-center mx-auto border border-sky-200 shadow-sm">
                 <Mail className="w-8 h-8 text-adani-cyan" />
