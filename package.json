@@ -8,6 +8,9 @@
     "build": "node build.js",
     "start": "node start-platform.js",
     "start:frontend": "npm --prefix frontend run start",
-    "lint": "npm --prefix frontend run lint"
+    "lint": "npm --prefix frontend run lint",
+    "build:worker": "npm --prefix frontend run build:worker",
+    "preview:worker": "npm --prefix frontend run preview:worker",
+    "deploy:worker": "npm --prefix frontend run deploy:worker"
   }
 }

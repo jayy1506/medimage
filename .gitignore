@@ -3,6 +3,7 @@
 .env
 .env.local
 .env.*.local
+.dev.vars
 *.env
 service-account*.json
 firebase-adminsdk*.json
@@ -28,6 +29,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .next/
+.open-next/
+.wrangler/
 out/
 build/
 dist/
