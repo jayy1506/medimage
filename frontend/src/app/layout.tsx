@@ -6,7 +6,7 @@ import { GamificationProvider } from "@/context/GamificationContext";
 import { LexiChatProvider } from "@/context/LexiChatContext";
 import { AppShell } from "@/components/lexi/AppShell";
 
-const SITE_URL = "https://medimage-v4of.onrender.com/";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://gyaanlab.edunexus.workers.dev/";
 
 export const viewport: Viewport = {
   themeColor: "#0B2545",

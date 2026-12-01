@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { 
   Award, 
   Clock, 
@@ -20,14 +21,12 @@ import { useProgress } from "@/context/ProgressContext";
 import { MODULE_QUIZ_REGISTRY, QuizQuestionItem } from "@/data/quizDatabase";
 import { ALL_MODULES } from "@/data/curriculumData";
 
-export default function ModuleQuizPage({
-  params
-}: {
-  params: { moduleId: string };
-}) {
+export default function ModuleQuizPage() {
+  const params = useParams<{ moduleId: string }>();
+  const moduleId = params?.moduleId || "mod-1";
   const { recordAssessmentScore, moduleScores } = useProgress();
-  const currentQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[params.moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
-  const currentModule = ALL_MODULES.find((m) => m.id === params.moduleId) || ALL_MODULES[0];
+  const currentQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
+  const currentModule = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
 
   const [currentQIndex, setCurrentQIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});

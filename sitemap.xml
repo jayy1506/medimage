@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://medimage-v4of.onrender.com/</loc>
+    <loc>https://gyaanlab.edunexus.workers.dev/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://medimage-v4of.onrender.com/login</loc>
+    <loc>https://gyaanlab.edunexus.workers.dev/login</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://medimage-v4of.onrender.com/course</loc>
+    <loc>https://gyaanlab.edunexus.workers.dev/course</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://medimage-v4of.onrender.com/playground</loc>
+    <loc>https://gyaanlab.edunexus.workers.dev/playground</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://medimage-v4of.onrender.com/help</loc>
+    <loc>https://gyaanlab.edunexus.workers.dev/help</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

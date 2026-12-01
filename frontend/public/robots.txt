@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://medimage-v4of.onrender.com/sitemap.xml
+Sitemap: https://gyaanlab.edunexus.workers.dev/sitemap.xml
