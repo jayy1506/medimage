@@ -23,7 +23,12 @@ export default function LoginPage() {
 
   // Auto-fetch username when email is entered
   const lookupUsername = async (inputEmail: string) => {
-    const norm = inputEmail.trim().toLowerCase();
+    let norm = inputEmail.trim().toLowerCase();
+    if (norm === "admin" || norm === "administrator") {
+      setUsername("Jay Thakre");
+      setIsAutoFilled(true);
+      return;
+    }
     if (!norm || !norm.includes("@")) return;
 
     // 1. Instant local storage lookup
@@ -36,32 +41,35 @@ export default function LoginPage() {
       }
     }
 
-    // 2. Lookup in database via roster API
-    try {
-      const API_BASE = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
-      const res = await fetch(`${API_BASE}/admin/roster/lookup-username?email=${encodeURIComponent(norm)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.username && data.username.trim()) {
-          setUsername(data.username.trim());
-          setIsAutoFilled(true);
-          if (typeof window !== "undefined") {
-            localStorage.setItem(`gyaanlab_username_${norm}`, data.username.trim());
+    // 2. Lookup in database via roster API (with Render fallback)
+    const apiBase = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
+    for (const base of [apiBase, "https://medimage-v4of.onrender.com/api/v1"]) {
+      try {
+        const res = await fetch(`${base}/admin/roster/lookup-username?email=${encodeURIComponent(norm)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.username && data.username.trim()) {
+            setUsername(data.username.trim());
+            setIsAutoFilled(true);
+            if (typeof window !== "undefined") {
+              localStorage.setItem(`gyaanlab_username_${norm}`, data.username.trim());
+            }
+            return;
           }
         }
+      } catch (e) {
+        // Try fallback
       }
-    } catch (e) {
-      // Ignore network errors
     }
   };
 
   // Debounced auto-fetch as user types valid email
   useEffect(() => {
     const norm = email.trim().toLowerCase();
-    if (norm.includes("@") && norm.includes(".")) {
+    if (norm === "admin" || norm === "administrator" || (norm.includes("@") && norm.includes("."))) {
       const timer = setTimeout(() => {
         lookupUsername(norm);
-      }, 400);
+      }, 250);
       return () => clearTimeout(timer);
     }
   }, [email]);
@@ -469,13 +477,12 @@ export default function LoginPage() {
                     </div>
                     <input
                       type="text"
-                      required
                       value={username}
                       onChange={(e) => {
                         setUsername(e.target.value);
                         setIsAutoFilled(false);
                       }}
-                      placeholder="Enter your username (e.g. Scholar)"
+                      placeholder="Auto-filled from your profile"
                       className="block w-full pl-10 pr-3 py-2.5 sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-adani-cyan focus:border-adani-cyan bg-white text-slate-900 placeholder-slate-400"
                     />
                   </div>
