@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import MermaidDiagram from "@/components/diagrams/MermaidDiagram";
 import QuickCheckQuiz, { QuickCheckQuestion } from "@/components/topic/QuickCheckQuiz";
+import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
 import { UserNav } from "@/components/UserNav";
 import PlaygroundNavModal from "@/components/playground/PlaygroundNavModal";
 import { useProgress } from "@/context/ProgressContext";
@@ -447,6 +448,13 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                 <QuickCheckQuiz questions={subtopicQuestions} />
               ) : null;
             })()}
+
+            {/* Final Test Questions (Topic-Sorted Examination Bank) */}
+            <FinalTestQuestionsPanel
+              moduleId={topic.module.id}
+              topicSlug={topic.slug}
+              topicTitle={topic.title}
+            />
 
             {/* Topic Mastery & Completion Card */}
             <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">

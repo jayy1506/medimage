@@ -20,6 +20,8 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { useProgress } from "@/context/ProgressContext";
 import { MODULE_QUIZ_REGISTRY, QuizQuestionItem } from "@/data/quizDatabase";
 import { ALL_MODULES } from "@/data/curriculumData";
+import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
+import { getFinalTestQuestionsByModule } from "@/data/finalTestQuestions";
 
 export default function ModuleQuizPage() {
   const params = useParams<{ moduleId: string }>();
@@ -28,6 +30,8 @@ export default function ModuleQuizPage() {
   const currentQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
   const currentModule = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
 
+  const [activeTab, setActiveTab] = useState<"mcq" | "final_test">("mcq");
+  const finalTestCount = getFinalTestQuestionsByModule(moduleId).length;
   const [currentQIndex, setCurrentQIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
@@ -70,9 +74,9 @@ export default function ModuleQuizPage() {
     const isPassed = scorePct > 75;
 
     // Record score dynamically
-    recordAssessmentScore(params.moduleId, scorePct);
+    recordAssessmentScore(moduleId, scorePct);
 
-    const prevBest = moduleScores[params.moduleId] || 0;
+    const prevBest = moduleScores[moduleId] || 0;
     setResult({
       scorePct,
       isPassed,
@@ -125,6 +129,37 @@ export default function ModuleQuizPage() {
             Answer all {currentQuestions.length} clinical MCQs. In accordance with course regulations, clearing this module milestone requires strictly scoring above 75.0% (at least {Math.ceil(currentQuestions.length * 0.75)} of {currentQuestions.length} correct).
           </p>
         </div>
+
+        {/* Assessment Mode Switcher */}
+        <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab("mcq")}
+            className={`flex-1 py-2 px-4 rounded-lg text-xs font-bold transition-all ${
+              activeTab === "mcq"
+                ? "bg-adani-navy text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            Interactive Mastery Quiz ({currentQuestions.length} MCQs)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("final_test")}
+            className={`flex-1 py-2 px-4 rounded-lg text-xs font-bold transition-all ${
+              activeTab === "final_test"
+                ? "bg-adani-navy text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            Final Test Questions ({finalTestCount} Module Questions)
+          </button>
+        </div>
+
+        {activeTab === "final_test" ? (
+          <FinalTestQuestionsPanel moduleId={moduleId} showTopicFilter />
+        ) : (
+          <>
 
         {/* Results Card (shown upon submission) */}
         {isSubmitted && result && (
@@ -365,6 +400,8 @@ export default function ModuleQuizPage() {
             </form>
           );
         })()}
+          </>
+        )}
       </div>
     </div>
   );
