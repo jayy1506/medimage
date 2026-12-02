@@ -259,8 +259,15 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       try {
         const payloadMessages = updatedSession.messages
-          .filter((m) => m.id !== assistantMessageId)
-          .map((m) => ({ role: m.role, content: m.content }));
+          .filter(
+            (m) =>
+              m.id !== assistantMessageId &&
+              !m.isCallout &&
+              typeof m.content === "string" &&
+              m.content.trim().length > 0
+          )
+          .slice(-20)
+          .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 3800) }));
 
         const resp = await fetch("/api/chat", {
           method: "POST",
