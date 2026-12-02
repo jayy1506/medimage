@@ -1196,14 +1196,13 @@ export default function AdminDashboardPage() {
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">Assigned Role</th>
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">Status</th>
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">Password / Credential</th>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Access Link</th>
                       <th className="px-5 py-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {sortedUsers.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-5 py-8 text-center text-slate-400 italic">
+                        <td colSpan={5} className="px-5 py-8 text-center text-slate-400 italic">
                           No users found matching your search criteria.
                         </td>
                       </tr>
@@ -1303,45 +1302,6 @@ export default function AdminDashboardPage() {
                                   {resettingId === u.id ? "..." : "Reset"}
                                 </button>
                               )}
-                            </div>
-                          </td>
-                          <td className="px-5 py-3.5 align-middle whitespace-nowrap">
-                            <div className="flex items-center gap-2">
-                              <button
-                                onClick={() => copySetupLink(u.email, u.id)}
-                                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium transition-colors inline-flex items-center gap-1 border border-slate-200 cursor-pointer"
-                                title="Copy secure sign-in / setup link"
-                              >
-                                {copiedId === u.id ? (
-                                  <>
-                                    <Check className="w-3 h-3 text-emerald-600" />
-                                    <span className="text-emerald-700 font-bold">Copied!</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <Copy className="w-3 h-3 text-slate-500" />
-                                    <span>Copy Link</span>
-                                  </>
-                                )}
-                              </button>
-
-                              <button
-                                onClick={() => handleSendSetupEmail(u.email, u.id)}
-                                className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-medium transition-colors inline-flex items-center gap-1 border border-sky-200 cursor-pointer"
-                                title="Send Firebase password setup email to user's inbox"
-                              >
-                                {emailSentId === u.id ? (
-                                  <>
-                                    <Check className="w-3 h-3 text-emerald-600" />
-                                    <span className="text-emerald-700 font-bold">Email Sent!</span>
-                                  </>
-                                ) : (
-                                  <>
-                                    <Mail className="w-3 h-3 text-sky-600" />
-                                    <span>Email Link</span>
-                                  </>
-                                )}
-                              </button>
                             </div>
                           </td>
                           <td className="px-5 py-3.5 align-middle text-right whitespace-nowrap">
