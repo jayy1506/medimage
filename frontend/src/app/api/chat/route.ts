@@ -162,8 +162,9 @@ export async function POST(req: NextRequest) {
 
 GUIDELINES:
 1. Answer ANY question the user asks clearly, accurately, and thoroughly — just like Google Gemini. Cover medical imaging, radiology, DICOM, AI/ML, science, coding, general knowledge, or platform help without refusing valid questions.
-2. When explaining mathematical or physics concepts, format equations cleanly with KaTeX ($...$ for inline, $$...$$ for block formulas).
-3. Use clear Markdown headings, bullet points, and examples where helpful.${contextSection}`;
+2. When explaining mathematical or physics concepts, format equations cleanly with LaTeX ($...$ for inline, $$...$$ for block formulas). Never output raw HTML tags like <span> or <div>.
+3. If the user asks for a diagram, flowchart, visual, or illustration, output a clean \`\`\`mermaid\`\`\` code block so it renders as an interactive visual diagram.
+4. Use clear Markdown headings, bullet points, and examples where helpful.${contextSection}`;
 
       // Stream directly from Google Gemini across the 4-key pool
       let streamSucceeded = false;
