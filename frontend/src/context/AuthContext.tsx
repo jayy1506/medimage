@@ -69,19 +69,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const fetchRosterFast = async (forceRefresh = false): Promise<any[]> => {
     if (!forceRefresh && inMemoryRoster.length > 0) return inMemoryRoster;
 
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2000);
-      const res = await fetch(`${API_BASE}/admin/roster`, { signal: controller.signal });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.users && Array.isArray(data.users)) {
-          setInMemoryRoster(data.users);
-          return data.users;
+    for (const rosterUrl of [
+      `${API_BASE}/admin/roster`,
+      "https://medimage-v4of.onrender.com/api/v1/admin/roster",
+    ]) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(rosterUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.users && Array.isArray(data.users) && data.users.length > 0) {
+            setInMemoryRoster(data.users);
+            return data.users;
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    }
 
     if (UPSTASH_URL && UPSTASH_TOKEN) {
       try {

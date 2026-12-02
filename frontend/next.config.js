@@ -44,10 +44,6 @@ const nextConfig = {
         source: '/health',
         destination: `${backendOrigin}/health`,
       },
-      {
-        source: '/api/v1/:path*',
-        destination: `${backendOrigin}/api/v1/:path*`,
-      },
     ];
   },
   webpack: (config, { dev }) => {
