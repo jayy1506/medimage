@@ -279,13 +279,15 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const decoder = new TextDecoder();
         let accumulatedText = "";
         let sources: { file: string; section: string }[] = [];
+        let sseBuffer = "";
 
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
 
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split("\n");
+          sseBuffer += decoder.decode(value, { stream: true });
+          const lines = sseBuffer.split("\n");
+          sseBuffer = lines.pop() || "";
 
           for (const line of lines) {
             if (line.startsWith("data: ")) {
