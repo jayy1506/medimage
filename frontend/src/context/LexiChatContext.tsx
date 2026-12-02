@@ -57,9 +57,9 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const loadedSessions = chatStorage.getSessions();
     setSessions(loadedSessions);
-    if (loadedSessions.length > 0) {
-      setActiveSessionId(loadedSessions[0].id);
-    }
+    // Keep activeSessionId empty on startup so opening Lexi always starts a fresh chat window
+    // until the user manually selects a saved conversation from History.
+    setActiveSessionId("");
   }, []);
 
   const setMode = useCallback((newMode: DisplayMode) => {
@@ -79,6 +79,8 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (next) {
         setTimeout(() => composerRef.current?.focus(), 150);
       } else {
+        // Save current session in history and reset active view so next open starts fresh
+        setActiveSessionId("");
         setTimeout(() => launcherRef.current?.focus(), 100);
       }
       return next;
@@ -94,6 +96,8 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const closeChat = useCallback(() => {
     setIsOpen(false);
     chatStorage.savePreferences({ isOpen: false });
+    // Keep all chats saved in history, but reset active view so reopening starts a new chat
+    setActiveSessionId("");
     setTimeout(() => launcherRef.current?.focus(), 100);
   }, []);
 
