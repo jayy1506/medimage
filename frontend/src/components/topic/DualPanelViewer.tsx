@@ -28,7 +28,8 @@ import { RichContentRenderer } from "@/components/ui/RichContentRenderer";
 import { EquationCard } from "@/components/ui/MathView";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SUBTOPIC_5_MCQS_REGISTRY } from "@/data/subtopicQuizDatabase";
-import ClinicalVideoPlayer from "@/components/topic/ClinicalVideoPlayer";
+import YouTubeVideoPlayer from "@/components/topic/YouTubeVideoPlayer";
+import { getTopicVideos } from "@/data/topicVideos";
 import ClinicalScanViewer from "@/components/topic/ClinicalScanViewer";
 
 export interface SectionData {
@@ -94,8 +95,10 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
   );
   const isCompleted = isTopicCompleted(topic.slug);
   const [highlightedNode, setHighlightedNode] = useState<string | undefined>(undefined);
+  const topicVideos = getTopicVideos(topic.slug);
+
   const [visualTab, setVisualTab] = useState<"video" | "diagram" | "scan" | "interactive">(
-    topic.video_url ? "video" : "diagram"
+    topicVideos.length > 0 ? "video" : "diagram"
   );
   const [mobileView, setMobileView] = useState<"theory" | "video" | "scan" | "diagram">("theory");
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
@@ -228,7 +231,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
               <span>Theory</span>
             </button>
             
-            {topic.video_url && (
+            {topicVideos.length > 0 && (
               <button
                 onClick={() => setMobileView("video")}
                 className={`flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all ${
@@ -238,7 +241,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                 }`}
               >
                 <Film className="w-3.5 h-3.5 text-adani-pink" />
-                <span>Video</span>
+                <span>Video Lecture</span>
               </button>
             )}
 
@@ -272,12 +275,12 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
           </div>
         </div>
 
-        {/* Mobile Dedicated Video Viewport */}
-        {mobileView === "video" && topic.video_url && (
+        {/* Mobile Dedicated Video Lecture Viewport */}
+        {mobileView === "video" && topicVideos.length > 0 && (
           <div className="lg:hidden space-y-4 mb-8">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                Clinical Media Video
+                Video Lecture
               </span>
               <button
                 onClick={() => setMobileView("theory")}
@@ -288,11 +291,17 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
               </button>
             </div>
 
-            <ClinicalVideoPlayer
-              src={topic.video_url}
-              title={topic.video_title || topic.title}
-              description={topic.video_description}
-            />
+            <div className="space-y-4">
+              {topicVideos.map((vid, idx) => (
+                <YouTubeVideoPlayer
+                  key={vid.id}
+                  url={vid.url}
+                  title={vid.title || topic.title}
+                  description={vid.description}
+                  lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                />
+              ))}
+            </div>
           </div>
         )}
 
@@ -581,7 +590,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
           <div className="hidden lg:block lg:col-span-5 sticky top-24 space-y-4">
             {/* Visual Tab Selector */}
             <div className="flex rounded-xl bg-slate-200/70 p-1 space-x-1 text-xs font-bold text-slate-600">
-              {topic.video_url && (
+              {topicVideos.length > 0 && (
                 <button
                   onClick={() => setVisualTab("video")}
                   className={`flex-1 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 ${
@@ -591,7 +600,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                   }`}
                 >
                   <Film className="w-3.5 h-3.5 text-adani-pink" />
-                  <span>Clinical Video</span>
+                  <span>Video Lecture</span>
                 </button>
               )}
               <button
@@ -620,12 +629,18 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
 
             {/* Visual Workstation Area */}
             <div className="min-h-[460px]">
-              {visualTab === "video" && topic.video_url ? (
-                <ClinicalVideoPlayer
-                  src={topic.video_url}
-                  title={topic.video_title || topic.title}
-                  description={topic.video_description}
-                />
+              {visualTab === "video" && topicVideos.length > 0 ? (
+                <div className="space-y-4">
+                  {topicVideos.map((vid, idx) => (
+                    <YouTubeVideoPlayer
+                      key={vid.id}
+                      url={vid.url}
+                      title={vid.title || topic.title}
+                      description={vid.description}
+                      lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                    />
+                  ))}
+                </div>
               ) : visualTab === "diagram" && linkedDiagram ? (
                 <MermaidDiagram
                   id={linkedDiagram.id}
