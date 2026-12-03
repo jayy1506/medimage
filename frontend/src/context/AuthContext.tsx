@@ -156,7 +156,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         
         // Permanent admin session check
-        if (!backendProf && (emailLower === "jthakre62@gmail.com" || emailLower === "jthakr62@gmail.com" || emailLower === "admin@adani.edu.in" || emailLower.startsWith("admin"))) {
+        if (!backendProf && (emailLower === "jthakre62@gmail.com" || emailLower === "aryagawate5@gmail.com")) {
           const adminProf: UserProfile = {
             id: firebaseUser.uid,
             firebase_uid: firebaseUser.uid,
@@ -210,15 +210,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       sessionStorage.setItem("gyaanlab_username", trimmedUsername);
     }
 
-    // 1. Strict Super-Admin Authentication (Permanent Admin: jthakre62@gmail.com, admin@adani.edu.in, admin)
+    // 1. Strict Super-Admin Authentication (Permanent Admin: jthakre62@gmail.com, aryagawate5@gmail.com)
     const isAdminEmail =
       normalizedEmail === "jthakre62@gmail.com" ||
-      normalizedEmail === "jthakr62@gmail.com" ||
-      normalizedEmail === "admin@adani.edu.in" ||
-      normalizedEmail === "admin.fet@adani.edu.in" ||
-      normalizedEmail === "admin@dmiher.edu.in" ||
-      normalizedEmail === "admin@gyaanlab.com" ||
-      normalizedEmail === "admin@gyaanlab.edu.in" ||
       normalizedEmail === "aryagawate5@gmail.com" ||
       normalizedEmail === "admin";
 
@@ -226,11 +220,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const isJayAdmin = isAdminEmail && pass === "Jay@1523";
 
     if (isJayAdmin || isAryaAdmin) {
-      const chosenAdminName = trimmedUsername || (normalizedEmail === "aryagawate5@gmail.com" ? "Ms Arya Gawate" : (normalizedEmail.includes("jthakre") ? "Jay Thakre" : "Super Administrator"));
+      const chosenAdminName = trimmedUsername || (normalizedEmail === "aryagawate5@gmail.com" ? "Ms Arya Gawate" : "Jay Thakre");
       const adminProf: UserProfile = {
         id: normalizedEmail === "aryagawate5@gmail.com" ? "admin-arya-gawate-uid" : "admin-jay-thakre-master-uid",
         firebase_uid: normalizedEmail === "aryagawate5@gmail.com" ? "admin-arya-gawate-uid" : "admin-jay-thakre-master-uid",
-        email: normalizedEmail === "admin" ? "admin@adani.edu.in" : normalizedEmail,
+        email: normalizedEmail === "admin" ? "jthakre62@gmail.com" : normalizedEmail,
         full_name: chosenAdminName,
         username: chosenAdminName,
         role: "admin",

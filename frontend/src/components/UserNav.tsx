@@ -36,6 +36,10 @@ export function UserNav() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  if (!profile && !user) {
+    return null;
+  }
+
   const username =
     (typeof window !== "undefined" ? sessionStorage.getItem("gyaanlab_username") : null) ||
     profile?.username ||
@@ -43,8 +47,8 @@ export function UserNav() {
     user?.displayName ||
     (profile?.email ? profile.email.split("@")[0] : null) ||
     (user?.email ? user.email.split("@")[0] : null) ||
-    "Scholar";
-  const email = profile?.email || user?.email || "scholar@adani.edu.in";
+    "User";
+  const email = profile?.email || user?.email || "";
   const userRole = profile?.role || role || "student";
 
   // Compute initials for the avatar logo
