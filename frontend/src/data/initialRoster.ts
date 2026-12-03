@@ -92,5 +92,6 @@ export const INITIAL_ROSTER_USERS: ManagedUser[] = [
   { id: "u-127", email: "sc2024fe00018@dmiher.edu.in", full_name: "Saloni Sawarkar", role: "student", status: "active", created_at: "2026-11-28T10:00:00Z", temporary_password: "Feat@123", force_password_change: true },
   { id: "u-128", email: "thakareswaraj18@gmail.com", full_name: "Swaraj Rajendra Thakare", role: "student", status: "active", created_at: "2026-11-28T10:00:00Z", temporary_password: "Feat@123", force_password_change: true },
   { id: "u-129", email: "amansheikh9451@gmail.com", full_name: "Aman Sheikh", role: "student", status: "active", created_at: "2026-11-28T10:00:00Z", temporary_password: "Feat@123", force_password_change: true },
-  { id: "u-130", email: "ishantpuri1312@gmail.com", full_name: "Ishant A Puri", role: "student", status: "active", created_at: "2026-11-28T10:00:00Z", temporary_password: "Feat@123", force_password_change: true }
+  { id: "u-130", email: "ishantpuri1312@gmail.com", full_name: "Ishant A Puri", role: "student", status: "active", created_at: "2026-11-28T10:00:00Z", temporary_password: "Feat@123", force_password_change: true },
+  { id: "u-131", email: "karandeaachal@gmail.com", full_name: "Aachal Karande", role: "student", status: "active", created_at: "2026-12-03T08:00:00Z", temporary_password: "Feat@123", force_password_change: true }
 ];
