@@ -13,7 +13,8 @@ const fs = require('fs');
 const ROOT_DIR = __dirname;
 const BACKEND_DIR = path.join(ROOT_DIR, 'backend');
 const FRONTEND_DIR = path.join(ROOT_DIR, 'frontend');
-const PORT = process.env.PORT || '10000';
+const PORT = String(process.env.PORT || '10000');
+const BACKEND_PORT = PORT === '8000' ? '8001' : '8000';
 
 console.log('====================================================');
 console.log('🚀 Starting GyaanLab Unified Platform (FastAPI + Next.js)');
@@ -106,13 +107,14 @@ try {
 }
 
 // 3. Launch FastAPI Backend
-console.log(`⚙️  [1/2] Launching FastAPI backend using: ${activePythonCmd} on 0.0.0.0:8000...`);
+console.log(`⚙️  [1/2] Launching FastAPI backend using: ${activePythonCmd} on 0.0.0.0:${BACKEND_PORT}...`);
 
 const userLocalBin = path.join(process.env.HOME || '/opt/render', '.local', 'bin');
 process.env.PATH = `${userLocalBin}:${process.env.PATH || ''}`;
 
 const backendEnv = {
   ...process.env,
+  PORT: BACKEND_PORT,
   PATH: `${userLocalBin}:${process.env.PATH || ''}`,
   PYTHONPATH: `${BACKEND_DIR}:${process.env.PYTHONPATH || ''}`,
   PYTHONUNBUFFERED: '1',
@@ -121,7 +123,7 @@ const backendEnv = {
 // Use stdio: 'inherit' so Python outputs any errors directly to Render console
 const fastapiProcess = spawn(
   activePythonCmd,
-  ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.0', '--port', '8000'],
+  ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.0', '--port', BACKEND_PORT],
   {
     cwd: BACKEND_DIR,
     env: backendEnv,
@@ -146,9 +148,9 @@ function waitForFastAPI(maxAttempts = 40, intervalMs = 500) {
         return reject(new Error('FastAPI process exited before becoming healthy'));
       }
 
-      const req = http.get('http://127.0.0.1:8000/health', (res) => {
+      const req = http.get(`http://127.0.0.1:${BACKEND_PORT}/health`, (res) => {
         if (res.statusCode === 200) {
-          console.log('✅ [FastAPI] Health check passed! Responding on port 8000.');
+          console.log(`✅ [FastAPI] Health check passed! Responding on port ${BACKEND_PORT}.`);
           return resolve();
         }
         retry();
@@ -187,6 +189,8 @@ async function startFrontend() {
     PORT: PORT,
     HOSTNAME: '0.0.0.0',
     NODE_ENV: 'production',
+    BACKEND_ORIGIN: `http://127.0.0.1:${BACKEND_PORT}`,
+    BACKEND_INTERNAL_URL: `http://127.0.0.1:${BACKEND_PORT}/api/v1`,
   };
 
   let nextProcess;
