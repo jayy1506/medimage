@@ -78,7 +78,7 @@ INITIAL_ROSTER = [
     {"id": "u-128", "email": "thakareswaraj18@gmail.com", "full_name": "Swaraj Rajendra Thakare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
     {"id": "u-129", "email": "amansheikh9451@gmail.com", "full_name": "Aman Sheikh", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
     {"id": "u-130", "email": "ishantpuri1312@gmail.com", "full_name": "Ishant A Puri", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-131", "email": "karandeaachal@gmail.com", "full_name": "Aachal Karande", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": True, "created_at": "2026-12-03T08:00:00Z"}
+    {"id": "u-131", "email": "karandeaachal@gmail.com", "full_name": "Aachal Karande", "role": "admin", "status": "active", "temporary_password": "Feat@123", "force_password_change": True, "created_at": "2026-12-03T08:00:00Z"}
 ]
 
 INITIAL_AUDIT_LOGS = [

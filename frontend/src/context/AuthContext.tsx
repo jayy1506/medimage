@@ -287,7 +287,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         const hasChangedPassword =
-          found.role !== "admin" &&
           found.force_password_change === false &&
           Boolean(found.temporary_password) &&
           found.temporary_password !== "Feat@123";
@@ -327,12 +326,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           // First-time login or admin-reset account: allow default Feat@123 or assigned temporary_password
           const isInitialMatch =
-            (found.role !== "admin" && isUsingDefaultFeat) ||
+            isUsingDefaultFeat ||
             (found.role === "admin" && pass === "Jay@1523") ||
-            (found.role !== "admin" && found.temporary_password && pass === found.temporary_password);
+            (Boolean(found.temporary_password) && pass === found.temporary_password);
 
           if (isInitialMatch) {
-            const mustChange = found.role !== "admin";
+            const isRootAdmin =
+              found.email?.toLowerCase() === "jthakre62@gmail.com" ||
+              found.email?.toLowerCase() === "aryagawate5@gmail.com";
+            const mustChange = !isRootAdmin && found.force_password_change !== false;
             const chosenName = trimmedUsername || found.full_name || found.username || email.split("@")[0];
             const userProf: UserProfile = {
               id: found.id,

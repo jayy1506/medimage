@@ -370,13 +370,6 @@ export default function AdminDashboardPage() {
     const updated = usersList.map((u) => (u.id === userId ? { ...u, status: nextStatus as any } : u));
     setUsersList(updated);
 
-    // Immediate database sync & status feedback
-    handleSyncDatabase(
-      false,
-      `Status changed to ${nextStatus.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
-      updated
-    );
-
     try {
       const res = await fetch(`${API_BASE}/admin/roster/${userId}/status`, {
         method: "PATCH",
@@ -385,12 +378,18 @@ export default function AdminDashboardPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.users) setUsersList(data.users);
         if (data.audit_logs) setAuditLogs(data.audit_logs);
       }
     } catch (e) {
       console.warn("Saved to local cache while Redis endpoint re-syncs");
     }
+
+    // Sequential database sync & localStorage update (prevents race with PATCH)
+    await handleSyncDatabase(
+      false,
+      `Status changed to ${nextStatus.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
+      updated
+    );
   };
 
   // Change user institutional role in Redis & sync to Database
@@ -408,13 +407,6 @@ export default function AdminDashboardPage() {
     const updated = usersList.map((u) => (u.id === userId ? { ...u, role: newRole } : u));
     setUsersList(updated);
 
-    // Immediate database sync & status feedback
-    handleSyncDatabase(
-      false,
-      `Institutional role updated to ${newRole.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
-      updated
-    );
-
     try {
       const res = await fetch(`${API_BASE}/admin/roster/${userId}/role`, {
         method: "PATCH",
@@ -423,28 +415,18 @@ export default function AdminDashboardPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.users) setUsersList(data.users);
         if (data.audit_logs) setAuditLogs(data.audit_logs);
       }
     } catch (e) {
       console.warn("Backend role update issue, using direct Upstash fallback:", e);
     }
 
-    // Direct Upstash sync fallback
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${UPSTASH_TOKEN}`,
-            "Content-Type": "text/plain"
-          },
-          body: JSON.stringify(updated)
-        });
-      } catch (err) {
-        console.warn("Failed direct Upstash role sync", err);
-      }
-    }
+    // Sequential database sync & localStorage update (prevents race with PATCH)
+    await handleSyncDatabase(
+      false,
+      `Institutional role updated to ${newRole.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
+      updated
+    );
 
     setChangingRoleId(null);
   };
