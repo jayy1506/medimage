@@ -51,25 +51,28 @@ export default function LoginPage() {
       }
     }
 
-    // 2. Lookup in database via roster API (with Render fallback)
+    // 2. Lookup in database via roster API (fast timeout)
     const apiBase = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
-    for (const base of [apiBase, "https://gyaanlab.onrender.com/api/v1"]) {
-      try {
-        const res = await fetch(`${base}/admin/roster/lookup-username?email=${encodeURIComponent(norm)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.username && data.username.trim()) {
-            setUsername(data.username.trim());
-            setIsAutoFilled(true);
-            if (typeof window !== "undefined") {
-              localStorage.setItem(`gyaanlab_username_${norm}`, data.username.trim());
-            }
-            return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2000);
+    try {
+      const res = await fetch(`${apiBase}/admin/roster/lookup-username?email=${encodeURIComponent(norm)}`, {
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.username && data.username.trim()) {
+          setUsername(data.username.trim());
+          setIsAutoFilled(true);
+          if (typeof window !== "undefined") {
+            localStorage.setItem(`gyaanlab_username_${norm}`, data.username.trim());
           }
         }
-      } catch (e) {
-        // Try fallback
       }
+    } catch (e) {
+      // Non-blocking username lookup
+    } finally {
+      clearTimeout(timer);
     }
   };
 

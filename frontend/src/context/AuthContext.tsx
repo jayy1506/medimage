@@ -71,47 +71,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const fetchRosterFast = async (forceRefresh = false): Promise<any[]> => {
     if (!forceRefresh && inMemoryRoster.length > 0) return inMemoryRoster;
 
-    for (const rosterUrl of [
-      `${API_BASE}/admin/roster`,
-      "https://gyaanlab.onrender.com/api/v1/admin/roster",
-    ]) {
+    const fetchWithTimeout = async (url: string, headers?: Record<string, string>, timeoutMs = 2500): Promise<any[]> => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
-        const res = await fetch(rosterUrl, { signal: controller.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.users && Array.isArray(data.users) && data.users.length > 0) {
-            setInMemoryRoster(data.users);
-            return data.users;
-          }
+        const res = await fetch(url, { headers, signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const list = data.users
+          ? data.users
+          : data.result
+          ? typeof data.result === "string"
+            ? JSON.parse(data.result)
+            : data.result
+          : null;
+        if (Array.isArray(list) && list.length > 0) {
+          return list;
         }
-      } catch (e) {}
+        throw new Error("Empty roster");
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const requests: Promise<any[]>[] = [
+      fetchWithTimeout(`${API_BASE}/admin/roster`, undefined, 2500),
+    ];
+    if (UPSTASH_URL && UPSTASH_TOKEN) {
+      requests.push(
+        fetchWithTimeout(
+          `${UPSTASH_URL}/get/medimage:roster:users`,
+          { Authorization: `Bearer ${UPSTASH_TOKEN}` },
+          2000
+        )
+      );
     }
 
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2500);
-        const upRes = await fetch(`${UPSTASH_URL}/get/medimage:roster:users`, {
-          headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        if (upRes.ok) {
-          const uJson = await upRes.json();
-          if (uJson.result) {
-            const parsed = typeof uJson.result === "string" ? JSON.parse(uJson.result) : uJson.result;
-            if (Array.isArray(parsed)) {
-              setInMemoryRoster(parsed);
-              return parsed;
-            }
-          }
-        }
-      } catch (e) {}
+    try {
+      const fastest = await Promise.any(requests);
+      setInMemoryRoster(fastest);
+      return fastest;
+    } catch {
+      return inMemoryRoster;
     }
-    return inMemoryRoster;
   };
 
   // Prefetch roster on mount so login button responds instantly on tap
@@ -120,13 +122,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [API_BASE]);
 
   const fetchBackendProfile = async (idToken: string): Promise<UserProfile | null> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
     try {
       const res = await fetch(`${API_BASE}/auth/session`, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${idToken}`,
           "Content-Type": "application/json"
-        }
+        },
+        signal: controller.signal
       });
 
       if (res.ok) {
@@ -138,6 +143,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return null;
     } catch (err) {
       return null;
+    } finally {
+      clearTimeout(timer);
     }
   };
 
