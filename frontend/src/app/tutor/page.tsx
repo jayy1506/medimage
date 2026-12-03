@@ -669,7 +669,7 @@ export default function AiTutorPage() {
               >
                 {msg.sender === "user" ? (
                   /* User message */
-                  <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-2.5 bg-zinc-800 text-zinc-100 text-xs sm:text-sm border border-zinc-700/50 shadow-sm leading-relaxed">
+                  <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-2.5 bg-zinc-800 text-zinc-100 text-xs sm:text-sm border border-zinc-700/50 shadow-sm leading-relaxed whitespace-pre-wrap break-words">
                     {msg.text}
                   </div>
                 ) : (

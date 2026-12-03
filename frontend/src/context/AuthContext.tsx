@@ -124,9 +124,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const fastest = await Promise.any(requests);
-      const merged = mergeRosterLists(fastest as any, getLocalCachedRoster());
-      setInMemoryRoster(merged);
-      return merged;
+      // Trust the live backend/Redis roster directly so deleted users are never resurrected from INITIAL_ROSTER_USERS
+      setInMemoryRoster(fastest);
+      return fastest;
     } catch {
       const localFallback = getLocalCachedRoster();
       setInMemoryRoster(localFallback);

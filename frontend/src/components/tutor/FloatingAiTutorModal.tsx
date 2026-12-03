@@ -644,7 +644,7 @@ export default function FloatingAiTutorModal() {
                     >
                       {msg.sender === "user" ? (
                         /* User message bubble */
-                        <div className="max-w-[85%] rounded-2xl px-3.5 py-2.5 bg-gradient-to-r from-adani-cyan to-adani-purple text-white text-xs sm:text-sm font-medium shadow-sm leading-relaxed">
+                        <div className="max-w-[85%] rounded-2xl px-3.5 py-2.5 bg-gradient-to-r from-adani-cyan to-adani-purple text-white text-xs sm:text-sm font-medium shadow-sm leading-relaxed whitespace-pre-wrap break-words">
                           {msg.text}
                         </div>
                       ) : (

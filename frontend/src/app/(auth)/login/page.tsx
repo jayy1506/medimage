@@ -537,13 +537,6 @@ export default function LoginPage() {
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                       Password
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => setIsResetMode(true)}
-                      className="text-xs font-semibold text-adani-cyan hover:text-adani-purple transition-colors"
-                    >
-                      First time / Forgot password?
-                    </button>
                   </div>
                   <div className="relative rounded-lg shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -596,6 +589,10 @@ export default function LoginPage() {
                 </button>
               )}
 
+              <p className="text-center text-xs text-slate-500">
+                If any query, <span className="font-semibold text-slate-700">contact administrator</span>.
+              </p>
+
               {/* DPDP Act 2023 Statutory Privacy & Age Confirmation */}
               <div className="pt-3 border-t border-slate-100 text-[10px] text-slate-500 text-center leading-relaxed">
                 By accessing this portal, you affirm you are 18+ or enrolled with verified institutional guardian consent under the <strong>DPDP Act, 2023 (Sec 9)</strong>. Telemetry is processed solely for academic grading with zero keystroke recording or commercial tracking.
@@ -611,6 +608,9 @@ export default function LoginPage() {
           </p>
           <p className="text-[10px] text-slate-400">
             Adani University (AIHER) • Accredited Academic Workstation
+          </p>
+          <p className="text-[11px] font-semibold text-slate-500 pt-1">
+            Developed by Jay and Team
           </p>
         </div>
       </div>

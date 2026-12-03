@@ -50,10 +50,11 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Restore stored preferences and chat sessions on initial mount
   useEffect(() => {
-    const prefs = chatStorage.getPreferences();
-    setModeState(prefs.mode || "normal");
-    setPreviousMode(prefs.mode || "normal");
-    setIsOpen(prefs.isOpen || false);
+    // Always start closed and in small side ("normal") mode — never open directly into full screen
+    setModeState("normal");
+    setPreviousMode("normal");
+    setIsOpen(false);
+    chatStorage.savePreferences({ isOpen: false, mode: "normal" });
 
     const loadedSessions = chatStorage.getSessions();
     setSessions(loadedSessions);
@@ -75,10 +76,12 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const toggleOpen = useCallback(() => {
     setIsOpen((prev) => {
       const next = !prev;
-      chatStorage.savePreferences({ isOpen: next });
       if (next) {
+        setModeState("normal");
+        chatStorage.savePreferences({ isOpen: true, mode: "normal" });
         setTimeout(() => composerRef.current?.focus(), 150);
       } else {
+        chatStorage.savePreferences({ isOpen: false });
         // Save current session in history and reset active view so next open starts fresh
         setActiveSessionId("");
         setTimeout(() => launcherRef.current?.focus(), 100);
@@ -88,8 +91,9 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const openChat = useCallback(() => {
+    setModeState("normal");
     setIsOpen(true);
-    chatStorage.savePreferences({ isOpen: true });
+    chatStorage.savePreferences({ isOpen: true, mode: "normal" });
     setTimeout(() => composerRef.current?.focus(), 150);
   }, []);
 

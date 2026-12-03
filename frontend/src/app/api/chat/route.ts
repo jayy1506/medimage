@@ -10,6 +10,41 @@ const PROJECT_NAME = process.env.PROJECT_NAME || "GyaanLab (Medical Text and Ima
 // In-memory IP rate limiter: 30 requests per minute
 const ipRateLimits = new Map<string, { count: number; resetTime: number }>();
 
+// Lightweight response cache for repeated single-turn / FAQ queries (0 API tokens on hit)
+const RESPONSE_CACHE_TTL_MS = 30 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 100;
+const responseCache = new Map<string, { text: string; sources?: { file: string; section: string }[]; expiresAt: number }>();
+
+function getCachedResponse(query: string) {
+  const key = query.trim().toLowerCase();
+  const entry = responseCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    responseCache.delete(key);
+    return null;
+  }
+  return entry;
+}
+
+function setCachedResponse(query: string, text: string, sources?: { file: string; section: string }[]) {
+  if (!text || text.length < 20) return;
+  const key = query.trim().toLowerCase();
+  if (responseCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = responseCache.keys().next().value;
+    if (oldestKey) responseCache.delete(oldestKey);
+  }
+  responseCache.set(key, { text, sources, expiresAt: Date.now() + RESPONSE_CACHE_TTL_MS });
+}
+
+const HISTORY_WINDOW_MESSAGES = 6;
+const MAX_HISTORY_MSG_CHARS = 1200;
+const MAX_RAG_CHUNK_CHARS = 700;
+const TRIVIAL_QUERY_RE = /^(hi|hello|hey|thanks|thank you|ok|okay|bye|good morning|good evening)[!.\s]*$/i;
+const OFF_TOPIC_RE = /\b(bitcoin|crypto|ethereum|stock market|forex|ipl|cricket score|football match|fifa|nba|netflix|movie review|bollywood|hollywood|celebrity|gossip|recipe|biryani|pizza|dating|horoscope|astrology|gambling|betting|lottery|video game|gta|pubg|valorant|free fire)\b/i;
+const ACADEMIC_OVERRIDE_RE = /\b(medical|radiology|imaging|x-ray|xray|ct|mri|ultrasound|dicom|segmentation|filter|fourier|convolution|attenuation|ai|ml|deep learning|neural|python|algorithm|math|formula|exam|syllabus|course|study|gyaanlab|clinical|nlp)\b/i;
+const OFF_TOPIC_REFUSAL =
+  "I am Lexi, your GyaanLab Academic Assistant for Medical Text & Image Processing (AIDS 12605.1). I can only answer educational and course-related questions (medical imaging, radiology, DICOM, AI/ML, math, science, and coding). Please ask an academic question!";
+
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
   const windowMs = 60 * 1000;
@@ -102,12 +137,34 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      // Optional Project Knowledge Enrichment (non-blocking — never rejects general questions)
+      // 0. Pre-LLM education-only guardrail (saves 100% of API tokens on off-topic queries)
+      if (OFF_TOPIC_RE.test(userQuery) && !ACADEMIC_OVERRIDE_RE.test(userQuery)) {
+        await sendEvent({ type: "token", text: OFF_TOPIC_REFUSAL });
+        await sendEvent({ type: "done" });
+        return;
+      }
+
+      // 1. Check response cache for single-turn / repeated questions (saves 100% of LLM tokens)
+      if (messages.length === 1) {
+        const cached = getCachedResponse(userQuery);
+        if (cached) {
+          if (cached.sources && cached.sources.length > 0) {
+            await sendEvent({ type: "sources", items: cached.sources });
+          }
+          await sendEvent({ type: "token", text: cached.text });
+          await sendEvent({ type: "done" });
+          return;
+        }
+      }
+
+      // 2. Optional Project Knowledge Enrichment (skip on trivial greetings; cap to top 2 concise chunks)
       let chunks: Awaited<ReturnType<typeof searchKnowledge>> = [];
-      try {
-        chunks = await searchKnowledge(userQuery, 4, 0.55);
-      } catch {
-        // Ignore knowledge search errors in Worker/offline mode
+      if (userQuery.trim().length >= 8 && !TRIVIAL_QUERY_RE.test(userQuery.trim())) {
+        try {
+          chunks = await searchKnowledge(userQuery, 2, 0.62);
+        } catch {
+          // Ignore knowledge search errors in Worker/offline mode
+        }
       }
 
       const fallbackToBackendTutor = async (): Promise<boolean> => {
@@ -142,6 +199,7 @@ export async function POST(req: NextRequest) {
       };
 
       let contextSection = "";
+      let resolvedSources: { file: string; section: string }[] = [];
       if (chunks.length > 0) {
         const sourcesMap = new Map<string, { file: string; section: string }>();
         for (const c of chunks) {
@@ -150,24 +208,39 @@ export async function POST(req: NextRequest) {
             sourcesMap.set(key, { file: c.file, section: c.section });
           }
         }
-        await sendEvent({ type: "sources", items: Array.from(sourcesMap.values()) });
+        resolvedSources = Array.from(sourcesMap.values());
+        await sendEvent({ type: "sources", items: resolvedSources });
 
         const contextText = chunks
-          .map((c, i) => `[Source ${i + 1}] (${c.file} - ${c.section}):\n${c.text}`)
+          .map((c, i) => `[S${i + 1}] ${c.file} (${c.section}): ${c.text.slice(0, MAX_RAG_CHUNK_CHARS)}`)
           .join("\n\n");
-        contextSection = `\n\nRELEVANT PLATFORM CONTEXT (use if helpful):\n${contextText}`;
+        contextSection = `\n\nCONTEXT:\n${contextText}`;
       }
 
-      const systemInstruction = `You are Lexi, the intelligent AI Assistant for ${PROJECT_NAME}, powered by Google Gemini.
+      const systemInstruction = `You are Lexi, an education-only AI Academic Assistant for ${PROJECT_NAME} (AIDS 12605.1).
+SCOPE RULE: Answer ONLY educational and academic questions (medical imaging, radiology, DICOM, AI/ML, math, science, engineering, coding, and GyaanLab course help). If a query is irrelevant or non-educational (entertainment, sports, crypto, gossip, shopping, personal advice), politely refuse in 1-2 sentences.
+Be concise and accurate; give detailed answers only when asked (e.g. 10-mark exam questions).
+Use Markdown headings/bullets, LaTeX ($...$ / $$...$$) for math (no raw HTML), and \`\`\`mermaid\`\`\` blocks when diagrams are requested.${contextSection}`;
 
-GUIDELINES:
-1. Answer ANY question the user asks clearly, accurately, and thoroughly — just like Google Gemini. Cover medical imaging, radiology, DICOM, AI/ML, science, coding, general knowledge, or platform help without refusing valid questions.
-2. When explaining mathematical or physics concepts, format equations cleanly with LaTeX ($...$ for inline, $$...$$ for block formulas). Never output raw HTML tags like <span> or <div>.
-3. If the user asks for a diagram, flowchart, visual, or illustration, output a clean \`\`\`mermaid\`\`\` code block so it renders as an interactive visual diagram.
-4. Use clear Markdown headings, bullet points, and examples where helpful.${contextSection}`;
+      // Sliding window on conversation history to cap input tokens
+      const recentHistory = messages
+        .slice(0, -1)
+        .slice(-HISTORY_WINDOW_MESSAGES)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [
+            {
+              text:
+                m.content.length > MAX_HISTORY_MSG_CHARS
+                  ? `${m.content.slice(0, MAX_HISTORY_MSG_CHARS)}...`
+                  : m.content,
+            },
+          ],
+        }));
 
-      // Stream directly from Google Gemini across the 4-key pool
+      // Stream directly from Google Gemini across the key pool
       let streamSucceeded = false;
+      let fullResponseText = "";
       try {
         await withGeminiRetry(async (client) => {
           const candidateModels = [
@@ -183,10 +256,7 @@ GUIDELINES:
               const responseStream = await client.models.generateContentStream({
                 model: modelName,
                 contents: [
-                  ...messages.slice(0, -1).map((m) => ({
-                    role: m.role === "user" ? "user" : "model",
-                    parts: [{ text: m.content }],
-                  })),
+                  ...recentHistory,
                   {
                     role: "user",
                     parts: [{ text: userQuery }],
@@ -194,7 +264,8 @@ GUIDELINES:
                 ],
                 config: {
                   systemInstruction,
-                  temperature: 0.5,
+                  temperature: 0.4,
+                  maxOutputTokens: 1024,
                 },
               });
 
@@ -202,10 +273,14 @@ GUIDELINES:
                 if (req.signal.aborted) break;
                 const token = chunk.text;
                 if (token) {
+                  fullResponseText += token;
                   await sendEvent({ type: "token", text: token });
                 }
               }
               streamSucceeded = true;
+              if (messages.length === 1 && fullResponseText.trim()) {
+                setCachedResponse(userQuery, fullResponseText, resolvedSources);
+              }
               return;
             } catch (mErr: any) {
               lastModelErr = mErr;

@@ -221,6 +221,17 @@ class RAGService:
         ]
         if any(kw in lower for kw in diagnostic_keywords):
             return MANDATORY_CLINICAL_REFUSAL
+
+        off_topic_keywords = [
+            "bitcoin", "cryptocurrency", "crypto", "ethereum", "stock market",
+            "forex", "ipl", "cricket score", "football match", "movie review",
+            "bollywood", "hollywood", "celebrity", "gossip", "recipe",
+            "video game", "gambling", "betting", "lottery", "horoscope"
+        ]
+        if any(kw in lower for kw in off_topic_keywords) and not any(
+            kw in lower for kw in ["medical", "radiology", "imaging", "dicom", "ct", "mri", "x-ray", "ultrasound", "nlp", "segmentation"]
+        ):
+            return OFF_SYLLABUS_REFUSAL
         return None
 
     async def get_cached_response(self, topic_id: str, prompt: str) -> Optional[Dict[str, Any]]:

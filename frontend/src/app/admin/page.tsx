@@ -575,7 +575,13 @@ export default function AdminDashboardPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.users) setUsersList(data.users);
+        const finalUsers = data.users || updated;
+        setUsersList(finalUsers);
+        if (typeof window !== "undefined") {
+          try {
+            localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(finalUsers));
+          } catch (e) { }
+        }
         if (data.audit_logs) setAuditLogs(data.audit_logs);
         return;
       }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { 
@@ -23,12 +23,34 @@ import { ALL_MODULES } from "@/data/curriculumData";
 import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
 import { getFinalTestQuestionsByModule } from "@/data/finalTestQuestions";
 
+function shuffleQuestionOptions(questions: QuizQuestionItem[]): QuizQuestionItem[] {
+  return questions.map((q) => {
+    const opts = [...q.options];
+    for (let i = opts.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [opts[i], opts[j]] = [opts[j], opts[i]];
+    }
+    return { ...q, options: opts };
+  });
+}
+
 export default function ModuleQuizPage() {
   const params = useParams<{ moduleId: string }>();
   const moduleId = params?.moduleId || "mod-1";
   const { recordAssessmentScore, moduleScores } = useProgress();
-  const currentQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
+  const baseQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
+  const [currentQuestions, setCurrentQuestions] = useState<QuizQuestionItem[]>(() =>
+    shuffleQuestionOptions(baseQuestions)
+  );
   const currentModule = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
+
+  useEffect(() => {
+    setCurrentQuestions(shuffleQuestionOptions(MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"]));
+    setCurrentQIndex(0);
+    setSelectedAnswers({});
+    setIsSubmitted(false);
+    setResult(null);
+  }, [moduleId]);
 
   const [activeTab, setActiveTab] = useState<"mcq" | "final_test">("mcq");
   const finalTestCount = getFinalTestQuestionsByModule(moduleId).length;
@@ -87,6 +109,8 @@ export default function ModuleQuizPage() {
   };
 
   const handleRetake = () => {
+    setCurrentQuestions(shuffleQuestionOptions(baseQuestions));
+    setCurrentQIndex(0);
     setSelectedAnswers({});
     setIsSubmitted(false);
     setResult(null);
@@ -283,7 +307,7 @@ export default function ModuleQuizPage() {
 
                   {selectedAnswers[q.id] && !isSubmitted && (
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      Option {selectedAnswers[q.id]} Selected
+                      Option {String.fromCharCode(65 + Math.max(0, q.options.findIndex((o) => o.id === selectedAnswers[q.id])))} Selected
                     </span>
                   )}
                 </div>
@@ -293,7 +317,8 @@ export default function ModuleQuizPage() {
                 </p>
 
                 <div className="space-y-2.5 mt-4">
-                  {q.options.map((opt) => {
+                  {q.options.map((opt, optIdx) => {
+                    const displayLabel = String.fromCharCode(65 + optIdx);
                     const isOptSelected = selectedAnswers[q.id] === opt.id;
                     const isCorrect = isSubmitted && opt.id === q.correct_option_id;
                     const isWrongSelected = isSubmitted && isOptSelected && opt.id !== q.correct_option_id;
@@ -325,7 +350,7 @@ export default function ModuleQuizPage() {
                               : "bg-slate-100 text-slate-600"
                           }`}
                         >
-                          {opt.id}
+                          {displayLabel}
                         </span>
                         <span className="flex-1 leading-relaxed">{opt.text}</span>
                       </button>
@@ -338,7 +363,9 @@ export default function ModuleQuizPage() {
                   <div className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-slate-800">Verified Answer: Option {q.correct_option_id}</span>
+                      <span className="font-bold text-slate-800">
+                        Verified Answer: Option {String.fromCharCode(65 + Math.max(0, q.options.findIndex((o) => o.id === q.correct_option_id)))}
+                      </span>
                       <p className="mt-0.5 text-slate-600 text-xs leading-relaxed">{q.explanation}</p>
                     </div>
                   </div>
