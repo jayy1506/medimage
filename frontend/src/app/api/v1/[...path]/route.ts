@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 export const runtime = "nodejs";
 
 const BACKEND_ORIGIN = (
-  process.env.BACKEND_ORIGIN || "https://medimage-v4of.onrender.com"
+  process.env.BACKEND_ORIGIN || "https://gyaanlab.onrender.com"
 ).replace(/\/$/, "");
 
 async function proxyToBackend(

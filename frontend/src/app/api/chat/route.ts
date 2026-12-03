@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
 
       const fallbackToBackendTutor = async (): Promise<boolean> => {
         try {
-          const backendBase = process.env.BACKEND_INTERNAL_URL || "https://medimage-v4of.onrender.com/api/v1";
+          const backendBase = process.env.BACKEND_INTERNAL_URL || "https://gyaanlab.onrender.com/api/v1";
           const tutorRes = await fetch(`${backendBase}/tutor/ask`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },

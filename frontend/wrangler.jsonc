@@ -19,8 +19,8 @@
   ],
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://gyaanlab.edunexus.workers.dev",
-    "BACKEND_ORIGIN": "https://medimage-v4of.onrender.com",
-    "BACKEND_INTERNAL_URL": "https://medimage-v4of.onrender.com/api/v1",
+    "BACKEND_ORIGIN": "https://gyaanlab.onrender.com",
+    "BACKEND_INTERNAL_URL": "https://gyaanlab.onrender.com/api/v1",
     "NEXT_PUBLIC_API_URL": "/api/v1",
     "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "medimage-ca668.firebaseapp.com",
     "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "medimage-ca668",

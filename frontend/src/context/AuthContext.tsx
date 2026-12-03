@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     for (const rosterUrl of [
       `${API_BASE}/admin/roster`,
-      "https://medimage-v4of.onrender.com/api/v1/admin/roster",
+      "https://gyaanlab.onrender.com/api/v1/admin/roster",
     ]) {
       try {
         const controller = new AbortController();
