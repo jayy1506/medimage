@@ -7,7 +7,9 @@ import {
   signInWithEmailAndPassword, 
   signOut as fbSignOut, 
   sendPasswordResetEmail,
-  getIdToken
+  getIdToken,
+  setPersistence,
+  browserSessionPersistence
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
@@ -170,15 +172,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setProfile(adminProf);
           setRole("admin");
           if (typeof window !== "undefined") {
-            localStorage.setItem("gyaanlab_admin_session", JSON.stringify({ ...adminProf, token: idToken }));
+            sessionStorage.setItem("gyaanlab_admin_session", JSON.stringify({ ...adminProf, token: idToken }));
           }
         }
       } else {
-        // Firebase user is null, check local persistent auth session
+        // Firebase user is null, check per-tab sessionStorage auth session (never auto-login across new tabs)
         if (typeof window !== "undefined") {
+          localStorage.removeItem("gyaanlab_admin_session");
+          localStorage.removeItem("gyaanlab_auth_session");
           const cachedSession =
-            localStorage.getItem("gyaanlab_admin_session") ||
-            localStorage.getItem("gyaanlab_auth_session");
+            sessionStorage.getItem("gyaanlab_admin_session") ||
+            sessionStorage.getItem("gyaanlab_auth_session");
           if (cachedSession) {
             try {
               const parsed = JSON.parse(cachedSession);
@@ -235,7 +239,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setRole("admin");
       setToken("master-admin-jwt-token");
       if (typeof window !== "undefined") {
-        localStorage.setItem("gyaanlab_admin_session", JSON.stringify({ ...adminProf, token: "master-admin-jwt-token" }));
+        sessionStorage.setItem("gyaanlab_admin_session", JSON.stringify({ ...adminProf, token: "master-admin-jwt-token" }));
       }
       setIsLoading(false);
       return adminProf;
@@ -286,7 +290,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setRole(userProf.role);
             setToken("user-roster-session-token");
             if (typeof window !== "undefined") {
-              localStorage.setItem(
+              sessionStorage.setItem(
                 "gyaanlab_auth_session",
                 JSON.stringify({ ...userProf, token: "user-roster-session-token" })
               );
@@ -320,7 +324,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setRole(userProf.role);
             setToken("user-roster-session-token");
             if (typeof window !== "undefined") {
-              localStorage.setItem(
+              sessionStorage.setItem(
                 "gyaanlab_auth_session",
                 JSON.stringify({ ...userProf, token: "user-roster-session-token" })
               );
@@ -336,8 +340,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // 3. Fallback to Firebase Authentication
+    // 3. Fallback to Firebase Authentication (scoped to current tab only)
     try {
+      await setPersistence(auth, browserSessionPersistence).catch(() => {});
       const cred = await signInWithEmailAndPassword(auth, email, pass);
       const idToken = await getIdToken(cred.user);
       setToken(idToken);
@@ -471,6 +476,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {}
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("gyaanlab_username");
+      sessionStorage.removeItem("gyaanlab_admin_session");
+      sessionStorage.removeItem("gyaanlab_auth_session");
       localStorage.removeItem("gyaanlab_admin_session");
       localStorage.removeItem("gyaanlab_auth_session");
     }

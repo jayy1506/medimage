@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getAuth, Auth } from "firebase/auth";
+import { getAuth, Auth, setPersistence, browserSessionPersistence } from "firebase/auth";
 
 // Safe build-time dummy fallback to ensure Next.js static page prerendering succeeds
 // in CI / Docker / Render environments where runtime secrets are not yet injected.
@@ -51,6 +51,9 @@ let auth: Auth;
 try {
   app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
+  if (typeof window !== "undefined") {
+    setPersistence(auth, browserSessionPersistence).catch(() => {});
+  }
 } catch (error) {
   console.warn("[Firebase] Warning during Auth initialization, falling back to safe placeholder app:", error);
   const fallbackConfig = {

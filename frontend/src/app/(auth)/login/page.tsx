@@ -11,6 +11,16 @@ export default function LoginPage() {
   const router = useRouter();
   const { signIn, resetPassword, signOut, updateUserPassword } = useAuth();
 
+  // Visiting /login clears any prior tab auth session so re-authentication is required
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("gyaanlab_admin_session");
+      sessionStorage.removeItem("gyaanlab_auth_session");
+      localStorage.removeItem("gyaanlab_admin_session");
+      localStorage.removeItem("gyaanlab_auth_session");
+    }
+  }, []);
+
   const [username, setUsername] = useState(() => (typeof window !== "undefined" ? sessionStorage.getItem("gyaanlab_username") || "" : ""));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
