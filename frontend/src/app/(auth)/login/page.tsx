@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, Mail, ArrowRight, ShieldAlert, CheckCircle2, Eye, EyeOff, RotateCcw, User, KeyRound } from "lucide-react";
 import { useAuth, UserProfile } from "@/context/AuthContext";
+import { INITIAL_ROSTER_USERS } from "@/data/initialRoster";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export default function LoginPage() {
@@ -51,7 +52,19 @@ export default function LoginPage() {
       }
     }
 
-    // 2. Lookup in database via roster API (fast timeout)
+    // 2. Instant built-in cohort roster lookup (< 1ms)
+    const rosterMatch = INITIAL_ROSTER_USERS.find(
+      (u) => u.email.toLowerCase() === norm
+    );
+    if (rosterMatch) {
+      const name = rosterMatch.username || rosterMatch.full_name;
+      if (name && name.trim()) {
+        setUsername(name.trim());
+        setIsAutoFilled(true);
+      }
+    }
+
+    // 3. Lookup in database via roster API (fast timeout, overrides if updated in DB)
     const apiBase = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2000);
@@ -458,6 +471,9 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
+                      if (isAutoFilled) {
+                        setUsername("");
+                      }
                       setIsAutoFilled(false);
                     }}
                     onBlur={(e) => lookupUsername(e.target.value)}
