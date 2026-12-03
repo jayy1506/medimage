@@ -26,6 +26,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { UserNav } from "@/components/UserNav";
 import { useAuth } from "@/context/AuthContext";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import { 
   getModuleDetails, 
   getModuleQuestions, 
@@ -201,6 +202,7 @@ export default function AdminCurriculumPage() {
   });
 
   return (
+    <RouteGuard allowedRoles={["admin"]}>
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -794,5 +796,6 @@ export default function AdminCurriculumPage() {
         </div>
       )}
     </div>
+    </RouteGuard>
   );
 }

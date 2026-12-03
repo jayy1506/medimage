@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { useProgress } from "@/context/ProgressContext";
 import { ALL_MODULES, STUDENT_NOTE_METADATA } from "@/data/curriculumData";
@@ -75,6 +76,7 @@ export default function UnifiedCurriculumDashboard() {
   if (!mounted) return null;
 
   return (
+    <RouteGuard allowedRoles={["student", "faculty", "admin"]}>
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col selection:bg-sky-100 selection:text-sky-900">
       {/* INSTITUTIONAL NAVBAR: ADANI BRANDING (LEFT) | PG ICON, RESET ICON, ACCOUNT ICON (RIGHT) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
@@ -488,5 +490,6 @@ export default function UnifiedCurriculumDashboard() {
         </div>
       )}
     </div>
+    </RouteGuard>
   );
 }

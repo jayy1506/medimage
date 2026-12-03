@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
@@ -361,6 +362,7 @@ export default function AdminDashboardPage() {
   // Fetch users & audit from Upstash Redis on mount
   useEffect(() => {
     setMounted(true);
+    if (role !== "admin" && profile?.role !== "admin") return;
 
     // 1. Instant load from permanent local cache
     let initialCached: ManagedUser[] = DEFAULT_USERS;
@@ -448,7 +450,7 @@ export default function AdminDashboardPage() {
     };
 
     loadRedisRoster();
-  }, [API_BASE]);
+  }, [API_BASE, role, profile?.role]);
 
   if (!mounted) return null;
 
@@ -932,6 +934,7 @@ export default function AdminDashboardPage() {
   const totalAdmins = usersList.filter((u) => u.role === "admin").length;
 
   return (
+    <RouteGuard allowedRoles={["admin"]}>
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col">
       {/* Crisp Institutional Top Header (White Theme) */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
@@ -1701,5 +1704,6 @@ export default function AdminDashboardPage() {
         </div>
       )}
     </div>
+    </RouteGuard>
   );
 }

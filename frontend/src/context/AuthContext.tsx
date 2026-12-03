@@ -174,27 +174,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } else {
-        // Firebase user is null, check local persistent admin session
+        // Firebase user is null, check local persistent auth session
         if (typeof window !== "undefined") {
-          const cachedSession = localStorage.getItem("gyaanlab_admin_session");
+          const cachedSession =
+            localStorage.getItem("gyaanlab_admin_session") ||
+            localStorage.getItem("gyaanlab_auth_session");
           if (cachedSession) {
             try {
               const parsed = JSON.parse(cachedSession);
-              if (parsed && (parsed.role === "admin" || parsed.email?.includes("admin") || parsed.email?.includes("jthakre62"))) {
+              if (parsed && parsed.email && parsed.role) {
                 setProfile(parsed);
-                setRole("admin");
-                setToken(parsed.token || "master-admin-jwt-token");
+                setRole(parsed.role);
+                setToken(parsed.token || "user-roster-session-token");
                 setIsLoading(false);
                 return;
               }
             } catch (e) {}
           }
         }
-        if (!profile) {
-          setProfile(null);
-          setRole(null);
-          setToken(null);
-        }
+        setProfile(null);
+        setRole(null);
+        setToken(null);
       }
       setIsLoading(false);
     });
@@ -289,6 +289,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setProfile(userProf);
             setRole(userProf.role);
             setToken("user-roster-session-token");
+            if (typeof window !== "undefined") {
+              localStorage.setItem(
+                "gyaanlab_auth_session",
+                JSON.stringify({ ...userProf, token: "user-roster-session-token" })
+              );
+            }
             setIsLoading(false);
             return userProf;
           }
@@ -317,6 +323,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setProfile(userProf);
             setRole(userProf.role);
             setToken("user-roster-session-token");
+            if (typeof window !== "undefined") {
+              localStorage.setItem(
+                "gyaanlab_auth_session",
+                JSON.stringify({ ...userProf, token: "user-roster-session-token" })
+              );
+            }
             setIsLoading(false);
             return userProf;
           }
@@ -461,6 +473,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("gyaanlab_username");
       localStorage.removeItem("gyaanlab_admin_session");
+      localStorage.removeItem("gyaanlab_auth_session");
     }
     setUser(null);
     setProfile(null);

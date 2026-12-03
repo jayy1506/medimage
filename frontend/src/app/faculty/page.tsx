@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
 import { 
@@ -426,6 +427,7 @@ export default function FacultyStudioPage() {
     : 0;
 
   return (
+    <RouteGuard allowedRoles={["faculty", "admin"]}>
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
       {/* Institutional Top Navbar (White Theme) */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
@@ -1101,5 +1103,6 @@ export default function FacultyStudioPage() {
         )}
       </main>
     </div>
+    </RouteGuard>
   );
 }
