@@ -24,15 +24,21 @@ export function RouteGuard({ allowedRoles, children }: RouteGuardProps) {
     if (isLoading) return;
     if (!isAuthenticated) {
       router.replace("/login");
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        window.location.replace("/login");
+      }
       return;
     }
     if (!isAuthorized) {
-      if (resolvedRole === "faculty") {
-        router.replace("/faculty");
-      } else if (resolvedRole === "student") {
-        router.replace("/dashboard");
-      } else {
-        router.replace("/login");
+      const target =
+        resolvedRole === "faculty"
+          ? "/faculty"
+          : resolvedRole === "student"
+          ? "/dashboard"
+          : "/login";
+      router.replace(target);
+      if (typeof window !== "undefined" && window.location.pathname !== target) {
+        window.location.replace(target);
       }
     }
   }, [isLoading, isAuthenticated, isAuthorized, resolvedRole, router]);
