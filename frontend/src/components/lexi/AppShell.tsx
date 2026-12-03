@@ -1,11 +1,98 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { ShieldAlert, Loader2 } from "lucide-react";
+import { useAuth, UserRole } from "@/context/AuthContext";
 import { useLexiChat } from "@/context/LexiChatContext";
 import { LexiChat } from "./LexiChat";
 
+const PUBLIC_PATHS = ["/login"];
+
+function getRequiredRoles(pathname: string): UserRole[] {
+  if (pathname.startsWith("/admin")) {
+    return ["admin"];
+  }
+  if (pathname.startsWith("/faculty")) {
+    return ["faculty", "admin"];
+  }
+  return ["student", "faculty", "admin"];
+}
+
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const { user, profile, role, isLoading } = useAuth();
   const { isOpen, mode } = useLexiChat();
+
+  const isPublicRoute = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const isAuthenticated = Boolean(profile || user) && profile?.status !== "disabled";
+  const effectiveRole: UserRole | null = role ?? profile?.role ?? null;
+  const requiredRoles = getRequiredRoles(pathname);
+  const isAuthorized =
+    isAuthenticated && effectiveRole !== null && requiredRoles.includes(effectiveRole);
+
+  useEffect(() => {
+    if (isPublicRoute || isLoading) return;
+
+    if (!isAuthenticated) {
+      router.replace("/login");
+      return;
+    }
+
+    if (effectiveRole && !requiredRoles.includes(effectiveRole)) {
+      if (effectiveRole === "faculty") {
+        router.replace("/faculty");
+      } else if (effectiveRole === "student") {
+        router.replace("/dashboard");
+      } else {
+        router.replace("/login");
+      }
+    }
+  }, [isPublicRoute, isLoading, isAuthenticated, effectiveRole, requiredRoles, router]);
+
+  if (isPublicRoute) {
+    return (
+      <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+        <div className="flex-1 flex flex-col w-full">{children}</div>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-slate-600">
+        <Loader2 className="w-8 h-8 animate-spin text-adani-navy mb-3" />
+        <p className="text-sm font-semibold">Verifying institutional access...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !isAuthorized) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+            <ShieldAlert className="w-6 h-6" />
+          </div>
+          <h1 className="text-lg font-bold text-slate-900 mb-2">
+            {!isAuthenticated ? "Authentication Required" : "Access Restricted (403)"}
+          </h1>
+          <p className="text-sm text-slate-600 mb-6">
+            {!isAuthenticated
+              ? "Please sign in with your institutional credentials to access GyaanLab."
+              : "You do not have permission to view this section. Redirecting to your portal..."}
+          </p>
+          <button
+            onClick={() => router.replace("/login")}
+            className="w-full py-2.5 px-4 bg-adani-navy hover:bg-slate-800 text-white text-sm font-bold rounded-xl transition-colors"
+          >
+            Go to Sign In
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const isHalfModeDocked = isOpen && mode === "half";
 
