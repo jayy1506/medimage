@@ -12,6 +12,7 @@ import {
   browserSessionPersistence
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { INITIAL_ROSTER_USERS, mergeRosterLists } from "@/data/initialRoster";
 
 export type UserRole = "student" | "faculty" | "admin";
 export type UserStatus = "active" | "disabled" | "pending_first_login";
@@ -65,8 +66,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const UPSTASH_TOKEN = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_TOKEN || "";
   const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
 
-  // In-memory instant roster cache (< 1ms lookup)
-  const [inMemoryRoster, setInMemoryRoster] = useState<any[]>([]);
+  // In-memory instant roster cache (< 1ms lookup), seeded with provisioned cohort so login works even if backend is cold-starting
+  const [inMemoryRoster, setInMemoryRoster] = useState<any[]>(INITIAL_ROSTER_USERS);
 
   const fetchRosterFast = async (forceRefresh = false): Promise<any[]> => {
     if (!forceRefresh && inMemoryRoster.length > 0) return inMemoryRoster;
@@ -109,8 +110,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const fastest = await Promise.any(requests);
-      setInMemoryRoster(fastest);
-      return fastest;
+      const merged = mergeRosterLists(fastest as any, INITIAL_ROSTER_USERS);
+      setInMemoryRoster(merged);
+      return merged;
     } catch {
       return inMemoryRoster;
     }
