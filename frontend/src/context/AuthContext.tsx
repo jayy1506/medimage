@@ -249,6 +249,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // 2. Fast Course Roster Lookup (refresh from backend/Redis so recent password changes are always respected)
     let backendUsers: any[] = inMemoryRoster;
+    let foundHasChangedPassword = false;
     try {
       backendUsers = await fetchRosterFast(true);
       if (backendUsers.length === 0) {
@@ -267,6 +268,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           found.force_password_change === false &&
           Boolean(found.temporary_password) &&
           found.temporary_password !== "Feat@123";
+        foundHasChangedPassword = hasChangedPassword;
 
         const isUsingDefaultFeat = pass === "Feat@123" || pass.trim().toLowerCase() === "feat@123";
 
@@ -371,6 +373,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return userProf;
     } catch (err: any) {
       if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+        if (foundHasChangedPassword) {
+          throw new Error("Invalid password. You have already set a personal password for this account — please enter it or use 'First time / Forgot password?' to reset.");
+        }
         throw new Error("Invalid institutional password. If this is your first time logging in, use default password Feat@123 to receive your password activation link.");
       }
       if (err.code === "auth/api-key-not-valid" || err.message?.includes("api-key-not-valid")) {
