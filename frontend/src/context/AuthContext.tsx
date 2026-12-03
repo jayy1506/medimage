@@ -66,8 +66,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const UPSTASH_TOKEN = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_TOKEN || "";
   const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
 
-  // In-memory instant roster cache (< 1ms lookup), seeded with provisioned cohort so login works even if backend is cold-starting
-  const [inMemoryRoster, setInMemoryRoster] = useState<any[]>(INITIAL_ROSTER_USERS);
+  const getLocalCachedRoster = (): any[] => {
+    if (typeof window === "undefined") return INITIAL_ROSTER_USERS;
+    try {
+      const cached = localStorage.getItem("medimage_permanent_roster_cache_v3");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return mergeRosterLists(parsed, INITIAL_ROSTER_USERS);
+        }
+      }
+    } catch {}
+    return INITIAL_ROSTER_USERS;
+  };
+
+  // In-memory instant roster cache (< 1ms lookup), seeded with provisioned cohort + local admin cache
+  const [inMemoryRoster, setInMemoryRoster] = useState<any[]>(getLocalCachedRoster);
 
   const fetchRosterFast = async (forceRefresh = false): Promise<any[]> => {
     if (!forceRefresh && inMemoryRoster.length > 0) return inMemoryRoster;
@@ -96,7 +110,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     const requests: Promise<any[]>[] = [
-      fetchWithTimeout(`${API_BASE}/admin/roster`, undefined, 2500),
+      fetchWithTimeout(`${API_BASE}/admin/roster`, undefined, 8000),
     ];
     if (UPSTASH_URL && UPSTASH_TOKEN) {
       requests.push(
@@ -110,11 +124,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const fastest = await Promise.any(requests);
-      const merged = mergeRosterLists(fastest as any, INITIAL_ROSTER_USERS);
+      const merged = mergeRosterLists(fastest as any, getLocalCachedRoster());
       setInMemoryRoster(merged);
       return merged;
     } catch {
-      return inMemoryRoster;
+      const localFallback = getLocalCachedRoster();
+      setInMemoryRoster(localFallback);
+      return localFallback;
     }
   };
 

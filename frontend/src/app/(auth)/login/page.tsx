@@ -52,9 +52,21 @@ export default function LoginPage() {
       }
     }
 
-    // 2. Instant built-in cohort roster lookup (< 1ms)
-    const rosterMatch = INITIAL_ROSTER_USERS.find(
-      (u) => u.email.toLowerCase() === norm
+    // 2. Instant admin-cached & built-in cohort roster lookup (< 1ms)
+    let localRoster = INITIAL_ROSTER_USERS;
+    if (typeof window !== "undefined") {
+      try {
+        const cachedRoster = localStorage.getItem("medimage_permanent_roster_cache_v3");
+        if (cachedRoster) {
+          const parsed = JSON.parse(cachedRoster);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            localRoster = [...parsed, ...INITIAL_ROSTER_USERS];
+          }
+        }
+      } catch {}
+    }
+    const rosterMatch = localRoster.find(
+      (u) => u.email && u.email.toLowerCase() === norm
     );
     if (rosterMatch) {
       const name = rosterMatch.username || rosterMatch.full_name;
