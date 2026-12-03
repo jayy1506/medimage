@@ -4,7 +4,7 @@
 # =========================================================================
 
 # Stage 1: Build Next.js standalone application
-FROM node:20-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 
 COPY frontend/package*.json ./
@@ -17,16 +17,16 @@ ENV NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSyDummyKeyForStaticPrerenderingBuild123
 ENV NEXT_PUBLIC_FIREBASE_PROJECT_ID=medimage-build
 RUN npm run build
 
-# Stage 2: Unified Python 3.11 + Node.js 20 Runner
+# Stage 2: Unified Python 3.11 + Node.js 22 Runner
 FROM python:3.11-slim
 
 # Install system dependencies & Node.js runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
-    libgl1-mesa-glx \
+    libgl1 \
     libglib2.0-0 \
-    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
