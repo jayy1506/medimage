@@ -27,26 +27,38 @@ from contextlib import asynccontextmanager
 
 async def _keep_render_alive():
     """
-    Background keep-alive heartbeat for Render free-tier deployments.
-    Pings the public external endpoint every 10 minutes (600s) to reset Render's 15-minute inactivity timer.
+    Background keep-alive heartbeat for Render free-tier and MongoDB Atlas deployments.
+    Pings the public external endpoint and MongoDB every 10 minutes (600s) to keep both active.
     """
     await asyncio.sleep(20)  # Wait for initial boot
     url = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("KEEP_ALIVE_URL")
-    if not url:
-        return
+    target = None
+    if url:
+        target = url.rstrip("/")
+        if not target.endswith("/health"):
+            target = f"{target}/health"
+        print(f"[KEEPALIVE] Anti-sleep heartbeat active targeting: {target}")
 
-    target = url.rstrip("/")
-    if not target.endswith("/health"):
-        target = f"{target}/health"
-
-    print(f"[KEEPALIVE] Anti-sleep heartbeat active targeting: {target}")
     while True:
+        if target:
+            try:
+                async with httpx.AsyncClient(timeout=15.0) as client:
+                    res = await client.get(target)
+                    print(f"[KEEPALIVE] Keep-alive ping sent to {target} (Status: {res.status_code})")
+            except Exception as e:
+                print(f"[KEEPALIVE] Keep-alive ping notice: {e}")
+
+        # Keep MongoDB Atlas cluster & connection warm
         try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                res = await client.get(target)
-                print(f"[KEEPALIVE] Keep-alive ping sent to {target} (Status: {res.status_code})")
+            from app.services.roster_redis_service import roster_redis_service
+            mongo_client, _ = roster_redis_service._get_mongo_collection()
+            if mongo_client is not None:
+                mongo_client.admin.command("ping")
+                mongo_client.close()
+                print("[KEEPALIVE] MongoDB Atlas ping OK")
         except Exception as e:
-            print(f"[KEEPALIVE] Keep-alive ping notice: {e}")
+            print(f"[KEEPALIVE] MongoDB ping notice: {e}")
+
         await asyncio.sleep(600)  # Ping every 10 minutes (well within Render's 15m limit)
 
 @asynccontextmanager
