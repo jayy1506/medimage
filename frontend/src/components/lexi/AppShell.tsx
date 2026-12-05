@@ -7,7 +7,7 @@ import { useAuth, UserRole } from "@/context/AuthContext";
 import { useLexiChat } from "@/context/LexiChatContext";
 import { LexiChat } from "./LexiChat";
 
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_EXACT_PATHS = ["/", "/login"];
 
 function getRequiredRoles(pathname: string): UserRole[] {
   if (pathname.startsWith("/admin")) {
@@ -25,7 +25,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const { user, profile, role, isLoading } = useAuth();
   const { isOpen, mode } = useLexiChat();
 
-  const isPublicRoute = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const isPublicRoute =
+    PUBLIC_EXACT_PATHS.includes(pathname) || pathname.startsWith("/login/");
   const isAuthenticated = Boolean(profile || user) && profile?.status !== "disabled";
   const effectiveRole: UserRole | null = role ?? profile?.role ?? null;
   const requiredRoles = getRequiredRoles(pathname);
@@ -58,9 +59,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   }, [isPublicRoute, isLoading, isAuthenticated, effectiveRole, requiredRoles, router]);
 
   if (isPublicRoute) {
+    const showLexiOnLanding = pathname === "/" && isAuthenticated;
+    const isHalfModeDocked = showLexiOnLanding && isOpen && mode === "half";
     return (
       <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
-        <div className="flex-1 flex flex-col w-full">{children}</div>
+        <div
+          className={`flex-1 flex flex-col w-full lexi-transition ${
+            isHalfModeDocked ? "pr-0 sm:pr-[40vw] lg:pr-[50vw]" : ""
+          }`}
+        >
+          {children}
+        </div>
+        {showLexiOnLanding && <LexiChat />}
       </div>
     );
   }

@@ -114,12 +114,12 @@ export function UserNav() {
               </Link>
 
               <Link
-                href="/tutor"
+                href="/lexi"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-2.5 px-4 py-2 font-medium text-slate-700 hover:bg-slate-50 transition-colors"
               >
                 <Sparkles className="w-4 h-4 text-adani-purple" />
-                MedAI Clinical Tutor
+                Lexi AI Tutor
               </Link>
 
               {userRole === "faculty" && (

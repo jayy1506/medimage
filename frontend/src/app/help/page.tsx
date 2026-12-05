@@ -97,11 +97,11 @@ export default function HelpDocumentationPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/tutor"
+              href="/lexi"
               className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta shadow-sm hover:opacity-95 transition-all flex items-center gap-1.5"
             >
               <Bot className="w-3.5 h-3.5" />
-              <span>Open AI Tutor</span>
+              <span>Open Lexi AI</span>
             </Link>
             <UserNav />
           </div>
@@ -175,12 +175,12 @@ export default function HelpDocumentationPage() {
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
               <Bot className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900">Claude-Style AI Clinical Tutor</h3>
+            <h3 className="text-sm font-bold text-slate-900">Lexi AI Academic Tutor</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Powered by high-speed Gemini AI with key rotation. Ask mathematical equations, CT numbers, or MRI physics with KaTeX rendering and session history.
             </p>
-            <Link href="/tutor" className="text-xs font-bold text-emerald-600 hover:underline inline-flex items-center gap-1">
-              Start Tutor Chat <ChevronRight className="w-3.5 h-3.5" />
+            <Link href="/lexi" className="text-xs font-bold text-emerald-600 hover:underline inline-flex items-center gap-1">
+              Start Lexi Chat <ChevronRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -314,11 +314,11 @@ export default function HelpDocumentationPage() {
           </div>
           <div className="flex items-center gap-2">
             <Link
-              href="/tutor"
+              href="/lexi"
               className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-1.5"
             >
               <Bot className="w-3.5 h-3.5 text-adani-cyan" />
-              Ask AI Tutor Now
+              Ask Lexi AI Now
             </Link>
           </div>
         </div>

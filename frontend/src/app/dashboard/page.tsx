@@ -154,11 +154,11 @@ export default function UnifiedCurriculumDashboard() {
                   </a>
 
                   <Link
-                    href="/tutor"
+                    href="/lexi"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium transition-colors shadow-2xs"
                   >
                     <Bot className="w-4 h-4 text-adani-purple" />
-                    <span>Ask MedAI Tutor</span>
+                    <span>Ask Lexi AI</span>
                   </Link>
 
                   <Link
@@ -365,9 +365,9 @@ export default function UnifiedCurriculumDashboard() {
 
         {/* COMPACT PLATFORM CAPABILITIES OVERVIEW - PERFECTLY ALIGNED & PROPERLY PADDED */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1: MedAI Clinical Tutor */}
+          {/* Card 1: Lexi AI Tutor */}
           <Link
-            href="/tutor"
+            href="/lexi"
             className="group relative bg-white border border-slate-200/90 hover:border-purple-300 rounded-3xl p-6 shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between cursor-pointer"
           >
             <div className="space-y-3">
@@ -381,7 +381,7 @@ export default function UnifiedCurriculumDashboard() {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 group-hover:text-adani-purple transition-colors">
-                  MedAI Clinical Tutor
+                  Lexi AI Tutor
                 </h3>
                 <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
                   Curriculum-grounded artificial intelligence. Instant mathematical derivations, LaTeX formulas, and strict course scope guardrails.
@@ -389,7 +389,7 @@ export default function UnifiedCurriculumDashboard() {
               </div>
             </div>
             <div className="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-adani-purple">
-              <span>Launch Tutor</span>
+              <span>Launch Lexi</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
