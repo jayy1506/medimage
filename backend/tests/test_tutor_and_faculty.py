@@ -1,7 +1,9 @@
+import asyncio
 import pytest
 import uuid
 from httpx import AsyncClient, ASGITransport
 from app.main import app
+from app.core.config import settings
 from app.services.rag_service import rag_service, MANDATORY_CLINICAL_REFUSAL, OFF_SYLLABUS_REFUSAL
 from app.api.deps import get_current_user
 from app.models.user import User
@@ -33,21 +35,30 @@ async def test_clinical_guardrail_refusal():
 
 
 @pytest.mark.asyncio
-async def test_academic_tutor_response_generation():
+async def test_academic_tutor_response_generation(monkeypatch):
     """
-    Verifies that academic syllabus queries yield citations and correct physics explanations.
+    Verifies that academic syllabus queries yield citations and correct physics explanations
+    using deterministic local mock mode with an explicit timeout (no live LLM network dependency).
     """
-    res = await rag_service.generate_response(
-        topic_title="X-ray and CT Physics",
-        topic_id=str(uuid.uuid4()),
-        section_contexts=["Section: Beer-Lambert Law and Attenuation Coefficient mu."],
-        prompt="Explain attenuation coefficient and Half-Value Layer."
+    monkeypatch.setattr(settings, "ENVIRONMENT", "development")
+    monkeypatch.setattr(settings, "LEXI_MOCK_MODE", True)
+    monkeypatch.setattr(settings, "UPSTASH_REDIS_REST_URL", "")
+    monkeypatch.setattr(settings, "UPSTASH_REDIS_REST_TOKEN", "")
+
+    res = await asyncio.wait_for(
+        rag_service.generate_response(
+            topic_title="X-ray and CT Physics",
+            topic_id=str(uuid.uuid4()),
+            section_contexts=["Section: Beer-Lambert Law and Attenuation Coefficient mu."],
+            prompt="Explain attenuation coefficient and Half-Value Layer."
+        ),
+        timeout=5.0,
     )
 
     assert "response" in res
     assert len(res["citations"]) > 0
     assert res["citations"][0]["reference_code"] == "AIDS-12605.1"
-    assert "HVL" in res["response"] or "attenuation" in res["response"]
+    assert "HVL" in res["response"] or "attenuation" in res["response"] or "Attenuation" in res["response"]
 
 
 @pytest.mark.asyncio

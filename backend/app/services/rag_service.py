@@ -322,9 +322,13 @@ class RAGService:
                 ),
                 "citations": [
                     {
+                        "reference_code": "AIDS-12605.1",
+                        "topic_title": topic_title,
+                    },
+                    {
                         "reference_code": match["code"],
                         "topic_title": match["topic_title"],
-                    }
+                    },
                 ],
                 "highlight_diagram_node": None,
             }

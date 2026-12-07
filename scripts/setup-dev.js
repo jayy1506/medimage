@@ -45,9 +45,10 @@ for (const [src, dest] of envPairs) {
   }
 }
 
-// 2. Install frontend dependencies
+// 2. Install frontend dependencies (prefer deterministic lockfile install)
 console.log('\n[1/4] Installing frontend dependencies...');
-run('npm --prefix frontend install');
+const hasLockfile = fs.existsSync(path.join(FRONTEND_DIR, 'package-lock.json'));
+run(hasLockfile ? 'npm --prefix frontend ci' : 'npm --prefix frontend install');
 
 // 3. Install backend Python dependencies
 console.log('\n[2/4] Installing backend Python dependencies...');
