@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getAuth, Auth, setPersistence, browserSessionPersistence } from "firebase/auth";
+import { getAuth, Auth, setPersistence, browserSessionPersistence, connectAuthEmulator } from "firebase/auth";
 
 // Safe build-time dummy fallback to ensure Next.js static page prerendering succeeds
 // in CI / Docker / Render environments where runtime secrets are not yet injected.
@@ -51,6 +51,14 @@ let auth: Auth;
 try {
   app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
+  if (
+    typeof window !== "undefined" &&
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST
+  ) {
+    const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST.replace(/^https?:\/\//, "");
+    connectAuthEmulator(auth, `http://${emulatorHost}`, { disableWarnings: true });
+  }
   if (typeof window !== "undefined") {
     setPersistence(auth, browserSessionPersistence).catch(() => {});
   }

@@ -306,6 +306,29 @@ class RAGService:
         if cached:
             return cached
 
+        # 4.5. Local Development Mock Mode (no Gemini/Groq API keys required)
+        if settings.ENVIRONMENT.strip().lower() == "development" and (
+            settings.LEXI_MOCK_MODE or not settings.gemini_keys_list
+        ):
+            return {
+                "is_relevant": True,
+                "cached": False,
+                "response": (
+                    f"### [Local Dev Mode] Academic Study Response\n\n"
+                    f"Topic Reference: **{clean_ref}**\n\n"
+                    f"In Medical Text and Image Processing (AIDS 12605.1), attenuation follows "
+                    f"$I = I_0 e^{{-\\mu x}}$ and CT numbers are scaled in Hounsfield Units (HU).\n\n"
+                    f"> *Mock backend tutor response (no API key required in local development).*"
+                ),
+                "citations": [
+                    {
+                        "reference_code": match["code"],
+                        "topic_title": match["topic_title"],
+                    }
+                ],
+                "highlight_diagram_node": None,
+            }
+
         # 5. Build prompt
         if is_greeting:
             system_instruction = (

@@ -63,6 +63,12 @@ async def _keep_render_alive():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if settings.ENVIRONMENT.strip().lower() == "production" and (
+        os.getenv("FIREBASE_AUTH_EMULATOR_HOST") or settings.LEXI_MOCK_MODE
+    ):
+        raise RuntimeError(
+            "SECURITY BLOCK: FIREBASE_AUTH_EMULATOR_HOST and LEXI_MOCK_MODE cannot be enabled in production."
+        )
     task = asyncio.create_task(_keep_render_alive())
     yield
     task.cancel()

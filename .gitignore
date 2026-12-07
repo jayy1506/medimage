@@ -2,9 +2,14 @@
 # Environment and Secrets (STRICT - NEVER COMMIT SECRETS)
 .env
 .env.local
+.env.dev
 .env.*.local
 .dev.vars
 *.env
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+docker-data/
 service-account*.json
 firebase-adminsdk*.json
 *credentials*.json

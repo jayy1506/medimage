@@ -144,6 +144,26 @@ export async function POST(req: NextRequest) {
         return;
       }
 
+      // 0.5. Local Development Mock Mode (no Gemini API key needed in dev)
+      const isLexiMockMode =
+        process.env.NODE_ENV === "development" &&
+        (process.env.LEXI_MOCK_MODE === "true" ||
+          (!process.env.GEMINI_API_KEY && !process.env.GEMINI_API_KEYS));
+
+      if (isLexiMockMode) {
+        const mockSources = [{ file: "GyaanLab Dev Mode", section: "Local Academic Mock Engine" }];
+        await sendEvent({ type: "sources", items: mockSources });
+
+        const wantsDiagram = /\b(diagram|flowchart|visual|chart|mermaid)\b/i.test(userQuery);
+        const mockReply = wantsDiagram
+          ? `### [Local Dev Mode] Visual Concept Diagram\n\nHere is a sample Mermaid diagram for your query (**"${userQuery.slice(0, 80)}"**):\n\n\`\`\`mermaid\nflowchart LR\n  Input["Incident Beam (I0)"] --> Tissue["Tissue Attenuation (mu, x)"]\n  Tissue --> Output["Transmitted Beam (I = I0 * e^-mux)"]\n\`\`\`\n\n> *Mock Lexi AI response (no Gemini API key required in local development).*`
+          : `### [Local Dev Mode] Academic Study Response\n\nYou asked: **"${userQuery.slice(0, 120)}"**\n\n- **Core Principle:** In Medical Text & Image Processing (AIDS 12605.1), attenuation follows the Beer–Lambert Law:\n\n$$I = I_0 e^{-\\mu x}$$\n\n- **Key Takeaway:** Linear attenuation coefficient $\\mu$ depends on atomic number $Z$, tissue density $\\rho$, and photon energy.\n\n> *Mock Lexi AI response (no Gemini API key required in local development).*`;
+
+        await sendEvent({ type: "token", text: mockReply });
+        await sendEvent({ type: "done" });
+        return;
+      }
+
       // 1. Check response cache for single-turn / repeated questions (saves 100% of LLM tokens)
       if (messages.length === 1) {
         const cached = getCachedResponse(userQuery);

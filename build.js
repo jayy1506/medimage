@@ -16,6 +16,17 @@ console.log('====================================================');
 console.log('🚀 Running GyaanLab Unified Production Build');
 console.log('====================================================');
 
+if (
+  process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST ||
+  process.env.FIREBASE_AUTH_EMULATOR_HOST ||
+  process.env.NEXT_PUBLIC_DEV_AUTH_MODE === 'true' ||
+  process.env.DEV_AUTH_MODE === 'true' ||
+  process.env.LEXI_MOCK_MODE === 'true'
+) {
+  console.error('❌ SECURITY BLOCK: Production build aborted because Firebase Auth Emulator, DEV_AUTH_MODE, or LEXI_MOCK_MODE is enabled.');
+  process.exit(1);
+}
+
 // Ensure safe build-time environment variables for Next.js static prerendering
 if (!process.env.NEXT_PUBLIC_API_URL) {
   process.env.NEXT_PUBLIC_API_URL = '/api/v1';
