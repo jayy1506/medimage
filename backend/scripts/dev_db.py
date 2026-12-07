@@ -14,6 +14,7 @@ Safety:
 
 import argparse
 import asyncio
+import getpass
 import os
 import sys
 import uuid
@@ -213,7 +214,7 @@ async def seed_postgres() -> bool:
                 )
             )
             await session.commit()
-        print("[POSTGRES] Seeded synthetic dev users, module, topic, question, assessment, and coding exercise.")
+        print("[POSTGRES] Seeded synthetic module, topic, question, assessment, and coding exercise.")
         return True
     except Exception as exc:
         print(f"[POSTGRES] Seed skipped ({type(exc).__name__}: {exc}).")
@@ -386,7 +387,7 @@ async def main() -> None:
         await seed_local_redis(reset=True)
     elif args.action == "create-user":
         email = args.email or input("Local dev email: ").strip()
-        password = args.password or input("Local dev password (min 6 chars): ").strip()
+        password = args.password or getpass.getpass("Local dev password (min 6 chars): ").strip()
         name = args.name or input("Full name: ").strip()
         role = args.role
         await create_local_user(email, password, name, role)

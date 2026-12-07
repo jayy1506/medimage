@@ -28,7 +28,7 @@ services:
     environment:
       MONGO_INITDB_DATABASE: gyaanlab_dev
     ports:
-      - "127.0.0.1:27017:27017"
+      - "127.0.0.1:27018:27017"
     volumes:
       - gyaanlab_dev_mongodata:/data/db
     healthcheck:

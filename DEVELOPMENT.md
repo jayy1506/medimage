@@ -10,7 +10,7 @@ Install these tools before cloning:
 
 1. **Git** — [https://git-scm.com/downloads](https://git-scm.com/downloads)
 2. **GitHub Desktop** (recommended for visual Git) — [https://desktop.github.com/](https://desktop.github.com/)
-3. **Node.js 22 LTS** (includes `npm`) — [https://nodejs.org/](https://nodejs.org/)
+3. **Node.js 24 LTS (`>=24.12.0`)** (includes `npm`; satisfies Firebase `>=24.12.0`, Next.js 16, and Wrangler) — [https://nodejs.org/](https://nodejs.org/)
 4. **Python 3.11+** (check **"Add Python to PATH"** during Windows install) — [https://www.python.org/downloads/](https://www.python.org/downloads/)
 5. **Docker Desktop** (for local PostgreSQL, MongoDB, and Redis containers) — [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 6. **VS Code** (recommended IDE) — [https://code.visualstudio.com/](https://code.visualstudio.com/)
