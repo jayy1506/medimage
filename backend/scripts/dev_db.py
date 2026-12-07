@@ -75,58 +75,6 @@ def assert_local_only() -> None:
             )
 
 
-DEV_ROSTER_USERS = [
-    {
-        "id": "dev-u-student",
-        "firebase_uid": "dev-student-uid",
-        "email": "dev.student@gyaanlab.dev",
-        "full_name": "Dev Student",
-        "username": "Dev Student",
-        "role": "student",
-        "status": "active",
-        "temporary_password": "DevStudent@123",
-        "force_password_change": False,
-        "created_at": "2026-01-01T00:00:00Z",
-    },
-    {
-        "id": "dev-u-faculty",
-        "firebase_uid": "dev-faculty-uid",
-        "email": "dev.faculty@gyaanlab.dev",
-        "full_name": "Dev Faculty",
-        "username": "Dev Faculty",
-        "role": "faculty",
-        "status": "active",
-        "temporary_password": "DevFaculty@123",
-        "force_password_change": False,
-        "created_at": "2026-01-01T00:00:00Z",
-    },
-    {
-        "id": "dev-u-admin",
-        "firebase_uid": "dev-admin-uid",
-        "email": "dev.admin@gyaanlab.dev",
-        "full_name": "Dev Admin",
-        "username": "Dev Admin",
-        "role": "admin",
-        "status": "active",
-        "temporary_password": "DevAdmin@123",
-        "force_password_change": False,
-        "created_at": "2026-01-01T00:00:00Z",
-    },
-    {
-        "id": "dev-u-superadmin",
-        "firebase_uid": "dev-superadmin-uid",
-        "email": "dev.superadmin@gyaanlab.dev",
-        "full_name": "Dev Super Admin",
-        "username": "Dev Super Admin",
-        "role": "admin",
-        "status": "active",
-        "temporary_password": "DevSuper@123",
-        "force_password_change": False,
-        "created_at": "2026-01-01T00:00:00Z",
-    },
-]
-
-
 async def init_postgres() -> bool:
     try:
         async with engine.begin() as conn:
@@ -155,23 +103,7 @@ async def seed_postgres() -> bool:
         async with AsyncSessionLocal() as session:
             from sqlalchemy.future import select
 
-            # 1. Seed dev test users
-            for u in DEV_ROSTER_USERS:
-                res = await session.execute(select(User).where(User.email == u["email"]))
-                if res.scalar_one_or_none() is None:
-                    session.add(
-                        User(
-                            id=uuid.uuid4(),
-                            firebase_uid=u["firebase_uid"],
-                            email=u["email"],
-                            full_name=u["full_name"],
-                            role=u["role"],
-                            status=u["status"],
-                            force_password_change=u["force_password_change"],
-                        )
-                    )
-
-            # 2. Seed synthetic Module 99 sample (never collides with real modules 1..6)
+            # Seed synthetic Module 1 sample (no dummy user accounts created)
             mod_res = await session.execute(select(Module).where(Module.module_number == 1))
             mod = mod_res.scalar_one_or_none()
             if mod is None:
@@ -303,10 +235,8 @@ def init_and_seed_mongodb(reset: bool = False) -> bool:
             db["users"].delete_many({})
             db["audit_logs"].delete_many({})
         db["users"].create_index("email", unique=True)
-        for u in DEV_ROSTER_USERS:
-            db["users"].update_one({"email": u["email"]}, {"$set": u}, upsert=True)
         client.close()
-        print("[MONGODB] Connected and seeded local gyaanlab_dev.users.")
+        print("[MONGODB] Connected and initialized local gyaanlab_dev collections & indexes (no dummy users seeded).")
         return True
     except Exception as exc:
         print(f"[MONGODB] Unavailable ({type(exc).__name__}: {exc}).")
@@ -328,12 +258,8 @@ async def seed_local_redis(reset: bool = False) -> bool:
             if reset:
                 await client.post(f"{url}/del/medimage:roster:users", headers=headers)
                 await client.post(f"{url}/del/medimage:roster:deleted_emails", headers=headers)
-            await client.post(
-                f"{url}/set/medimage:roster:users",
-                headers=headers,
-                content=json.dumps(DEV_ROSTER_USERS),
-            )
-        print("[REDIS] Seeded local dev roster to Redis REST proxy.")
+            await client.post(f"{url}/ping", headers=headers)
+        print("[REDIS] Local Redis REST proxy verified (no dummy users seeded).")
         return True
     except Exception as exc:
         print(f"[REDIS] Unavailable ({type(exc).__name__}: {exc}).")
@@ -451,15 +377,11 @@ async def main() -> None:
     elif args.action == "seed":
         await init_postgres()
         await seed_postgres()
-        for u in DEV_ROSTER_USERS:
-            sync_user_to_emulator(u["email"], u["temporary_password"], u["full_name"], u["role"], u["firebase_uid"])
         init_and_seed_mongodb(reset=False)
         await seed_local_redis(reset=False)
     elif args.action == "reset":
         await reset_postgres()
         await seed_postgres()
-        for u in DEV_ROSTER_USERS:
-            sync_user_to_emulator(u["email"], u["temporary_password"], u["full_name"], u["role"], u["firebase_uid"])
         init_and_seed_mongodb(reset=True)
         await seed_local_redis(reset=True)
     elif args.action == "create-user":

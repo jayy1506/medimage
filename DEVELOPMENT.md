@@ -95,29 +95,26 @@ npm run stop:dev     # Stop local Docker database containers
 
 ---
 
-## 6. Local Authentication & Creating Your Own Dev Account
+## 6. Local Authentication (Isolated Firebase Auth Emulator — Zero Dummy Accounts)
 
-Local development uses the **isolated Firebase Auth Emulator** (`127.0.0.1:9099`) paired with the local PostgreSQL `users` table. Production authentication, RBAC (`require_role`), and security middleware are **100% unchanged** — there are no auth bypasses.
+Local development preserves GyaanLab's exact authentication, RBAC (`require_role`), and security middleware with **zero dummy accounts**, **zero mock auth**, and **zero authentication bypasses**.
 
-### Create Your Own Local Account (Recommended)
-Each teammate can create their own local Student, Faculty, or Admin account in the local Firebase Auth Emulator + local Postgres:
+> **Dependency Notice on Existing Production Admin Accounts:**  
+> GyaanLab's backend (`backend/app/core/firebase_admin.py`) verifies production Firebase ID tokens with `verify_id_token(token, check_revoked=True)` and queries PostgreSQL `users` by `firebase_uid`. Authenticating existing production Firebase accounts directly against production Firebase Auth requires privileged Firebase Admin SDK credentials (`FIREBASE_SERVICE_ACCOUNT_B64`) and production project configuration. To protect production secrets and prevent local services from touching production accounts, local development uses the **isolated Firebase Auth Emulator** (`127.0.0.1:9099`, project `gyaanlab-dev`) instead.
+
+### Provision Your Own Local Account
+After `npm run setup:dev` starts the local Docker containers (including `firebase-auth-emulator`), create your own local account in the isolated emulator + local PostgreSQL database using your own GyaanLab email/ID and a **local-only** password:
 
 ```powershell
-npm run dev:create-user -- --email yourname@gyaanlab.dev --password YourLocalPassword123 --name "Your Name" --role student
+npm run dev:create-user -- --email your-id@example.com --password YourLocalOnlyPassword123 --name "Your Name" --role admin
 ```
 
-Or run `npm run dev:create-user` without flags for an interactive prompt.
+Or run `npm run dev:create-user` without flags for an interactive prompt (or manage local emulator users in the Emulator UI at `http://127.0.0.1:4000`).
 
-### Pre-Seeded Synthetic Dev Accounts
-`npm run setup:dev` and `npm run reset:dev` also seed these synthetic accounts into the **local emulator + local DB only**:
-
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Student** | `dev.student@gyaanlab.dev` | `DevStudent@123` |
-| **Faculty** | `dev.faculty@gyaanlab.dev` | `DevFaculty@123` |
-| **Admin** | `dev.admin@gyaanlab.dev` | `DevAdmin@123` |
-
-> **Security Note:** These accounts exist **only inside your local Firebase Auth Emulator and local Postgres** and are blocked at build time and startup if `NODE_ENV=production` or `ENVIRONMENT=production`. Never copy production user records or passwords into local dev.
+> **Security Guarantees:**
+> - Local authentication runs exclusively against `127.0.0.1:9099` and local Postgres `gyaanlab_dev`.
+> - It **cannot** read, authenticate against, or modify production Firebase accounts, passwords, or RBAC permissions.
+> - Production builds (`build.js` / `next.config.js`) and production backend startup (`backend/app/main.py`) automatically abort if `FIREBASE_AUTH_EMULATOR_HOST`, `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST`, or `LEXI_MOCK_MODE` is set.
 
 ---
 

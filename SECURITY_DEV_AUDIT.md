@@ -10,7 +10,8 @@
 - **Production Auth & RBAC Unmodified:** Zero modifications were made to `backend/app/api/deps.py`, `backend/app/core/firebase_admin.py`, `frontend/src/context/AuthContext.tsx`, or `frontend/src/app/(auth)/login/page.tsx` (`git diff main --stat` returned empty for all four files). No authentication bypasses or hardcoded passwords exist in production code.
 - **Deployment Configs Unmodified:** `.github/workflows/keepalive.yml`, `render.yaml`, and `frontend/wrangler.jsonc` were left 100% untouched.
 - **Isolated Local Auth:** Local authentication uses the standard **Firebase Auth Emulator** (`127.0.0.1:9099`, project `gyaanlab-dev`) via `connectAuthEmulator` in `frontend/src/lib/firebase.ts` (strictly gated on `NODE_ENV === "development"` + `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST`) and native `FIREBASE_AUTH_EMULATOR_HOST` support in `firebase-admin`.
-- **Developer-Owned Local Accounts:** Teammates can create their own local Student, Faculty, or Admin accounts via `npm run dev:create-user` (`backend/scripts/dev_db.py create-user`) without copying any production user records or passwords.
+- **No Dummy Accounts Seeded:** `backend/scripts/dev_db.py` seeds only synthetic academic content (modules, topics, sections, diagrams, question bank, assessments, coding exercises) — zero dummy user accounts or hardcoded passwords are created or seeded.
+- **Privileged Credential Dependency Reported:** Authenticating *existing production* Firebase admin IDs locally against production Firebase Auth (`verify_id_token(..., check_revoked=True)`) requires privileged Firebase Admin SDK credentials (`FIREBASE_SERVICE_ACCOUNT_B64`). Per security policy, production credentials are not shared; developers use the isolated Firebase Auth Emulator (`127.0.0.1:9099`, project `gyaanlab-dev`) and provision their own local-only accounts via `npm run dev:create-user`, which cannot modify production accounts, passwords, or permissions.
 
 ---
 
