@@ -1,4 +1,17 @@
 /** @type {import('next').NextConfig} */
+if (
+  process.env.NODE_ENV === "production" &&
+  (Boolean(process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST) ||
+    Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST) ||
+    process.env.NEXT_PUBLIC_DEV_AUTH_MODE === "true" ||
+    process.env.DEV_AUTH_MODE === "true" ||
+    process.env.LEXI_MOCK_MODE === "true")
+) {
+  throw new Error(
+    "SECURITY BLOCK: Production builds cannot run with Firebase Auth Emulator, DEV_AUTH_MODE, or LEXI_MOCK_MODE enabled."
+  );
+}
+
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: false,
