@@ -116,17 +116,36 @@ export default function DeepLearningExperimentsPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link href="/playground" className="text-xs font-bold text-slate-600 hover:text-adani-navy flex items-center gap-1 shrink-0">
-              <ChevronLeft className="w-4 h-4" /> DLMDA Hub
+              <ChevronLeft className="w-4 h-4" /> Practical Learning Hub
             </Link>
-            <span className="text-slate-300">|</span>
-            <BrandLogo className="w-7 h-7 shrink-0" size={28} />
+            <span className="text-slate-300">/</span>
+            <Link href="/playground?subject=subj-dlmda" className="text-xs font-bold text-adani-purple hover:underline shrink-0">
+              DLMDA
+            </Link>
+            <span className="text-slate-300">/</span>
+            <BrandLogo className="w-6 h-6 shrink-0 hidden sm:block" size={24} />
             <span className="text-xs sm:text-sm font-bold text-adani-navy truncate">
-              AIDS 12804.1 • 12 Practical Experiments ({completedCount}/12 Completed)
+              Playground ({completedCount}/12)
             </span>
           </div>
-          <UserNav />
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/playground?subject=subj-mtip"
+              onClick={() => setActiveSubjectId("subj-mtip")}
+              className="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-adani-navy text-xs font-bold border border-slate-200"
+            >
+              Switch to MTIP
+            </Link>
+            <Link
+              href="/dashboard"
+              className="hidden md:inline-flex px-2.5 py-1.5 rounded-lg bg-adani-navy text-white text-xs font-bold"
+            >
+              Dashboard
+            </Link>
+            <UserNav />
+          </div>
         </div>
       </header>
 

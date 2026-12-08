@@ -8,6 +8,7 @@ import {
 } from "../data/subjects";
 import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS, DL_TOPICS_BY_SLUG } from "../data/dlmdaData";
 import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../data/dlmdaLabsData";
+import { getPracticalSubjectsWithAccess, MTIP_ORIGINAL_PLAYGROUNDS_COUNT, MTIP_ORIGINAL_VIRTUAL_LABS_COUNT } from "../data/practicalHubRegistry";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
 import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
 
@@ -86,5 +87,22 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
         expect(sec.content_markdown).not.toMatch(/\bimport\s+(?:torch|numpy|sklearn|pandas|tensorflow)\b/);
       }
     }
+  });
+
+  it("validates Practical Learning Hub subject selection & enrolment authorization", () => {
+    const both = getPracticalSubjectsWithAccess(SUBJECT_CATALOG);
+    expect(both.length).toBe(2);
+    expect(both.every((s) => s.isAuthorized)).toBe(true);
+    const mtip = both.find((s) => s.subjectId === "subj-mtip")!;
+    const dlmda = both.find((s) => s.subjectId === "subj-dlmda")!;
+    expect(mtip.metrics.virtualLabsCount).toBe(MTIP_ORIGINAL_VIRTUAL_LABS_COUNT);
+    expect(mtip.metrics.experimentsCount).toBe(MTIP_ORIGINAL_PLAYGROUNDS_COUNT);
+    expect(dlmda.metrics.virtualLabsCount).toBe(29);
+    expect(dlmda.metrics.experimentsCount).toBe(12);
+    expect(dlmda.metrics.categoriesCount).toBe(6);
+
+    const mtipOnly = getPracticalSubjectsWithAccess([SUBJECT_CATALOG[0]]);
+    expect(mtipOnly.find((s) => s.subjectId === "subj-mtip")?.isAuthorized).toBe(true);
+    expect(mtipOnly.find((s) => s.subjectId === "subj-dlmda")?.isAuthorized).toBe(false);
   });
 });
