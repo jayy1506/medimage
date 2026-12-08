@@ -614,7 +614,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
           </div>
 
           {/* Right Panel: Sticky Visual Workstation (col-span-5) */}
-          <div className="hidden lg:block lg:col-span-5 sticky top-24 space-y-4">
+          <div className="hidden lg:block lg:col-span-5 sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto space-y-4">
             {/* Visual Tab Selector */}
             <div className="flex rounded-xl bg-slate-200/70 p-1 space-x-1 text-xs font-bold text-slate-600">
               {topicVideos.length > 0 && (

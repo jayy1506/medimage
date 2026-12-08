@@ -306,7 +306,7 @@ export default function MermaidDiagram({
               transformOrigin: "center center",
               transition: isDragging ? "none" : "transform 0.15s ease-out"
             }}
-            className="max-w-full max-h-[480px] h-auto object-contain select-none"
+            className="w-full max-w-full max-h-[480px] h-auto object-contain select-none"
           />
         ) : (
           <div
