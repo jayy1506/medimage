@@ -61,29 +61,9 @@ Input $x = 1.5$, target $y = 1.0$, initial weights $w_1 = 0.5, b_1 = 0.1$, $w_2 
 5. **Trainable Parameter Count (`20 -> 64 -> 32 -> 1`):**
    - $(20\\cdot 64 + 64) + (64\\cdot 32 + 32) + (32\\cdot 1 + 1) = 1344 + 2080 + 33 = 3,457$ parameters.
 
-```python
-import torch
-import torch.nn as nn
-
-torch.manual_seed(0)
-model = nn.Sequential(
-    nn.Linear(8, 32), nn.ReLU(), nn.Dropout(0.2),
-    nn.Linear(32, 16), nn.ReLU(),
-    nn.Linear(16, 1)
-)
-optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)
-criterion = nn.BCEWithLogitsLoss()
-
-X = torch.randn(32, 8)
-y = torch.randint(0, 2, (32, 1)).float()
-
-for epoch in range(3):
-    optimizer.zero_grad()
-    loss = criterion(model(X), y)
-    loss.backward()
-    optimizer.step()
-    print(f"Epoch {epoch+1}: BCE loss = {loss.item():.4f}")
-```"""
+### Conceptual Training Loop & Convergence Summary
+In each training epoch, mini-batches of normalized patient records pass forward through the network, BCE loss evaluates prediction error, backpropagation computes gradients layer-by-layer via the chain rule, and Adam updates weights with L2 weight decay to curb overfitting. Training halts automatically via **early stopping** when validation loss plateaus, preserving the checkpoint with strongest generalization.
+- **References:** Kingma & Ba, *Adam: A Method for Stochastic Optimization* (ICLR, 2015); He et al., *Delving Deep into Rectifiers* (ICCV, 2015)."""
             },
         ],
     },
@@ -175,27 +155,15 @@ On an external hospital test set of **250 patients**: $TP = 54$, $FN = 6$, $FP =
 - **Specificity:** $\\frac{170}{170 + 20} = \\frac{170}{190} \\approx 0.8947\\;(89.47\\%)$
 - **F1-Score:** $\\frac{2(54)}{2(54) + 20 + 6} = \\frac{108}{134} \\approx 0.8060\\;(80.60\\%)$
 
-```python
-import torch
-import torch.nn as nn
-import torchvision.models as models
-
-# Transfer Learning with DenseNet-121 for 3-finding multi-label thoracic screening
-backbone = models.densenet121(weights=None)  # Use weights='DEFAULT' when online
-for param in backbone.features.parameters():
-    param.requires_grad = False              # Freeze low-level edge filters first
-
-in_feats = backbone.classifier.in_features
-backbone.classifier = nn.Linear(in_feats, 3) # 3 findings: Effusion, Consolidation, Pneumothorax
-
-x = torch.randn(2, 3, 224, 224)
-probs = torch.sigmoid(backbone(x))           # Independent probabilities for multilabel
-print("Predicted multi-label probabilities shape:", tuple(probs.shape))
-```
+### Conceptual Transfer Learning Architecture for Chest X-Rays
+1. **Pretrained Feature Backbone:** Initialize a DenseNet-121 or ResNet-50 convolutional encoder with weights learned on large natural or radiographic image corpora.
+2. **Classifier Head Replacement:** Replace the original 1000-class head with a compact $C$-neuron layer (e.g., $C = 3$ for Effusion, Consolidation, Pneumothorax) using independent **Sigmoid** activations for multi-label co-occurrence.
+3. **Two-Phase Fine-Tuning:** First freeze early edge/texture layers while training the new clinical head; then unfreeze upper dense blocks with a small learning rate ($10^{-4}$) to adapt to radiographic contrast.
 
 ### External Validation, Dataset Bias & Clinical Safety
 - **Dataset Bias:** Models frequently latch onto hospital site tokens, projection type (AP portable ICU vs. PA upright outpatient), or chest drains rather than lung parenchymal pathology. Pair predictions with **Grad-CAM** overlays and test on **external multi-center cohorts**.
-- **Educational Scope Notice:** Educational models built in coursework are for learning architecture and validation methodology—**never** present an uncalibrated academic prototype as a clinically validated diagnostic device."""
+- **Educational Scope Notice:** Educational models built in coursework are for learning architecture and validation methodology—**never** present an uncalibrated academic prototype as a clinically validated diagnostic device.
+- **References:** Rajpurkar et al., *CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays* (2017); Oakden-Rayner, *Exploring Large-Scale Public Medical Image Datasets* (Acad. Radiol., 2020)."""
             },
         ],
     },

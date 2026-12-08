@@ -6,7 +6,7 @@ import {
   getQuizForModuleAndSubject,
   getCourseMetadataForSubject,
 } from "../data/subjects";
-import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS } from "../data/dlmdaData";
+import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS, DL_TOPICS_BY_SLUG } from "../data/dlmdaData";
 import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../data/dlmdaLabsData";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
 import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
@@ -72,6 +72,19 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
       expect(exp.starter_code.length).toBeGreaterThan(20);
       expect(exp.reference_code.length).toBeGreaterThan(20);
       expect(exp.viva_questions.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("ensures DLMDA theory topics contain zero programming code blocks while preserving Playground code", () => {
+    const slugs = Object.keys(DL_TOPICS_BY_SLUG);
+    expect(slugs.length).toBe(31);
+    for (const slug of slugs) {
+      const topic = DL_TOPICS_BY_SLUG[slug];
+      expect(topic.sections.length).toBeGreaterThan(0);
+      for (const sec of topic.sections) {
+        expect(sec.content_markdown).not.toContain("```");
+        expect(sec.content_markdown).not.toMatch(/\bimport\s+(?:torch|numpy|sklearn|pandas|tensorflow)\b/);
+      }
     }
   });
 });

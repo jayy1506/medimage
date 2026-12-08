@@ -79,43 +79,14 @@ where $H_{\\ell}(\\cdot)$ is a composite **BatchNorm $\\rightarrow$ ReLU $\\righ
                 "content_markdown": """### Crucial Architectural Distinction: Classifier vs. Segmentation Network
 **Do not confuse a standard DenseNet classifier with a pixel-level segmentation network!**
 - A **standard DenseNet classifier** ends with Global Average Pooling + Softmax, discarding spatial coordinates to output a single class vector `(B, C)`.
-- **DenseNet-based MRI Segmentation (FC-DenseNet / Tiramisu)** keeps the DenseNet encoder (extracting multi-scale MRI context from $C_{\\text{in}} = 4$ input channels: T1, T2, FLAIR, T1c) and attaches a **symmetric Segmentation Decoder** using **transposed convolutions / bilinear upsampling** + **skip connections** from encoder dense blocks to recover full-resolution pixel-level logits `(B, C_out, H, W)`.
+- **DenseNet-based MRI Segmentation (FC-DenseNet / Tiramisu)** keeps the DenseNet encoder (extracting multi-scale MRI context from $C_{\\text{in}} = 4$ input channels: T1, T2, FLAIR, T1c) and attaches a **symmetric Segmentation Decoder** using **transposed convolutions / bilinear upsampling** + **skip connections** from encoder dense blocks to recover full-resolution pixel-level logits of shape `(Batch, Classes, Height, Width)`.
 
-```python
-import torch
-import torch.nn as nn
-
-class DenseLayer(nn.Module):
-    def __init__(self, in_ch: int, growth_rate: int = 12):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.BatchNorm2d(in_ch), nn.ReLU(inplace=True),
-            nn.Conv2d(in_ch, growth_rate, kernel_size=3, padding=1, bias=False),
-        )
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return torch.cat([x, self.net(x)], dim=1)  # Concatenate along channel axis
-
-class MiniFCDenseNet(nn.Module):
-    def __init__(self, in_mri_channels: int = 4, num_seg_classes: int = 4, k: int = 12):
-        super().__init__()
-        self.stem = nn.Conv2d(in_mri_channels, 24, kernel_size=3, padding=1)
-        self.enc_dense = nn.Sequential(DenseLayer(24, k), DenseLayer(24 + k, k))  # -> 48 ch
-        self.down = nn.MaxPool2d(2)
-        self.bottleneck = DenseLayer(48, k)                                       # -> 60 ch
-        self.up = nn.ConvTranspose2d(60, 32, kernel_size=2, stride=2)
-        self.head = nn.Conv2d(32 + 48, num_seg_classes, kernel_size=1)            # Skip concat!
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        s0 = self.enc_dense(self.stem(x))                 # (B, 48, H, W)
-        b = self.bottleneck(self.down(s0))                # (B, 60, H/2, W/2)
-        u = torch.cat([self.up(b), s0], dim=1)            # (B, 80, H, W)
-        return self.head(u)                               # (B, 4, H, W) pixel logits
-
-net = MiniFCDenseNet()
-mri_slice = torch.randn(2, 4, 128, 128)  # 4 sequences: T1, T2, FLAIR, T1c
-print("Segmentation output mask logits:", tuple(net(mri_slice).shape))
-```"""
+### Step-by-Step Tensor Flow Through FC-DenseNet
+1. **Multi-Sequence Input:** Co-registered `(4, 128, 128)` axial MRI slices enter a $3\\times 3$ stem convolution expanding to $24$ feature maps.
+2. **Encoder Dense Blocks & Transitions:** Each dense block concatenates $k$ new feature maps per layer (e.g., $24 \\rightarrow 36 \\rightarrow 48$), and Transition downsampling halves spatial resolution ($128\\times 128 \\rightarrow 64\\times 64$).
+3. **Bottleneck & Symmetric Decoder:** After the deepest dense block, transposed convolutions upsample spatial dimensions back to $128\\times 128$ and **concatenate skip connections** from matching encoder blocks to restore sharp tumor boundaries.
+4. **Pixel-Wise Classification Head:** A $1\\times 1$ convolution projects each voxel to $4$ class probabilities (*Background, Necrotic Core, Edema, Enhancing Tumor*).
+- **References:** Jégou et al., *The One Hundred Layers Tiramisu: Fully Convolutional DenseNets for Semantic Segmentation* (CVPRW, 2017); Huang et al., *Densely Connected Convolutional Networks* (CVPR, 2017)."""
             },
         ],
     },
@@ -147,24 +118,9 @@ For 4 tumor pixels with predicted probabilities $p = [0.9, 0.8, 0.2, 0.1]$ and g
 - Sum $\\sum p_i + \\sum g_i = (0.9 + 0.8 + 0.2 + 0.1) + (1 + 1 + 0 + 0) = 2.0 + 2.0 = 4.0$
 - **Dice Score** $= \\frac{2(1.7)}{4.0} = 0.85$ $\\implies$ **Dice Loss** $= 1 - 0.85 = 0.15$.
 
-```python
-import torch
-import torch.nn as nn
-
-def soft_dice_loss(logits: torch.Tensor, targets: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
-    probs = torch.sigmoid(logits)
-    num = 2.0 * (probs * targets).sum(dim=(1, 2, 3)) + eps
-    den = probs.sum(dim=(1, 2, 3)) + targets.sum(dim=(1, 2, 3)) + eps
-    return (1.0 - num / den).mean()
-
-bce = nn.BCEWithLogitsLoss()
-# Example batch in a properly structured segmentation training step
-logits = torch.randn(2, 1, 64, 64, requires_grad=True)
-mask = torch.randint(0, 2, (2, 1, 64, 64)).float()
-total_loss = 0.5 * bce(logits, mask) + 0.5 * soft_dice_loss(logits, mask)
-total_loss.backward()
-print("Combined BCE + Dice segmentation loss:", round(total_loss.item(), 4))
-```"""
+### Conceptual Segmentation Training Loop & Checkpointing
+During each epoch, paired MRI volumes and ground-truth masks undergo synchronized augmentation, pass forward through the encoder–decoder, and compute combined **Cross-Entropy + Soft Dice Loss** ($0.5\\,\\mathcal{L}_{\\text{CE}} + 0.5\\,\\mathcal{L}_{\\text{Dice}}$) so both per-pixel calibration and global tumor overlap improve together. Validation Dice is monitored at epoch end to save the highest-performing checkpoint and trigger early stopping on overfitting.
+- **References:** Milletari et al., *V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation* (3DV, 2016); Menze et al., *BraTS Benchmark* (IEEE TMI, 2015)."""
             },
         ],
     },
@@ -182,8 +138,8 @@ print("Combined BCE + Dice segmentation loss:", round(total_loss.item(), 4))
                 "formula_latex": "\\text{Dice} = \\frac{2TP}{2TP + FP + FN}, \\qquad \\text{IoU (Jaccard)} = \\frac{TP}{TP + FP + FN}",
                 "linked_diagram_id": "diag-dl-m4-t4-1",
                 "content_markdown": """### From Checkpoint Inference to Clinical Overlay
-1. **Load Best Checkpoint (`model.eval()` + `torch.no_grad()`):** Run inference on unseen test volumes without dropout or BatchNorm updates.
-2. **Thresholding / Argmax:** Apply `probs > 0.5` for binary masks or `argmax(probs, dim=1)` for multi-region tumor masks.
+1. **Load Best Checkpoint in Evaluation Mode:** Freeze weights, disable Dropout, and use saved BatchNorm running statistics so test-time inference is deterministic across unseen MRI volumes.
+2. **Thresholding / Argmax:** Apply probability thresholding ($p \\ge 0.5$) for binary masks or argmax across class channels for multi-region tumor masks.
 3. **Postprocessing:** Remove isolated tiny false-positive speckles via connected-component filtering and fill small interior holes before generating translucent color overlays on T1c/FLAIR slices.
 4. **Boundary Sensitivity (Hausdorff Distance 95%):** Overlap metrics (Dice/IoU) miss thin boundary spikes; **HD95** measures the 95th-percentile surface distance (in mm) between predicted and ground-truth contours.
 
@@ -195,24 +151,8 @@ A $10\\times 10 = 100$-pixel MRI patch has ground truth tumor area ($TP + FN = 2
 4. **Precision:** $\\frac{15}{15 + 3} = \\frac{15}{18} \\approx 0.8333$
 5. **Recall (Sensitivity):** $\\frac{15}{15 + 5} = \\frac{15}{20} = 0.7500$
 
-```python
-import numpy as np
-
-def evaluate_mask(pred_probs: np.ndarray, gt_mask: np.ndarray, thresh: float = 0.5):
-    pred = (pred_probs >= thresh).astype(np.int32)
-    gt = gt_mask.astype(np.int32)
-    tp = int(np.sum((pred == 1) & (gt == 1)))
-    fp = int(np.sum((pred == 1) & (gt == 0)))
-    fn = int(np.sum((pred == 0) & (gt == 1)))
-    tn = int(np.sum((pred == 0) & (gt == 0)))
-    dice = (2 * tp) / max(2 * tp + fp + fn, 1)
-    iou = tp / max(tp + fp + fn, 1)
-    return {"Dice": round(dice, 4), "IoU": round(iou, 4), "PixAcc": round((tp + tn) / pred.size, 4)}
-
-gt = np.array([[0, 1, 1], [0, 1, 1], [0, 0, 0]])
-probs = np.array([[0.1, 0.9, 0.8], [0.2, 0.7, 0.3], [0.6, 0.1, 0.0]])
-print(evaluate_mask(probs, gt))
-```"""
+**Interpretation & Common Misconception:** Notice that Pixel Accuracy ($92.0\\%$) appears substantially higher than IoU ($65.22\\%$) because $77$ correctly predicted background pixels dominate the denominator. In medical image segmentation, **Dice and IoU are mandatory** because background dominance hides boundary errors.
+- **References:** Taha & Hanbury, *Metrics for Evaluating 3D Medical Image Segmentation* (BMC Med. Imaging, 2015)."""
             },
         ],
     },
@@ -235,28 +175,13 @@ Gliomas are primary brain tumors graded by aggressiveness. Historical benchmark 
 ### Segmentation-Guided Classification Pipeline
 1. **MRI Preprocessing & Tumor ROI Extraction:** Run the trained MRI segmentation network to isolate the bounding ROI around the tumor core and edema, reducing irrelevant healthy-brain background clutter.
 2. **Feature Extraction & Classification:** Feed the cropped multi-sequence ROI (T1, T2, FLAIR, T1c) into a **DenseNet / 3D CNN** classifier using Global Average Pooling to output HGG vs. LGG probabilities.
-3. **Evaluation:** Report AUROC, Sensitivity (catching HGG reliably), Specificity, Confusion Matrix, and predictive uncertainty.
+3. **Evaluation:** Report AUROC, Sensitivity (catching HGG reliably), Specificity, Confusion Matrix, and predictive uncertainty (e.g., Shannon entropy over predicted probabilities).
 
-```python
-import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import confusion_matrix, roc_auc_score
+### Worked Conceptual ROI Classification Example
+Compare two segmented gliomas: **Case A** shows a thick irregular gadolinium-enhancing rim ($65\\%$ of core), central non-enhancing necrosis, and extensive FLAIR edema ($38\\text{ cm}^3$); **Case B** shows minimal enhancement ($15\\%$) and limited edema ($12\\text{ cm}^3$). An ROI-guided classifier assigns higher HGG likelihood to Case A, yet final grading still awaits surgical biopsy and *IDH* molecular testing.
 
-# Educational classifier using ROI-derived imaging features [enhancing_ratio, edema_vol, texture_entropy]
-rng = np.random.default_rng(42)
-X_roi = np.vstack([
-    rng.normal([0.15, 12.0, 2.1], 0.3, size=(30, 3)),  # Synthetic LGG-like ROI features
-    rng.normal([0.65, 38.0, 4.3], 0.4, size=(30, 3)),  # Synthetic HGG-like ROI features
-])
-y_grade = np.array([0]*30 + [1]*30)
-
-clf = LogisticRegression().fit(X_roi[:40], y_grade[:40])
-probs = clf.predict_proba(X_roi[40:])[:, 1]
-print("Test AUROC:", round(roc_auc_score(y_grade[40:], probs), 4))
-print("Confusion Matrix:\\n", confusion_matrix(y_grade[40:], (probs >= 0.5).astype(int)))
-```
-
-**Exam Point:** **MRI findings and automated tumor segmentation alone do not definitively establish tumor grade.** Definitive glioma grading requires **histopathology and molecular/genetic testing** (e.g., IDH status)—MRI models provide non-invasive preoperative decision support only."""
+**Exam Point:** **MRI findings and automated tumor segmentation alone do not definitively establish tumor grade.** Definitive glioma grading requires **histopathology and molecular/genetic testing** (e.g., IDH status)—MRI models provide non-invasive preoperative decision support only.
+- **References:** Louis et al., *The 2021 WHO Classification of Tumors of the Central Nervous System* (Neuro-Oncology, 2021)."""
             },
         ],
     },

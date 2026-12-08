@@ -43,28 +43,10 @@ Given a target class score $y^c$ (before Softmax) and final convolutional featur
 $$\\alpha_k^c = \\frac{1}{Z} \\sum_{i=1}^{u} \\sum_{j=1}^{v} \\frac{\\partial y^c}{\\partial A_{i,j}^k}$$
 2. **Weighted Combination & ReLU:** Take a weighted sum of feature maps and apply $\\text{ReLU}$ so only features with a *positive* influence on class $c$ are retained:
 $$L_{\\text{Grad-CAM}}^c = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right)$$
-3. **Overlay:** Bilinearly upsample $L_{\\text{Grad-CAM}}^c$ to the original image resolution and overlay as a translucent heatmap over the anatomical scan.
+3. **Upsampling & Overlay:** Bilinearly upsample $L_{\\text{Grad-CAM}}^c$ to the original image resolution and overlay as a translucent heatmap over the anatomical scan.
 
-```python
-import numpy as np
-
-# Educational Grad-CAM computation over 2 feature maps (3x3)
-A = np.array([
-    [[0.2, 0.8, 0.9], [0.1, 0.7, 0.8], [0.0, 0.2, 0.3]],  # Feature map k=0
-    [[0.5, 0.1, 0.0], [0.4, 0.2, 0.1], [0.6, 0.3, 0.1]],  # Feature map k=1
-])
-grads = np.array([
-    [[0.10, 0.40, 0.50], [0.10, 0.30, 0.40], [0.05, 0.10, 0.10]],
-    [[-0.2, -0.1, 0.0], [-0.1, -0.1, 0.0], [-0.2, -0.1, 0.0]],
-])
-
-alpha = grads.mean(axis=(1, 2))               # Global average pooling of gradients
-cam = np.maximum(0.0, np.tensordot(alpha, A, axes=(0, 0)))
-cam_norm = cam / (cam.max() + 1e-8)
-
-print("Channel weights alpha:", np.round(alpha, 4))
-print("Normalized Grad-CAM (3x3):\\n", np.round(cam_norm, 3))
-```
+### Worked Conceptual Example of Grad-CAM Weighting
+Suppose a CNN's final convolutional layer outputs two $3\\times 3$ feature maps: Map $A^1$ responds strongly in the right lower lung zone (values up to $0.9$) and has positive average gradient weight $\\alpha_1 = +0.24$; Map $A^2$ responds to rib borders and has negative average gradient weight $\\alpha_2 = -0.11$. Multiplying $\\alpha_1 A^1 + \\alpha_2 A^2$ and applying $\\text{ReLU}$ suppresses negative rib contributions and highlights only the right lower lung region—allowing radiologists to check whether the model focused on genuine parenchymal opacity rather than an external ECG lead.
 
 ### Common Explanation Failures, Model Uncertainty & Clinical Safety
 - **Coarse Spatial Resolution:** Final CNN feature maps (e.g., $7 \\times 7$) blur small lesions when upsampled to $512 \\times 512$.
@@ -126,38 +108,13 @@ $$O_{\\text{pool}} = \\left\\lfloor \\frac{64 - 2}{2} \\right\\rfloor + 1 = 32 \
 5. **CNN Trainable Parameter Count:** A `Conv2D` layer has $C_{\\text{in}} = 3$ input channels, $C_{\\text{out}} = 32$ filters of size $3 \\times 3$ with bias.
 $$\\text{Params} = (3 \\times 3 \\times 3 + 1) \\times 32 = 28 \\times 32 = 896\\text{ parameters}$$
 
-```python
-import torch
-import torch.nn as nn
-
-class MedicalImageCNN(nn.Module):
-    def __init__(self, num_classes: int = 2):
-        super().__init__()
-        # Block 1: 3x3 conv learns low-level edges -> BatchNorm -> ReLU -> MaxPool halves H,W
-        self.features = nn.Sequential(
-            nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),
-            nn.BatchNorm2d(16),
-            nn.ReLU(),
-            nn.MaxPool2d(kernel_size=2, stride=2),
-            # Block 2: 32 filters combine edges into anatomical textures
-            nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3, padding=1),
-            nn.BatchNorm2d(32),
-            nn.ReLU(),
-            nn.AdaptiveAvgPool2d((1, 1)),  # Global pooling shrinks 32xHxW -> 32x1x1
-        )
-        # Classifier maps 32 pooled features to class logits
-        self.classifier = nn.Linear(32, num_classes)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = self.features(x)
-        x = torch.flatten(x, start_dim=1)
-        return self.classifier(x)
-
-model = MedicalImageCNN(num_classes=2)
-sample_xray = torch.randn(4, 1, 128, 128)  # Batch of 4 grayscale scans
-logits = model(sample_xray)
-print("Output logits shape:", tuple(logits.shape))
-```"""
+### Layer-by-Layer Architecture of a Medical Image CNN
+1. **Input Layer:** Accepts a normalized tensor (e.g., $128 \\times 128 \\times 1$ grayscale radiograph).
+2. **Convolutional Block 1:** Applies $16$ learnable $3\\times 3$ kernels with padding $P=1$ to detect low-level edges and contrast boundaries, followed by Batch Normalization (stabilizes feature distributions) and ReLU nonlinearity.
+3. **Spatial Pooling Layer:** A $2\\times 2$ Max Pooling window with stride $2$ halves height and width ($128\\times 128 \\rightarrow 64\\times 64$), lowering memory and providing mild translation invariance.
+4. **Deeper Convolutional Blocks + Global Pooling:** Subsequent $3\\times 3$ layers with $32\\text{–}64$ filters combine edges into anatomical shapes; Global Average Pooling summarizes each feature map into one scalar.
+5. **Fully Connected + Softmax/Sigmoid Head:** Maps pooled features to diagnostic class probabilities.
+- **References:** LeCun et al., *Gradient-Based Learning Applied to Document Recognition* (Proc. IEEE, 1998); Krizhevsky et al., *ImageNet Classification with Deep CNNs* (NeurIPS, 2012)."""
             },
         ],
     },
@@ -210,25 +167,10 @@ $$h_1 = \\tanh(0.6 \\cdot 0.0 + 0.8 \\cdot 0.5 + 0.1) = \\tanh(0.50) \\approx 0.
 At step $t=2$ with $x_2 = 1.0$:
 $$h_2 = \\tanh(0.6 \\cdot 0.4621 + 0.8 \\cdot 1.0 + 0.1) = \\tanh(1.1773) \\approx 0.8266$$
 
-```python
-import torch
-import torch.nn as nn
-
-class ClinicalLSTMClassifier(nn.Module):
-    def __init__(self, input_features: int = 4, hidden_dim: int = 16):
-        super().__init__()
-        self.lstm = nn.LSTM(input_features, hidden_dim, batch_first=True)
-        self.head = nn.Linear(hidden_dim, 1)
-
-    def forward(self, seq: torch.Tensor) -> torch.Tensor:
-        # seq shape: (batch, time_steps, features) e.g., (8, 24, 4) for 24h ICU vitals
-        _, (h_last, _) = self.lstm(seq)
-        return torch.sigmoid(self.head(h_last[-1]))
-
-model = ClinicalLSTMClassifier()
-vitals_seq = torch.randn(8, 24, 4)
-print("Risk probability shape:", tuple(model(vitals_seq).shape))
-```"""
+### Healthcare Time-Series Applications & Limitations
+- **Clinical Applications:** Continuous 12-lead ECG arrhythmia detection, 24-hour ICU sepsis and hypotension forecasting from hourly vitals, and sequential clinical event modeling in longitudinal EHR timelines.
+- **Limitations:** Sequential time-step recurrence limits parallel training speed compared to Transformers, and un-gated RNNs forget distant historical events due to vanishing gradients.
+- **References:** Hochreiter & Schmidhuber, *Long Short-Term Memory* (Neural Computation, 1997); Cho et al., *GRU* (EMNLP, 2014)."""
             },
         ],
     },
@@ -273,29 +215,9 @@ Exact computation of the partition function $Z$ is exponential in size. Hinton's
 3. **Negative Phase:** Sample $h^{(1)}$ from $v^{(1)}$.
 4. **Weight Update:** $\\Delta W = \\eta (v^{(0)} h^{(0)T} - v^{(1)} h^{(1)T})$.
 
-- **Healthcare Applications & Limitations:** Unsupervised feature extraction from unlabeled MRI patches, missing-value imputation in sparse symptom questionnaires, and pretraining DBNs. Limited in modern pipelines because CD-$k$ mixes slowly on high-resolution images compared to CNNs/VAEs/Diffusion models.
-
-```python
-import numpy as np
-
-def sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-x))
-
-# Tiny 4-visible -> 2-hidden RBM Contrastive Divergence (CD-1) demonstration
-rng = np.random.default_rng(7)
-v0 = np.array([[1.0, 1.0, 0.0, 0.0]])  # Synthetic binary symptom vector
-W = rng.normal(0, 0.1, size=(4, 2))
-a = np.zeros((1, 4))
-b = np.zeros((1, 2))
-
-p_h0 = sigmoid(v0 @ W + b)
-h0 = (rng.random(p_h0.shape) < p_h0).astype(float)
-p_v1 = sigmoid(h0 @ W.T + a)
-p_h1 = sigmoid(p_v1 @ W + b)
-
-W_updated = W + 0.1 * (v0.T @ p_h0 - p_v1.T @ p_h1)
-print("Reconstruction error:", round(float(np.mean((v0 - p_v1) ** 2)), 4))
-```"""
+- **Healthcare Applications & Limitations:** Unsupervised feature extraction from unlabeled MRI patches, missing-value imputation in sparse symptom questionnaires, and pretraining DBNs. Limited in modern pipelines because CD-$k$ mixes slowly on high-resolution images compared to CNNs, VAEs, and Diffusion models.
+- **Conceptual Example:** Given a binary symptom vector $v = [1, 1, 0, 0]$ (fever and cough present, rash absent), the positive phase activates hidden units correlated with respiratory syndromes, and the reconstruction phase tests whether those hidden units can accurately regenerate `[1, 1, 0, 0]`—reducing reconstruction error as weights $W$ converge.
+- **References:** Hinton, *Training Products of Experts by Minimizing Contrastive Divergence* (Neural Computation, 2002)."""
             },
         ],
     },
@@ -331,19 +253,10 @@ print("Reconstruction error:", round(float(np.mean((v0 - p_v1) ** 2)), 4))
 | **Directedness** | Undirected bipartite | Top 2 undirected; lower directed | Strictly directed feedforward |
 | **Best Use Case** | Simple feature encoding | Scarce labeled medical data + large unlabeled pool | Large labeled datasets with BatchNorm/ReLU |
 
-```python
-import numpy as np
-
-# Educational 2-stage greedy pretraining representation flow (shapes only)
-X_unlabeled = np.random.binomial(1, 0.5, size=(10, 8)).astype(float)
-W1 = np.random.normal(0, 0.1, size=(8, 4))
-W2 = np.random.normal(0, 0.1, size=(4, 2))
-sig = lambda z: 1.0 / (1.0 + np.exp(-z))
-
-h1_features = sig(X_unlabeled @ W1)   # Output of RBM-1 becomes input to RBM-2
-h2_features = sig(h1_features @ W2)   # Deep hierarchical representation
-print("DBN hierarchical shapes:", X_unlabeled.shape, "->", h1_features.shape, "->", h2_features.shape)
-```"""
+### Healthcare Applications & Revision Summary
+- **Medical Imaging & Clinical Representation:** DBNs were historically successful in early neuroimaging (Alzheimer's MRI classification) and EEG sleep-stage modeling when labeled cohorts were small, by pretraining on abundant unlabeled recordings before fine-tuning.
+- **Common Misconception:** *A DBN is just a deep stack of undirected RBMs.* **Correction:** While pretraining trains undirected RBMs layer-by-layer, the final DBN keeps only the top two layers undirected and turns all lower edges into directed top-down generative connections.
+- **References:** Hinton, Osindero, & Teh, *A Fast Learning Algorithm for Deep Belief Nets* (Neural Computation, 2006)."""
             },
         ],
     },
@@ -383,20 +296,10 @@ print("DBN hierarchical shapes:", X_unlabeled.shape, "->", h1_features.shape, "-
 $$w_{\\text{new}} = 0.4 - (0.1)(-0.5378) = 0.4538$$
 5. **Parameter Calculation:** A `10 -> 32 -> 16 -> 1` DNN has $(10\\cdot 32 + 32) + (32\\cdot 16 + 16) + (16\\cdot 1 + 1) = 352 + 528 + 17 = 897$ trainable parameters.
 
-```python
-from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.neural_network import MLPClassifier
-
-X, y = load_breast_cancer(return_X_y=True)
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
-scaler = StandardScaler().fit(X_tr)
-
-dnn = MLPClassifier(hidden_layer_sizes=(64, 32), activation="relu", max_iter=300, random_state=42)
-dnn.fit(scaler.transform(X_tr), y_tr)
-print(f"Held-out test accuracy: {dnn.score(scaler.transform(X_te), y_te):.4f}")
-```"""
+### Advantages, Limitations & Clinical Context
+- **Advantages:** Models complex nonlinear interactions across multi-variable clinical biomarkers without manual polynomial engineering.
+- **Limitations:** Prone to overfitting on small tabular cohorts unless paired with Dropout, L2 weight decay, and early stopping; lacks the spatial inductive bias of CNNs on raw images.
+- **References:** Rumelhart, Hinton, & Williams, *Learning Representations by Back-Propagating Errors* (Nature, 1986)."""
             },
         ],
     },
@@ -435,25 +338,14 @@ A **Generative Adversarial Network (GAN)** pits two neural networks against each
                 "title": "Educational GAN Demo & Ethical/Clinical Validity Boundaries",
                 "formula_latex": None,
                 "linked_diagram_id": "diag-dl-m2-t7-1",
-                "content_markdown": """```python
-import torch
-import torch.nn as nn
+                "content_markdown": """### Step-by-Step Adversarial Training Loop & Ethical Boundaries
+1. **Sample Latent Noise:** Draw a random noise vector $z$ from a standard Gaussian prior and pass it through Generator $G(z)$ to produce synthetic images.
+2. **Update Discriminator ($D$):** Feed both real hospital scans (labeled $1$) and generated images (labeled $0$, gradients detached from $G$) into $D$; adjust $D$'s weights to maximize classification accuracy.
+3. **Update Generator ($G$):** Pass fresh $G(z)$ outputs through $D$, freezing $D$'s weights, and update $G$ to push $D(G(z))$ toward $1$.
+4. **Monitor Equilibrium & Limitations:** Watch for **mode collapse** (low diversity) and anatomical hallucinations.
 
-# Lightweight educational GAN step on 16-dim synthetic vectors
-G = nn.Sequential(nn.Linear(8, 16), nn.ReLU(), nn.Linear(16, 16), nn.Tanh())
-D = nn.Sequential(nn.Linear(16, 16), nn.LeakyReLU(0.2), nn.Linear(16, 1), nn.Sigmoid())
-bce = nn.BCELoss()
-
-real_batch = torch.randn(4, 16)
-noise = torch.randn(4, 8)
-fake_batch = G(noise)
-
-d_loss = bce(D(real_batch), torch.ones(4, 1)) + bce(D(fake_batch.detach()), torch.zeros(4, 1))
-g_loss = bce(D(fake_batch), torch.ones(4, 1))
-print(f"Demo step -> D_loss={d_loss.item():.4f}, G_loss={g_loss.item():.4f}")
-```
-
-**Exam Point:** Synthetic medical images generated by GANs may look visually convincing yet hallucinate missing vessels or alter tumor margins. **Never claim synthetic medical images are clinically valid without quantitative radiologist evaluation and downstream diagnostic verification.**"""
+**Exam Point:** Synthetic medical images generated by GANs may look visually convincing yet hallucinate missing vessels or alter tumor margins. **Never claim synthetic medical images are clinically valid without quantitative radiologist evaluation and downstream diagnostic verification.**
+- **References:** Goodfellow et al., *Generative Adversarial Nets* (NeurIPS, 2014); Yi et al., *Generative Adversarial Network in Medical Imaging* (Med. Image Anal., 2019)."""
             },
         ],
     },

@@ -83,29 +83,12 @@ $$\\text{ReLU}(1.01) = \\max(0, 1.01) = 1.01$$
 4. **Sigmoid Activation (Probability Output):**
 $$\\sigma(1.01) = \\frac{1}{1 + e^{-1.01}} = \\frac{1}{1 + 0.3642} \\approx 0.7330 \\; (73.3\\%)$$
 
-```python
-import math
+**Clinical Interpretation:** Given the three triage signs and weights above, the artificial neuron produces a net logit of $z = 1.01$ and an activated probability score of $0.7330$ ($73.3\\%$), illustrating how positive weighted evidence shifts the sigmoid curve toward the positive class.
 
-def relu(z: float) -> float:
-    return max(0.0, z)
-
-def sigmoid(z: float) -> float:
-    return 1.0 / (1.0 + math.exp(-z))
-
-# Synthetic normalized patient triage features
-x = [0.80, 0.40, 0.90]
-w = [0.50, -0.30, 0.70]
-b = 0.10
-
-weighted_sum = sum(xi * wi for xi, wi in zip(x, w))
-z = weighted_sum + b
-
-print(f"Weighted sum = {weighted_sum:.4f}")
-print(f"Net logit z  = {z:.4f}")
-print(f"ReLU(z)      = {relu(z):.4f}")
-print(f"Sigmoid(z)   = {sigmoid(z):.4f}")
-```
-Expected Output: `Weighted sum = 0.9100 | Net logit z = 1.0100 | ReLU(z) = 1.0100 | Sigmoid(z) = 0.7330`"""
+### Common Misconceptions & Revision Summary
+- **Misconception:** *Deep networks learn without any human design.* **Correction:** Engineers still design the architecture, choose loss functions, curate patient-level splits, and validate clinical safety.
+- **Revision Summary:** Artificial neurons combine weighted inputs with a bias ($z = \\sum w_i x_i + b$) and apply a nonlinear activation ($\\text{ReLU}, \\sigma, \\tanh$) so multi-layer networks can learn hierarchical patterns directly from raw clinical data.
+- **References:** Goodfellow, Bengio, & Courville, *Deep Learning* (MIT Press, 2016); LeCun, Bengio, & Hinton, *Nature* (2015)."""
             },
             {
                 "id": "dl-m1-t1-sec-3",
@@ -328,31 +311,14 @@ A diabetes screening model is evaluated on **200 held-out test patients** with t
 
 **Exam Point:** In imbalanced disease screening (e.g., 2% cancer prevalence), Accuracy alone is deceptive—a dummy model predicting "Healthy" for everyone achieves 98% accuracy with **0% Sensitivity**! Always inspect **Sensitivity (Recall), Specificity, F1, and AUROC/AUPRC**.
 
-```python
-from sklearn.datasets import make_classification
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.metrics import classification_report, confusion_matrix
+### Conceptual End-to-End Healthcare Classification Walkthrough
+1. **Cohort Curation:** Collect de-identified patient vitals and laboratory markers alongside confirmed clinical outcomes.
+2. **Patient-Level Partitioning:** Split records by unique patient identifier into training (70%), validation (15%), and held-out testing (15%) sets so repeated hospital visits never leak across splits.
+3. **Training-Only Standardization:** Compute feature mean ($\\mu$) and standard deviation ($\\sigma$) strictly on the training set, then apply that exact transformation to validation and test cohorts.
+4. **Model Comparison & Calibration:** Benchmark Logistic Regression and Random Forest models on the validation set, inspect sensitivity–specificity trade-offs, and evaluate final generalization once on the held-out test set.
 
-# Synthetic clinical cohort (400 patients, 6 biomarker features)
-X, y = make_classification(
-    n_samples=400, n_features=6, n_informative=4,
-    weights=[0.75, 0.25], random_state=42
-)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.25, stratify=y, random_state=42
-)
-
-# Pipeline prevents scaler leakage from test set into training
-clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
-clf.fit(X_train, y_train)
-y_pred = clf.predict(X_test)
-
-print("Confusion Matrix:\\n", confusion_matrix(y_test, y_pred))
-print("\\nMetrics:\\n", classification_report(y_test, y_pred, digits=3))
-```"""
+- **Common Misconception:** *Scaling the entire dataset before splitting saves time with no harm.* **Correction:** Global normalization leaks test-set mean/variance into training and invalidates evaluation.
+- **References:** Hastie, Tibshirani, & Friedman, *The Elements of Statistical Learning* (Springer); Rajkomar et al., *NEJM* (2019)."""
             },
         ],
     },
@@ -408,27 +374,13 @@ print("\\nMetrics:\\n", classification_report(y_test, y_pred, digits=3))
 | `Azithromycin 500 mg PO daily` | Medication + Dose | Azithromycin (RxNorm) | **Active Order** |
 | `pneumothorax` | Finding | Pneumothorax | **Negated** (`no`) |
 
-```python
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+### Conceptual Clinical Text Classification Workflow
+1. **Text Cleaning & Tokenization:** Split radiology impressions into words/subwords while preserving negation markers (`no`, `denies`, `without`).
+2. **Term Weighting (TF-IDF) or Contextual Encoding:** Assign higher weights to clinically discriminative terms (*"consolidation"*, *"effusion"*) and capture negation scope via bigrams or transformer self-attention.
+3. **Classification & Triage Routing:** A linear or BioBERT classification head maps the note representation to triage priority (*Critical Finding* vs. *Normal/Negated*), flagging urgent reports for immediate physician verification.
 
-# Toy synthetic clinical notes: 1 = respiratory finding, 0 = normal/negated
-notes = [
-    "bibasilar consolidation consistent with pneumonia",
-    "productive cough fever infiltrates in right lower lobe",
-    "clear lungs no focal consolidation no effusion",
-    "normal cardiac silhouette clear lung fields no acute disease",
-]
-labels = [1, 1, 0, 0]
-
-vec = TfidfVectorizer(ngram_range=(1, 2))
-X = vec.fit_transform(notes)
-model = LogisticRegression().fit(X, labels)
-
-test_note = ["no acute consolidation or pleural effusion"]
-pred = model.predict(vec.transform(test_note))[0]
-print("Predicted label (1=Finding, 0=Normal):", pred)
-```"""
+- **Common Misconception:** *Standard stop-word lists can be removed safely in medical notes.* **Correction:** Removing `"no"`, `"not"`, or `"without"` reverses clinical meaning (*"no pneumonia"* becomes *"pneumonia"*).
+- **References:** Chapman et al., *NegEx Algorithm* (J. Biomed. Inform., 2001); Lee et al., *BioBERT* (Bioinformatics, 2020)."""
             },
         ],
     },

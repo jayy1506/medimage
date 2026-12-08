@@ -47,17 +47,8 @@ Continuous temperature tracking detects early postoperative infection, sepsis-as
 2. **Solved Numerical:** Convert a fever reading of $38.5^\\circ\\text{C}$ to Fahrenheit and Kelvin:
    - $T(^\\circ\\text{F}) = \\frac{9}{5}(38.5) + 32 = 69.3 + 32 = 101.3^\\circ\\text{F}$
    - $T(\\text{K}) = 38.5 + 273.15 = 311.65\\text{ K}$
-3. **Limitations:** Ambient drafts, probe placement looseness, and IR emissivity shifts on sweaty skin cause measurement error.
-
-```python
-import numpy as np
-
-# Synthetic body temperature stream (deg C) with a noisy spike smoothed by moving average
-raw_temps = np.array([36.8, 36.9, 37.0, 39.8, 37.1, 38.4, 38.6, 38.7])
-smoothed = np.convolve(raw_temps, np.ones(3) / 3.0, mode="valid")
-print("Smoothed temps (C):", np.round(smoothed, 2).tolist())
-print("Fever alert triggered (>38.0 C):", any(t > 38.0 for t in smoothed))
-```"""
+3. **Noise Filtering Interpretation:** If raw ADC readings briefly spike to $39.8^\\circ\\text{C}$ due to probe movement between steady readings of $36.9^\\circ\\text{C}$ and $37.0^\\circ\\text{C}$, a 3-point moving average smooths the transient outlier ($\\frac{36.9 + 37.0 + 39.8}{3} = 37.9^\\circ\\text{C}$), preventing a false fever alarm.
+4. **Limitations:** Ambient drafts, probe placement looseness, and IR emissivity shifts on sweaty skin cause measurement error."""
             },
             {
                 "id": "dl-m6-t1-sec-3",
@@ -81,16 +72,8 @@ Suppose Tare = `102,400` counts. Placing a known $5.0\\text{ kg}$ calibration we
 - $\\text{Calibration Factor} = \\frac{207,400 - 102,400}{5.0} = \\frac{105,000}{5.0} = 21,000\\text{ counts/kg}$.
 - If a patient stands on the scale and reads `1,467,400` counts:
   $$\\text{Weight} = \\frac{1,467,400 - 102,400}{21,000} = \\frac{1,365,000}{21,000} = 65.0\\text{ kg}$$
-
-```python
-# Simulated HX711 weight acquisition & fluid-retention delta check
-tare_offset = 102400
-cal_factor = 21000.0
-raw_counts = [1467400, 1469500, 1511500]  # 3 daily readings
-weights_kg = [round((c - tare_offset) / cal_factor, 2) for c in raw_counts]
-print("Daily weights (kg):", weights_kg)
-print("24h gain > 1.5 kg alert:", (weights_kg[-1] - weights_kg[-2]) > 1.5)
-```"""
+- **Clinical Interpretation:** Tracking calibrated daily weight differences (e.g., an abrupt $> 1.5\\text{ kg}$ 24-hour gain from $65.0\\text{ kg}$ to $67.1\\text{ kg}$) provides an early hemodynamic fluid-retention signal in heart-failure telemonitoring.
+- **Limitations:** Off-center foot placement, floor vibration, and mechanical creep in aluminum load-cell beams introduce measurement drift requiring periodic zero-tare recalibration."""
             },
             {
                 "id": "dl-m6-t1-sec-4",
@@ -113,18 +96,8 @@ $$R = \\frac{\\text{AC}_{660} / \\text{DC}_{660}}{\\text{AC}_{940} / \\text{DC}_
 #### Measurement Uncertainty & Clinical Safety Caveat
 - **Artifacts & Limitations:** Motion artifacts, cold peripheral vasoconstriction, nail polish, ambient fluorescent flicker, and darker skin-tone calibration bias degrade accuracy.
 - **Mandatory Scientific Accuracy Note:** Commercial pulse oximeters rely on **device-specific empirical calibration curves** validated against invasive arterial blood gas ($\\text{SaO}_2$) co-oximetry cohorts. **Do not treat any simplified textbook linear approximation of $R$ as a universal clinically accurate $\\text{SpO}_2$ formula.**
-
-```python
-import numpy as np
-
-# Educational PPG AC/DC ratio-of-ratios & bandpass smoothing demo
-t = np.linspace(0, 2, 200)  # 2 seconds @ 100 Hz (72 bpm -> 1.2 Hz)
-red_ppg = 1000.0 + 12.0 * np.sin(2 * np.pi * 1.2 * t)
-ir_ppg = 1200.0 + 28.0 * np.sin(2 * np.pi * 1.2 * t)
-
-R = (np.std(red_ppg) / np.mean(red_ppg)) / (np.std(ir_ppg) / np.mean(ir_ppg))
-print(f"Computed normalized Ratio-of-Ratios R = {R:.4f} (requires empirical device lookup)")
-```"""
+- **Solved Ratio-of-Ratios Conceptual Calculation:** Suppose $\\text{AC}_{660} = 12.0$, $\\text{DC}_{660} = 1000.0$, $\\text{AC}_{940} = 28.0$, and $\\text{DC}_{940} = 1200.0$. Then $\\frac{\\text{AC}_{660}}{\\text{DC}_{660}} = 0.0120$ and $\\frac{\\text{AC}_{940}}{\\text{DC}_{940}} = 0.0233$, giving normalized ratio $R = \\frac{0.0120}{0.0233} \\approx 0.514$—which is mapped to an estimated saturation percentage via the manufacturer's validated lookup table.
+- **References:** Webster, *Design of Pulse Oximeters* (IOP Publishing, 1997); Jubran, *Pulse Oximetry* (Crit. Care, 2015)."""
             },
         ],
     },
@@ -151,19 +124,9 @@ print(f"Computed normalized Ratio-of-Ratios R = {R:.4f} (requires empirical devi
    - **ML Anomaly Detection:** Multivariate models (Isolation Forest / Autoencoder) detect subtle combined shifts (rising temperature + dropping $\\text{SpO}_2$ + weight gain) before single static thresholds trip.
 4. **Access Control & Privacy:** Enforce RBAC (`patient_id` ownership and assigned-faculty/clinician scoping), TLS encryption, and audit logging.
 
-```python
-from sklearn.ensemble import IsolationForest
-import numpy as np
-
-# Synthetic patient dashboard stream: [temp_C, weight_kg, spo2_pct]
-normal_vitals = np.array([
-    [36.7, 65.0, 98], [36.8, 65.1, 98], [36.9, 65.0, 97],
-    [36.8, 65.2, 98], [37.0, 65.1, 97], [38.9, 67.4, 90],  # Last reading = multi-sensor anomaly
-])
-clf = IsolationForest(contamination=0.15, random_state=42).fit(normal_vitals[:-1])
-preds = clf.predict(normal_vitals)  # 1 = normal, -1 = anomaly
-print("Dashboard anomaly flags (1=OK, -1=ALERT):", preds.tolist())
-```"""
+### Conceptual Multi-Sensor Anomaly Example
+Suppose a patient's baseline vitals hover around $T = 36.8^\\circ\\text{C}$, Weight $= 65.1\\text{ kg}$, and $\\text{SpO}_2 = 98\\%$. If a single reading shifts simultaneously to $T = 38.9^\\circ\\text{C}$, Weight $= 67.4\\text{ kg}$, and $\\text{SpO}_2 = 90\\%$, an unsupervised multivariate anomaly detector (such as Isolation Forest) flags the combined physiological drift immediately alongside persistence-windowed threshold alerts.
+- **References:** Topol, *High-Performance Medicine: The Convergence of Human and Artificial Intelligence* (Nature Medicine, 2019)."""
             },
         ],
     },
@@ -192,14 +155,8 @@ print("Dashboard anomaly flags (1=OK, -1=ALERT):", preds.tolist())
 ### Real-World Risks & Safeguards
 - **Cybersecurity & Device Tampering:** Enforce mutual TLS, signed firmware updates, and strict network segmentation for bedside IoMT devices.
 - **Concept Drift & Connectivity Loss:** Continuously monitor sensor dropout rates and distribution shift over time; fallback safely to local bedside threshold alarms whenever cloud connectivity fails.
-
-```python
-# Lightweight Edge-ML threshold + z-score anomaly check suitable for microcontroller deployment
-baseline_mean, baseline_std = 97.8, 0.7
-live_spo2_window = [98.0, 97.5, 92.0]
-z_scores = [round((x - baseline_mean) / baseline_std, 2) for x in live_spo2_window]
-print("Edge SpO2 z-scores:", z_scores, "| Edge alert:", min(z_scores) < -3.0)
-```"""
+- **Solved Edge Anomaly Calculation:** Given a patient's resting $\\text{SpO}_2$ baseline mean $\\mu = 97.8\\%$ and standard deviation $\\sigma = 0.7\\%$, a sudden reading of $x = 92.0\\%$ yields $z = \\frac{92.0 - 97.8}{0.7} = -8.29$, crossing the $|z| > 3.0$ edge-gateway alert threshold in milliseconds without requiring cloud round-trip latency.
+- **References:** Al-Fuqaha et al., *Internet of Things: A Survey on Enabling Technologies, Protocols, and Applications* (IEEE Comm. Surveys, 2015)."""
             },
         ],
     },

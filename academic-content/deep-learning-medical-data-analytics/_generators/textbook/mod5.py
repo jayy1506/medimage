@@ -121,22 +121,8 @@ An **Electronic Health Record (EHR)** is a longitudinal, interoperable digital r
 ### Preventing Temporal Data Leakage & Ensuring Fairness
 - **Temporal Data Leakage:** If predicting *in-hospital mortality at 24h after admission*, you MUST strictly exclude features recorded *after* hour 24 (such as discharge ICD codes or palliative consult orders!). Also validate prospectively across time (train on 2022–2024, test on 2025).
 - **Healthcare Fairness:** Measure calibration and Equalized Odds across age, sex, and socioeconomic groups.
-
-```python
-import numpy as np
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import roc_auc_score
-
-# Synthetic EHR risk prediction: [age_norm, hr_max, lactate, missing_lactate_flag]
-rng = np.random.default_rng(12)
-X = rng.normal(size=(200, 4))
-X[:, 3] = (rng.random(200) > 0.7).astype(float)
-y = ((0.9 * X[:, 0] + 1.1 * X[:, 2] + rng.normal(0, 0.5, 200)) > 0.8).astype(int)
-
-rf = RandomForestClassifier(n_estimators=50, max_depth=4, random_state=12).fit(X[:150], y[:150])
-probs = rf.predict_proba(X[150:])[:, 1]
-print("Held-out AUROC:", round(roc_auc_score(y[150:], probs), 4))
-```"""
+- **Conceptual Cohort Comparison:** On static 24-hour admission summaries (age, max heart rate, serum lactate, missingness flag), a regularized Random Forest or Gradient-Boosted Tree often matches deep networks with faster calibration, whereas longitudinal multi-year sequences favor RNNs or Transformers.
+- **References:** Shickel et al., *Deep EHR: A Survey of Recent Advances in Deep Learning Techniques for Electronic Health Record Analysis* (IEEE JBHI, 2018)."""
             },
         ],
     },
@@ -161,19 +147,9 @@ print("Held-out AUROC:", round(roc_auc_score(y[150:], probs), 4))
 - **Autoencoders (Deep Patient):** Compress noisy, sparse EHR histories into dense denoising latent embeddings useful for unsupervised phenotyping.
 - **Multimodal Fusion:** Encode vitals (1D-CNN/LSTM), clinical notes (ClinicalBERT), and chest X-rays (DenseNet) into aligned latent vectors, then fuse via concatenation or cross-attention for unified outcome prediction.
 
-### Practical Patient Sequence Analysis Example
-```python
-import torch
-import torch.nn as nn
-
-# Mini Temporal Attention model over 5 patient visits (each embedded in 8 dims)
-visits = torch.randn(1, 5, 8)
-attn_scores = nn.Linear(8, 1)(visits).squeeze(-1)        # (1, 5)
-attn_weights = torch.softmax(attn_scores, dim=-1)        # Sum to 1.0 across visits
-patient_vec = torch.bmm(attn_weights.unsqueeze(1), visits).squeeze(1)
-print("Visit attention weights:", [round(w, 3) for w in attn_weights[0].tolist()])
-print("Fused patient representation shape:", tuple(patient_vec.shape))
-```"""
+### Conceptual Patient Sequence Attention Walkthrough
+Consider a patient with 5 historical visits ($V_1$ through $V_5$): routine checkups ($V_1, V_2$), an emergency visit for elevated lactate and pneumonia ($V_3$), and two follow-ups ($V_4, V_5$). After projecting each visit into an embedding vector $h_t$, the attention mechanism computes normalized weights $\\alpha_t$ (summing to $1.0$), assigning the largest weight (e.g., $\\alpha_3 = 0.52$) to the critical acute hospitalization $V_3$ while down-weighting routine visits—producing an interpretable patient summary vector $c = \\sum \\alpha_t h_t$.
+- **References:** Choi et al., *RETAIN: An Interpretable Predictive Model for Healthcare using Reverse Time Attention* (NeurIPS, 2016); Li et al., *BEHRT: Transformer for Electronic Health Records* (Sci. Rep., 2020)."""
             },
         ],
     },
@@ -208,15 +184,11 @@ print("Fused patient representation shape:", tuple(patient_vec.shape))
 | `Furosemide` | Medication | `40 mg IV`, `once daily` | **Active** (`Drug -> Dose` relation) |
 | `orthopnea` | Symptom | Orthopnea | **Negated** (`Denies`) |
 
-```python
-import re
-
-note = "2026-02-10: Serum creatinine 2.1 mg/dL. Started Furosemide 40 mg IV. Denies orthopnea."
-meds = re.findall(r"([A-Z][a-z]+)\\s+(\\d+\\s*mg)\\s+(IV|PO|IM)", note)
-labs = re.findall(r"(creatinine|lactate|glucose)\\s+(\\d+\\.\\d+\\s*mg/dL)", note, re.I)
-negated = re.findall(r"(?:Denies|No)\\s+([a-z]+)", note, re.I)
-print("Medications:", meds, "| Labs:", labs, "| Negated:", negated)
-```"""
+### Step-by-Step Clinical Information Extraction Workflow
+1. **Sentence Splitting & Clinical Tokenization:** Preserve dosage units (`mg/dL`, `40 mg`) and date anchors (`2026-02-10`).
+2. **Named Entity Recognition (NER):** Identify entity boundaries and semantic types (*Problem, Medication, Lab Test, Symptom*).
+3. **Relation & Negation Linking:** Attach dosage/frequency modifiers to the target drug (`Furosemide -> 40 mg IV`) and mark negated assertions (`Denies orthopnea -> NEGATED`) before storing structured records in the EHR database.
+- **References:** Uzuner et al., *2010 i2b2/VA Challenge on Concepts, Assertions, and Relations in Clinical Text* (JAMIA, 2011)."""
             },
         ],
     },
@@ -247,16 +219,9 @@ Vocabulary: `[Hypertension, Diabetes, Asthma, CKD]`. Patient A has Hypertension 
 - Normalized Age = $\\frac{65 - 50}{10} = +1.5$
 - Combined Feature Vector = `[1, 0, 0, 1, 1.5]`
 
-```python
-import numpy as np
-
-vocab = {"HTN": 0, "DM": 1, "Asthma": 2, "CKD": 3}
-patient_codes = ["HTN", "CKD"]
-multi_hot = np.zeros(len(vocab), dtype=int)
-for c in patient_codes:
-    multi_hot[vocab[c]] = 1
-print("Multi-hot diagnosis vector:", multi_hot.tolist())
-```"""
+### One-Hot vs. Dense Embeddings Comparison
+Whereas a sparse multi-hot vector over $70,000$ ICD codes contains $99.9\\%$ zeros and treats *Type 1 Diabetes* and *Type 2 Diabetes* as orthogonal, a **dense medical concept embedding** maps both diagnoses into neighboring coordinates in $\\mathbb{R}^d$, enabling generalization even for rare conditions.
+- **References:** Choi et al., *Multi-Layer Representation Learning for Medical Concepts (Med2Vec)* (KDD, 2016); Miotto et al., *Deep Patient* (Sci. Rep., 2016)."""
             },
         ],
     },
@@ -284,20 +249,8 @@ Given two patient embeddings $u = [3, 4]$ and $v = [6, 8]$, and an Autoencoder r
 2. **Euclidean Distance:** $d_{\\text{Euc}}(u, v) = \\sqrt{(6-3)^2 + (8-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.0$.
 3. **Reconstruction MSE:** $\\frac{(1.0 - 0.9)^2 + (0.0 - 0.2)^2}{2} = \\frac{0.01 + 0.04}{2} = 0.025$.
 
-```python
-import numpy as np
-from sklearn.metrics import roc_auc_score, average_precision_score
-
-u, v = np.array([3.0, 4.0]), np.array([6.0, 8.0])
-cos_sim = np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))
-euc_dist = np.linalg.norm(u - v)
-print(f"Cosine Similarity = {cos_sim:.4f}, Euclidean Distance = {euc_dist:.4f}")
-
-# Downstream extrinsic evaluation on imbalanced clinical cohort
-y_true = np.array([0, 0, 0, 1, 0, 1, 0, 0, 1, 0])
-y_prob = np.array([0.1, 0.2, 0.15, 0.85, 0.3, 0.72, 0.05, 0.4, 0.91, 0.22])
-print(f"AUROC = {roc_auc_score(y_true, y_prob):.4f}, AUPRC = {average_precision_score(y_true, y_prob):.4f}")
-```"""
+**Clinical Interpretation:** Although vector $v$ has twice the magnitude of $u$ ($d_{\\text{Euc}} = 5.0$), their **cosine similarity is $1.000$**, meaning both patients share the exact same relative clinical profile proportions (e.g., identical comorbidity mix, differing only in visit frequency). For downstream imbalanced outcomes (e.g., 30-day mortality), pair **AUROC** with **AUPRC** because AUPRC directly reflects false-positive precision drops.
+- **References:** Saito & Rehmsmeier, *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets* (PLOS ONE, 2015)."""
             },
         ],
     },
