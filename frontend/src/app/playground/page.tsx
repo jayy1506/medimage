@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
-import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { useSubject } from "@/context/SubjectContext";
 import { useGamification, ALL_BADGES } from "@/context/GamificationContext";
 
@@ -279,7 +278,6 @@ export default function PlaygroundCatalogPage() {
             >
               Dashboard
             </Link>
-            <SubjectSwitcher />
             <UserNav />
           </div>
         </div>

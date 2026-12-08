@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useSubject } from "@/context/SubjectContext";
-import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { DL_MODULES } from "@/data/dlmdaData";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
@@ -501,7 +500,6 @@ export default function FacultyStudioPage() {
             )}
 
             <div className="h-4 w-px bg-slate-200" />
-            <SubjectSwitcher />
             <UserNav />
           </div>
         </div>

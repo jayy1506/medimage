@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useSubject } from "@/context/SubjectContext";
-import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { UserNav } from "@/components/UserNav";
 import { useProgress } from "@/context/ProgressContext";
 import { 
@@ -97,7 +96,6 @@ export default function CourseDashboardPage() {
           </div>
 
           <div className="flex items-center space-x-2.5">
-            <SubjectSwitcher />
             <PlaygroundNavModal />
             <UserNav />
           </div>

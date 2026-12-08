@@ -7,7 +7,6 @@ import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { useProgress } from "@/context/ProgressContext";
 import { useSubject } from "@/context/SubjectContext";
-import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { ALL_MODULES, STUDENT_NOTE_METADATA } from "@/data/curriculumData";
 import { BrandLogo } from "@/components/BrandLogo";
 import PlaygroundNavModal from "@/components/playground/PlaygroundNavModal";
@@ -97,9 +96,8 @@ export default function UnifiedCurriculumDashboard() {
             </div>
           </div>
 
-          {/* RIGHT SIDE: SUBJECT SWITCHER + PG ICON BUTTON + CIRCULAR RESET BUTTON + USER INITIALS AVATAR */}
+          {/* RIGHT SIDE: PG ICON BUTTON + CIRCULAR RESET BUTTON + USER INITIALS AVATAR */}
           <div className="flex items-center gap-2.5">
-            <SubjectSwitcher />
             {/* 1. Interactive Playgrounds (PG) Icon Button with Floating 3-Game Modal */}
             <PlaygroundNavModal />
 
