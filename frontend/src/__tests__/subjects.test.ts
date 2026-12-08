@@ -7,6 +7,7 @@ import {
   getCourseMetadataForSubject,
 } from "../data/subjects";
 import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS } from "../data/dlmdaData";
+import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../data/dlmdaLabsData";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
 import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
 
@@ -52,5 +53,25 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
     expect(DL_PRACTICALS.length).toBe(12);
     expect(DL_PRACTICE_COUNTS.mcqs).toBe(640);
     expect(getCourseMetadataForSubject("subj-dlmda").official_eqb_published).toBe(true);
+  });
+
+  it("validates 6 DLMDA lab categories and 29 Virtual Labs mapped to official syllabus topics", () => {
+    expect(DLMDA_LAB_CATEGORIES.length).toBe(6);
+    expect(DLMDA_VIRTUAL_LABS.length).toBe(29);
+    for (const lab of DLMDA_VIRTUAL_LABS) {
+      expect(lab.topicSlug.startsWith(`dl-m${lab.moduleNumber}-`)).toBe(true);
+      const topic = getTopicBySlugForSubject(lab.topicSlug, "subj-dlmda");
+      expect(topic).not.toBeNull();
+    }
+    expect(getLabsForTopic("dl-m6-t1-health-monitoring-sensors").map((l) => l.id)).toEqual([
+      "VL25",
+      "VL26",
+      "VL27",
+    ]);
+    for (const exp of DL_PRACTICALS) {
+      expect(exp.starter_code.length).toBeGreaterThan(20);
+      expect(exp.reference_code.length).toBeGreaterThan(20);
+      expect(exp.viva_questions.length).toBeGreaterThan(0);
+    }
   });
 });

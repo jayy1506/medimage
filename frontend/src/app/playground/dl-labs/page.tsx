@@ -1,242 +1,418 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { ChevronLeft, RotateCcw, Sliders, Activity, AlertTriangle, CheckCircle2 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
+import {
+  ChevronLeft,
+  CheckCircle2,
+  Sparkles,
+  BookOpen,
+  FlaskConical,
+  ArrowRight,
+  Clock,
+  ShieldAlert,
+  HelpCircle,
+  LayoutGrid,
+} from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { UserNav } from "@/components/UserNav";
-import { DL_SIMULATIONS } from "@/data/dlmdaData";
+import { EquationCard } from "@/components/ui/MathView";
+import { useProgress } from "@/context/ProgressContext";
+import { useLexiChat } from "@/context/LexiChatContext";
+import { useSubject } from "@/context/SubjectContext";
+import {
+  DLMDA_LAB_CATEGORIES,
+  DLMDA_VIRTUAL_LABS,
+  DLMDA_LABS_BY_ID,
+} from "@/data/dlmdaLabsData";
+import type { LabRuntimeState } from "@/components/dlmda/labs/Module1Labs";
 
-export default function DeepLearningVirtualLabsPage() {
-  const [selectedId, setSelectedId] = useState<string>(DL_SIMULATIONS[0].id);
-  const [paramA, setParamA] = useState<number>(0.75);
-  const [paramB, setParamB] = useState<number>(0.60);
-  const [paramC, setParamC] = useState<number>(0.10);
-  const [tp, setTp] = useState<number>(420);
-  const [fp, setFp] = useState<number>(80);
-  const [fn, setFn] = useState<number>(60);
-  const [tn, setTn] = useState<number>(90);
-  const [convN, setConvN] = useState<number>(32);
-  const [convK, setConvK] = useState<number>(3);
-  const [convP, setConvP] = useState<number>(1);
-  const [convS, setConvS] = useState<number>(1);
-  const [nlpText, setNlpText] = useState<string>("Chest X-ray shows no evidence of pneumonia; mild cardiomegaly noted.");
-  const [tempC, setTempC] = useState<number>(37.2);
-  const [spo2, setSpo2] = useState<number>(97);
+// Lazy-load module lab suites so only the active module's code is loaded
+const Module1Labs = dynamic(() => import("@/components/dlmda/labs/Module1Labs"), { ssr: false });
+const Module2Labs = dynamic(() => import("@/components/dlmda/labs/Module2Labs"), { ssr: false });
+const Module3Labs = dynamic(() => import("@/components/dlmda/labs/Module3Labs"), { ssr: false });
+const Module4Labs = dynamic(() => import("@/components/dlmda/labs/Module4Labs"), { ssr: false });
+const Module5Labs = dynamic(() => import("@/components/dlmda/labs/Module5Labs"), { ssr: false });
+const Module6Labs = dynamic(() => import("@/components/dlmda/labs/Module6Labs"), { ssr: false });
 
-  const activeSim = useMemo(
-    () => DL_SIMULATIONS.find((s) => s.id === selectedId) || DL_SIMULATIONS[0],
-    [selectedId]
+function DlmdaLabsInner() {
+  const searchParams = useSearchParams();
+  const initialLabParam = searchParams.get("lab");
+  const initialCatParam = searchParams.get("cat");
+
+  const { isTopicCompleted, toggleTopicCompletion } = useProgress();
+  const { openChat, sendMessage, isStreaming } = useLexiChat();
+  const { setActiveSubjectId } = useSubject();
+
+  const [viewMode, setViewMode] = useState<"landing" | "workspace">(
+    initialLabParam || initialCatParam ? "workspace" : "landing"
+  );
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>(
+    initialLabParam && DLMDA_LABS_BY_ID[initialLabParam]
+      ? DLMDA_LABS_BY_ID[initialLabParam].categoryId
+      : initialCatParam || DLMDA_LAB_CATEGORIES[0].id
+  );
+  const [selectedLabId, setSelectedLabId] = useState<string>(
+    initialLabParam && DLMDA_LABS_BY_ID[initialLabParam]
+      ? initialLabParam
+      : (DLMDA_LAB_CATEGORIES.find((c) => c.id === initialCatParam)?.labIds[0] || "VL01")
+  );
+  const [runtimeState, setRuntimeState] = useState<LabRuntimeState>({ parameters: {}, results: {} });
+  const [observations, setObservations] = useState<Record<string, string>>({});
+  const [openVivaIdx, setOpenVivaIdx] = useState<number | null>(0);
+  const [infoTab, setInfoTab] = useState<"overview" | "observations" | "viva">("overview");
+
+  const activeCategory = useMemo(
+    () => DLMDA_LAB_CATEGORIES.find((c) => c.id === selectedCategoryId) || DLMDA_LAB_CATEGORIES[0],
+    [selectedCategoryId]
   );
 
-  const handleReset = () => {
-    setParamA(0.75);
-    setParamB(0.60);
-    setParamC(0.10);
-    setTp(420);
-    setFp(80);
-    setFn(60);
-    setTn(90);
-    setConvN(32);
-    setConvK(3);
-    setConvP(1);
-    setConvS(1);
-    setNlpText("Chest X-ray shows no evidence of pneumonia; mild cardiomegaly noted.");
-    setTempC(37.2);
-    setSpo2(97);
+  const activeLab = useMemo(
+    () => DLMDA_LABS_BY_ID[selectedLabId] || DLMDA_VIRTUAL_LABS[0],
+    [selectedLabId]
+  );
+
+  const labCompletionKey = `dl-lab-${activeLab.id}`;
+  const isCompleted = isTopicCompleted(labCompletionKey);
+
+  const handleStateChange = useCallback((st: LabRuntimeState) => {
+    setRuntimeState(st);
+  }, []);
+
+  const openCategory = (catId: string) => {
+    const cat = DLMDA_LAB_CATEGORIES.find((c) => c.id === catId);
+    if (!cat) return;
+    setSelectedCategoryId(cat.id);
+    const firstIncomplete = cat.labIds.find((id) => !isTopicCompleted(`dl-lab-${id}`));
+    setSelectedLabId(firstIncomplete || cat.labIds[0]);
+    setViewMode("workspace");
   };
 
-  // Real mathematical computations per simulator category
-  const z = paramA * 0.8 + paramB * 0.5 + paramC;
-  const sigmoid = 1 / (1 + Math.exp(-z));
-  const relu = Math.max(0, z);
-  const tanhVal = Math.tanh(z);
-  const convOut = Math.floor((convN + 2 * convP - convK) / Math.max(1, convS)) + 1;
-  const dice = (2 * tp) / Math.max(1, 2 * tp + fp + fn);
-  const iou = tp / Math.max(1, tp + fp + fn);
-  const precision = tp / Math.max(1, tp + fp);
-  const recall = tp / Math.max(1, tp + fn);
-  const f1 = (2 * precision * recall) / Math.max(0.0001, precision + recall);
-  const accuracy = (tp + tn) / Math.max(1, tp + tn + fp + fn);
+  const handleAskLexi = async (promptPrefix: string) => {
+    if (isStreaming) return;
+    setActiveSubjectId("subj-dlmda");
+    openChat();
+    const prompt = `${promptPrefix} for Virtual Lab ${activeLab.id}: ${activeLab.title} (Module ${activeLab.moduleNumber}, Topic: ${activeLab.topicTitle}). Current parameters: ${JSON.stringify(runtimeState.parameters)}. Current calculated results: ${JSON.stringify(runtimeState.results)}.`;
+    await sendMessage(prompt, {
+      subjectId: "subj-dlmda",
+      subjectName: "Deep Learning in Medical Data Analytics (AIDS 12804.1)",
+    });
+  };
 
-  const nlpNegated = /\b(no|denies|without|negative for)\b/i.test(nlpText);
-  const sensorAlert = tempC >= 38.0 || spo2 < 92 ? "CRITICAL ALERT (Synthetic)" : tempC >= 37.6 || spo2 < 94 ? "WARNING (Synthetic)" : "NORMAL (Synthetic)";
-
-  const isConv = selectedId === "dl-sim-04" || selectedId === "dl-sim-05" || selectedId === "dl-sim-12";
-  const isSeg = selectedId === "dl-sim-09" || selectedId === "dl-sim-10" || selectedId === "dl-sim-11";
-  const isNlp = selectedId === "dl-sim-03" || selectedId === "dl-sim-14";
-  const isSensor = selectedId === "dl-sim-16" || selectedId === "dl-sim-17" || selectedId === "dl-sim-18";
+  const completedLabCount = DLMDA_VIRTUAL_LABS.filter((l) => isTopicCompleted(`dl-lab-${l.id}`)).length;
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/playground" className="text-xs font-bold text-slate-600 hover:text-adani-navy flex items-center gap-1">
-              <ChevronLeft className="w-4 h-4" /> Playgrounds
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link href="/playground" className="text-xs font-bold text-slate-600 hover:text-adani-navy flex items-center gap-1 shrink-0">
+              <ChevronLeft className="w-4 h-4" /> DLMDA Hub
             </Link>
             <span className="text-slate-300">|</span>
-            <BrandLogo className="w-7 h-7" size={28} />
-            <span className="text-sm font-bold text-adani-navy">
-              AIDS 12804.1 • 18 Deep Learning Virtual Labs
+            <BrandLogo className="w-7 h-7 shrink-0" size={28} />
+            <span className="text-xs sm:text-sm font-bold text-adani-navy truncate">
+              AIDS 12804.1 • Medical AI Virtual Laboratories ({completedLabCount}/29 Completed)
             </span>
           </div>
-          <UserNav />
+          <div className="flex items-center gap-2 shrink-0">
+            {viewMode === "workspace" && (
+              <button
+                onClick={() => setViewMode("landing")}
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-adani-navy text-xs font-bold flex items-center gap-1.5 border border-slate-200"
+              >
+                <LayoutGrid className="w-3.5 h-3.5" /> All 6 Labs
+              </button>
+            )}
+            <UserNav />
+          </div>
         </div>
       </header>
 
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: 18 Simulators Selector */}
-        <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 space-y-2 max-h-[78vh] overflow-y-auto">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 px-2 pb-1">
-            Select Lab Simulation (1–18)
-          </div>
-          {DL_SIMULATIONS.map((sim, idx) => (
-            <button
-              key={sim.id}
-              onClick={() => setSelectedId(sim.id)}
-              className={`w-full text-left p-3 rounded-xl border text-xs transition-all ${
-                sim.id === selectedId
-                  ? "bg-sky-50 border-adani-cyan text-adani-navy font-bold"
-                  : "bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-white"
-              }`}
-            >
-              <span className="text-[10px] font-mono text-slate-400 mr-1.5">#{idx + 1}</span>
-              {sim.title}
-            </button>
-          ))}
-        </aside>
-
-        {/* Right: Interactive Calculation Workspace */}
-        <section className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 space-y-6 shadow-xs">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
-                {activeSim.module_id} • Interactive Lab
-              </span>
-              <h1 className="text-xl font-bold text-slate-900 mt-2">{activeSim.title}</h1>
-              <p className="text-xs text-slate-600 mt-1">{activeSim.learning_objective}</p>
-            </div>
-            <button
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
-            >
-              <RotateCcw className="w-3.5 h-3.5" /> Reset
-            </button>
-          </div>
-
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
-            <span>{activeSim.synthetic_disclaimer}</span>
-          </div>
-
-          {/* Interactive Controls */}
-          {isConv ? (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                ["Input N", convN, setConvN, 8, 128],
-                ["Kernel K", convK, setConvK, 1, 7],
-                ["Padding P", convP, setConvP, 0, 4],
-                ["Stride S", convS, setConvS, 1, 4],
-              ].map(([label, val, setter, min, max]: any) => (
-                <label key={label} className="block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <span className="font-bold text-slate-700 block mb-1">{label}: {val}</span>
-                  <input type="range" min={min} max={max} value={val} onChange={(e) => setter(Number(e.target.value))} className="w-full" />
-                </label>
-              ))}
-            </div>
-          ) : isSeg ? (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                ["TP", tp, setTp, 1, 1000],
-                ["FP", fp, setFp, 0, 500],
-                ["FN", fn, setFn, 0, 500],
-                ["TN", tn, setTn, 0, 1000],
-              ].map(([label, val, setter, min, max]: any) => (
-                <label key={label} className="block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <span className="font-bold text-slate-700 block mb-1">{label}: {val}</span>
-                  <input type="range" min={min} max={max} value={val} onChange={(e) => setter(Number(e.target.value))} className="w-full" />
-                </label>
-              ))}
-            </div>
-          ) : isNlp ? (
-            <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 block">Clinical Note Input (Synthetic)</label>
-              <textarea
-                value={nlpText}
-                onChange={(e) => setNlpText(e.target.value)}
-                rows={3}
-                className="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono"
-              />
-            </div>
-          ) : isSensor ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <span className="font-bold text-slate-700 block mb-1">Temperature (°C): {tempC.toFixed(1)}</span>
-                <input type="range" min={34.5} max={41.0} step={0.1} value={tempC} onChange={(e) => setTempC(Number(e.target.value))} className="w-full" />
-              </label>
-              <label className="block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <span className="font-bold text-slate-700 block mb-1">SpO2 (%): {spo2}%</span>
-                <input type="range" min={80} max={100} step={1} value={spo2} onChange={(e) => setSpo2(Number(e.target.value))} className="w-full" />
-              </label>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
-                ["Input / Weight A", paramA, setParamA],
-                ["Input / Weight B", paramB, setParamB],
-                ["Bias / Offset C", paramC, setParamC],
-              ].map(([label, val, setter]: any) => (
-                <label key={label} className="block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <span className="font-bold text-slate-700 block mb-1">{label}: {val.toFixed(2)}</span>
-                  <input type="range" min={-2} max={2} step={0.05} value={val} onChange={(e) => setter(Number(e.target.value))} className="w-full" />
-                </label>
-              ))}
-            </div>
-          )}
-
-          {/* Calculated Outputs */}
-          <div className="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-2">
-            <div className="text-sky-400 font-bold flex items-center gap-1.5">
-              <Activity className="w-4 h-4" /> Computed Simulation Output
-            </div>
-            {isConv ? (
-              <div>Output Spatial Dimension O = floor(({convN} + 2*{convP} - {convK}) / {convS}) + 1 = <strong className="text-emerald-400">{convOut} × {convOut}</strong></div>
-            ) : isSeg ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div>Dice: <strong className="text-emerald-400">{dice.toFixed(4)}</strong></div>
-                <div>IoU: <strong className="text-emerald-400">{iou.toFixed(4)}</strong></div>
-                <div>Precision: <strong>{precision.toFixed(4)}</strong></div>
-                <div>Recall/Sens: <strong>{recall.toFixed(4)}</strong></div>
-                <div>F1: <strong>{f1.toFixed(4)}</strong></div>
-                <div>Accuracy: <strong>{accuracy.toFixed(4)}</strong></div>
+      {viewMode === "landing" ? (
+        <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          {/* Hero Banner */}
+          <div className="rounded-3xl bg-gradient-to-r from-adani-navy via-slate-900 to-adani-dark text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-adani-cyan/20 text-adani-cyan text-[11px] font-bold uppercase tracking-wider">
+                <FlaskConical className="w-3.5 h-3.5" /> Deep Learning in Medical Data Analytics (AIDS 12804.1)
               </div>
-            ) : isNlp ? (
-              <div>Assertion Status: <strong className="text-emerald-400">{nlpNegated ? "NEGATED FINDING DETECTED" : "AFFIRMATIVE / PRESENT"}</strong></div>
-            ) : isSensor ? (
-              <div>Telemetry Status: <strong className="text-emerald-400">{sensorAlert}</strong> (Temp={tempC.toFixed(1)}°C, SpO2={spo2}%)</div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div>z = {z.toFixed(4)}</div>
-                <div>ReLU(z) = {relu.toFixed(4)}</div>
-                <div>Sigmoid(z) = {sigmoid.toFixed(4)}</div>
-                <div>Tanh(z) = {tanhVal.toFixed(4)}</div>
-              </div>
-            )}
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                DLMDA Virtual Laboratories (VL01–VL29)
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Six interactive research laboratories mapped strictly to Modules 1–6 (45 teaching hours, 31 syllabus topics). Every simulator executes live calculations and links directly to Lexi AI tutoring.
+              </p>
+            </div>
+            <div className="bg-white/10 border border-white/15 rounded-2xl p-4 text-center shrink-0 min-w-[160px]">
+              <div className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">Lab Mastery</div>
+              <div className="text-2xl font-black text-white mt-1">{completedLabCount} / 29</div>
+              <div className="text-[11px] text-adani-cyan font-semibold mt-0.5">Tracked Separately from MTIP</div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-bold text-slate-800 flex items-center gap-1.5"><Sliders className="w-3.5 h-3.5 text-adani-cyan" /> Guided Activity</div>
-              <p className="text-slate-600">{activeSim.guided_activity}</p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-bold text-slate-800 flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Concept Check</div>
-              <p className="text-slate-600">{activeSim.assessment_question}</p>
-            </div>
+          {/* 6 Laboratory Categories */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DLMDA_LAB_CATEGORIES.map((cat) => {
+              const catDone = cat.labIds.filter((id) => isTopicCompleted(`dl-lab-${id}`)).length;
+              const isStarted = catDone > 0;
+              return (
+                <div
+                  key={cat.id}
+                  className="bg-white rounded-2xl border border-slate-200 hover:border-adani-cyan shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden"
+                >
+                  <div className="h-40 bg-slate-50 border-b border-slate-100 p-3 flex items-center justify-center">
+                    <img
+                      src={cat.illustration}
+                      alt={cat.title}
+                      className="max-h-34 w-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-adani-navy">
+                          Module {cat.moduleNumber}
+                        </span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                          {cat.difficulty}
+                        </span>
+                      </div>
+                      <h2 className="text-base font-extrabold text-slate-900">{cat.title}</h2>
+                      <p className="text-xs text-slate-600 leading-relaxed">{cat.shortDescription}</p>
+                    </div>
+
+                    <div className="space-y-3 pt-2 border-t border-slate-100">
+                      <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                        <span>{cat.labIds.length} Virtual Labs ({cat.labIds[0]}–{cat.labIds[cat.labIds.length - 1]})</span>
+                        <span className={catDone === cat.labIds.length ? "text-emerald-700 font-bold" : "text-adani-cyan font-bold"}>
+                          {catDone}/{cat.labIds.length} Completed
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => openCategory(cat.id)}
+                        className="w-full py-2.5 rounded-xl bg-adani-navy hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <span>{isStarted ? "Continue Laboratory" : "Start Laboratory"}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </section>
-      </main>
+        </main>
+      ) : (
+        <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left Panel: Category Switcher & Lab Selector + Aim/Formula */}
+          <aside className="lg:col-span-4 space-y-4">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Laboratory Category</div>
+              <select
+                value={activeCategory.id}
+                onChange={(e) => openCategory(e.target.value)}
+                className="w-full p-2 rounded-xl border border-slate-300 text-xs font-bold text-adani-navy bg-slate-50"
+              >
+                {DLMDA_LAB_CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    Mod {c.moduleNumber}: {c.title} ({c.labIds.length})
+                  </option>
+                ))}
+              </select>
+
+              <div className="space-y-1.5 pt-1">
+                {activeCategory.labIds.map((id) => {
+                  const lab = DLMDA_LABS_BY_ID[id];
+                  const done = isTopicCompleted(`dl-lab-${id}`);
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => setSelectedLabId(id)}
+                      className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition-all ${
+                        selectedLabId === id
+                          ? "bg-sky-50 border-adani-cyan text-adani-navy font-bold"
+                          : "bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-white"
+                      }`}
+                    >
+                      <span className="truncate"><span className="font-mono text-[10px] mr-1.5">{id}</span>{lab.title}</span>
+                      {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Experiment Metadata & Guided Activity */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">
+                  {activeLab.id} • {activeLab.difficulty}
+                </span>
+                <span className="text-slate-500 flex items-center gap-1"><Clock className="w-3 h-3" /> {activeLab.durationMinutes}m</span>
+              </div>
+              <div>
+                <div className="font-bold text-slate-900">Aim</div>
+                <p className="text-slate-600 mt-0.5 leading-relaxed">{activeLab.aim}</p>
+              </div>
+              <div>
+                <div className="font-bold text-slate-900">Guided Activity</div>
+                <p className="text-slate-600 mt-0.5 leading-relaxed">{activeLab.guidedActivity}</p>
+              </div>
+              <Link
+                href={`/course/${activeLab.moduleId}/${activeLab.topicSlug}`}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-adani-cyan hover:underline"
+              >
+                <BookOpen className="w-3.5 h-3.5" /> Open Theory: {activeLab.topicTitle}
+              </Link>
+            </div>
+          </aside>
+
+          {/* Center + Right: Interactive Simulator, Math, Observations, Viva, Completion & Lexi AI */}
+          <section className="lg:col-span-8 space-y-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-xs">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-adani-cyan">
+                    Module {activeLab.moduleNumber} • {activeLab.topicTitle}
+                  </div>
+                  <h1 className="text-xl font-extrabold text-slate-900 mt-1">
+                    {activeLab.id}: {activeLab.title}
+                  </h1>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => handleAskLexi("Explain this experiment and current calculated results")}
+                    className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-adani-purple border border-purple-200 text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" /> Ask Lexi AI
+                  </button>
+                  <button
+                    onClick={() => toggleTopicCompletion(labCompletionKey)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
+                      isCompleted
+                        ? "bg-emerald-600 text-white"
+                        : "bg-adani-navy hover:bg-slate-800 text-white"
+                    }`}
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" /> {isCompleted ? "Completed" : "Mark Complete"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Dynamic Module Simulator */}
+              <div>
+                {activeLab.moduleNumber === 1 && <Module1Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+                {activeLab.moduleNumber === 2 && <Module2Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+                {activeLab.moduleNumber === 3 && <Module3Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+                {activeLab.moduleNumber === 4 && <Module4Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+                {activeLab.moduleNumber === 5 && <Module5Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+                {activeLab.moduleNumber === 6 && <Module6Labs labId={activeLab.id} onStateChange={handleStateChange} />}
+              </div>
+
+              {/* Educational Safety Notice */}
+              <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+                <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>{activeLab.clinicalSafetyNote}</span>
+              </div>
+
+              {/* Mathematical Foundation & Architecture Diagram */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center pt-2 border-t border-slate-100">
+                <div>
+                  <div className="text-xs font-bold text-slate-700 mb-1">Mathematical Foundation</div>
+                  <EquationCard formula={activeLab.formulaLatex} />
+                </div>
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                  <div className="text-[11px] font-bold text-slate-600 mb-2">Architecture Schematic</div>
+                  <img src={activeLab.diagramUrl} alt={activeLab.title} className="max-h-36 mx-auto object-contain" />
+                </div>
+              </div>
+
+              {/* Tabbed Theory / Observations / Viva & Lexi Prompts */}
+              <div className="pt-2 border-t border-slate-100 space-y-3">
+                <div className="flex gap-2 text-xs font-bold">
+                  {([["overview", "Theory & Pros/Cons"], ["observations", "Observation Table & Notes"], ["viva", `Viva (${activeLab.vivaQuestions.length})`]] as const).map(([id, lbl]) => (
+                    <button
+                      key={id}
+                      onClick={() => setInfoTab(id)}
+                      className={`px-3 py-1.5 rounded-lg border ${infoTab === id ? "bg-adani-navy text-white border-adani-navy" : "bg-slate-50 text-slate-700 border-slate-200"}`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+
+                {infoTab === "overview" && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div className="p-3 rounded-xl bg-slate-50 border space-y-1.5">
+                      <div className="font-bold text-slate-900">Theory Summary</div>
+                      <p className="text-slate-700 leading-relaxed">{activeLab.theorySummary}</p>
+                      <div className="font-bold text-slate-900 pt-1">Apparatus / Software</div>
+                      <ul className="list-disc pl-4 text-slate-600">{activeLab.apparatus.map((a) => <li key={a}>{a}</li>)}</ul>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50 border space-y-1.5">
+                      <div className="font-bold text-emerald-800">Advantages</div>
+                      <ul className="list-disc pl-4 text-slate-700">{activeLab.advantages.map((a) => <li key={a}>{a}</li>)}</ul>
+                      <div className="font-bold text-rose-800 pt-1">Limitations</div>
+                      <ul className="list-disc pl-4 text-slate-700">{activeLab.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
+                    </div>
+                  </div>
+                )}
+
+                {infoTab === "observations" && (
+                  <div className="space-y-3 text-xs">
+                    <div className="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono overflow-x-auto">
+                      <div>Captured Parameters: {JSON.stringify(runtimeState.parameters)}</div>
+                      <div className="text-sky-300 mt-1">Captured Outputs: {JSON.stringify(runtimeState.results)}</div>
+                    </div>
+                    <textarea
+                      rows={3}
+                      placeholder="Record your numerical observations and result interpretation here..."
+                      value={observations[activeLab.id] || ""}
+                      onChange={(e) => setObservations((prev) => ({ ...prev, [activeLab.id]: e.target.value }))}
+                      className="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white"
+                    />
+                  </div>
+                )}
+
+                {infoTab === "viva" && (
+                  <div className="space-y-2 text-xs">
+                    {activeLab.vivaQuestions.map((vq, idx) => (
+                      <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <button
+                          onClick={() => setOpenVivaIdx(openVivaIdx === idx ? null : idx)}
+                          className="w-full text-left font-bold text-slate-900 flex items-center justify-between gap-2"
+                        >
+                          <span className="flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5 text-adani-purple" /> {vq.question}</span>
+                          <span className="text-[10px] text-adani-cyan">{openVivaIdx === idx ? "Hide" : "Reveal"}</span>
+                        </button>
+                        {openVivaIdx === idx && <p className="mt-2 text-slate-700 pl-5">{vq.answer}</p>}
+                      </div>
+                    ))}
+                    <button
+                      onClick={() => handleAskLexi("Conduct a short viva examination")}
+                      className="px-3 py-1.5 rounded-lg bg-adani-purple text-white font-bold text-xs flex items-center gap-1.5"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" /> Practice Live Viva with Lexi AI
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        </main>
+      )}
     </div>
+  );
+}
+
+export default function DeepLearningVirtualLabsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-xs text-slate-500">Loading DLMDA Virtual Laboratories...</div>}>
+      <DlmdaLabsInner />
+    </Suspense>
   );
 }

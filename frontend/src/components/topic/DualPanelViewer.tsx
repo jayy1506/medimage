@@ -31,6 +31,7 @@ import { SUBTOPIC_5_MCQS_REGISTRY } from "@/data/subtopicQuizDatabase";
 import YouTubeVideoPlayer from "@/components/topic/YouTubeVideoPlayer";
 import { getTopicVideos } from "@/data/topicVideos";
 import ClinicalScanViewer from "@/components/topic/ClinicalScanViewer";
+import { getLabsForTopic } from "@/data/dlmdaLabsData";
 
 export interface SectionData {
   id: string;
@@ -445,6 +446,32 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                 </section>
               );
             })}
+
+            {/* Linked DLMDA Interactive Virtual Labs (renders only for DLMDA topics) */}
+            {(() => {
+              const linkedLabs = getLabsForTopic(topic.slug);
+              if (linkedLabs.length === 0) return null;
+              return (
+                <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-adani-navy">
+                    Interactive Virtual Laboratories for This Topic
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {linkedLabs.map((lab) => (
+                      <Link
+                        key={lab.id}
+                        href={`/playground/dl-labs?lab=${lab.id}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-bold text-adani-navy transition-colors shadow-2xs"
+                      >
+                        <span className="font-mono text-adani-cyan">{lab.id}</span>
+                        <span>{lab.title}</span>
+                        <ArrowRight className="w-3 h-3 text-adani-cyan" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Formative 5-Question Subtopic Mastery Quiz */}
             {(() => {
