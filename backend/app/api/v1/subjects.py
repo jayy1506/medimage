@@ -180,15 +180,82 @@ async def list_subject_students(
         stmt = stmt.where(User.full_name.ilike(f"%{search.strip()}%"))
     res = await db.execute(stmt)
     students = res.scalars().all()
-    total = len(students)
+
+    # Compute subject-scoped statistics without exposing PII in the list payload
+    mod_prefix = "dl-mod-" if subject_id == "subj-dlmda" else "mod-"
+    student_items = []
+    scores_for_avg = []
+    passed_count = 0
+    remediation_count = 0
+    in_progress_count = 0
+
+    try:
+        from app.services.roster_redis_service import roster_redis_service
+    except Exception:
+        roster_redis_service = None
+
+    for s in students:
+        avg_score = 0.0
+        cleared_mods = 0
+        st_status = "in_progress"
+        if roster_redis_service and getattr(s, "email", None):
+            try:
+                progress = await roster_redis_service.get_user_progress(s.email.strip().lower())
+                mod_scores = progress.get("module_scores", {}) if isinstance(progress, dict) else {}
+                attempts = progress.get("attempts", {}) if isinstance(progress, dict) else {}
+                scoped_scores = [
+                    float(mod_scores[f"{mod_prefix}{m}"])
+                    for m in range(1, 7)
+                    if f"{mod_prefix}{m}" in mod_scores
+                ]
+                if scoped_scores:
+                    avg_score = round(sum(scoped_scores) / len(scoped_scores), 1)
+                    scores_for_avg.append(avg_score)
+                    cleared_mods = sum(1 for sc in scoped_scores if sc > 75.0)
+                    has_failed_attempt = any(
+                        float(mod_scores.get(f"{mod_prefix}{m}", 0.0)) <= 75.0
+                        and int(attempts.get(f"{mod_prefix}{m}", 0)) > 0
+                        for m in range(1, 7)
+                    )
+                    if cleared_mods >= 5 or (len(scoped_scores) >= 3 and avg_score > 75.0):
+                        st_status = "cleared"
+                    elif has_failed_attempt:
+                        st_status = "needs_remediation"
+            except Exception:
+                pass
+
+        if st_status == "cleared":
+            passed_count += 1
+        elif st_status == "needs_remediation":
+            remediation_count += 1
+        else:
+            in_progress_count += 1
+
+        student_items.append({
+            "id": str(s.id),
+            "full_name": s.full_name,
+            "status": st_status,
+            "average_score_pct": avg_score,
+            "cleared_modules": cleared_mods,
+        })
+
+    total = len(student_items)
     start = (page - 1) * limit
-    page_items = students[start : start + limit]
+    page_items = student_items[start : start + limit]
+    class_avg = round(sum(scores_for_avg) / len(scores_for_avg), 1) if scores_for_avg else 0.0
     return {
         "subject_id": subject_id,
         "total": total,
         "page": page,
         "limit": limit,
-        "students": [{"id": str(s.id), "full_name": s.full_name} for s in page_items],
+        "stats": {
+            "total": total,
+            "class_avg": class_avg,
+            "passed_count": passed_count,
+            "remediation_count": remediation_count,
+            "in_progress_count": in_progress_count,
+        },
+        "students": page_items,
     }
 
 

@@ -8,6 +8,7 @@ import { DL_MODULES } from "@/data/dlmdaData";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
+import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { 
   Sparkles, 
   CheckCircle2, 
@@ -203,9 +204,30 @@ const INITIAL_VISUALS: DraftVisual[] = [
   }
 ];
 
+const INITIAL_DLMDA_VISUALS: DraftVisual[] = [
+  {
+    id: "dl-vis-1",
+    title: "FC-DenseNet Brain Tumor MRI Segmentation Architecture",
+    storage_url: "/diagrams/dlmda/mri-segmentation-architecture.svg",
+    alt_text: "Encoder-decoder dense block architecture with skip connections for MRI tumor segmentation",
+    license: "CC-BY-4.0 GyaanLab Academic",
+    prompt: "Multi-channel T1/T2/FLAIR/T1c MRI encoder-decoder segmentation network schematic",
+    status: "approved"
+  },
+  {
+    id: "dl-vis-2",
+    title: "Grad-CAM Medical Image Explainability Workflow",
+    storage_url: "/diagrams/dlmda/gradcam-workflow.svg",
+    alt_text: "Gradient-weighted Class Activation Mapping overlay workflow for chest X-ray screening",
+    license: "CC-BY-4.0 GyaanLab Academic",
+    prompt: "Educational Grad-CAM heatmap generation from final CNN feature maps",
+    status: "draft"
+  }
+];
+
 export default function FacultyStudioPage() {
-  const { user, role, signOut } = useAuth();
-  const { activeSubjectId, activeSubject } = useSubject();
+  const { user, role, token, signOut } = useAuth();
+  const { activeSubjectId, activeSubject, authorizedSubjects, setActiveSubjectId } = useSubject();
   const [activeTab, setActiveTab] = useState<"curriculum" | "students" | "visuals">("curriculum");
 
   // Curriculum State (Add/Delete Modules & Topics)
@@ -251,64 +273,106 @@ export default function FacultyStudioPage() {
   // Student Progress State
   const [students, setStudents] = useState<StudentProgress[]>(INITIAL_STUDENTS);
   const [isLoadingStudents, setIsLoadingStudents] = useState<boolean>(true);
+  const [studentError, setStudentError] = useState<string | null>(null);
+  const [subjectStats, setSubjectStats] = useState<{
+    total: number;
+    class_avg: number;
+    passed_count: number;
+    remediation_count: number;
+    in_progress_count: number;
+  } | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "cleared" | "needs_remediation" | "in_progress">("all");
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(null);
 
-  const fetchRegisteredStudents = async () => {
+  const fetchRegisteredStudents = async (subjectIdParam: string = activeSubjectId, signal?: AbortSignal) => {
     setIsLoadingStudents(true);
+    setStudentError(null);
+    setStudents([]);
+    setSubjectStats(null);
     const api = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1");
+    const authHeaders: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
 
-    // 1. Try dedicated endpoint first
     try {
-      const res = await fetch(`${api}/faculty/students-progress`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.students && Array.isArray(data.students) && data.students.length > 0) {
-          const clean = data.students.filter((s: StudentProgress) => !DUMMY_STUDENT_EMAILS.has(s.email.toLowerCase()));
-          setStudents(clean);
-          setIsLoadingStudents(false);
+      // 1. Primary subject-scoped Postgres endpoint (/api/v1/subjects/{subjectId}/students)
+      if (token && !token.startsWith("master-admin") && !token.startsWith("user-roster")) {
+        const subjRes = await fetch(
+          `${api}/subjects/${encodeURIComponent(subjectIdParam)}/students?limit=200`,
+          { headers: authHeaders, signal }
+        );
+        if (signal?.aborted) return;
+
+        if (subjRes.status === 403) {
+          setStudentError("You are not authorized to view registered students for this subject.");
+          return;
+        }
+        if (subjRes.ok) {
+          const sData = await subjRes.json();
+          if (signal?.aborted) return;
+          const mappedSubj: StudentProgress[] = (sData.students || []).map((st: any, idx: number) => ({
+            id: st.id || `st-${idx + 1}`,
+            rollNo: "",
+            fullName: st.full_name || "Registered Student",
+            email: "",
+            clearedModules: Number(st.cleared_modules || 0),
+            totalModules: 6,
+            averageScorePct: Number(st.average_score_pct || 0),
+            status: st.status || "in_progress",
+            lastActive: "Active",
+            moduleBreakdown: [],
+          }));
+          setStudents(mappedSubj);
+          if (sData.stats) setSubjectStats(sData.stats);
           return;
         }
       }
-    } catch (e) {
-      console.warn("Faculty progress endpoint notice:", e);
-    }
 
-    // 2. Fallback to /admin/roster
-    let rosterList: any[] = [];
-    try {
-      const rRes = await fetch(`${api}/admin/roster`);
+      // 2. Fallback to subject-filtered Redis progress endpoint
+      const res = await fetch(
+        `${api}/faculty/students-progress?subject_id=${encodeURIComponent(subjectIdParam)}`,
+        { headers: authHeaders, signal }
+      );
+      if (signal?.aborted) return;
+      if (res.ok) {
+        const data = await res.json();
+        if (data.students && Array.isArray(data.students)) {
+          const clean = data.students.filter((s: StudentProgress) => !DUMMY_STUDENT_EMAILS.has((s.email || "").toLowerCase()));
+          setStudents(clean);
+          return;
+        }
+      }
+
+      // 3. Fallback to /admin/roster (and localStorage only when offline)
+      let rosterList: any[] = [];
+      const rRes = await fetch(`${api}/admin/roster`, { headers: authHeaders, signal });
+      if (signal?.aborted) return;
       if (rRes.ok) {
         const rData = await rRes.json();
         if (rData.users && Array.isArray(rData.users)) {
           rosterList = rData.users;
         }
       }
-    } catch (e) {
-      console.warn("Admin roster fetch notice:", e);
-    }
 
-    // 3. Fallback to localStorage permanent cache
-    if (rosterList.length === 0 && typeof window !== "undefined") {
-      try {
-        const cached = localStorage.getItem("medimage_permanent_roster_cache_v3");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed)) rosterList = parsed;
+      if (rosterList.length === 0 && typeof window !== "undefined") {
+        try {
+          const cached = localStorage.getItem("medimage_permanent_roster_cache_v3");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed)) rosterList = parsed;
+          }
+        } catch {
+          // ignore cache parse errors
         }
-      } catch (e) {}
-    }
+      }
 
-    // Map roster users with role === 'student'
-    if (rosterList.length > 0) {
       const registered = rosterList.filter(
         (u: any) =>
           u?.email &&
           (u.role === "student" || !u.role) &&
           !DUMMY_STUDENT_EMAILS.has(u.email.toLowerCase()) &&
           !u.email.toLowerCase().startsWith("prof.") &&
-          !u.email.toLowerCase().startsWith("dr.")
+          !u.email.toLowerCase().startsWith("dr.") &&
+          (!u.subject_ids || !Array.isArray(u.subject_ids) || u.subject_ids.includes(subjectIdParam))
       );
 
       const mapped: StudentProgress[] = registered.map((u: any, idx: number) => {
@@ -317,7 +381,7 @@ export default function FacultyStudioPage() {
           id: u.id || `st-${idx + 1}`,
           rollNo: deriveRollNo(email, idx + 1),
           fullName: u.full_name || u.username || email.split("@")[0].replace(".", " ").replace(/\b\w/g, (c: string) => c.toUpperCase()),
-          email: email,
+          email,
           clearedModules: 0,
           totalModules: 6,
           averageScorePct: 0.0,
@@ -327,22 +391,33 @@ export default function FacultyStudioPage() {
             moduleCode: `MOD 0${m}`,
             scorePct: 0.0,
             attempts: 0,
-            isPassed: false
-          }))
+            isPassed: false,
+          })),
         };
       });
-
       setStudents(mapped);
+    } catch (err: any) {
+      if (err?.name === "AbortError" || signal?.aborted) return;
+      setStudentError("Unable to load registered students for this subject. Please retry.");
+    } finally {
+      if (!signal?.aborted) {
+        setIsLoadingStudents(false);
+      }
     }
-    setIsLoadingStudents(false);
   };
 
   useEffect(() => {
-    fetchRegisteredStudents();
-  }, []);
+    const controller = new AbortController();
+    fetchRegisteredStudents(activeSubjectId, controller.signal);
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSubjectId, token]);
 
-  // Visuals State
+  // Visuals State (updates dynamically when subject changes)
   const [visuals, setVisuals] = useState<DraftVisual[]>(INITIAL_VISUALS);
+  useEffect(() => {
+    setVisuals(activeSubjectId === "subj-dlmda" ? INITIAL_DLMDA_VISUALS : INITIAL_VISUALS);
+  }, [activeSubjectId]);
   const [successAlert, setSuccessAlert] = useState<string | null>(null);
 
   const showAlert = (msg: string) => {
@@ -446,13 +521,15 @@ export default function FacultyStudioPage() {
     return matchesSearch && matchesStatus;
   });
 
-  const totalStudents = students.length;
-  const clearedStudents = students.filter((s) => s.status === "cleared").length;
-  const remediationStudents = students.filter((s) => s.status === "needs_remediation").length;
-  const inProgressStudents = students.filter((s) => s.status === "in_progress").length;
-  const avgClassMastery = totalStudents > 0
-    ? Math.round(students.reduce((acc, s) => acc + s.averageScorePct, 0) / totalStudents)
-    : 0;
+  const totalStudents = subjectStats?.total ?? students.length;
+  const clearedStudents = subjectStats?.passed_count ?? students.filter((s) => s.status === "cleared").length;
+  const remediationStudents = subjectStats?.remediation_count ?? students.filter((s) => s.status === "needs_remediation").length;
+  const inProgressStudents = subjectStats?.in_progress_count ?? students.filter((s) => s.status === "in_progress").length;
+  const avgClassMastery = subjectStats
+    ? Math.round(subjectStats.class_avg)
+    : totalStudents > 0
+      ? Math.round(students.reduce((acc, s) => acc + s.averageScorePct, 0) / totalStudents)
+      : 0;
 
   return (
     <RouteGuard allowedRoles={["faculty", "admin"]}>
@@ -500,6 +577,11 @@ export default function FacultyStudioPage() {
             )}
 
             <div className="h-4 w-px bg-slate-200" />
+            <SubjectSwitcher
+              onSwitch={(nextSubj) => {
+                setActiveSubjectId(nextSubj);
+              }}
+            />
             <UserNav />
           </div>
         </div>
@@ -515,10 +597,13 @@ export default function FacultyStudioPage() {
               Course Instructor &amp; Content Governance Portal
             </div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-              Faculty Workstation • {activeSubject.course_code}
+              Faculty Workstation • {activeSubject.course_code} — {activeSubject.name}
             </h1>
             <p className="text-xs text-slate-600 mt-1">
-              Active Instructor: <span className="text-adani-purple font-mono font-bold">{user?.email || "faculty.fet@adani.edu.in"}</span>.
+              Active Instructor: <span className="text-adani-purple font-mono font-bold">{user?.email || "faculty.fet@adani.edu.in"}</span>
+              {authorizedSubjects.length > 1 && (
+                <span className="ml-2 text-slate-500">({authorizedSubjects.length} assigned subjects loaded)</span>
+              )}.
               Manage curriculum structure, add/delete topics, track cohort mastery, and monitor strict &gt;75.0% pass remediation.
             </p>
           </div>
@@ -527,17 +612,23 @@ export default function FacultyStudioPage() {
           <div className="flex items-center gap-4 bg-slate-50 border border-slate-200 p-3.5 rounded-xl shadow-inner">
             <div className="text-center px-2">
               <span className="text-xs font-bold text-slate-500 block">Class Avg</span>
-              <span className="text-base font-black text-slate-900">{avgClassMastery}%</span>
+              <span className="text-base font-black text-slate-900">
+                {isLoadingStudents || studentError ? "—" : `${avgClassMastery}%`}
+              </span>
             </div>
             <div className="h-6 w-px bg-slate-200" />
             <div className="text-center px-2">
               <span className="text-xs font-bold text-slate-500 block">Passed (&gt;75%)</span>
-              <span className="text-base font-black text-emerald-600">{clearedStudents}</span>
+              <span className="text-base font-black text-emerald-600">
+                {isLoadingStudents || studentError ? "—" : clearedStudents}
+              </span>
             </div>
             <div className="h-6 w-px bg-slate-200" />
             <div className="text-center px-2">
               <span className="text-xs font-bold text-slate-500 block">Remediation</span>
-              <span className="text-base font-black text-amber-600">{remediationStudents}</span>
+              <span className="text-base font-black text-amber-600">
+                {isLoadingStudents || studentError ? "—" : remediationStudents}
+              </span>
             </div>
           </div>
         </div>
@@ -919,19 +1010,44 @@ export default function FacultyStudioPage() {
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs text-slate-500 px-1">
                 <span>
-                  Showing {filteredStudents.length} of {totalStudents} registered students ({activeSubject.short_name})
+                  {isLoadingStudents
+                    ? `Fetching registered students for ${activeSubject.short_name}...`
+                    : studentError
+                      ? `Error loading ${activeSubject.short_name} students`
+                      : `Showing ${filteredStudents.length} of ${totalStudents} registered students (${activeSubject.short_name})`}
                 </span>
                 <span>Click a student name to view authorized details</span>
               </div>
 
-              {isLoadingStudents && students.length === 0 && (
+              {isLoadingStudents && (
                 <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
                   <RefreshCw className="w-4 h-4 animate-spin text-adani-purple" />
-                  <span>Loading registered students...</span>
+                  <span>Loading registered students for {activeSubject.name} ({activeSubject.course_code})...</span>
                 </div>
               )}
 
-              {!isLoadingStudents && filteredStudents.length === 0 && (
+              {!isLoadingStudents && studentError && (
+                <div className="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-center text-xs text-rose-800 space-y-3">
+                  <div className="font-semibold flex items-center justify-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-600" />
+                    <span>{studentError}</span>
+                  </div>
+                  <button
+                    onClick={() => fetchRegisteredStudents(activeSubjectId)}
+                    className="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold inline-flex items-center gap-1.5"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" /> Retry
+                  </button>
+                </div>
+              )}
+
+              {!isLoadingStudents && !studentError && totalStudents === 0 && (
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+                  No students are registered for this subject yet.
+                </div>
+              )}
+
+              {!isLoadingStudents && !studentError && totalStudents > 0 && filteredStudents.length === 0 && (
                 <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
                   No registered students found matching your search.
                 </div>

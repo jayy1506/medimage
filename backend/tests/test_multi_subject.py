@@ -139,3 +139,63 @@ async def test_lexi_tutor_subject_grounding_dlmda(monkeypatch):
         data = res.json()
         assert data["is_relevant"] is True
         assert len(data["citations"]) > 0
+
+
+@pytest.mark.asyncio
+async def test_faculty_authorized_subjects_scoping():
+    """Faculty sees only their assigned subjects: both, MTIP-only, or DLMDA-only."""
+    mtip = Subject(id="subj-mtip", slug="mtip", course_code="AIDS 12605.1", name="MTIP", short_name="MTIP", is_active=True)
+    dlmda = Subject(id="subj-dlmda", slug="dlmda", course_code="AIDS 12804.1", name="DLMDA", short_name="DLMDA", is_active=True)
+
+    faculty_both = _make_user("faculty", "both.faculty@gyaanlab.dev")
+    app.dependency_overrides[get_current_user] = lambda: faculty_both
+    app.dependency_overrides[get_db] = lambda: _mock_db_sequence([[mtip, dlmda]])
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res_both = await client.get("/api/v1/subjects")
+        assert res_both.status_code == 200
+        assert [s["id"] for s in res_both.json()] == ["subj-mtip", "subj-dlmda"]
+
+    faculty_mtip = _make_user("faculty", "mtip.only.fac@gyaanlab.dev")
+    app.dependency_overrides[get_current_user] = lambda: faculty_mtip
+    app.dependency_overrides[get_db] = lambda: _mock_db_sequence([[mtip]])
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res_mtip = await client.get("/api/v1/subjects")
+        assert res_mtip.status_code == 200
+        assert [s["id"] for s in res_mtip.json()] == ["subj-mtip"]
+
+    faculty_dl = _make_user("faculty", "dl.only.fac@gyaanlab.dev")
+    app.dependency_overrides[get_current_user] = lambda: faculty_dl
+    app.dependency_overrides[get_db] = lambda: _mock_db_sequence([[dlmda]])
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res_dl = await client.get("/api/v1/subjects")
+        assert res_dl.status_code == 200
+        assert [s["id"] for s in res_dl.json()] == ["subj-dlmda"]
+
+
+@pytest.mark.asyncio
+async def test_dual_enrolled_student_appears_in_both_subject_lists():
+    """Student enrolled in both MTIP and DLMDA appears in both lists with zero PII."""
+    faculty = _make_user("faculty", "both.faculty@gyaanlab.dev")
+    mtip = Subject(id="subj-mtip", slug="mtip", course_code="AIDS 12605.1", name="MTIP", short_name="MTIP", is_active=True)
+    dlmda = Subject(id="subj-dlmda", slug="dlmda", course_code="AIDS 12804.1", name="DLMDA", short_name="DLMDA", is_active=True)
+    dual_student = _make_user("student", "dual.student@gyaanlab.dev")
+    dummy_assign = object()
+
+    app.dependency_overrides[get_current_user] = lambda: faculty
+    transport = ASGITransport(app=app)
+
+    app.dependency_overrides[get_db] = lambda: _mock_db_sequence([mtip, dummy_assign, [dual_student]])
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res1 = await client.get("/api/v1/subjects/subj-mtip/students")
+        assert res1.status_code == 200
+        assert res1.json()["total"] == 1
+        assert res1.json()["students"][0]["id"] == str(dual_student.id)
+        assert "email" not in res1.json()["students"][0]
+
+    app.dependency_overrides[get_db] = lambda: _mock_db_sequence([dlmda, dummy_assign, [dual_student]])
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        res2 = await client.get("/api/v1/subjects/subj-dlmda/students")
+        assert res2.status_code == 200
+        assert res2.json()["total"] == 1
+        assert res2.json()["students"][0]["id"] == str(dual_student.id)

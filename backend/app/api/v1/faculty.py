@@ -220,10 +220,11 @@ def _derive_roll_no(email: str, idx: int) -> str:
 
 
 @router.get("/students-progress", summary="Get all real registered students with live course progress")
-async def get_students_progress():
+async def get_students_progress(subject_id: Optional[str] = None):
     from app.services.roster_redis_service import roster_redis_service
 
     roster = await roster_redis_service.get_roster()
+    mod_prefix = "dl-mod-" if subject_id == "subj-dlmda" else "mod-"
 
     # Filter to real registered students, excluding dummy names and faculty/admins
     registered_students = [
@@ -256,11 +257,11 @@ async def get_students_progress():
         scores_present = 0
 
         for m_idx in range(1, 7):
-            m_code = f"mod-{m_idx}"
-            m_code_alt = f"m{m_idx}"
+            m_code = f"{mod_prefix}{m_idx}"
+            m_code_alt = f"m{m_idx}" if mod_prefix == "mod-" else f"dl-m{m_idx}"
             sc = float(module_scores.get(m_code, module_scores.get(m_code_alt, 0.0)))
             att = int(attempts.get(m_code, attempts.get(m_code_alt, 0)))
-            passed = m_code in cleared_mods or m_code_alt in cleared_mods or sc >= 75.0
+            passed = m_code in cleared_mods or m_code_alt in cleared_mods or sc > 75.0
 
             if sc > 0:
                 score_sum += sc
