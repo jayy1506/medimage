@@ -1,0 +1,519 @@
+{
+  "id": "dl-m2-l06",
+  "module_id": "dl-mod-2",
+  "module_number": 2,
+  "order_index": 6,
+  "slug": "dl-m2-l06-lstm-gru",
+  "title": "LSTM and GRU Networks",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the core architecture and working of LSTM and GRU Networks.",
+    "Apply LSTM and GRU Networks appropriately to medical data analytics."
+  ],
+  "introduction": "LSTM and GRU architectures introduce learned gating mechanisms to preserve long-range clinical dependencies and mitigate vanishing gradients in vanilla RNNs.",
+  "simple_explanation": "An LSTM acts like a smart notebook with three valves: a forget valve to erase old irrelevant labs, an input valve to write new symptoms, and an output valve to share what matters now.",
+  "formal_definition": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates.",
+  "key_terminology": [
+    [
+      "Forget Gate (f_t)",
+      "Decides which past cell-state memory to discard."
+    ],
+    [
+      "Cell State (C_t)",
+      "Additive highway enabling smooth gradient flow across long sequences."
+    ],
+    [
+      "GRU",
+      "Gated Recurrent Unit with fewer parameters (update z_t and reset r_t gates)."
+    ]
+  ],
+  "architecture": "LSTM and GRU Networks structured computation flow.",
+  "diagram": "lstm-architecture.svg",
+  "working_steps": [
+    "Prepare normalized medical input tensors formatted for LSTM and GRU Networks.",
+    "Execute forward transformation through parameterized layers.",
+    "Compute objective loss and update weights using gradient optimization.",
+    "Evaluate generalization and clinical interpretability on held-out patients."
+  ],
+  "formula": {
+    "latex": "\\mathbf{C}_t = \\mathbf{f}_t \\odot \\mathbf{C}_{t-1} + \\mathbf{i}_t \\odot \\tilde{\\mathbf{C}}_t",
+    "symbols": "f_t: forget gate, i_t: input gate, C_t: cell state"
+  },
+  "numerical": null,
+  "use_cases": [
+    "Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures structured patterns suited to LSTM and GRU Networks",
+    "Supports end-to-end differentiable optimization"
+  ],
+  "disadvantages": [
+    "Requires careful hyperparameter and regularization tuning"
+  ],
+  "limitations": [
+    "Sensitive to domain shift if trained on narrow single-center data"
+  ],
+  "common_mistakes": [
+    "Applying LSTM and GRU Networks without matching input preprocessing or patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+  "exam_points": [
+    "Architecture diagram of LSTM and GRU Networks",
+    "Key equations and healthcare use case"
+  ],
+  "revision_notes": [
+    "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates.",
+    "Primary use: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+  ],
+  "summary": "LSTM and GRU architectures introduce learned gating mechanisms to preserve long-range clinical dependencies and mitigate vanishing gradients in vanilla RNNs.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "LSTM and GRU Networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "LSTM and GRU architectures introduce learned gating mechanisms to preserve long-range clinical dependencies and mitigate vanishing gradients in vanilla RNNs."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "An LSTM acts like a smart notebook with three valves: a forget valve to erase old irrelevant labs, an input valve to write new symptoms, and an output valve to share what matters now."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "lstm-architecture.svg",
+      "title": "LSTM and GRU Networks \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Prepare normalized medical input tensors formatted for LSTM and GRU Networks.",
+        "Execute forward transformation through parameterized layers.",
+        "Compute objective loss and update weights using gradient optimization.",
+        "Evaluate generalization and clinical interpretability on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "\\mathbf{C}_t = \\mathbf{f}_t \\odot \\mathbf{C}_{t-1} + \\mathbf{i}_t \\odot \\tilde{\\mathbf{C}}_t",
+      "symbols": "f_t: forget gate, i_t: input gate, C_t: cell state"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Limitations: Sensitive to domain shift if trained on narrow single-center data"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates.",
+        "Primary use: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+      ],
+      "summary": "LSTM and GRU architectures introduce learned gating mechanisms to preserve long-range clinical dependencies and mitigate vanishing gradients in vanilla RNNs."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m2-l06-fc-1",
+      "lesson_id": "dl-m2-l06",
+      "front": "What is LSTM and GRU Networks?",
+      "back": "An LSTM acts like a smart notebook with three valves: a forget valve to erase old irrelevant labs, an input valve to write new symptoms, and an output valve to share what matters now."
+    },
+    {
+      "id": "dl-m2-l06-fc-2",
+      "lesson_id": "dl-m2-l06",
+      "front": "Formal definition of LSTM and GRU Networks",
+      "back": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates."
+    },
+    {
+      "id": "dl-m2-l06-fc-3",
+      "lesson_id": "dl-m2-l06",
+      "front": "Key terminology in LSTM and GRU Networks",
+      "back": "Forget Gate (f_t): Decides which past cell-state memory to discard.; Cell State (C_t): Additive highway enabling smooth gradient flow across long sequences.; GRU: Gated Recurrent Unit with fewer parameters (update z_t and reset r_t gates)."
+    },
+    {
+      "id": "dl-m2-l06-fc-4",
+      "lesson_id": "dl-m2-l06",
+      "front": "Primary clinical use case of LSTM and GRU Networks",
+      "back": "Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+    },
+    {
+      "id": "dl-m2-l06-fc-5",
+      "lesson_id": "dl-m2-l06",
+      "front": "Key clinical safety rule for LSTM and GRU Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m2-l06-mcq-01",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of LSTM and GRU Networks.",
+      "question_text": "Which statement best defines LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "LSTM and GRU Networks is formally defined as: Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates."
+    },
+    {
+      "id": "dl-m2-l06-mcq-02",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of LSTM and GRU Networks.",
+      "question_text": "In the context of LSTM and GRU Networks, what does 'Forget Gate (f_t)' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Decides which past cell-state memory to discard."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Forget Gate (f_t)': Decides which past cell-state memory to discard.."
+    },
+    {
+      "id": "dl-m2-l06-mcq-03",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Apply LSTM and GRU Networks appropriately to medical data analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines.."
+    },
+    {
+      "id": "dl-m2-l06-mcq-04",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply LSTM and GRU Networks appropriately to medical data analytics.",
+      "question_text": "What is the first operational step in the working pipeline of LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Prepare normalized medical input tensors formatted for LSTM and GRU Networks."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Prepare normalized medical input tensors formatted for LSTM and GRU Networks.."
+    },
+    {
+      "id": "dl-m2-l06-mcq-05",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply LSTM and GRU Networks appropriately to medical data analytics.",
+      "question_text": "Which outcome occurs at the final stage of LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate generalization and clinical interpretability on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate generalization and clinical interpretability on held-out patients.."
+    },
+    {
+      "id": "dl-m2-l06-mcq-06",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of LSTM and GRU Networks.",
+      "question_text": "Which is a documented advantage of LSTM and GRU Networks in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures structured patterns suited to LSTM and GRU Networks"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures structured patterns suited to LSTM and GRU Networks."
+    },
+    {
+      "id": "dl-m2-l06-mcq-07",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply LSTM and GRU Networks appropriately to medical data analytics.",
+      "question_text": "Which limitation must engineers account for when deploying LSTM and GRU Networks clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Sensitive to domain shift if trained on narrow single-center data"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Sensitive to domain shift if trained on narrow single-center data."
+    },
+    {
+      "id": "dl-m2-l06-mcq-08",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Apply LSTM and GRU Networks appropriately to medical data analytics.",
+      "question_text": "Which common misconception should be avoided in LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Applying LSTM and GRU Networks without matching input preprocessing or patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Applying LSTM and GRU Networks without matching input preprocessing or patient-level splits."
+    },
+    {
+      "id": "dl-m2-l06-mcq-09",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Explain the core architecture and working of LSTM and GRU Networks.",
+      "question_text": "Which clinical safety practice is mandatory when using LSTM and GRU Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l06-mcq-10",
+      "lesson_id": "dl-m2-l06",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of LSTM and GRU Networks.",
+      "question_text": "In LSTM and GRU Networks, what is the role of 'Cell State (C_t)'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Additive highway enabling smooth gradient flow across long sequences."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Cell State (C_t)' means: Additive highway enabling smooth gradient flow across long sequences.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m2-l06-2m-1",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define LSTM and GRU Networks in the context of medical data analytics and state one clinical use case.",
+        "answer": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates. Clinical use case: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+      },
+      {
+        "id": "dl-m2-l06-2m-2",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of LSTM and GRU Networks in healthcare deployments.",
+        "answer": "Advantages: Captures structured patterns suited to LSTM and GRU Networks; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m2-l06-3m-1",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of LSTM and GRU Networks with reference to its core architecture.",
+        "answer": "Prepare normalized medical input tensors formatted for LSTM and GRU Networks. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients."
+      },
+      {
+        "id": "dl-m2-l06-3m-2",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying LSTM and GRU Networks.",
+        "answer": "Safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Common mistake: Applying LSTM and GRU Networks without matching input preprocessing or patient-level splits"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m2-l06-5m-1",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain LSTM and GRU Networks, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (lstm-architecture.svg): LSTM and GRU Networks structured computation flow. Working: Prepare normalized medical input tensors formatted for LSTM and GRU Networks. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients. Applications: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines.."
+      },
+      {
+        "id": "dl-m2-l06-5m-2",
+        "lesson_id": "dl-m2-l06",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying LSTM and GRU Networks. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines.. Advantages: Captures structured patterns suited to LSTM and GRU Networks; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data. Clinical safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015",
+    "ref-selvaraju-gradcam-2017"
+  ],
+  "related_lessons": [
+    "dl-m2-l03",
+    "dl-m2-l12"
+  ]
+}

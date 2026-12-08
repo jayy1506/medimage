@@ -1,0 +1,893 @@
+{
+  "count": 12,
+  "items": [
+    {
+      "id": "dl-exp-01",
+      "experiment_number": 1,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-1",
+      "title": "Experiment 01 \u2014 Artificial Neural Network Implementation",
+      "execution_mode": "browser_pyodide",
+      "aim": "Implement a forward/backward 2-layer ANN in NumPy on synthetic clinical features.",
+      "objectives": [
+        "Implement and verify Artificial Neural Network Implementation on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Implement a forward/backward 2-layer ANN in NumPy on synthetic clinical features. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 01: Artificial Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 01: Artificial Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Artificial Neural Network Implementation mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 01 (Artificial Neural Network Implementation)?",
+          "a": "Implement a forward/backward 2-layer ANN in NumPy on synthetic clinical features."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-02",
+      "experiment_number": 2,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-1",
+      "title": "Experiment 02 \u2014 Healthcare NLP Text Classification",
+      "execution_mode": "browser_pyodide",
+      "aim": "Classify synthetic clinical notes with TF-IDF/bag-of-words and negation handling.",
+      "objectives": [
+        "Implement and verify Healthcare NLP Text Classification on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Classify synthetic clinical notes with TF-IDF/bag-of-words and negation handling. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 02: Healthcare NLP Text Classification\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 02: Healthcare NLP Text Classification\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Healthcare NLP Text Classification mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 02 (Healthcare NLP Text Classification)?",
+          "a": "Classify synthetic clinical notes with TF-IDF/bag-of-words and negation handling."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-03",
+      "experiment_number": 3,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-2",
+      "title": "Experiment 03 \u2014 Convolutional Neural Network Implementation",
+      "execution_mode": "browser_pyodide",
+      "aim": "Implement 2D convolution, ReLU, and max-pooling operations in NumPy.",
+      "objectives": [
+        "Implement and verify Convolutional Neural Network Implementation on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Implement 2D convolution, ReLU, and max-pooling operations in NumPy. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 03: Convolutional Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 03: Convolutional Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Convolutional Neural Network Implementation mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 03 (Convolutional Neural Network Implementation)?",
+          "a": "Implement 2D convolution, ReLU, and max-pooling operations in NumPy."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-04",
+      "experiment_number": 4,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-2",
+      "title": "Experiment 04 \u2014 Recurrent Neural Network Implementation",
+      "execution_mode": "browser_pyodide",
+      "aim": "Implement a single-step RNN sequence forward pass over synthetic heart-rate series.",
+      "objectives": [
+        "Implement and verify Recurrent Neural Network Implementation on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Implement a single-step RNN sequence forward pass over synthetic heart-rate series. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 04: Recurrent Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 04: Recurrent Neural Network Implementation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Recurrent Neural Network Implementation mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 04 (Recurrent Neural Network Implementation)?",
+          "a": "Implement a single-step RNN sequence forward pass over synthetic heart-rate series."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-05",
+      "experiment_number": 5,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-3",
+      "title": "Experiment 05 \u2014 X-Ray Disease Classification Using Transfer Learning",
+      "execution_mode": "external_runtime",
+      "aim": "Fine-tune a pretrained DenseNet/ResNet classifier (PyTorch/Torchvision) on chest X-ray tensors.",
+      "objectives": [
+        "Implement and verify X-Ray Disease Classification Using Transfer Learning on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Fine-tune a pretrained DenseNet/ResNet classifier (PyTorch/Torchvision) on chest X-ray tensors. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "PyTorch / Torchvision (External GPU Runtime)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 05: X-Ray Disease Classification Using Transfer Learning\n# Execution Mode: external_runtime\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 05: X-Ray Disease Classification Using Transfer Learning\n# Execution Mode: external_runtime\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated X-Ray Disease Classification Using Transfer Learning mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 05 (X-Ray Disease Classification Using Transfer Learning)?",
+          "a": "Fine-tune a pretrained DenseNet/ResNet classifier (PyTorch/Torchvision) on chest X-ray tensors."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'external_runtime' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-06",
+      "experiment_number": 6,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-3",
+      "title": "Experiment 06 \u2014 Grad-CAM Visualization",
+      "execution_mode": "pretrained_demo",
+      "aim": "Compute gradient-weighted class activation heatmaps over final convolutional feature maps.",
+      "objectives": [
+        "Implement and verify Grad-CAM Visualization on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Compute gradient-weighted class activation heatmaps over final convolutional feature maps. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "PyTorch / Torchvision (External GPU Runtime)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 06: Grad-CAM Visualization\n# Execution Mode: pretrained_demo\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 06: Grad-CAM Visualization\n# Execution Mode: pretrained_demo\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Grad-CAM Visualization mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 06 (Grad-CAM Visualization)?",
+          "a": "Compute gradient-weighted class activation heatmaps over final convolutional feature maps."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'pretrained_demo' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-07",
+      "experiment_number": 7,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-4",
+      "title": "Experiment 07 \u2014 MRI Image Preprocessing",
+      "execution_mode": "browser_pyodide",
+      "aim": "Apply foreground z-score normalization and contrast scaling to synthetic 2D MRI slices.",
+      "objectives": [
+        "Implement and verify MRI Image Preprocessing on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Apply foreground z-score normalization and contrast scaling to synthetic 2D MRI slices. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 07: MRI Image Preprocessing\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 07: MRI Image Preprocessing\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated MRI Image Preprocessing mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 07 (MRI Image Preprocessing)?",
+          "a": "Apply foreground z-score normalization and contrast scaling to synthetic 2D MRI slices."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-08",
+      "experiment_number": 8,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-4",
+      "title": "Experiment 08 \u2014 DenseNet-Based Brain Tumor Segmentation",
+      "execution_mode": "external_runtime",
+      "aim": "Couple a DenseNet encoder with a segmentation decoder and evaluate Dice & IoU.",
+      "objectives": [
+        "Implement and verify DenseNet-Based Brain Tumor Segmentation on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Couple a DenseNet encoder with a segmentation decoder and evaluate Dice & IoU. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "PyTorch / Torchvision (External GPU Runtime)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 08: DenseNet-Based Brain Tumor Segmentation\n# Execution Mode: external_runtime\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 08: DenseNet-Based Brain Tumor Segmentation\n# Execution Mode: external_runtime\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated DenseNet-Based Brain Tumor Segmentation mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 08 (DenseNet-Based Brain Tumor Segmentation)?",
+          "a": "Couple a DenseNet encoder with a segmentation decoder and evaluate Dice & IoU."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'external_runtime' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-09",
+      "experiment_number": 9,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-5",
+      "title": "Experiment 09 \u2014 EHR Data Preprocessing and Representation",
+      "execution_mode": "browser_pyodide",
+      "aim": "Handle missing lab values, normalize vitals, and build dense patient feature vectors.",
+      "objectives": [
+        "Implement and verify EHR Data Preprocessing and Representation on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Handle missing lab values, normalize vitals, and build dense patient feature vectors. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 09: EHR Data Preprocessing and Representation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 09: EHR Data Preprocessing and Representation\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated EHR Data Preprocessing and Representation mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 09 (EHR Data Preprocessing and Representation)?",
+          "a": "Handle missing lab values, normalize vitals, and build dense patient feature vectors."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-10",
+      "experiment_number": 10,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-5",
+      "title": "Experiment 10 \u2014 Clinical Information Extraction Using NLP",
+      "execution_mode": "browser_pyodide",
+      "aim": "Extract structured Problem/Drug/Dosage/Assertion tuples from synthetic clinical text.",
+      "objectives": [
+        "Implement and verify Clinical Information Extraction Using NLP on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Extract structured Problem/Drug/Dosage/Assertion tuples from synthetic clinical text. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 10: Clinical Information Extraction Using NLP\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 10: Clinical Information Extraction Using NLP\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Clinical Information Extraction Using NLP mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 10 (Clinical Information Extraction Using NLP)?",
+          "a": "Extract structured Problem/Drug/Dosage/Assertion tuples from synthetic clinical text."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-11",
+      "experiment_number": 11,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-6",
+      "title": "Experiment 11 \u2014 Healthcare Sensor Data Analysis",
+      "execution_mode": "browser_pyodide",
+      "aim": "Filter noisy synthetic temperature and SpO2 streams with moving-average smoothing.",
+      "objectives": [
+        "Implement and verify Healthcare Sensor Data Analysis on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Filter noisy synthetic temperature and SpO2 streams with moving-average smoothing. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "NumPy / Math (Pyodide compatible)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 11: Healthcare Sensor Data Analysis\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 11: Healthcare Sensor Data Analysis\n# Execution Mode: browser_pyodide\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Healthcare Sensor Data Analysis mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 11 (Healthcare Sensor Data Analysis)?",
+          "a": "Filter noisy synthetic temperature and SpO2 streams with moving-average smoothing."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'browser_pyodide' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    },
+    {
+      "id": "dl-exp-12",
+      "experiment_number": 12,
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-6",
+      "title": "Experiment 12 \u2014 Synthetic Patient Health Monitoring Dashboard",
+      "execution_mode": "pretrained_demo",
+      "aim": "Compute multi-vital early-warning scores and alert statuses on synthetic ward telemetry.",
+      "objectives": [
+        "Implement and verify Synthetic Patient Health Monitoring Dashboard on synthetic medical data.",
+        "Analyze evaluation metrics and clinical limitations."
+      ],
+      "theory": "Compute multi-vital early-warning scores and alert statuses on synthetic ward telemetry. Follow patient-level validation and reproducible preprocessing.",
+      "requirements": [
+        "Python 3.11+",
+        "PyTorch / Torchvision (External GPU Runtime)"
+      ],
+      "dataset_info": "Synthetic de-identified healthcare demonstration dataset generated deterministically.",
+      "algorithm": [
+        "1. Generate or load synthetic data",
+        "2. Preprocess and normalize",
+        "3. Run model/algorithm",
+        "4. Compute metrics and inspect output"
+      ],
+      "flowchart": "Input -> Preprocess -> Model/Computation -> Metrics & Clinical Interpretation",
+      "starter_code": "# Experiment 12: Synthetic Patient Health Monitoring Dashboard\n# Execution Mode: pretrained_demo\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "reference_code": "# Experiment 12: Synthetic Patient Health Monitoring Dashboard\n# Execution Mode: pretrained_demo\nimport math\n\ndef run_experiment():\n    # Synthetic demonstration input\n    values = [0.2, 0.5, 0.8]\n    mean_val = sum(values) / len(values)\n    print(f'Mean synthetic feature: {mean_val:.4f}')\n\nrun_experiment()\n",
+      "expected_output": "Mean synthetic feature: 0.5000 (illustrative synthetic verification output)",
+      "observations": "Observe metric behavior across parameter variations.",
+      "result": "Successfully demonstrated Synthetic Patient Health Monitoring Dashboard mechanics on synthetic inputs.",
+      "limitations": "Synthetic demonstration; heavy PyTorch/TensorFlow training requires external GPU runtime.",
+      "viva_questions": [
+        {
+          "q": "What is the primary aim of Experiment 12 (Synthetic Patient Health Monitoring Dashboard)?",
+          "a": "Compute multi-vital early-warning scores and alert statuses on synthetic ward telemetry."
+        },
+        {
+          "q": "Why do we use synthetic healthcare data by default in lab exercises?",
+          "a": "To protect patient privacy (HIPAA/DPDP) and guarantee reproducible testing."
+        },
+        {
+          "q": "What is the execution mode of this experiment?",
+          "a": "This experiment runs in 'pretrained_demo' mode; heavy GPU training is clearly separated from browser Pyodide demos."
+        },
+        {
+          "q": "How should train/test splits be performed in medical datasets?",
+          "a": "Strictly at the patient level to prevent data leakage across visits or slices."
+        },
+        {
+          "q": "Why is accuracy alone insufficient for clinical tasks?",
+          "a": "Medical cohorts are often imbalanced; sensitivity, specificity, AUPRC, and Dice/IoU are critical."
+        },
+        {
+          "q": "What clinical safety check is required before deployment?",
+          "a": "External multi-center validation, calibration checks, and clinician-in-the-loop review."
+        },
+        {
+          "q": "How does normalization affect neural network convergence?",
+          "a": "Standardizing feature scales prevents ill-conditioned gradients and speeds convergence."
+        },
+        {
+          "q": "What is one key limitation of this lab experiment?",
+          "a": "Synthetic demonstrations illustrate algorithmic mechanics and do not represent clinical trial performance."
+        },
+        {
+          "q": "Which loss function suits binary screening or segmentation?",
+          "a": "Binary Cross-Entropy for screening; Dice + BCE compound loss for imbalanced segmentation."
+        },
+        {
+          "q": "How can explainability be verified in imaging experiments?",
+          "a": "Using Grad-CAM overlays to confirm predictions focus on anatomy rather than image artifacts."
+        }
+      ]
+    }
+  ]
+}

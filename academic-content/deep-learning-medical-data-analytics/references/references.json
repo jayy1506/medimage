@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ref-lecun-2015",
+    "title": "Deep learning",
+    "authors": "Yann LeCun, Yoshua Bengio, Geoffrey Hinton",
+    "venue": "Nature",
+    "year": 2015,
+    "doi": "10.1038/nature14539",
+    "url": "https://www.nature.com/articles/nature14539"
+  },
+  {
+    "id": "ref-goodfellow-book",
+    "title": "Deep Learning",
+    "authors": "Ian Goodfellow, Yoshua Bengio, Aaron Courville",
+    "venue": "MIT Press",
+    "year": 2016,
+    "doi": null,
+    "url": "https://www.deeplearningbook.org/"
+  },
+  {
+    "id": "ref-who-ai-2021",
+    "title": "Ethics and governance of artificial intelligence for health: WHO guidance",
+    "authors": "World Health Organization",
+    "venue": "WHO",
+    "year": 2021,
+    "doi": null,
+    "url": "https://www.who.int/publications/i/item/9789240029200"
+  },
+  {
+    "id": "ref-hochreiter-1997",
+    "title": "Long Short-Term Memory",
+    "authors": "Sepp Hochreiter, Jurgen Schmidhuber",
+    "venue": "Neural Computation",
+    "year": 1997,
+    "doi": "10.1162/neco.1997.9.8.1735",
+    "url": "https://ieeexplore.ieee.org/document/6795963"
+  },
+  {
+    "id": "ref-goodfellow-gan-2014",
+    "title": "Generative Adversarial Nets",
+    "authors": "Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, Yoshua Bengio",
+    "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+    "year": 2014,
+    "doi": null,
+    "url": "https://papers.nips.cc/paper/5423-generative-adversarial-nets"
+  },
+  {
+    "id": "ref-hinton-dbn-2006",
+    "title": "A Fast Learning Algorithm for Deep Belief Nets",
+    "authors": "Geoffrey E. Hinton, Simon Osindero, Yee-Whye Teh",
+    "venue": "Neural Computation",
+    "year": 2006,
+    "doi": "10.1162/neco.2006.18.7.1527",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16764513/"
+  },
+  {
+    "id": "ref-he-resnet-2016",
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+    "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": 2016,
+    "doi": "10.1109/CVPR.2016.90",
+    "url": "https://ieeexplore.ieee.org/document/7780459"
+  },
+  {
+    "id": "ref-huang-densenet-2017",
+    "title": "Densely Connected Convolutional Networks",
+    "authors": "Gao Huang, Zhuang Liu, Laurens van der Maaten, Kilian Q. Weinberger",
+    "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": 2017,
+    "doi": "10.1109/CVPR.2017.243",
+    "url": "https://ieeexplore.ieee.org/document/8099726"
+  },
+  {
+    "id": "ref-selvaraju-gradcam-2017",
+    "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization",
+    "authors": "Ramprasaath R. Selvaraju, Michael Cogswell, Abhishek Das, Ramakrishna Vedantam, Devi Parikh, Dhruv Batra",
+    "venue": "IEEE International Conference on Computer Vision (ICCV)",
+    "year": 2017,
+    "doi": "10.1109/ICCV.2017.74",
+    "url": "https://ieeexplore.ieee.org/document/8237336"
+  },
+  {
+    "id": "ref-rajpurkar-chexnet-2017",
+    "title": "CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning",
+    "authors": "Pranav Rajpurkar, Jeremy Irvin, Kaylie Zhu, Brandon Yang, Hershel Mehta, Tony Duan, Daisy Ding, Aarti Bagul, Curtis Langlotz, Katie Shpanskaya, Matthew P. Lungren, Andrew Y. Ng",
+    "venue": "arXiv",
+    "year": 2017,
+    "doi": "10.48550/arXiv.1711.05225",
+    "url": "https://arxiv.org/abs/1711.05225"
+  },
+  {
+    "id": "ref-ronneberger-unet-2015",
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "authors": "Olaf Ronneberger, Philipp Fischer, Thomas Brox",
+    "venue": "MICCAI (Springer)",
+    "year": 2015,
+    "doi": "10.1007/978-3-319-24574-4_28",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-319-24574-4_28"
+  },
+  {
+    "id": "ref-menze-brats-2015",
+    "title": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS)",
+    "authors": "Bjoern H. Menze et al.",
+    "venue": "IEEE Transactions on Medical Imaging",
+    "year": 2015,
+    "doi": "10.1109/TMI.2014.2377694",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25494501/"
+  },
+  {
+    "id": "ref-shickel-ehr-2018",
+    "title": "Deep EHR: A Survey of Recent Advances in Deep Learning Techniques for Electronic Health Record (EHR) Analysis",
+    "authors": "Benjamin Shickel, Patrick James Tighe, Azra Bihorac, Parisa Rashidi",
+    "venue": "IEEE Journal of Biomedical and Health Informatics",
+    "year": 2018,
+    "doi": "10.1109/JBHI.2017.2767063",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29989977/"
+  },
+  {
+    "id": "ref-choi-med2vec-2016",
+    "title": "Multi-layer Representation Learning for Medical Concepts",
+    "authors": "Edward Choi, Mohammad Taha Bahadori, Elizabeth Searles, Catherine Coffey, Michael Thompson, James Bost, Javier Tejedor-Sojo, Jimeng Sun",
+    "venue": "ACM SIGKDD",
+    "year": 2016,
+    "doi": "10.1145/2939672.2939823",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27574351/"
+  },
+  {
+    "id": "ref-pytorch-docs",
+    "title": "PyTorch Official Documentation",
+    "authors": "PyTorch Contributors",
+    "venue": "Linux Foundation / Meta AI",
+    "year": 2024,
+    "doi": null,
+    "url": "https://pytorch.org/docs/stable/index.html"
+  },
+  {
+    "id": "ref-tensorflow-docs",
+    "title": "TensorFlow Official Documentation",
+    "authors": "TensorFlow Contributors",
+    "venue": "Google",
+    "year": 2024,
+    "doi": null,
+    "url": "https://www.tensorflow.org/api_docs"
+  }
+]

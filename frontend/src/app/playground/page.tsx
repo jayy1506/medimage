@@ -28,6 +28,8 @@ import {
 } from "lucide-react";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
+import { SubjectSwitcher } from "@/components/SubjectSwitcher";
+import { useSubject } from "@/context/SubjectContext";
 import { useGamification, ALL_BADGES } from "@/context/GamificationContext";
 
 interface PlaygroundItem {
@@ -277,6 +279,7 @@ export default function PlaygroundCatalogPage() {
             >
               Dashboard
             </Link>
+            <SubjectSwitcher />
             <UserNav />
           </div>
         </div>
@@ -306,6 +309,45 @@ export default function PlaygroundCatalogPage() {
           <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none flex items-center justify-center">
             <Atom className="w-80 h-80 text-white animate-spin-slow" />
           </div>
+        </div>
+
+        {/* Deep Learning (AIDS 12804.1) Virtual Labs & Practical Experiments Hub */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link
+            href="/playground/dl-labs"
+            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-adani-cyan shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                AIDS 12804.1 • 18 Simulations
+              </span>
+              <h2 className="text-base font-bold text-slate-900 pt-1">
+                Deep Learning Virtual Laboratories
+              </h2>
+              <p className="text-xs text-slate-600">
+                Interactive ANN, CNN convolution/pooling, GAN, Grad-CAM, MRI Dice/IoU, EHR, NLP, and synthetic IIoT sensor simulators.
+              </p>
+            </div>
+            <ArrowRight className="w-5 h-5 text-adani-cyan flex-shrink-0" />
+          </Link>
+
+          <Link
+            href="/playground/dl-experiments"
+            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-adani-cyan shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-adani-navy">
+                AIDS 12804.1 • 12 Experiments
+              </span>
+              <h2 className="text-base font-bold text-slate-900 pt-1">
+                Deep Learning Practical Experiments
+              </h2>
+              <p className="text-xs text-slate-600">
+                12 structured lab experiments with starter code, synthetic healthcare data, execution mode labels, viva questions, and faculty submission.
+              </p>
+            </div>
+            <ArrowRight className="w-5 h-5 text-adani-cyan flex-shrink-0" />
+          </Link>
         </div>
 
         {/* Daily Challenge Card */}

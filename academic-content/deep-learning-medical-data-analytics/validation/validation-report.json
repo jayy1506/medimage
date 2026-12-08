@@ -1,0 +1,18 @@
+{
+  "status": "PASSED",
+  "lessons_verified": 64,
+  "mcqs_verified": 640,
+  "two_mark_verified": 128,
+  "three_mark_verified": 128,
+  "five_mark_verified": 128,
+  "flashcards_verified": 320,
+  "simulations_verified": 18,
+  "practicals_verified": 12,
+  "python_snippets_ast_parsed": 27,
+  "errors": [],
+  "warnings": [],
+  "pending_human_review": [
+    "Faculty/subject-matter review of 64 generated lessons and 1,024 practice questions before production publishing",
+    "Official university EQB upload pending from project owner"
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "id": "dl-m6-l04",
+  "module_id": "dl-mod-6",
+  "module_number": 6,
+  "order_index": 4,
+  "slug": "dl-m6-l04-weight-sensors",
+  "title": "Weight Sensors",
+  "difficulty": "Advanced",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain Weight Sensors in smart healthcare.",
+    "Design and evaluate Weight Sensors using synthetic sensor streams."
+  ],
+  "introduction": "Smart clinical scales use strain-gauge load cells in a Wheatstone bridge to track rapid fluid weight gain (>2 kg in 3 days)\u2014an early warning sign in heart failure.",
+  "simple_explanation": "When a patient steps on a smart scale, tiny metal strain gauges bend slightly, changing resistance so the bridge circuit measures weight precisely.",
+  "formal_definition": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass.",
+  "key_terminology": [
+    [
+      "Load Cell / Strain Gauge",
+      "Transducer converting force/mass into millivolt bridge imbalance."
+    ],
+    [
+      "Fluid Retention Alert",
+      "Rapid weight gain indicating cardiac decompensation."
+    ]
+  ],
+  "architecture": "Weight Sensors sensing-to-analytics pipeline.",
+  "diagram": "healthcare-sensor-architecture.svg",
+  "working_steps": [
+    "Acquire physiological signals using calibrated clinical transducers.",
+    "Apply anti-aliasing, filtering, and sliding-window preprocessing.",
+    "Transmit encrypted telemetry via edge gateway to ML analytics.",
+    "Render clinician alerts with human verification and synthetic-data labels."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Daily home weight tracking in congestive heart failure programs."
+  ],
+  "code": null,
+  "advantages": [
+    "Enables continuous early detection across wards and home care"
+  ],
+  "disadvantages": [
+    "Sensor motion artifacts and connectivity dropouts"
+  ],
+  "limitations": [
+    "Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+  ],
+  "common_mistakes": [
+    "Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
+  "exam_points": [
+    "Architecture and principles of Weight Sensors",
+    "Sensor noise & alarm fatigue"
+  ],
+  "revision_notes": [
+    "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass.",
+    "Use case: Daily home weight tracking in congestive heart failure programs."
+  ],
+  "summary": "Smart clinical scales use strain-gauge load cells in a Wheatstone bridge to track rapid fluid weight gain (>2 kg in 3 days)\u2014an early warning sign in heart failure.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Weight Sensors"
+    },
+    {
+      "type": "paragraph",
+      "text": "Smart clinical scales use strain-gauge load cells in a Wheatstone bridge to track rapid fluid weight gain (>2 kg in 3 days)\u2014an early warning sign in heart failure."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "When a patient steps on a smart scale, tiny metal strain gauges bend slightly, changing resistance so the bridge circuit measures weight precisely."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "healthcare-sensor-architecture.svg",
+      "title": "Weight Sensors \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Acquire physiological signals using calibrated clinical transducers.",
+        "Apply anti-aliasing, filtering, and sliding-window preprocessing.",
+        "Transmit encrypted telemetry via edge gateway to ML analytics.",
+        "Render clinician alerts with human verification and synthetic-data labels."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Daily home weight tracking in congestive heart failure programs."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass.",
+        "Use case: Daily home weight tracking in congestive heart failure programs."
+      ],
+      "summary": "Smart clinical scales use strain-gauge load cells in a Wheatstone bridge to track rapid fluid weight gain (>2 kg in 3 days)\u2014an early warning sign in heart failure."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m6-l04-fc-1",
+      "lesson_id": "dl-m6-l04",
+      "front": "What is Weight Sensors?",
+      "back": "When a patient steps on a smart scale, tiny metal strain gauges bend slightly, changing resistance so the bridge circuit measures weight precisely."
+    },
+    {
+      "id": "dl-m6-l04-fc-2",
+      "lesson_id": "dl-m6-l04",
+      "front": "Formal definition of Weight Sensors",
+      "back": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass."
+    },
+    {
+      "id": "dl-m6-l04-fc-3",
+      "lesson_id": "dl-m6-l04",
+      "front": "Key terminology in Weight Sensors",
+      "back": "Load Cell / Strain Gauge: Transducer converting force/mass into millivolt bridge imbalance.; Fluid Retention Alert: Rapid weight gain indicating cardiac decompensation."
+    },
+    {
+      "id": "dl-m6-l04-fc-4",
+      "lesson_id": "dl-m6-l04",
+      "front": "Primary clinical use case of Weight Sensors",
+      "back": "Daily home weight tracking in congestive heart failure programs."
+    },
+    {
+      "id": "dl-m6-l04-fc-5",
+      "lesson_id": "dl-m6-l04",
+      "front": "Key clinical safety rule for Weight Sensors",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m6-l04-mcq-01",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Explain Weight Sensors in smart healthcare.",
+      "question_text": "Which statement best defines Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Weight Sensors is formally defined as: Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass."
+    },
+    {
+      "id": "dl-m6-l04-mcq-02",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Explain Weight Sensors in smart healthcare.",
+      "question_text": "In the context of Weight Sensors, what does 'Load Cell / Strain Gauge' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Transducer converting force/mass into millivolt bridge imbalance."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Load Cell / Strain Gauge': Transducer converting force/mass into millivolt bridge imbalance.."
+    },
+    {
+      "id": "dl-m6-l04-mcq-03",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Design and evaluate Weight Sensors using synthetic sensor streams.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Daily home weight tracking in congestive heart failure programs."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Daily home weight tracking in congestive heart failure programs.."
+    },
+    {
+      "id": "dl-m6-l04-mcq-04",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Weight Sensors using synthetic sensor streams.",
+      "question_text": "What is the first operational step in the working pipeline of Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Acquire physiological signals using calibrated clinical transducers."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Acquire physiological signals using calibrated clinical transducers.."
+    },
+    {
+      "id": "dl-m6-l04-mcq-05",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Weight Sensors using synthetic sensor streams.",
+      "question_text": "Which outcome occurs at the final stage of Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Render clinician alerts with human verification and synthetic-data labels."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Render clinician alerts with human verification and synthetic-data labels.."
+    },
+    {
+      "id": "dl-m6-l04-mcq-06",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Explain Weight Sensors in smart healthcare.",
+      "question_text": "Which is a documented advantage of Weight Sensors in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Enables continuous early detection across wards and home care"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Enables continuous early detection across wards and home care."
+    },
+    {
+      "id": "dl-m6-l04-mcq-07",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Weight Sensors using synthetic sensor streams.",
+      "question_text": "Which limitation must engineers account for when deploying Weight Sensors clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Synthetic lab demonstrations must never be presented as real clinical diagnoses."
+    },
+    {
+      "id": "dl-m6-l04-mcq-08",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "hard",
+      "learning_objective": "Design and evaluate Weight Sensors using synthetic sensor streams.",
+      "question_text": "Which common misconception should be avoided in Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Triggering unbuffered single-sample threshold alarms causing alarm fatigue."
+    },
+    {
+      "id": "dl-m6-l04-mcq-09",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "hard",
+      "learning_objective": "Explain Weight Sensors in smart healthcare.",
+      "question_text": "Which clinical safety practice is mandatory when using Weight Sensors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l04-mcq-10",
+      "lesson_id": "dl-m6-l04",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Explain Weight Sensors in smart healthcare.",
+      "question_text": "In Weight Sensors, what is the role of 'Fluid Retention Alert'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Rapid weight gain indicating cardiac decompensation."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Fluid Retention Alert' means: Rapid weight gain indicating cardiac decompensation.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m6-l04-2m-1",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Weight Sensors in the context of medical data analytics and state one clinical use case.",
+        "answer": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass. Clinical use case: Daily home weight tracking in congestive heart failure programs."
+      },
+      {
+        "id": "dl-m6-l04-2m-2",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Weight Sensors in healthcare deployments.",
+        "answer": "Advantages: Enables continuous early detection across wards and home care. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m6-l04-3m-1",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Weight Sensors with reference to its core architecture.",
+        "answer": "Acquire physiological signals using calibrated clinical transducers. Apply anti-aliasing, filtering, and sliding-window preprocessing. Transmit encrypted telemetry via edge gateway to ML analytics. Render clinician alerts with human verification and synthetic-data labels."
+      },
+      {
+        "id": "dl-m6-l04-3m-2",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Weight Sensors.",
+        "answer": "Safety: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms. Common mistake: Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m6-l04-5m-1",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Weight Sensors, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (healthcare-sensor-architecture.svg): Weight Sensors sensing-to-analytics pipeline. Working: Acquire physiological signals using calibrated clinical transducers. Apply anti-aliasing, filtering, and sliding-window preprocessing. Transmit encrypted telemetry via edge gateway to ML analytics. Render clinician alerts with human verification and synthetic-data labels. Applications: Daily home weight tracking in congestive heart failure programs.."
+      },
+      {
+        "id": "dl-m6-l04-5m-2",
+        "lesson_id": "dl-m6-l04",
+        "module_id": "dl-mod-6",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Weight Sensors. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Daily home weight tracking in congestive heart failure programs.. Advantages: Enables continuous early detection across wards and home care. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses. Clinical safety: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+      }
+    ]
+  },
+  "references": [
+    "ref-who-ai-2021",
+    "ref-lecun-2015"
+  ],
+  "related_lessons": [
+    "dl-m6-l02",
+    "dl-m6-l10"
+  ]
+}

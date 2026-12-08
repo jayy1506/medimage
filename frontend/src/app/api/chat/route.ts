@@ -65,6 +65,8 @@ function checkRateLimit(ip: string): boolean {
 }
 
 const ChatRequestSchema = z.object({
+  subjectId: z.string().max(64).optional(),
+  subjectName: z.string().max(255).optional(),
   messages: z
     .array(
       z.object({

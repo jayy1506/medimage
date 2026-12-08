@@ -34,6 +34,7 @@ class TutorChatResponse(BaseModel):
 
 class TutorGeneralAskRequest(BaseModel):
     prompt: str
+    subject_id: Optional[str] = "subj-mtip"
     topic_id: Optional[str] = None
     topic_title: Optional[str] = None
     active_diagram_node: Optional[str] = None
@@ -68,13 +69,24 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
     if not prompt:
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
 
-    title = payload.topic_title or "Medical Text & Image Processing (AIDS 12605.1)"
-    topic_id = payload.topic_id or "general-tutor"
-
-    result = await rag_service.generate_response(
-        topic_title=title,
-        topic_id=topic_id,
-        section_contexts=[
+    is_dl = (payload.subject_id or "").strip().lower() == "subj-dlmda"
+    title = payload.topic_title or (
+        "Deep Learning in Medical Data Analytics (AIDS 12804.1)"
+        if is_dl
+        else "Medical Text & Image Processing (AIDS 12605.1)"
+    )
+    topic_id = payload.topic_id or ("dlmda-general-tutor" if is_dl else "general-tutor")
+    contexts = (
+        [
+            "Official B.Tech Course Syllabus: AIDS 12804.1 Deep Learning in Medical Data Analytics.",
+            "Covers Module 1 (AI/ML/DL & Healthcare NLP), Module 2 (CNN, RNN/LSTM/GRU, RBM/DBN, GAN, Grad-CAM), "
+            "Module 3 (DNNs, Activations, Backprop, Loss/Optimization, X-ray & Transfer Learning), "
+            "Module 4 (MRI & DenseNet-based Brain Tumor Segmentation, Dice/IoU, HGG), "
+            "Module 5 (EHR vs EMR, Clinical IE, Med2Vec, Privacy), "
+            "Module 6 (Smart Healthcare Sensors: Temp, Weight, SpO2, IIoT Monitoring).",
+        ]
+        if is_dl
+        else [
             "Official B.Tech Course Syllabus: AIDS 12605.1 Medical Text and Image Processing.",
             "Covers Module 1 (Physics/Modalities: X-ray, CT, MRI, Ultrasound, PET/SPECT), "
             "Module 2 (Digital Standards: DICOM, IOD, VR, PACS, Metadata, HIPAA De-identification), "
@@ -82,7 +94,13 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
             "Module 4 (Reconstruction & Segmentation: Radon Transform, Sinograms, FBP, Otsu, Active Contours, Level Sets), "
             "Module 5 (Deep Learning: UNet, ResNet, Dice/IoU loss, 3D Convolutions, V-Net), "
             "Module 6 (Clinical NLP & 3D: BioBERT, ClinicalBERT, NER, Marching Cubes, Surface/Volume Rendering)."
-        ],
+        ]
+    )
+
+    result = await rag_service.generate_response(
+        topic_title=title,
+        topic_id=topic_id,
+        section_contexts=contexts,
         prompt=prompt,
         active_diagram_node=payload.active_diagram_node
     )

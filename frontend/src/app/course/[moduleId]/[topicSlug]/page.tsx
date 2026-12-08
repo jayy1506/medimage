@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DualPanelViewer from "@/components/topic/DualPanelViewerLoader";
 import type { TopicPayload } from "@/components/topic/DualPanelViewer";
 import { TOPICS_DATA_REGISTRY, ALL_MODULES } from "@/data/curriculumData";
+import { DL_TOPICS_BY_SLUG, DL_MODULES } from "@/data/dlmdaData";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 
@@ -104,7 +105,10 @@ export default async function TopicPage({
   // 1. Resolve canonical registry key from short code, alias, or direct slug
   const resolvedKey = CODE_TO_SLUG_MAP[topicSlug] || topicSlug;
 
-  // 2. Direct lookup in TOPICS_DATA_REGISTRY for instant 0ms dual-panel load
+  // 2. Direct lookup in MTIP or DL topic registries
+  if (DL_TOPICS_BY_SLUG[resolvedKey]) {
+    return <DualPanelViewer topic={DL_TOPICS_BY_SLUG[resolvedKey]} />;
+  }
   if (TOPICS_DATA_REGISTRY[resolvedKey]) {
     return <DualPanelViewer topic={TOPICS_DATA_REGISTRY[resolvedKey]} />;
   }

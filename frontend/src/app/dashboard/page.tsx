@@ -6,6 +6,8 @@ import { useAuth } from "@/context/AuthContext";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { useProgress } from "@/context/ProgressContext";
+import { useSubject } from "@/context/SubjectContext";
+import { SubjectSwitcher } from "@/components/SubjectSwitcher";
 import { ALL_MODULES, STUDENT_NOTE_METADATA } from "@/data/curriculumData";
 import { BrandLogo } from "@/components/BrandLogo";
 import PlaygroundNavModal from "@/components/playground/PlaygroundNavModal";
@@ -36,6 +38,7 @@ import {
 
 export default function UnifiedCurriculumDashboard() {
   const { user, profile } = useAuth();
+  const { authorizedSubjects, activeSubjectId, setActiveSubjectId } = useSubject();
   const {
     completedTopics,
     moduleScores,
@@ -94,8 +97,9 @@ export default function UnifiedCurriculumDashboard() {
             </div>
           </div>
 
-          {/* RIGHT SIDE: PG ICON BUTTON + CIRCULAR RESET BUTTON + USER INITIALS AVATAR */}
+          {/* RIGHT SIDE: SUBJECT SWITCHER + PG ICON BUTTON + CIRCULAR RESET BUTTON + USER INITIALS AVATAR */}
           <div className="flex items-center gap-2.5">
+            <SubjectSwitcher />
             {/* 1. Interactive Playgrounds (PG) Icon Button with Floating 3-Game Modal */}
             <PlaygroundNavModal />
 
@@ -116,6 +120,59 @@ export default function UnifiedCurriculumDashboard() {
 
       {/* MAIN DASHBOARD CONTENT */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* MY SUBJECTS (MULTI-SUBJECT WORKSPACE SWITCHER) */}
+        <section className="space-y-3" aria-label="My Subjects">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600">
+              My Enrolled Subjects
+            </h2>
+            <span className="text-xs font-semibold text-slate-500">
+              {authorizedSubjects.length} {authorizedSubjects.length === 1 ? "subject" : "subjects"} active
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {authorizedSubjects.map((subj) => {
+              const isSelected = subj.id === activeSubjectId;
+              return (
+                <div
+                  key={subj.id}
+                  className={`bg-white rounded-2xl p-5 border transition-all flex flex-col justify-between gap-4 ${
+                    isSelected
+                      ? "border-adani-cyan ring-2 ring-adani-cyan/15 shadow-sm"
+                      : "border-slate-200 hover:border-slate-300 shadow-xs"
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-adani-navy">
+                        {subj.course_code}
+                      </span>
+                      <span className="text-xs font-medium text-slate-500">
+                        {subj.modules_count} Modules • {subj.teaching_hours} Hours
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 pt-1">{subj.name}</h3>
+                    <p className="text-xs text-slate-600 line-clamp-2">{subj.description}</p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <span className="text-xs font-semibold text-slate-500">
+                      {isSelected ? "Active Workspace" : "Available"}
+                    </span>
+                    <Link
+                      href={`/course?subject=${subj.id}`}
+                      onClick={() => setActiveSubjectId(subj.id)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-adani-navy hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                    >
+                      <span>Continue Learning</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* STUDENT ACADEMIC OVERVIEW HERO */}
         <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">

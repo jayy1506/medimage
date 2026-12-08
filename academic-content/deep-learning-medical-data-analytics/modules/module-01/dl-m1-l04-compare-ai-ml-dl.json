@@ -1,0 +1,536 @@
+{
+  "id": "dl-m1-l04",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 4,
+  "slug": "dl-m1-l04-compare-ai-ml-dl",
+  "title": "Comparison of AI, ML and Deep Learning",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+    "Select the right paradigm for tabular EHR vs medical imaging tasks."
+  ],
+  "introduction": "Choosing between symbolic AI, classical ML, and Deep Learning is an engineering decision grounded in data modality, sample size, interpretability, and regulatory requirements.",
+  "simple_explanation": "Use explicit clinical rules when guidelines are exact (e.g., drug dosing limits), classical ML for structured lab tables, and Deep Learning for raw images, waveforms, or clinical text.",
+  "formal_definition": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly.",
+  "key_terminology": [
+    [
+      "Inductive Bias",
+      "Assumptions built into a model architecture (e.g., spatial locality in CNNs)."
+    ],
+    [
+      "Tabular vs Unstructured",
+      "Structured lab columns vs raw pixels/text/ECG waveforms."
+    ]
+  ],
+  "architecture": "Modality & Sample Size Assessment -> Paradigm Selection (Rules vs Classical ML vs Deep Learning).",
+  "diagram": "ai-ml-dl-hierarchy.svg",
+  "working_steps": [
+    "Audit data modality (tabular vs image/text/signal) and labeled sample count.",
+    "Assess interpretability and clinical regulatory constraints.",
+    "Benchmark a simple interpretable baseline before escalating to deep architectures."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+  ],
+  "code": null,
+  "advantages": [
+    "Prevents over-engineering and unnecessary compute spend"
+  ],
+  "disadvantages": [
+    "Hybrid clinical pipelines require maintaining multiple toolchains"
+  ],
+  "limitations": [
+    "No single paradigm dominates every healthcare data type"
+  ],
+  "common_mistakes": [
+    "Deploying a deep neural network when a calibrated logistic regression performs equally or better"
+  ],
+  "comparison_table": {
+    "headers": [
+      "Dimension",
+      "Symbolic AI",
+      "Classical ML",
+      "Deep Learning"
+    ],
+    "rows": [
+      [
+        "Feature Engineering",
+        "Manual rules",
+        "Manual features",
+        "Automatic hierarchical"
+      ],
+      [
+        "Data Requirement",
+        "Low (expert knowledge)",
+        "Moderate",
+        "High (or transfer learning)"
+      ],
+      [
+        "Interpretability",
+        "Very High",
+        "Moderate-High",
+        "Low without XAI"
+      ],
+      [
+        "Best Medical Modality",
+        "Clinical checklists",
+        "Tabular labs/vitals",
+        "X-ray, MRI, ECG, Notes"
+      ]
+    ]
+  },
+  "clinical_safety": "Always benchmark an interpretable classical baseline alongside any deep learning model.",
+  "exam_points": [
+    "5-point comparison table of AI vs ML vs DL",
+    "Why classical ML still wins on small tabular EHR"
+  ],
+  "revision_notes": [
+    "AI > ML > DL subset relationship.",
+    "Match model complexity to modality and sample size."
+  ],
+  "summary": "AI, ML, and DL form nested paradigms; selecting the simplest effective approach improves clinical reliability and safety.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Comparison of AI, ML and Deep Learning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Choosing between symbolic AI, classical ML, and Deep Learning is an engineering decision grounded in data modality, sample size, interpretability, and regulatory requirements."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Use explicit clinical rules when guidelines are exact (e.g., drug dosing limits), classical ML for structured lab tables, and Deep Learning for raw images, waveforms, or clinical text."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "ai-ml-dl-hierarchy.svg",
+      "title": "Comparison of AI, ML and Deep Learning \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Audit data modality (tabular vs image/text/signal) and labeled sample count.",
+        "Assess interpretability and clinical regulatory constraints.",
+        "Benchmark a simple interpretable baseline before escalating to deep architectures."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Always benchmark an interpretable classical baseline alongside any deep learning model. Limitations: No single paradigm dominates every healthcare data type"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "AI > ML > DL subset relationship.",
+        "Match model complexity to modality and sample size."
+      ],
+      "summary": "AI, ML, and DL form nested paradigms; selecting the simplest effective approach improves clinical reliability and safety."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l04-fc-1",
+      "lesson_id": "dl-m1-l04",
+      "front": "What is Comparison of AI, ML and Deep Learning?",
+      "back": "Use explicit clinical rules when guidelines are exact (e.g., drug dosing limits), classical ML for structured lab tables, and Deep Learning for raw images, waveforms, or clinical text."
+    },
+    {
+      "id": "dl-m1-l04-fc-2",
+      "lesson_id": "dl-m1-l04",
+      "front": "Formal definition of Comparison of AI, ML and Deep Learning",
+      "back": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly."
+    },
+    {
+      "id": "dl-m1-l04-fc-3",
+      "lesson_id": "dl-m1-l04",
+      "front": "Key terminology in Comparison of AI, ML and Deep Learning",
+      "back": "Inductive Bias: Assumptions built into a model architecture (e.g., spatial locality in CNNs).; Tabular vs Unstructured: Structured lab columns vs raw pixels/text/ECG waveforms."
+    },
+    {
+      "id": "dl-m1-l04-fc-4",
+      "lesson_id": "dl-m1-l04",
+      "front": "Primary clinical use case of Comparison of AI, ML and Deep Learning",
+      "back": "Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+    },
+    {
+      "id": "dl-m1-l04-fc-5",
+      "lesson_id": "dl-m1-l04",
+      "front": "Key clinical safety rule for Comparison of AI, ML and Deep Learning",
+      "back": "Always benchmark an interpretable classical baseline alongside any deep learning model."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l04-mcq-01",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+      "question_text": "Which statement best defines Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Comparison of AI, ML and Deep Learning is formally defined as: AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly."
+    },
+    {
+      "id": "dl-m1-l04-mcq-02",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+      "question_text": "In the context of Comparison of AI, ML and Deep Learning, what does 'Inductive Bias' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Assumptions built into a model architecture (e.g., spatial locality in CNNs)."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Inductive Bias': Assumptions built into a model architecture (e.g., spatial locality in CNNs).."
+    },
+    {
+      "id": "dl-m1-l04-mcq-03",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Select the right paradigm for tabular EHR vs medical imaging tasks.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening.."
+    },
+    {
+      "id": "dl-m1-l04-mcq-04",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Select the right paradigm for tabular EHR vs medical imaging tasks.",
+      "question_text": "What is the first operational step in the working pipeline of Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Audit data modality (tabular vs image/text/signal) and labeled sample count."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Audit data modality (tabular vs image/text/signal) and labeled sample count.."
+    },
+    {
+      "id": "dl-m1-l04-mcq-05",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Select the right paradigm for tabular EHR vs medical imaging tasks.",
+      "question_text": "Which outcome occurs at the final stage of Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Benchmark a simple interpretable baseline before escalating to deep architectures."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Benchmark a simple interpretable baseline before escalating to deep architectures.."
+    },
+    {
+      "id": "dl-m1-l04-mcq-06",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+      "question_text": "Which is a documented advantage of Comparison of AI, ML and Deep Learning in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Prevents over-engineering and unnecessary compute spend"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Prevents over-engineering and unnecessary compute spend."
+    },
+    {
+      "id": "dl-m1-l04-mcq-07",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Select the right paradigm for tabular EHR vs medical imaging tasks.",
+      "question_text": "Which limitation must engineers account for when deploying Comparison of AI, ML and Deep Learning clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "No single paradigm dominates every healthcare data type"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: No single paradigm dominates every healthcare data type."
+    },
+    {
+      "id": "dl-m1-l04-mcq-08",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Select the right paradigm for tabular EHR vs medical imaging tasks.",
+      "question_text": "Which common misconception should be avoided in Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Deploying a deep neural network when a calibrated logistic regression performs equally or better"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Deploying a deep neural network when a calibrated logistic regression performs equally or better."
+    },
+    {
+      "id": "dl-m1-l04-mcq-09",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+      "question_text": "Which clinical safety practice is mandatory when using Comparison of AI, ML and Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Always benchmark an interpretable classical baseline alongside any deep learning model."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Always benchmark an interpretable classical baseline alongside any deep learning model."
+    },
+    {
+      "id": "dl-m1-l04-mcq-10",
+      "lesson_id": "dl-m1-l04",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Compare AI, ML, and DL across data needs, interpretability, compute, and feature engineering.",
+      "question_text": "In Comparison of AI, ML and Deep Learning, what is the role of 'Tabular vs Unstructured'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Structured lab columns vs raw pixels/text/ECG waveforms."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Tabular vs Unstructured' means: Structured lab columns vs raw pixels/text/ECG waveforms.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l04-2m-1",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Comparison of AI, ML and Deep Learning in the context of medical data analytics and state one clinical use case.",
+        "answer": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly. Clinical use case: Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+      },
+      {
+        "id": "dl-m1-l04-2m-2",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Comparison of AI, ML and Deep Learning in healthcare deployments.",
+        "answer": "Advantages: Prevents over-engineering and unnecessary compute spend. Limitations: No single paradigm dominates every healthcare data type."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l04-3m-1",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Comparison of AI, ML and Deep Learning with reference to its core architecture.",
+        "answer": "Audit data modality (tabular vs image/text/signal) and labeled sample count. Assess interpretability and clinical regulatory constraints. Benchmark a simple interpretable baseline before escalating to deep architectures."
+      },
+      {
+        "id": "dl-m1-l04-3m-2",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Comparison of AI, ML and Deep Learning.",
+        "answer": "Safety: Always benchmark an interpretable classical baseline alongside any deep learning model. Common mistake: Deploying a deep neural network when a calibrated logistic regression performs equally or better"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l04-5m-1",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Comparison of AI, ML and Deep Learning, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (ai-ml-dl-hierarchy.svg): Modality & Sample Size Assessment -> Paradigm Selection (Rules vs Classical ML vs Deep Learning). Working: Audit data modality (tabular vs image/text/signal) and labeled sample count. Assess interpretability and clinical regulatory constraints. Benchmark a simple interpretable baseline before escalating to deep architectures. Applications: Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening.."
+      },
+      {
+        "id": "dl-m1-l04-5m-2",
+        "lesson_id": "dl-m1-l04",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Comparison of AI, ML and Deep Learning. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening.. Advantages: Prevents over-engineering and unnecessary compute spend. Limitations: No single paradigm dominates every healthcare data type. Clinical safety: Always benchmark an interpretable classical baseline alongside any deep learning model."
+      }
+    ]
+  },
+  "references": [
+    "ref-lecun-2015",
+    "ref-goodfellow-book"
+  ],
+  "related_lessons": [
+    "dl-m1-l01",
+    "dl-m1-l05"
+  ]
+}

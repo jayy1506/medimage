@@ -20,6 +20,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { useProgress } from "@/context/ProgressContext";
 import { MODULE_QUIZ_REGISTRY, QuizQuestionItem } from "@/data/quizDatabase";
 import { ALL_MODULES } from "@/data/curriculumData";
+import { DL_MODULES, DL_QUIZ_REGISTRY } from "@/data/dlmdaData";
 import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
 import { getFinalTestQuestionsByModule } from "@/data/finalTestQuestions";
 
@@ -38,14 +39,16 @@ export default function ModuleQuizPage() {
   const params = useParams<{ moduleId: string }>();
   const moduleId = params?.moduleId || "mod-1";
   const { recordAssessmentScore, moduleScores } = useProgress();
-  const baseQuestions: QuizQuestionItem[] = MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
+  const allCombinedModules = [...ALL_MODULES, ...DL_MODULES];
+  const combinedQuizRegistry: Record<string, QuizQuestionItem[]> = { ...MODULE_QUIZ_REGISTRY, ...DL_QUIZ_REGISTRY };
+  const baseQuestions: QuizQuestionItem[] = combinedQuizRegistry[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
   const [currentQuestions, setCurrentQuestions] = useState<QuizQuestionItem[]>(() =>
     shuffleQuestionOptions(baseQuestions)
   );
-  const currentModule = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
+  const currentModule = allCombinedModules.find((m) => m.id === moduleId) || ALL_MODULES[0];
 
   useEffect(() => {
-    setCurrentQuestions(shuffleQuestionOptions(MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"]));
+    setCurrentQuestions(shuffleQuestionOptions(combinedQuizRegistry[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"]));
     setCurrentQIndex(0);
     setSelectedAnswers({});
     setIsSubmitted(false);

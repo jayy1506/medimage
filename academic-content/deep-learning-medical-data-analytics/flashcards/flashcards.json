@@ -1,0 +1,1925 @@
+{
+  "count": 320,
+  "items": [
+    {
+      "id": "dl-m1-l01-fc-1",
+      "lesson_id": "dl-m1-l01",
+      "front": "What is Introduction to Artificial Intelligence?",
+      "back": "Think of AI as a broad umbrella for any software that can sense its environment, reason about options, and recommend an action\u2014much like a triage nurse following a structured checklist, or a senior specialist recognizing subtle patterns from years of cases."
+    },
+    {
+      "id": "dl-m1-l01-fc-2",
+      "lesson_id": "dl-m1-l01",
+      "front": "Formal definition of Introduction to Artificial Intelligence",
+      "back": "Artificial Intelligence is the field of computer science dedicated to designing rational agents that perceive their environment and choose actions maximizing expected task performance."
+    },
+    {
+      "id": "dl-m1-l01-fc-3",
+      "lesson_id": "dl-m1-l01",
+      "front": "Key terminology in Introduction to Artificial Intelligence",
+      "back": "Rational Agent: An entity that maps percept sequences to optimal actions given a performance measure.; Symbolic AI: Rule-based systems encoding explicit expert logic (e.g., clinical if-then guidelines).; Clinical Decision Support (CDS): Software assisting clinicians with diagnostic alerts, risk scores, and guideline reminders."
+    },
+    {
+      "id": "dl-m1-l01-fc-4",
+      "lesson_id": "dl-m1-l01",
+      "front": "Primary clinical use case of Introduction to Artificial Intelligence",
+      "back": "Emergency department triage prioritization using rule-based and learned risk scores."
+    },
+    {
+      "id": "dl-m1-l01-fc-5",
+      "lesson_id": "dl-m1-l01",
+      "front": "Key clinical safety rule for Introduction to Artificial Intelligence",
+      "back": "All clinical AI tools must operate under human-in-the-loop governance and WHO ethical oversight principles."
+    },
+    {
+      "id": "dl-m1-l02-fc-1",
+      "lesson_id": "dl-m1-l02",
+      "front": "What is Introduction to Machine Learning?",
+      "back": "Rather than memorizing a rigid recipe, ML studies hundreds of solved past cases to discover which combination of measurements predicts a condition, then tests itself on brand-new patients."
+    },
+    {
+      "id": "dl-m1-l02-fc-2",
+      "lesson_id": "dl-m1-l02",
+      "front": "Formal definition of Introduction to Machine Learning",
+      "back": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+    },
+    {
+      "id": "dl-m1-l02-fc-3",
+      "lesson_id": "dl-m1-l02",
+      "front": "Key terminology in Introduction to Machine Learning",
+      "back": "Supervised Learning: Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant).; Unsupervised Learning: Discovering latent clusters or structure without labels (e.g., patient phenotyping).; Overfitting: Memorizing training noise such that validation performance on new patients drops."
+    },
+    {
+      "id": "dl-m1-l02-fc-4",
+      "lesson_id": "dl-m1-l02",
+      "front": "Primary clinical use case of Introduction to Machine Learning",
+      "back": "30-day hospital readmission prediction from structured EHR vitals and lab panels."
+    },
+    {
+      "id": "dl-m1-l02-fc-5",
+      "lesson_id": "dl-m1-l02",
+      "front": "Key clinical safety rule for Introduction to Machine Learning",
+      "back": "Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding."
+    },
+    {
+      "id": "dl-m1-l03-fc-1",
+      "lesson_id": "dl-m1-l03",
+      "front": "What is Introduction to Deep Learning?",
+      "back": "In a chest X-ray, early layers learn simple edges and brightness changes; middle layers combine edges into rib curves or lung markings; deeper layers recognize complex consolidations or nodules."
+    },
+    {
+      "id": "dl-m1-l03-fc-2",
+      "lesson_id": "dl-m1-l03",
+      "front": "Formal definition of Introduction to Deep Learning",
+      "back": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization."
+    },
+    {
+      "id": "dl-m1-l03-fc-3",
+      "lesson_id": "dl-m1-l03",
+      "front": "Key terminology in Introduction to Deep Learning",
+      "back": "Representation Learning: Automatically discovering features useful for prediction directly from raw inputs.; End-to-End Training: Jointly optimizing feature extractors and classifier heads from a single loss.; GPU/TPU Acceleration: Parallel matrix hardware required for large tensor operations."
+    },
+    {
+      "id": "dl-m1-l03-fc-4",
+      "lesson_id": "dl-m1-l03",
+      "front": "Primary clinical use case of Introduction to Deep Learning",
+      "back": "Automated diabetic retinopathy screening from retinal fundus photographs."
+    },
+    {
+      "id": "dl-m1-l03-fc-5",
+      "lesson_id": "dl-m1-l03",
+      "front": "Key clinical safety rule for Introduction to Deep Learning",
+      "back": "Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology."
+    },
+    {
+      "id": "dl-m1-l04-fc-1",
+      "lesson_id": "dl-m1-l04",
+      "front": "What is Comparison of AI, ML and Deep Learning?",
+      "back": "Use explicit clinical rules when guidelines are exact (e.g., drug dosing limits), classical ML for structured lab tables, and Deep Learning for raw images, waveforms, or clinical text."
+    },
+    {
+      "id": "dl-m1-l04-fc-2",
+      "lesson_id": "dl-m1-l04",
+      "front": "Formal definition of Comparison of AI, ML and Deep Learning",
+      "back": "AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly."
+    },
+    {
+      "id": "dl-m1-l04-fc-3",
+      "lesson_id": "dl-m1-l04",
+      "front": "Key terminology in Comparison of AI, ML and Deep Learning",
+      "back": "Inductive Bias: Assumptions built into a model architecture (e.g., spatial locality in CNNs).; Tabular vs Unstructured: Structured lab columns vs raw pixels/text/ECG waveforms."
+    },
+    {
+      "id": "dl-m1-l04-fc-4",
+      "lesson_id": "dl-m1-l04",
+      "front": "Primary clinical use case of Comparison of AI, ML and Deep Learning",
+      "back": "Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening."
+    },
+    {
+      "id": "dl-m1-l04-fc-5",
+      "lesson_id": "dl-m1-l04",
+      "front": "Key clinical safety rule for Comparison of AI, ML and Deep Learning",
+      "back": "Always benchmark an interpretable classical baseline alongside any deep learning model."
+    },
+    {
+      "id": "dl-m1-l05-fc-1",
+      "lesson_id": "dl-m1-l05",
+      "front": "What is Artificial Neural Networks?",
+      "back": "Each neuron acts like a weighted voting committee: important clinical signs get larger weights, less relevant ones get smaller weights, and if the combined score crosses a threshold, the neuron fires strongly."
+    },
+    {
+      "id": "dl-m1-l05-fc-2",
+      "lesson_id": "dl-m1-l05",
+      "front": "Formal definition of Artificial Neural Networks",
+      "back": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function."
+    },
+    {
+      "id": "dl-m1-l05-fc-3",
+      "lesson_id": "dl-m1-l05",
+      "front": "Key terminology in Artificial Neural Networks",
+      "back": "Weights (w): Learnable scalars scaling each input feature's influence.; Bias (b): Learnable offset shifting the activation threshold.; Multilayer Perceptron (MLP): Feedforward ANN with one or more hidden layers."
+    },
+    {
+      "id": "dl-m1-l05-fc-4",
+      "lesson_id": "dl-m1-l05",
+      "front": "Primary clinical use case of Artificial Neural Networks",
+      "back": "Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+    },
+    {
+      "id": "dl-m1-l05-fc-5",
+      "lesson_id": "dl-m1-l05",
+      "front": "Key clinical safety rule for Artificial Neural Networks",
+      "back": "Normalize all physiological inputs consistently between training and inference."
+    },
+    {
+      "id": "dl-m1-l06-fc-1",
+      "lesson_id": "dl-m1-l06",
+      "front": "What is Artificial Intelligence in Healthcare Systems?",
+      "back": "AI in a hospital is like an air-traffic control assistant: it doesn't fly the plane alone, but helps clinicians spot delays, prioritize emergencies, and catch missed alerts."
+    },
+    {
+      "id": "dl-m1-l06-fc-2",
+      "lesson_id": "dl-m1-l06",
+      "front": "Formal definition of Artificial Intelligence in Healthcare Systems",
+      "back": "Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
+    },
+    {
+      "id": "dl-m1-l06-fc-3",
+      "lesson_id": "dl-m1-l06",
+      "front": "Key terminology in Artificial Intelligence in Healthcare Systems",
+      "back": "HL7 FHIR: Modern interoperability standard for exchanging structured healthcare resources.; PACS: Picture Archiving and Communication System storing DICOM medical scans.; Clinical Workflow Integration: Embedding model outputs inside existing clinician interfaces without alert fatigue."
+    },
+    {
+      "id": "dl-m1-l06-fc-4",
+      "lesson_id": "dl-m1-l06",
+      "front": "Primary clinical use case of Artificial Intelligence in Healthcare Systems",
+      "back": "Automated radiology worklist prioritization for suspected intracranial hemorrhage."
+    },
+    {
+      "id": "dl-m1-l06-fc-5",
+      "lesson_id": "dl-m1-l06",
+      "front": "Key clinical safety rule for Artificial Intelligence in Healthcare Systems",
+      "back": "Maintain immutable audit trails of AI outputs and clinician overrides."
+    },
+    {
+      "id": "dl-m1-l07-fc-1",
+      "lesson_id": "dl-m1-l07",
+      "front": "What is Machine Learning in Healthcare?",
+      "back": "If a hospital spreadsheet has 50 columns of blood tests and vitals, tree-based ML models quickly learn clear risk rules like 'if lactate > 2.0 AND blood pressure drops, flag sepsis risk'."
+    },
+    {
+      "id": "dl-m1-l07-fc-2",
+      "lesson_id": "dl-m1-l07",
+      "front": "Formal definition of Machine Learning in Healthcare",
+      "back": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering."
+    },
+    {
+      "id": "dl-m1-l07-fc-3",
+      "lesson_id": "dl-m1-l07",
+      "front": "Key terminology in Machine Learning in Healthcare",
+      "back": "Class Imbalance: Rare disease positives (e.g., 2% prevalence) vs majority negatives (98%).; Imputation: Handling missing laboratory measurements without leaking future outcomes.; Phenotyping: Discovering clinically meaningful patient subgroups via clustering."
+    },
+    {
+      "id": "dl-m1-l07-fc-4",
+      "lesson_id": "dl-m1-l07",
+      "front": "Primary clinical use case of Machine Learning in Healthcare",
+      "back": "Early sepsis risk prediction"
+    },
+    {
+      "id": "dl-m1-l07-fc-5",
+      "lesson_id": "dl-m1-l07",
+      "front": "Key clinical safety rule for Machine Learning in Healthcare",
+      "back": "Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases."
+    },
+    {
+      "id": "dl-m1-l08-fc-1",
+      "lesson_id": "dl-m1-l08",
+      "front": "What is Deep Learning in Healthcare?",
+      "back": "Different medical data types need different neural specialists: CNNs act like radiologists reading images, while RNNs/Transformers act like historians reading a patient's timeline of visits."
+    },
+    {
+      "id": "dl-m1-l08-fc-2",
+      "lesson_id": "dl-m1-l08",
+      "front": "Formal definition of Deep Learning in Healthcare",
+      "back": "Healthcare Deep Learning maps high-dimensional medical modalities (2D/3D scans, time-series, clinical text) to diagnostic, prognostic, and segmentation outputs."
+    },
+    {
+      "id": "dl-m1-l08-fc-3",
+      "lesson_id": "dl-m1-l08",
+      "front": "Key terminology in Deep Learning in Healthcare",
+      "back": "Multimodal Fusion: Combining imaging features with clinical vitals and text notes.; Transfer Learning: Adapting pretrained weights to smaller medical cohorts."
+    },
+    {
+      "id": "dl-m1-l08-fc-4",
+      "lesson_id": "dl-m1-l08",
+      "front": "Primary clinical use case of Deep Learning in Healthcare",
+      "back": "Pneumonia and pneumothorax screening on chest X-rays"
+    },
+    {
+      "id": "dl-m1-l08-fc-5",
+      "lesson_id": "dl-m1-l08",
+      "front": "Key clinical safety rule for Deep Learning in Healthcare",
+      "back": "Validate across external hospitals and demographic subgroups before clinical adoption."
+    },
+    {
+      "id": "dl-m1-l09-fc-1",
+      "lesson_id": "dl-m1-l09",
+      "front": "What is Natural Language Processing in Healthcare?",
+      "back": "A sentence like 'No evidence of pneumonia; rule out PE' contains medical terms ('pneumonia', 'PE'), but a naive keyword search fails because 'pneumonia' is negated and 'PE' could mean pulmonary embolism or pleural effusion."
+    },
+    {
+      "id": "dl-m1-l09-fc-2",
+      "lesson_id": "dl-m1-l09",
+      "front": "Formal definition of Natural Language Processing in Healthcare",
+      "back": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+    },
+    {
+      "id": "dl-m1-l09-fc-3",
+      "lesson_id": "dl-m1-l09",
+      "front": "Key terminology in Natural Language Processing in Healthcare",
+      "back": "Negation Detection: Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'.; Clinical NER: Tagging spans of Problems, Treatments, Tests, and Dosages in text.; Ontology Mapping: Linking extracted text spans to standardized codes like ICD-10 or SNOMED-CT."
+    },
+    {
+      "id": "dl-m1-l09-fc-4",
+      "lesson_id": "dl-m1-l09",
+      "front": "Primary clinical use case of Natural Language Processing in Healthcare",
+      "back": "Automated ICD-10 billing coding from discharge summaries"
+    },
+    {
+      "id": "dl-m1-l09-fc-5",
+      "lesson_id": "dl-m1-l09",
+      "front": "Key clinical safety rule for Natural Language Processing in Healthcare",
+      "back": "De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy."
+    },
+    {
+      "id": "dl-m1-l10-fc-1",
+      "lesson_id": "dl-m1-l10",
+      "front": "What is Healthcare AI Challenges, Ethics and Limitations?",
+      "back": "If a skin-lesion classifier was trained mostly on light skin tones, it can miss melanomas on darker skin\u2014showing why diverse data, fairness audits, and human accountability are non-negotiable."
+    },
+    {
+      "id": "dl-m1-l10-fc-2",
+      "lesson_id": "dl-m1-l10",
+      "front": "Formal definition of Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021)."
+    },
+    {
+      "id": "dl-m1-l10-fc-3",
+      "lesson_id": "dl-m1-l10",
+      "front": "Key terminology in Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Dataset Shift: Mismatch between training cohort distribution and real-world deployment population.; Shortcut Learning: Model latching onto spurious artifacts (e.g., hospital watermark or portable X-ray tag) instead of pathology.; Informed Consent & Privacy: Protecting patient identity via HIPAA/DPDP compliance and de-identification."
+    },
+    {
+      "id": "dl-m1-l10-fc-4",
+      "lesson_id": "dl-m1-l10",
+      "front": "Primary clinical use case of Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+    },
+    {
+      "id": "dl-m1-l10-fc-5",
+      "lesson_id": "dl-m1-l10",
+      "front": "Key clinical safety rule for Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Never deploy uncalibrated or un-audited models across underrepresented patient populations."
+    },
+    {
+      "id": "dl-m2-l01-fc-1",
+      "lesson_id": "dl-m2-l01",
+      "front": "What is Fundamentals of Neural Network Architecture?",
+      "back": "Think of layers as an assembly line: raw inputs enter at the front, each station refines a partial representation, and the final station outputs a prediction."
+    },
+    {
+      "id": "dl-m2-l01-fc-2",
+      "lesson_id": "dl-m2-l01",
+      "front": "Formal definition of Fundamentals of Neural Network Architecture",
+      "back": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+    },
+    {
+      "id": "dl-m2-l01-fc-3",
+      "lesson_id": "dl-m2-l01",
+      "front": "Key terminology in Fundamentals of Neural Network Architecture",
+      "back": "Input Layer: Receives normalized feature vectors without learnable weights.; Hidden Layer: Extracts intermediate latent combinations.; Output Layer: Produces logits or probabilities matching task targets."
+    },
+    {
+      "id": "dl-m2-l01-fc-4",
+      "lesson_id": "dl-m2-l01",
+      "front": "Primary clinical use case of Fundamentals of Neural Network Architecture",
+      "back": "Constructing a 3-layer MLP for diabetes risk classification."
+    },
+    {
+      "id": "dl-m2-l01-fc-5",
+      "lesson_id": "dl-m2-l01",
+      "front": "Key clinical safety rule for Fundamentals of Neural Network Architecture",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l02-fc-1",
+      "lesson_id": "dl-m2-l02",
+      "front": "What is Deep Neural Networks?",
+      "back": "A shallow network tries to jump straight from raw numbers to a diagnosis in one leap; a deep network takes structured stepping stones."
+    },
+    {
+      "id": "dl-m2-l02-fc-2",
+      "lesson_id": "dl-m2-l02",
+      "front": "Formal definition of Deep Neural Networks",
+      "back": "A Deep Neural Network is a multilayer neural architecture with L >= 3 parameterized hidden transformations trained with gradient optimization."
+    },
+    {
+      "id": "dl-m2-l02-fc-3",
+      "lesson_id": "dl-m2-l02",
+      "front": "Key terminology in Deep Neural Networks",
+      "back": "Depth: Number of parameterized layers between input and output.; Vanishing Gradient: Exponential shrinking of backpropagated gradients in deep sigmoid/tanh stacks.; Batch Normalization: Stabilizes layer activation distributions during training."
+    },
+    {
+      "id": "dl-m2-l02-fc-4",
+      "lesson_id": "dl-m2-l02",
+      "front": "Primary clinical use case of Deep Neural Networks",
+      "back": "Deep tabular mortality prediction across multi-hospital ICU cohorts."
+    },
+    {
+      "id": "dl-m2-l02-fc-5",
+      "lesson_id": "dl-m2-l02",
+      "front": "Key clinical safety rule for Deep Neural Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l03-fc-1",
+      "lesson_id": "dl-m2-l03",
+      "front": "What is Convolutional Neural Networks?",
+      "back": "Instead of assigning a separate weight to every pixel pair, a CNN slides small magnifying glasses (filters) across the scan to spot edges, textures, and lesions anywhere in the image."
+    },
+    {
+      "id": "dl-m2-l03-fc-2",
+      "lesson_id": "dl-m2-l03",
+      "front": "Formal definition of Convolutional Neural Networks",
+      "back": "A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
+    },
+    {
+      "id": "dl-m2-l03-fc-3",
+      "lesson_id": "dl-m2-l03",
+      "front": "Key terminology in Convolutional Neural Networks",
+      "back": "Local Receptive Field: Each neuron connects only to a small spatial patch.; Weight Sharing: Same filter kernel weights are reused across all spatial positions.; Feature Map: 2D spatial activation grid produced by one filter."
+    },
+    {
+      "id": "dl-m2-l03-fc-4",
+      "lesson_id": "dl-m2-l03",
+      "front": "Primary clinical use case of Convolutional Neural Networks",
+      "back": "Detecting pulmonary nodules on chest radiographs and CT slices."
+    },
+    {
+      "id": "dl-m2-l03-fc-5",
+      "lesson_id": "dl-m2-l03",
+      "front": "Key clinical safety rule for Convolutional Neural Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l04-fc-1",
+      "lesson_id": "dl-m2-l04",
+      "front": "What is Convolution, Padding, Stride and Pooling?",
+      "back": "Padding adds a protective border around the scan so corner pixels aren't shrunk away; stride controls how big a step the filter takes; pooling summarizes regions by keeping the strongest signal."
+    },
+    {
+      "id": "dl-m2-l04-fc-2",
+      "lesson_id": "dl-m2-l04",
+      "front": "Formal definition of Convolution, Padding, Stride and Pooling",
+      "back": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1."
+    },
+    {
+      "id": "dl-m2-l04-fc-3",
+      "lesson_id": "dl-m2-l04",
+      "front": "Key terminology in Convolution, Padding, Stride and Pooling",
+      "back": "Padding (P): Zero-border added around input to preserve spatial dimensions ('same' padding).; Stride (S): Step size of the sliding window.; Max Pooling: Downsamples by selecting the maximum activation in each window."
+    },
+    {
+      "id": "dl-m2-l04-fc-4",
+      "lesson_id": "dl-m2-l04",
+      "front": "Primary clinical use case of Convolution, Padding, Stride and Pooling",
+      "back": "Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+    },
+    {
+      "id": "dl-m2-l04-fc-5",
+      "lesson_id": "dl-m2-l04",
+      "front": "Key clinical safety rule for Convolution, Padding, Stride and Pooling",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l05-fc-1",
+      "lesson_id": "dl-m2-l05",
+      "front": "What is Recurrent Neural Networks?",
+      "back": "An RNN reads a patient's chart visit by visit, carrying a running summary note in its memory (hidden state) from yesterday's visit to today's."
+    },
+    {
+      "id": "dl-m2-l05-fc-2",
+      "lesson_id": "dl-m2-l05",
+      "front": "Formal definition of Recurrent Neural Networks",
+      "back": "An RNN updates hidden state h_t = tanh(W_hh h_{t-1} + W_xh x_t + b) across sequence steps t = 1..T."
+    },
+    {
+      "id": "dl-m2-l05-fc-3",
+      "lesson_id": "dl-m2-l05",
+      "front": "Key terminology in Recurrent Neural Networks",
+      "back": "Hidden State (h_t): Summary vector encoding sequence history up to step t.; BPTT: Backpropagation Through Time unrolling recurrence across steps.; Exploding/Vanishing Gradients: Instability over long medical sequences."
+    },
+    {
+      "id": "dl-m2-l05-fc-4",
+      "lesson_id": "dl-m2-l05",
+      "front": "Primary clinical use case of Recurrent Neural Networks",
+      "back": "Predicting ICU deterioration from hourly heart rate and SpO2 sequences."
+    },
+    {
+      "id": "dl-m2-l05-fc-5",
+      "lesson_id": "dl-m2-l05",
+      "front": "Key clinical safety rule for Recurrent Neural Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l06-fc-1",
+      "lesson_id": "dl-m2-l06",
+      "front": "What is LSTM and GRU Networks?",
+      "back": "An LSTM acts like a smart notebook with three valves: a forget valve to erase old irrelevant labs, an input valve to write new symptoms, and an output valve to share what matters now."
+    },
+    {
+      "id": "dl-m2-l06-fc-2",
+      "lesson_id": "dl-m2-l06",
+      "front": "Formal definition of LSTM and GRU Networks",
+      "back": "Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates."
+    },
+    {
+      "id": "dl-m2-l06-fc-3",
+      "lesson_id": "dl-m2-l06",
+      "front": "Key terminology in LSTM and GRU Networks",
+      "back": "Forget Gate (f_t): Decides which past cell-state memory to discard.; Cell State (C_t): Additive highway enabling smooth gradient flow across long sequences.; GRU: Gated Recurrent Unit with fewer parameters (update z_t and reset r_t gates)."
+    },
+    {
+      "id": "dl-m2-l06-fc-4",
+      "lesson_id": "dl-m2-l06",
+      "front": "Primary clinical use case of LSTM and GRU Networks",
+      "back": "Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines."
+    },
+    {
+      "id": "dl-m2-l06-fc-5",
+      "lesson_id": "dl-m2-l06",
+      "front": "Key clinical safety rule for LSTM and GRU Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l07-fc-1",
+      "lesson_id": "dl-m2-l07",
+      "front": "What is Restricted Boltzmann Machines?",
+      "back": "Think of visible units as observed patient symptoms and hidden units as underlying syndromes; the bipartite rule means symptoms don't directly wire to each other, making inference fast."
+    },
+    {
+      "id": "dl-m2-l07-fc-2",
+      "lesson_id": "dl-m2-l07",
+      "front": "Formal definition of Restricted Boltzmann Machines",
+      "back": "An RBM defines a joint Boltzmann probability P(v, h) = exp(-E(v, h)) / Z over bipartite visible v and hidden h units."
+    },
+    {
+      "id": "dl-m2-l07-fc-3",
+      "lesson_id": "dl-m2-l07",
+      "front": "Key terminology in Restricted Boltzmann Machines",
+      "back": "Energy Function E(v,h): Assigns lower energy to probable symptom-factor configurations.; Contrastive Divergence: Approximate gradient training using short k-step Gibbs sampling."
+    },
+    {
+      "id": "dl-m2-l07-fc-4",
+      "lesson_id": "dl-m2-l07",
+      "front": "Primary clinical use case of Restricted Boltzmann Machines",
+      "back": "Unsupervised feature discovery and pretraining on high-dimensional physiological signals."
+    },
+    {
+      "id": "dl-m2-l07-fc-5",
+      "lesson_id": "dl-m2-l07",
+      "front": "Key clinical safety rule for Restricted Boltzmann Machines",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l08-fc-1",
+      "lesson_id": "dl-m2-l08",
+      "front": "What is Deep Belief Networks?",
+      "back": "Historically, before ReLU and ResNets, DBNs solved deep training by teaching one layer at a time to reconstruct its inputs before attaching a final label classifier."
+    },
+    {
+      "id": "dl-m2-l08-fc-2",
+      "lesson_id": "dl-m2-l08",
+      "front": "Formal definition of Deep Belief Networks",
+      "back": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+    },
+    {
+      "id": "dl-m2-l08-fc-3",
+      "lesson_id": "dl-m2-l08",
+      "front": "Key terminology in Deep Belief Networks",
+      "back": "Greedy Layer-wise Pretraining: Training each RBM sequentially using the previous layer's hidden activations.; Fine-Tuning: Supervised backpropagation across the pretrained stack."
+    },
+    {
+      "id": "dl-m2-l08-fc-4",
+      "lesson_id": "dl-m2-l08",
+      "front": "Primary clinical use case of Deep Belief Networks",
+      "back": "Historical EEG seizure feature pretraining with limited labeled epochs."
+    },
+    {
+      "id": "dl-m2-l08-fc-5",
+      "lesson_id": "dl-m2-l08",
+      "front": "Key clinical safety rule for Deep Belief Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l09-fc-1",
+      "lesson_id": "dl-m2-l09",
+      "front": "What is Generative Adversarial Networks?",
+      "back": "The Generator acts like an art forger trying to paint realistic chest X-rays, while the Discriminator acts like a radiology detective spotting fakes\u2014both improve together."
+    },
+    {
+      "id": "dl-m2-l09-fc-2",
+      "lesson_id": "dl-m2-l09",
+      "front": "Formal definition of Generative Adversarial Networks",
+      "back": "A GAN optimizes min_G max_D E[log D(x)] + E[log(1 - D(G(z)))], driving generated samples G(z) toward the real data distribution."
+    },
+    {
+      "id": "dl-m2-l09-fc-3",
+      "lesson_id": "dl-m2-l09",
+      "front": "Key terminology in Generative Adversarial Networks",
+      "back": "Generator G(z): Maps latent noise z to synthetic data samples.; Discriminator D(x): Estimates probability that sample x is real rather than generated.; Mode Collapse: Failure mode where G produces only a narrow subset of samples."
+    },
+    {
+      "id": "dl-m2-l09-fc-4",
+      "lesson_id": "dl-m2-l09",
+      "front": "Primary clinical use case of Generative Adversarial Networks",
+      "back": "Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI)."
+    },
+    {
+      "id": "dl-m2-l09-fc-5",
+      "lesson_id": "dl-m2-l09",
+      "front": "Key clinical safety rule for Generative Adversarial Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l10-fc-1",
+      "lesson_id": "dl-m2-l10",
+      "front": "What is Interpretation of Deep Learning Models in Medical Images?",
+      "back": "An accurate model that looks at a 'PORTABLE' text stamp in the corner of an X-ray instead of the lung opacity is dangerous\u2014interpretability exposes such shortcuts."
+    },
+    {
+      "id": "dl-m2-l10-fc-2",
+      "lesson_id": "dl-m2-l10",
+      "front": "Formal definition of Interpretation of Deep Learning Models in Medical Images",
+      "back": "Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
+    },
+    {
+      "id": "dl-m2-l10-fc-3",
+      "lesson_id": "dl-m2-l10",
+      "front": "Key terminology in Interpretation of Deep Learning Models in Medical Images",
+      "back": "Saliency Map: Gradient of class score with respect to input pixels.; Shortcut Detection: Identifying reliance on non-clinical artifacts or rulers."
+    },
+    {
+      "id": "dl-m2-l10-fc-4",
+      "lesson_id": "dl-m2-l10",
+      "front": "Primary clinical use case of Interpretation of Deep Learning Models in Medical Images",
+      "back": "Auditing chest X-ray classifiers before multi-center clinical trials."
+    },
+    {
+      "id": "dl-m2-l10-fc-5",
+      "lesson_id": "dl-m2-l10",
+      "front": "Key clinical safety rule for Interpretation of Deep Learning Models in Medical Images",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l11-fc-1",
+      "lesson_id": "dl-m2-l11",
+      "front": "What is Grad-CAM and Medical Image Explainability?",
+      "back": "Instead of asking every single pixel for its opinion, Grad-CAM asks the last spatial feature maps\u2014where high-level anatomy lives\u2014which regions mattered most for 'Pneumonia'."
+    },
+    {
+      "id": "dl-m2-l11-fc-2",
+      "lesson_id": "dl-m2-l11",
+      "front": "Formal definition of Grad-CAM and Medical Image Explainability",
+      "back": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k)."
+    },
+    {
+      "id": "dl-m2-l11-fc-3",
+      "lesson_id": "dl-m2-l11",
+      "front": "Key terminology in Grad-CAM and Medical Image Explainability",
+      "back": "Global Average Pooling of Gradients: Computes importance weight alpha_k^c for each feature map k.; ReLU Localization: Keeps only features with positive influence on target class c."
+    },
+    {
+      "id": "dl-m2-l11-fc-4",
+      "lesson_id": "dl-m2-l11",
+      "front": "Primary clinical use case of Grad-CAM and Medical Image Explainability",
+      "back": "Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+    },
+    {
+      "id": "dl-m2-l11-fc-5",
+      "lesson_id": "dl-m2-l11",
+      "front": "Key clinical safety rule for Grad-CAM and Medical Image Explainability",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l12-fc-1",
+      "lesson_id": "dl-m2-l12",
+      "front": "What is Comparison of Deep Learning Architectures?",
+      "back": "Just as a hospital uses an X-ray machine for bones and an ECG for heart rhythm, engineers match the neural architecture to the structure of the medical data."
+    },
+    {
+      "id": "dl-m2-l12-fc-2",
+      "lesson_id": "dl-m2-l12",
+      "front": "Formal definition of Comparison of Deep Learning Architectures",
+      "back": "Architectural comparison evaluates inductive bias, parameter sharing, temporal memory, generative capability, and explainability across neural families."
+    },
+    {
+      "id": "dl-m2-l12-fc-3",
+      "lesson_id": "dl-m2-l12",
+      "front": "Key terminology in Comparison of Deep Learning Architectures",
+      "back": "Inductive Bias: Spatial equivariance in CNNs vs temporal recurrence in RNNs.; Discriminative vs Generative: Predicting labels y|x vs modeling data distribution p(x)."
+    },
+    {
+      "id": "dl-m2-l12-fc-4",
+      "lesson_id": "dl-m2-l12",
+      "front": "Primary clinical use case of Comparison of Deep Learning Architectures",
+      "back": "Designing hybrid CNN+LSTM pipelines for ultrasound video analysis."
+    },
+    {
+      "id": "dl-m2-l12-fc-5",
+      "lesson_id": "dl-m2-l12",
+      "front": "Key clinical safety rule for Comparison of Deep Learning Architectures",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m3-l01-fc-1",
+      "lesson_id": "dl-m3-l01",
+      "front": "What is Deep Neural Network Architecture?",
+      "back": "Think of DNN design like designing a multi-story hospital building: you need strong elevators (skip connections) and steady climate control (normalization) so signals reach every floor."
+    },
+    {
+      "id": "dl-m3-l01-fc-2",
+      "lesson_id": "dl-m3-l01",
+      "front": "Formal definition of Deep Neural Network Architecture",
+      "back": "A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
+    },
+    {
+      "id": "dl-m3-l01-fc-3",
+      "lesson_id": "dl-m3-l01",
+      "front": "Key terminology in Deep Neural Network Architecture",
+      "back": "Width vs Depth: Neurons per layer vs total stacked layers.; Regularization: Dropout and weight decay preventing overfitting."
+    },
+    {
+      "id": "dl-m3-l01-fc-4",
+      "lesson_id": "dl-m3-l01",
+      "front": "Primary clinical use case of Deep Neural Network Architecture",
+      "back": "Multi-layer clinical risk prediction across standardized patient cohorts."
+    },
+    {
+      "id": "dl-m3-l01-fc-5",
+      "lesson_id": "dl-m3-l01",
+      "front": "Key clinical safety rule for Deep Neural Network Architecture",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l02-fc-1",
+      "lesson_id": "dl-m3-l02",
+      "front": "What is Activation Functions?",
+      "back": "ReLU acts like a simple one-way valve: negative signals are blocked at zero, while positive signals pass straight through without shrinking."
+    },
+    {
+      "id": "dl-m3-l02-fc-2",
+      "lesson_id": "dl-m3-l02",
+      "front": "Formal definition of Activation Functions",
+      "back": "An activation function f: R -> R (or R^K -> [0,1]^K for Softmax) transforms pre-activation logits into bounded or non-linearly scaled activations."
+    },
+    {
+      "id": "dl-m3-l02-fc-3",
+      "lesson_id": "dl-m3-l02",
+      "front": "Key terminology in Activation Functions",
+      "back": "ReLU: f(z) = max(0, z); fast and mitigates vanishing gradients.; Sigmoid: Maps scalar logit to (0,1) for binary classification.; Softmax: Normalizes K logits into a probability distribution summing to 1."
+    },
+    {
+      "id": "dl-m3-l02-fc-4",
+      "lesson_id": "dl-m3-l02",
+      "front": "Primary clinical use case of Activation Functions",
+      "back": "Binary disease screening (Sigmoid) and multi-class grading (Softmax)."
+    },
+    {
+      "id": "dl-m3-l02-fc-5",
+      "lesson_id": "dl-m3-l02",
+      "front": "Key clinical safety rule for Activation Functions",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l03-fc-1",
+      "lesson_id": "dl-m3-l03",
+      "front": "What is Forward Propagation and Backpropagation?",
+      "back": "Forward pass is taking an exam; backpropagation is reviewing the grading rubric from the final score back to each step to see which study habit needs adjustment."
+    },
+    {
+      "id": "dl-m3-l03-fc-2",
+      "lesson_id": "dl-m3-l03",
+      "front": "Formal definition of Forward Propagation and Backpropagation",
+      "back": "Backpropagation computes dL/dW^(l) recursively from the output loss backward through each layer using the chain rule."
+    },
+    {
+      "id": "dl-m3-l03-fc-3",
+      "lesson_id": "dl-m3-l03",
+      "front": "Key terminology in Forward Propagation and Backpropagation",
+      "back": "Forward Pass: Caches intermediate activations needed for gradient computation.; Chain Rule: Multiplies local Jacobian gradients backward from loss to parameters."
+    },
+    {
+      "id": "dl-m3-l03-fc-4",
+      "lesson_id": "dl-m3-l03",
+      "front": "Primary clinical use case of Forward Propagation and Backpropagation",
+      "back": "Training neural classifiers end-to-end on diagnostic datasets."
+    },
+    {
+      "id": "dl-m3-l03-fc-5",
+      "lesson_id": "dl-m3-l03",
+      "front": "Key clinical safety rule for Forward Propagation and Backpropagation",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l04-fc-1",
+      "lesson_id": "dl-m3-l04",
+      "front": "What is Loss Functions and Optimization?",
+      "back": "Loss is the height of an error mountain; gradient descent and Adam are smart hikers taking downhill steps toward the lowest valley."
+    },
+    {
+      "id": "dl-m3-l04-fc-2",
+      "lesson_id": "dl-m3-l04",
+      "front": "Formal definition of Loss Functions and Optimization",
+      "back": "Optimization minimizes empirical risk L(theta) = (1/N) sum l(y_i, f_theta(x_i)) via iterative parameter updates theta <- theta - eta * grad."
+    },
+    {
+      "id": "dl-m3-l04-fc-3",
+      "lesson_id": "dl-m3-l04",
+      "front": "Key terminology in Loss Functions and Optimization",
+      "back": "Binary Cross-Entropy: Penalizes confident wrong binary predictions logarithmically.; Adam Optimizer: Combines momentum with adaptive per-parameter learning rates."
+    },
+    {
+      "id": "dl-m3-l04-fc-4",
+      "lesson_id": "dl-m3-l04",
+      "front": "Primary clinical use case of Loss Functions and Optimization",
+      "back": "Minimizing false negatives in clinical screening using weighted cross-entropy."
+    },
+    {
+      "id": "dl-m3-l04-fc-5",
+      "lesson_id": "dl-m3-l04",
+      "front": "Key clinical safety rule for Loss Functions and Optimization",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l05-fc-1",
+      "lesson_id": "dl-m3-l05",
+      "front": "What is Deep Learning Architectures Applied in Healthcare?",
+      "back": "Residual skip connections act like express bypass lanes so gradients don't get stuck in traffic across 50+ layers."
+    },
+    {
+      "id": "dl-m3-l05-fc-2",
+      "lesson_id": "dl-m3-l05",
+      "front": "Formal definition of Deep Learning Architectures Applied in Healthcare",
+      "back": "Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
+    },
+    {
+      "id": "dl-m3-l05-fc-3",
+      "lesson_id": "dl-m3-l05",
+      "front": "Key terminology in Deep Learning Architectures Applied in Healthcare",
+      "back": "ResNet: Learns residual mappings F(x) + x via identity skip connections.; DenseNet: Concatenates feature maps from all earlier layers within a dense block."
+    },
+    {
+      "id": "dl-m3-l05-fc-4",
+      "lesson_id": "dl-m3-l05",
+      "front": "Primary clinical use case of Deep Learning Architectures Applied in Healthcare",
+      "back": "CheXNet chest radiograph screening (DenseNet-121)."
+    },
+    {
+      "id": "dl-m3-l05-fc-5",
+      "lesson_id": "dl-m3-l05",
+      "front": "Key clinical safety rule for Deep Learning Architectures Applied in Healthcare",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l06-fc-1",
+      "lesson_id": "dl-m3-l06",
+      "front": "What is Medical X-Ray Image Fundamentals?",
+      "back": "Dense bone absorbs many X-rays and looks bright white; air-filled lungs let photons pass through and look dark."
+    },
+    {
+      "id": "dl-m3-l06-fc-2",
+      "lesson_id": "dl-m3-l06",
+      "front": "Formal definition of Medical X-Ray Image Fundamentals",
+      "back": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+    },
+    {
+      "id": "dl-m3-l06-fc-3",
+      "lesson_id": "dl-m3-l06",
+      "front": "Key terminology in Medical X-Ray Image Fundamentals",
+      "back": "DICOM: Standard medical image format bundling pixel arrays with acquisition metadata.; PA vs AP View: Projection geometry affecting apparent heart size."
+    },
+    {
+      "id": "dl-m3-l06-fc-4",
+      "lesson_id": "dl-m3-l06",
+      "front": "Primary clinical use case of Medical X-Ray Image Fundamentals",
+      "back": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+    },
+    {
+      "id": "dl-m3-l06-fc-5",
+      "lesson_id": "dl-m3-l06",
+      "front": "Key clinical safety rule for Medical X-Ray Image Fundamentals",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l07-fc-1",
+      "lesson_id": "dl-m3-l07",
+      "front": "What is Medical Image Preprocessing?",
+      "back": "Before comparing radiographs from two different hospitals, you resize them to the same frame and balance brightness so the model focuses on anatomy rather than exposure settings."
+    },
+    {
+      "id": "dl-m3-l07-fc-2",
+      "lesson_id": "dl-m3-l07",
+      "front": "Formal definition of Medical Image Preprocessing",
+      "back": "Medical image preprocessing transforms raw DICOM/PNG matrices into standardized float tensors via resizing, intensity normalization, and contrast enhancement."
+    },
+    {
+      "id": "dl-m3-l07-fc-3",
+      "lesson_id": "dl-m3-l07",
+      "front": "Key terminology in Medical Image Preprocessing",
+      "back": "Intensity Normalization: Scaling pixel values to [0,1] or zero-mean unit-variance.; CLAHE: Contrast Limited Adaptive Histogram Equalization enhancing local lung detail."
+    },
+    {
+      "id": "dl-m3-l07-fc-4",
+      "lesson_id": "dl-m3-l07",
+      "front": "Primary clinical use case of Medical Image Preprocessing",
+      "back": "Preparing multi-center chest X-rays for ResNet/DenseNet inference."
+    },
+    {
+      "id": "dl-m3-l07-fc-5",
+      "lesson_id": "dl-m3-l07",
+      "front": "Key clinical safety rule for Medical Image Preprocessing",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l08-fc-1",
+      "lesson_id": "dl-m3-l08",
+      "front": "What is Disease Detection Using Deep Learning from X-Ray Images?",
+      "back": "Since a single patient can have both pneumonia and pleural effusion at once, multi-label X-ray models output an independent probability for each condition."
+    },
+    {
+      "id": "dl-m3-l08-fc-2",
+      "lesson_id": "dl-m3-l08",
+      "front": "Formal definition of Disease Detection Using Deep Learning from X-Ray Images",
+      "back": "Multi-label X-ray classification optimizes summed binary cross-entropy across C thoracic labels using a shared CNN backbone."
+    },
+    {
+      "id": "dl-m3-l08-fc-3",
+      "lesson_id": "dl-m3-l08",
+      "front": "Key terminology in Disease Detection Using Deep Learning from X-Ray Images",
+      "back": "Multi-Label Classification: Non-mutually-exclusive binary outputs per pathology.; CheXNet: 121-layer DenseNet benchmarked on ChestX-ray14."
+    },
+    {
+      "id": "dl-m3-l08-fc-4",
+      "lesson_id": "dl-m3-l08",
+      "front": "Primary clinical use case of Disease Detection Using Deep Learning from X-Ray Images",
+      "back": "Automated triage flagging suspected pneumothorax or pneumonia."
+    },
+    {
+      "id": "dl-m3-l08-fc-5",
+      "lesson_id": "dl-m3-l08",
+      "front": "Key clinical safety rule for Disease Detection Using Deep Learning from X-Ray Images",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l09-fc-1",
+      "lesson_id": "dl-m3-l09",
+      "front": "What is Transfer Learning Using ResNet and DenseNet?",
+      "back": "Instead of teaching a student to see edges and shapes from scratch, transfer learning starts with a vision model that already understands textures and fine-tunes it for radiology."
+    },
+    {
+      "id": "dl-m3-l09-fc-2",
+      "lesson_id": "dl-m3-l09",
+      "front": "Formal definition of Transfer Learning Using ResNet and DenseNet",
+      "back": "Transfer learning transfers pretrained backbone parameters theta_base and adapts final task layers on a target medical dataset."
+    },
+    {
+      "id": "dl-m3-l09-fc-3",
+      "lesson_id": "dl-m3-l09",
+      "front": "Key terminology in Transfer Learning Using ResNet and DenseNet",
+      "back": "Feature Extraction: Freezing backbone weights and training only the new classifier head.; Fine-Tuning: Unfreezing top blocks with a small learning rate (e.g., 1e-4)."
+    },
+    {
+      "id": "dl-m3-l09-fc-4",
+      "lesson_id": "dl-m3-l09",
+      "front": "Primary clinical use case of Transfer Learning Using ResNet and DenseNet",
+      "back": "Fine-tuning DenseNet-121 on small hospital X-ray cohorts."
+    },
+    {
+      "id": "dl-m3-l09-fc-5",
+      "lesson_id": "dl-m3-l09",
+      "front": "Key clinical safety rule for Transfer Learning Using ResNet and DenseNet",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l10-fc-1",
+      "lesson_id": "dl-m3-l10",
+      "front": "What is Model Evaluation and Clinical Limitations?",
+      "back": "Missing a sick patient (false negative) carries far higher clinical risk than a false alarm (false positive)\u2014so sensitivity and calibration are critical."
+    },
+    {
+      "id": "dl-m3-l10-fc-2",
+      "lesson_id": "dl-m3-l10",
+      "front": "Formal definition of Model Evaluation and Clinical Limitations",
+      "back": "Clinical evaluation quantifies TP, TN, FP, FN confusion metrics, ROC/PR curves, calibration, and external cohort generalization."
+    },
+    {
+      "id": "dl-m3-l10-fc-3",
+      "lesson_id": "dl-m3-l10",
+      "front": "Key terminology in Model Evaluation and Clinical Limitations",
+      "back": "Sensitivity (Recall): TP / (TP + FN): fraction of true disease cases detected.; Specificity: TN / (TN + FP): fraction of healthy controls correctly cleared."
+    },
+    {
+      "id": "dl-m3-l10-fc-4",
+      "lesson_id": "dl-m3-l10",
+      "front": "Primary clinical use case of Model Evaluation and Clinical Limitations",
+      "back": "Auditing screening thresholds for radiology triage."
+    },
+    {
+      "id": "dl-m3-l10-fc-5",
+      "lesson_id": "dl-m3-l10",
+      "front": "Key clinical safety rule for Model Evaluation and Clinical Limitations",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m4-l01-fc-1",
+      "lesson_id": "dl-m4-l01",
+      "front": "What is Introduction to MRI?",
+      "back": "Think of MRI sequences as different camera filters for the brain: T1 shows anatomy clearly, T1ce highlights active blood-brain barrier breakdown with contrast dye, and FLAIR highlights fluid edema."
+    },
+    {
+      "id": "dl-m4-l01-fc-2",
+      "lesson_id": "dl-m4-l01",
+      "front": "Formal definition of Introduction to MRI",
+      "back": "MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
+    },
+    {
+      "id": "dl-m4-l01-fc-3",
+      "lesson_id": "dl-m4-l01",
+      "front": "Key terminology in Introduction to MRI",
+      "back": "T1 / T1ce: Anatomical detail; T1ce highlights enhancing tumor core.; FLAIR: Suppresses CSF signal to reveal peritumoral edema."
+    },
+    {
+      "id": "dl-m4-l01-fc-4",
+      "lesson_id": "dl-m4-l01",
+      "front": "Primary clinical use case of Introduction to MRI",
+      "back": "Multimodal brain tumor delineation in BraTS cohorts."
+    },
+    {
+      "id": "dl-m4-l01-fc-5",
+      "lesson_id": "dl-m4-l01",
+      "front": "Key clinical safety rule for Introduction to MRI",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l02-fc-1",
+      "lesson_id": "dl-m4-l02",
+      "front": "What is Brain Tumor Fundamentals?",
+      "back": "A brain tumor isn't a single uniform blob\u2014radiologists track the active bright core, dead center, and surrounding swelling separately for surgery and radiation planning."
+    },
+    {
+      "id": "dl-m4-l02-fc-2",
+      "lesson_id": "dl-m4-l02",
+      "front": "Formal definition of Brain Tumor Fundamentals",
+      "back": "Neuro-oncological imaging characterizes gliomas by anatomical compartment boundaries and WHO molecular/histopathological grading."
+    },
+    {
+      "id": "dl-m4-l02-fc-3",
+      "lesson_id": "dl-m4-l02",
+      "front": "Key terminology in Brain Tumor Fundamentals",
+      "back": "Tumor Core / Enhancing Core: Active proliferating tumor and necrotic center.; Peritumoral Edema: Swelling surrounding the tumor visible on T2/FLAIR."
+    },
+    {
+      "id": "dl-m4-l02-fc-4",
+      "lesson_id": "dl-m4-l02",
+      "front": "Primary clinical use case of Brain Tumor Fundamentals",
+      "back": "Pre-surgical tumor volume quantification."
+    },
+    {
+      "id": "dl-m4-l02-fc-5",
+      "lesson_id": "dl-m4-l02",
+      "front": "Key clinical safety rule for Brain Tumor Fundamentals",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l03-fc-1",
+      "lesson_id": "dl-m4-l03",
+      "front": "What is Medical Image Segmentation?",
+      "back": "Instead of just saying 'tumor present' or drawing a loose rectangle, segmentation colors in the exact silhouette of the tumor pixel by pixel."
+    },
+    {
+      "id": "dl-m4-l03-fc-2",
+      "lesson_id": "dl-m4-l03",
+      "front": "Formal definition of Medical Image Segmentation",
+      "back": "Semantic segmentation learns a dense mapping f: R^{H x W x C} -> {0..K-1}^{H x W} predicting per-pixel class probabilities."
+    },
+    {
+      "id": "dl-m4-l03-fc-3",
+      "lesson_id": "dl-m4-l03",
+      "front": "Key terminology in Medical Image Segmentation",
+      "back": "Semantic Segmentation: Per-pixel class labeling.; Dice Loss: Overlap-based loss robust to small lesion foregrounds."
+    },
+    {
+      "id": "dl-m4-l03-fc-4",
+      "lesson_id": "dl-m4-l03",
+      "front": "Primary clinical use case of Medical Image Segmentation",
+      "back": "Automated organ and tumor contouring for radiotherapy planning."
+    },
+    {
+      "id": "dl-m4-l03-fc-5",
+      "lesson_id": "dl-m4-l03",
+      "front": "Key clinical safety rule for Medical Image Segmentation",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l04-fc-1",
+      "lesson_id": "dl-m4-l04",
+      "front": "What is Classification, Detection and Segmentation Comparison?",
+      "back": "Classification says 'there is a tumor'; detection draws a box around it; segmentation traces its exact irregular border."
+    },
+    {
+      "id": "dl-m4-l04-fc-2",
+      "lesson_id": "dl-m4-l04",
+      "front": "Formal definition of Classification, Detection and Segmentation Comparison",
+      "back": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation."
+    },
+    {
+      "id": "dl-m4-l04-fc-3",
+      "lesson_id": "dl-m4-l04",
+      "front": "Key terminology in Classification, Detection and Segmentation Comparison",
+      "back": "Bounding Box: Axis-aligned [x, y, w, h] localization.; Pixel Mask: Dense binary or multi-class spatial contour."
+    },
+    {
+      "id": "dl-m4-l04-fc-4",
+      "lesson_id": "dl-m4-l04",
+      "front": "Primary clinical use case of Classification, Detection and Segmentation Comparison",
+      "back": "Choosing segmentation over classification when tumor volume tracking is required."
+    },
+    {
+      "id": "dl-m4-l04-fc-5",
+      "lesson_id": "dl-m4-l04",
+      "front": "Key clinical safety rule for Classification, Detection and Segmentation Comparison",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l05-fc-1",
+      "lesson_id": "dl-m4-l05",
+      "front": "What is DenseNet Architecture?",
+      "back": "Instead of overwriting earlier notes, every layer in a DenseNet block keeps all previous feature maps clipped together in a growing folder."
+    },
+    {
+      "id": "dl-m4-l05-fc-2",
+      "lesson_id": "dl-m4-l05",
+      "front": "Formal definition of DenseNet Architecture",
+      "back": "In a DenseNet block, layer l receives concatenated feature maps x_l = H_l([x_0, x_1, ..., x_{l-1}])."
+    },
+    {
+      "id": "dl-m4-l05-fc-3",
+      "lesson_id": "dl-m4-l05",
+      "front": "Key terminology in DenseNet Architecture",
+      "back": "Growth Rate (k): Number of new feature maps contributed by each layer.; Transition Layer: 1x1 conv + pooling compressing channels between dense blocks."
+    },
+    {
+      "id": "dl-m4-l05-fc-4",
+      "lesson_id": "dl-m4-l05",
+      "front": "Primary clinical use case of DenseNet Architecture",
+      "back": "Parameter-efficient feature extraction in radiology CNNs."
+    },
+    {
+      "id": "dl-m4-l05-fc-5",
+      "lesson_id": "dl-m4-l05",
+      "front": "Key clinical safety rule for DenseNet Architecture",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l06-fc-1",
+      "lesson_id": "dl-m4-l06",
+      "front": "What is Building a DenseNet-Based Architecture for MRI Segmentation?",
+      "back": "A DenseNet classifier compresses an image down to a single label; to paint a pixel-by-pixel mask, you must attach an expanding decoder path that restores full image resolution using skip connections."
+    },
+    {
+      "id": "dl-m4-l06-fc-2",
+      "lesson_id": "dl-m4-l06",
+      "front": "Formal definition of Building a DenseNet-Based Architecture for MRI Segmentation",
+      "back": "DenseNet-based segmentation (e.g., FC-DenseNet) pairs a contracting dense encoder with an expanding decoder path and skip-concatenations to recover spatial boundaries."
+    },
+    {
+      "id": "dl-m4-l06-fc-3",
+      "lesson_id": "dl-m4-l06",
+      "front": "Key terminology in Building a DenseNet-Based Architecture for MRI Segmentation",
+      "back": "Encoder-Decoder: Downsampling context path paired with upsampling localization path.; Decoder Requirement: A DenseNet classifier alone cannot produce dense spatial masks without a segmentation decoder."
+    },
+    {
+      "id": "dl-m4-l06-fc-4",
+      "lesson_id": "dl-m4-l06",
+      "front": "Primary clinical use case of Building a DenseNet-Based Architecture for MRI Segmentation",
+      "back": "Multi-scale brain tumor segmentation on BraTS MRI slices."
+    },
+    {
+      "id": "dl-m4-l06-fc-5",
+      "lesson_id": "dl-m4-l06",
+      "front": "Key clinical safety rule for Building a DenseNet-Based Architecture for MRI Segmentation",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l07-fc-1",
+      "lesson_id": "dl-m4-l07",
+      "front": "What is MRI Dataset Preparation?",
+      "back": "If two slices from the same patient appear in both training and test sets, the model memorizes that patient's brain shape\u2014inflating scores artificially."
+    },
+    {
+      "id": "dl-m4-l07-fc-2",
+      "lesson_id": "dl-m4-l07",
+      "front": "Formal definition of MRI Dataset Preparation",
+      "back": "MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
+    },
+    {
+      "id": "dl-m4-l07-fc-3",
+      "lesson_id": "dl-m4-l07",
+      "front": "Key terminology in MRI Dataset Preparation",
+      "back": "NIfTI (.nii.gz): Standard 3D/4D neuroimaging volume format.; Co-registration: Aligning T1, T2, and FLAIR voxels to the exact same coordinates."
+    },
+    {
+      "id": "dl-m4-l07-fc-4",
+      "lesson_id": "dl-m4-l07",
+      "front": "Primary clinical use case of MRI Dataset Preparation",
+      "back": "Curating BraTS-style multimodal neuro-oncology datasets."
+    },
+    {
+      "id": "dl-m4-l07-fc-5",
+      "lesson_id": "dl-m4-l07",
+      "front": "Key clinical safety rule for MRI Dataset Preparation",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l08-fc-1",
+      "lesson_id": "dl-m4-l08",
+      "front": "What is MRI Preprocessing and Augmentation?",
+      "back": "Because MRI brightness isn't calibrated to a universal scale like CT, each brain volume is normalized to zero mean and unit standard deviation before training."
+    },
+    {
+      "id": "dl-m4-l08-fc-2",
+      "lesson_id": "dl-m4-l08",
+      "front": "Formal definition of MRI Preprocessing and Augmentation",
+      "back": "MRI preprocessing applies skull stripping, N4 bias-field correction, foreground z-score normalization, and paired image-mask geometric augmentations."
+    },
+    {
+      "id": "dl-m4-l08-fc-3",
+      "lesson_id": "dl-m4-l08",
+      "front": "Key terminology in MRI Preprocessing and Augmentation",
+      "back": "Z-Score Normalization: (x - mean) / std over non-zero brain voxels.; Paired Augmentation: Applying identical flips/rotations to both MRI slice and segmentation mask."
+    },
+    {
+      "id": "dl-m4-l08-fc-4",
+      "lesson_id": "dl-m4-l08",
+      "front": "Primary clinical use case of MRI Preprocessing and Augmentation",
+      "back": "Improving segmentation robustness across 1.5T and 3T MRI scanners."
+    },
+    {
+      "id": "dl-m4-l08-fc-5",
+      "lesson_id": "dl-m4-l08",
+      "front": "Key clinical safety rule for MRI Preprocessing and Augmentation",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l09-fc-1",
+      "lesson_id": "dl-m4-l09",
+      "front": "What is Neural Network Training for Brain Tumor Segmentation?",
+      "back": "Because a tumor may cover only 2% of brain pixels, plain accuracy would score 98% by predicting 'all healthy'\u2014Dice + Cross-Entropy forces the model to overlap the tumor accurately."
+    },
+    {
+      "id": "dl-m4-l09-fc-2",
+      "lesson_id": "dl-m4-l09",
+      "front": "Formal definition of Neural Network Training for Brain Tumor Segmentation",
+      "back": "Segmentation training optimizes hybrid loss L = L_BCE + L_Dice with validation Dice monitoring and checkpointing."
+    },
+    {
+      "id": "dl-m4-l09-fc-3",
+      "lesson_id": "dl-m4-l09",
+      "front": "Key terminology in Neural Network Training for Brain Tumor Segmentation",
+      "back": "Compound Loss: Sum of pixel-wise Cross-Entropy and region-wise Dice loss.; Patch/Slice Batching: Managing GPU memory for high-resolution 3D/2D MRI."
+    },
+    {
+      "id": "dl-m4-l09-fc-4",
+      "lesson_id": "dl-m4-l09",
+      "front": "Primary clinical use case of Neural Network Training for Brain Tumor Segmentation",
+      "back": "Training DenseNet encoder-decoder models on synthetic brain MRI phantoms."
+    },
+    {
+      "id": "dl-m4-l09-fc-5",
+      "lesson_id": "dl-m4-l09",
+      "front": "Key clinical safety rule for Neural Network Training for Brain Tumor Segmentation",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l10-fc-1",
+      "lesson_id": "dl-m4-l10",
+      "front": "What is Testing Trained Neural Networks to Obtain Segmented Images?",
+      "back": "After the trained model outputs a probability map for every pixel, thresholding turns soft probabilities into a crisp tumor contour overlay for radiologist review."
+    },
+    {
+      "id": "dl-m4-l10-fc-2",
+      "lesson_id": "dl-m4-l10",
+      "front": "Formal definition of Testing Trained Neural Networks to Obtain Segmented Images",
+      "back": "Segmentation inference maps unseen patient MRI tensors through frozen model weights and thresholds posterior probabilities into discrete masks."
+    },
+    {
+      "id": "dl-m4-l10-fc-3",
+      "lesson_id": "dl-m4-l10",
+      "front": "Key terminology in Testing Trained Neural Networks to Obtain Segmented Images",
+      "back": "Thresholding: Converting sigmoid probability >= 0.5 into binary foreground mask.; Post-processing: Removing isolated 1-2 pixel false-positive specks."
+    },
+    {
+      "id": "dl-m4-l10-fc-4",
+      "lesson_id": "dl-m4-l10",
+      "front": "Primary clinical use case of Testing Trained Neural Networks to Obtain Segmented Images",
+      "back": "Generating contour overlays for neuro-radiology review."
+    },
+    {
+      "id": "dl-m4-l10-fc-5",
+      "lesson_id": "dl-m4-l10",
+      "front": "Key clinical safety rule for Testing Trained Neural Networks to Obtain Segmented Images",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l11-fc-1",
+      "lesson_id": "dl-m4-l11",
+      "front": "What is Dice Coefficient and Intersection over Union?",
+      "back": "If your predicted mask overlaps heavily with the radiologist's ground-truth mask with few extra or missed pixels, both Dice and IoU approach 1.0."
+    },
+    {
+      "id": "dl-m4-l11-fc-2",
+      "lesson_id": "dl-m4-l11",
+      "front": "Formal definition of Dice Coefficient and Intersection over Union",
+      "back": "Dice = 2*TP / (2*TP + FP + FN) and IoU = TP / (TP + FP + FN), related monotonically by IoU = Dice / (2 - Dice)."
+    },
+    {
+      "id": "dl-m4-l11-fc-3",
+      "lesson_id": "dl-m4-l11",
+      "front": "Key terminology in Dice Coefficient and Intersection over Union",
+      "back": "Dice Coefficient: Harmonic overlap metric emphasizing foreground agreement.; IoU (Jaccard): Ratio of intersection area to union area."
+    },
+    {
+      "id": "dl-m4-l11-fc-4",
+      "lesson_id": "dl-m4-l11",
+      "front": "Primary clinical use case of Dice Coefficient and Intersection over Union",
+      "back": "Quantitative benchmarking of tumor segmentation masks."
+    },
+    {
+      "id": "dl-m4-l11-fc-5",
+      "lesson_id": "dl-m4-l11",
+      "front": "Key clinical safety rule for Dice Coefficient and Intersection over Union",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l12-fc-1",
+      "lesson_id": "dl-m4-l12",
+      "front": "What is High-Grade Glioma Classification?",
+      "back": "Tracing the outline of a tumor tells you *where* and *how big* it is, not its biological grade\u2014grading requires analyzing texture, contrast enhancement, or molecular pathology."
+    },
+    {
+      "id": "dl-m4-l12-fc-2",
+      "lesson_id": "dl-m4-l12",
+      "front": "Formal definition of High-Grade Glioma Classification",
+      "back": "Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
+    },
+    {
+      "id": "dl-m4-l12-fc-3",
+      "lesson_id": "dl-m4-l12",
+      "front": "Key terminology in High-Grade Glioma Classification",
+      "back": "WHO Grading: Histopathological and molecular (IDH, 1p/19q) glioma classification.; Multi-Task Pipeline: Joint or staged segmentation + classification head."
+    },
+    {
+      "id": "dl-m4-l12-fc-4",
+      "lesson_id": "dl-m4-l12",
+      "front": "Primary clinical use case of High-Grade Glioma Classification",
+      "back": "Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation."
+    },
+    {
+      "id": "dl-m4-l12-fc-5",
+      "lesson_id": "dl-m4-l12",
+      "front": "Key clinical safety rule for High-Grade Glioma Classification",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m5-l01-fc-1",
+      "lesson_id": "dl-m5-l01",
+      "front": "What is Overview of Electronic Health Records?",
+      "back": "Think of an EHR as a lifelong shareable digital health passport that follows a patient across primary care, labs, and hospitals."
+    },
+    {
+      "id": "dl-m5-l01-fc-2",
+      "lesson_id": "dl-m5-l01",
+      "front": "Formal definition of Overview of Electronic Health Records",
+      "back": "An EHR is a longitudinal, interoperable digital repository of patient medical history, diagnostics, treatments, and clinical narratives across care organizations."
+    },
+    {
+      "id": "dl-m5-l01-fc-3",
+      "lesson_id": "dl-m5-l01",
+      "front": "Key terminology in Overview of Electronic Health Records",
+      "back": "EHR: Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR).; Longitudinality: Irregularly sampled time-series of visits over years."
+    },
+    {
+      "id": "dl-m5-l01-fc-4",
+      "lesson_id": "dl-m5-l01",
+      "front": "Primary clinical use case of Overview of Electronic Health Records",
+      "back": "Longitudinal disease progression modeling across hospital networks."
+    },
+    {
+      "id": "dl-m5-l01-fc-5",
+      "lesson_id": "dl-m5-l01",
+      "front": "Key clinical safety rule for Overview of Electronic Health Records",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l02-fc-1",
+      "lesson_id": "dl-m5-l02",
+      "front": "What is Difference Between EHR and EMR?",
+      "back": "An EMR is like a paper folder kept inside one doctor's clinic\u2014just digitized; an EHR is built so every specialist and hospital can securely share the same up-to-date record."
+    },
+    {
+      "id": "dl-m5-l02-fc-2",
+      "lesson_id": "dl-m5-l02",
+      "front": "Formal definition of Difference Between EHR and EMR",
+      "back": "EMR denotes an intra-practice digital treatment record; EHR denotes an interoperable, multi-institutional longitudinal health record."
+    },
+    {
+      "id": "dl-m5-l02-fc-3",
+      "lesson_id": "dl-m5-l02",
+      "front": "Key terminology in Difference Between EHR and EMR",
+      "back": "EMR: Single-practice digital chart for diagnosis and treatment.; Interoperability: Seamless HL7/FHIR data exchange across institutions."
+    },
+    {
+      "id": "dl-m5-l02-fc-4",
+      "lesson_id": "dl-m5-l02",
+      "front": "Primary clinical use case of Difference Between EHR and EMR",
+      "back": "Designing multi-hospital ML pipelines requiring FHIR-standardized EHR feeds."
+    },
+    {
+      "id": "dl-m5-l02-fc-5",
+      "lesson_id": "dl-m5-l02",
+      "front": "Key clinical safety rule for Difference Between EHR and EMR",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l03-fc-1",
+      "lesson_id": "dl-m5-l03",
+      "front": "What is Characteristics of EHR?",
+      "back": "Unlike clean textbook spreadsheets, hospital charts have blood tests taken only when doctors suspect trouble\u2014so the *timing* and *missingness* themselves carry clinical clues."
+    },
+    {
+      "id": "dl-m5-l03-fc-2",
+      "lesson_id": "dl-m5-l03",
+      "front": "Formal definition of Characteristics of EHR",
+      "back": "EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
+    },
+    {
+      "id": "dl-m5-l03-fc-3",
+      "lesson_id": "dl-m5-l03",
+      "front": "Key terminology in Characteristics of EHR",
+      "back": "Informative Missingness: Absence of a lab order reflects clinical judgment.; Irregular Time Gaps: Visits occur days, weeks, or years apart."
+    },
+    {
+      "id": "dl-m5-l03-fc-4",
+      "lesson_id": "dl-m5-l03",
+      "front": "Primary clinical use case of Characteristics of EHR",
+      "back": "Incorporating time-elapsed delta-t features into longitudinal RNNs."
+    },
+    {
+      "id": "dl-m5-l03-fc-5",
+      "lesson_id": "dl-m5-l03",
+      "front": "Key clinical safety rule for Characteristics of EHR",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l04-fc-1",
+      "lesson_id": "dl-m5-l04",
+      "front": "What is Categories of EHR Data?",
+      "back": "An EHR folder contains neat tables (blood pressure, sodium levels), standardized billing codes, and free-text doctor stories\u2014all needing different processing."
+    },
+    {
+      "id": "dl-m5-l04-fc-2",
+      "lesson_id": "dl-m5-l04",
+      "front": "Formal definition of Categories of EHR Data",
+      "back": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+    },
+    {
+      "id": "dl-m5-l04-fc-3",
+      "lesson_id": "dl-m5-l04",
+      "front": "Key terminology in Categories of EHR Data",
+      "back": "Structured Codes: ICD-10 diagnoses, RxNorm drugs, LOINC lab codes.; Unstructured Notes: Progress notes, discharge summaries, radiology impressions."
+    },
+    {
+      "id": "dl-m5-l04-fc-4",
+      "lesson_id": "dl-m5-l04",
+      "front": "Primary clinical use case of Categories of EHR Data",
+      "back": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+    },
+    {
+      "id": "dl-m5-l04-fc-5",
+      "lesson_id": "dl-m5-l04",
+      "front": "Key clinical safety rule for Categories of EHR Data",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l05-fc-1",
+      "lesson_id": "dl-m5-l05",
+      "front": "What is Machine Learning in EHR?",
+      "back": "Before feeding messy visit histories to a tree model, engineers summarize each patient's recent window\u2014like 'max creatinine' and 'min systolic BP' in the past 24 hours."
+    },
+    {
+      "id": "dl-m5-l05-fc-2",
+      "lesson_id": "dl-m5-l05",
+      "front": "Formal definition of Machine Learning in EHR",
+      "back": "Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
+    },
+    {
+      "id": "dl-m5-l05-fc-3",
+      "lesson_id": "dl-m5-l05",
+      "front": "Key terminology in Machine Learning in EHR",
+      "back": "Observation Window: Historical lookback interval before prediction index time.; Prediction Horizon: Future window over which outcome is evaluated."
+    },
+    {
+      "id": "dl-m5-l05-fc-4",
+      "lesson_id": "dl-m5-l05",
+      "front": "Primary clinical use case of Machine Learning in EHR",
+      "back": "Predicting 30-day unplanned readmission and acute kidney injury."
+    },
+    {
+      "id": "dl-m5-l05-fc-5",
+      "lesson_id": "dl-m5-l05",
+      "front": "Key clinical safety rule for Machine Learning in EHR",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l06-fc-1",
+      "lesson_id": "dl-m5-l06",
+      "front": "What is Deep Learning Analysis of EHR?",
+      "back": "Instead of flattening a patient's 5-year history into one summary row, deep sequence models read visits in order and learn which past events still matter today."
+    },
+    {
+      "id": "dl-m5-l06-fc-2",
+      "lesson_id": "dl-m5-l06",
+      "front": "Formal definition of Deep Learning Analysis of EHR",
+      "back": "Deep EHR models map discrete clinical code sequences and continuous vitals into dense temporal representations via RNNs, attention, or Transformers."
+    },
+    {
+      "id": "dl-m5-l06-fc-3",
+      "lesson_id": "dl-m5-l06",
+      "front": "Key terminology in Deep Learning Analysis of EHR",
+      "back": "Code Embedding: Dense vector mapping sparse ICD/medication IDs into semantic space.; Temporal Attention: Weighting which past visits drive current risk."
+    },
+    {
+      "id": "dl-m5-l06-fc-4",
+      "lesson_id": "dl-m5-l06",
+      "front": "Primary clinical use case of Deep Learning Analysis of EHR",
+      "back": "Longitudinal heart failure onset prediction from multi-visit EHR."
+    },
+    {
+      "id": "dl-m5-l06-fc-5",
+      "lesson_id": "dl-m5-l06",
+      "front": "Key clinical safety rule for Deep Learning Analysis of EHR",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l07-fc-1",
+      "lesson_id": "dl-m5-l07",
+      "front": "What is Clinical Information Extraction?",
+      "back": "Reading 'Started Metformin 500 mg BID for Type 2 Diabetes' and automatically filling a clean structured table of Drug, Dose, Frequency, and Indication."
+    },
+    {
+      "id": "dl-m5-l07-fc-2",
+      "lesson_id": "dl-m5-l07",
+      "front": "Formal definition of Clinical Information Extraction",
+      "back": "Clinical IE extracts typed entities (Problem, Treatment, Test), assertion status (Present/Negated), and semantic relations from unstructured medical text."
+    },
+    {
+      "id": "dl-m5-l07-fc-3",
+      "lesson_id": "dl-m5-l07",
+      "front": "Key terminology in Clinical Information Extraction",
+      "back": "Clinical NER: Identifying entity boundaries and semantic types.; Relation Extraction: Linking drug -> dosage -> adverse event."
+    },
+    {
+      "id": "dl-m5-l07-fc-4",
+      "lesson_id": "dl-m5-l07",
+      "front": "Primary clinical use case of Clinical Information Extraction",
+      "back": "Automated medication reconciliation and clinical trial eligibility matching."
+    },
+    {
+      "id": "dl-m5-l07-fc-5",
+      "lesson_id": "dl-m5-l07",
+      "front": "Key clinical safety rule for Clinical Information Extraction",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l08-fc-1",
+      "lesson_id": "dl-m5-l08",
+      "front": "What is EHR Representation?",
+      "back": "Similar to how word embeddings place 'aspirin' near 'ibuprofen', medical concept embeddings place related diagnoses and treatments close together in vector space."
+    },
+    {
+      "id": "dl-m5-l08-fc-2",
+      "lesson_id": "dl-m5-l08",
+      "front": "Formal definition of EHR Representation",
+      "back": "EHR representation learning maps sparse high-dimensional medical code histories into low-dimensional dense vectors preserving clinical similarity."
+    },
+    {
+      "id": "dl-m5-l08-fc-3",
+      "lesson_id": "dl-m5-l08",
+      "front": "Key terminology in EHR Representation",
+      "back": "Med2Vec: Two-level embedding learning code-level and visit-level representations.; One-Hot vs Dense: Replacing 50,000-dim sparse vectors with 128-dim dense embeddings."
+    },
+    {
+      "id": "dl-m5-l08-fc-4",
+      "lesson_id": "dl-m5-l08",
+      "front": "Primary clinical use case of EHR Representation",
+      "back": "Patient similarity retrieval and cohort phenotyping."
+    },
+    {
+      "id": "dl-m5-l08-fc-5",
+      "lesson_id": "dl-m5-l08",
+      "front": "Key clinical safety rule for EHR Representation",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l09-fc-1",
+      "lesson_id": "dl-m5-l09",
+      "front": "What is Evaluation of EHR Representations?",
+      "back": "A good patient embedding isn't just mathematically neat\u2014it must group clinically similar patients together AND improve real downstream risk predictions."
+    },
+    {
+      "id": "dl-m5-l09-fc-2",
+      "lesson_id": "dl-m5-l09",
+      "front": "Formal definition of Evaluation of EHR Representations",
+      "back": "Representation evaluation combines intrinsic semantic coherence checks with extrinsic downstream predictive performance and subgroup fairness audits."
+    },
+    {
+      "id": "dl-m5-l09-fc-3",
+      "lesson_id": "dl-m5-l09",
+      "front": "Key terminology in Evaluation of EHR Representations",
+      "back": "Intrinsic Evaluation: Code similarity, clustering purity, and physician concept alignment.; Extrinsic Evaluation: Downstream predictive AUROC/AUPRC across tasks."
+    },
+    {
+      "id": "dl-m5-l09-fc-4",
+      "lesson_id": "dl-m5-l09",
+      "front": "Primary clinical use case of Evaluation of EHR Representations",
+      "back": "Benchmarking Med2Vec vs bag-of-codes baselines."
+    },
+    {
+      "id": "dl-m5-l09-fc-5",
+      "lesson_id": "dl-m5-l09",
+      "front": "Key clinical safety rule for Evaluation of EHR Representations",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l10-fc-1",
+      "lesson_id": "dl-m5-l10",
+      "front": "What is Data Privacy, Security and Clinical Applications?",
+      "back": "Even after removing a patient's name, rare combinations of ZIP code, birth date, and rare diagnosis can still reveal identity\u2014so strict privacy engineering is essential."
+    },
+    {
+      "id": "dl-m5-l10-fc-2",
+      "lesson_id": "dl-m5-l10",
+      "front": "Formal definition of Data Privacy, Security and Clinical Applications",
+      "back": "Healthcare data governance combines de-identification, RBAC, audit logging, encryption at rest/transit, and privacy-preserving learning."
+    },
+    {
+      "id": "dl-m5-l10-fc-3",
+      "lesson_id": "dl-m5-l10",
+      "front": "Key terminology in Data Privacy, Security and Clinical Applications",
+      "back": "HIPAA Safe Harbor: Removing 18 explicit identifiers before research reuse.; Re-identification Risk: Linking quasi-identifiers across external datasets."
+    },
+    {
+      "id": "dl-m5-l10-fc-4",
+      "lesson_id": "dl-m5-l10",
+      "front": "Primary clinical use case of Data Privacy, Security and Clinical Applications",
+      "back": "Privacy-preserving multi-center EHR modeling and audit logging."
+    },
+    {
+      "id": "dl-m5-l10-fc-5",
+      "lesson_id": "dl-m5-l10",
+      "front": "Key clinical safety rule for Data Privacy, Security and Clinical Applications",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m6-l01-fc-1",
+      "lesson_id": "dl-m6-l01",
+      "front": "What is Intelligent Healthcare Analytics?",
+      "back": "Descriptive analytics tells you what happened yesterday; predictive analytics warns you who might deteriorate in the next 4 hours; prescriptive analytics suggests timely clinical review."
+    },
+    {
+      "id": "dl-m6-l01-fc-2",
+      "lesson_id": "dl-m6-l01",
+      "front": "Formal definition of Intelligent Healthcare Analytics",
+      "back": "Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
+    },
+    {
+      "id": "dl-m6-l01-fc-3",
+      "lesson_id": "dl-m6-l01",
+      "front": "Key terminology in Intelligent Healthcare Analytics",
+      "back": "Predictive Analytics: Forecasting clinical events before acute decompensation.; Prescriptive Analytics: Recommending actionable clinical interventions."
+    },
+    {
+      "id": "dl-m6-l01-fc-4",
+      "lesson_id": "dl-m6-l01",
+      "front": "Primary clinical use case of Intelligent Healthcare Analytics",
+      "back": "Continuous ward early-warning risk monitoring."
+    },
+    {
+      "id": "dl-m6-l01-fc-5",
+      "lesson_id": "dl-m6-l01",
+      "front": "Key clinical safety rule for Intelligent Healthcare Analytics",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l02-fc-1",
+      "lesson_id": "dl-m6-l02",
+      "front": "What is Patient Health Monitoring Systems?",
+      "back": "Instead of checking vitals once every 8 hours, continuous wearable sensors watch trends around the clock and alert nurses early."
+    },
+    {
+      "id": "dl-m6-l02-fc-2",
+      "lesson_id": "dl-m6-l02",
+      "front": "Formal definition of Patient Health Monitoring Systems",
+      "back": "A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
+    },
+    {
+      "id": "dl-m6-l02-fc-3",
+      "lesson_id": "dl-m6-l02",
+      "front": "Key terminology in Patient Health Monitoring Systems",
+      "back": "RPM: Remote Patient Monitoring outside hospital walls.; Alarm Fatigue: Desensitization caused by excessive false-positive threshold alerts."
+    },
+    {
+      "id": "dl-m6-l02-fc-4",
+      "lesson_id": "dl-m6-l02",
+      "front": "Primary clinical use case of Patient Health Monitoring Systems",
+      "back": "Post-discharge heart failure and COPD home monitoring."
+    },
+    {
+      "id": "dl-m6-l02-fc-5",
+      "lesson_id": "dl-m6-l02",
+      "front": "Key clinical safety rule for Patient Health Monitoring Systems",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l03-fc-1",
+      "lesson_id": "dl-m6-l03",
+      "front": "What is Temperature Sensors?",
+      "back": "A thermistor changes its electrical resistance as body temperature rises; a microcontroller reads that voltage and converts it into degrees Celsius."
+    },
+    {
+      "id": "dl-m6-l03-fc-2",
+      "lesson_id": "dl-m6-l03",
+      "front": "Formal definition of Temperature Sensors",
+      "back": "Temperature transducers convert thermal energy into voltage/resistance signals governed by Steinhart-Hart or linear sensitivity curves."
+    },
+    {
+      "id": "dl-m6-l03-fc-3",
+      "lesson_id": "dl-m6-l03",
+      "front": "Key terminology in Temperature Sensors",
+      "back": "Thermistor (NTC): Negative temperature coefficient resistor sensitive near 37 C.; Thermal Drift / Placement: Ambient and skin-contact artifacts affecting accuracy."
+    },
+    {
+      "id": "dl-m6-l03-fc-4",
+      "lesson_id": "dl-m6-l03",
+      "front": "Primary clinical use case of Temperature Sensors",
+      "back": "Continuous neonatal and sepsis fever monitoring."
+    },
+    {
+      "id": "dl-m6-l03-fc-5",
+      "lesson_id": "dl-m6-l03",
+      "front": "Key clinical safety rule for Temperature Sensors",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l04-fc-1",
+      "lesson_id": "dl-m6-l04",
+      "front": "What is Weight Sensors?",
+      "back": "When a patient steps on a smart scale, tiny metal strain gauges bend slightly, changing resistance so the bridge circuit measures weight precisely."
+    },
+    {
+      "id": "dl-m6-l04-fc-2",
+      "lesson_id": "dl-m6-l04",
+      "front": "Formal definition of Weight Sensors",
+      "back": "Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass."
+    },
+    {
+      "id": "dl-m6-l04-fc-3",
+      "lesson_id": "dl-m6-l04",
+      "front": "Key terminology in Weight Sensors",
+      "back": "Load Cell / Strain Gauge: Transducer converting force/mass into millivolt bridge imbalance.; Fluid Retention Alert: Rapid weight gain indicating cardiac decompensation."
+    },
+    {
+      "id": "dl-m6-l04-fc-4",
+      "lesson_id": "dl-m6-l04",
+      "front": "Primary clinical use case of Weight Sensors",
+      "back": "Daily home weight tracking in congestive heart failure programs."
+    },
+    {
+      "id": "dl-m6-l04-fc-5",
+      "lesson_id": "dl-m6-l04",
+      "front": "Key clinical safety rule for Weight Sensors",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l05-fc-1",
+      "lesson_id": "dl-m6-l05",
+      "front": "What is Oxygen Level Monitoring Sensors?",
+      "back": "Oxygen-rich blood absorbs more infrared light while oxygen-poor blood absorbs more red light\u2014comparing the two pulsatile signals estimates SpO2 painlessly."
+    },
+    {
+      "id": "dl-m6-l05-fc-2",
+      "lesson_id": "dl-m6-l05",
+      "front": "Formal definition of Oxygen Level Monitoring Sensors",
+      "back": "Pulse oximetry computes SpO2 from the ratio-of-ratios R = (AC_red / DC_red) / (AC_ir / DC_ir) of pulsatile photoplethysmography (PPG) waveforms."
+    },
+    {
+      "id": "dl-m6-l05-fc-3",
+      "lesson_id": "dl-m6-l05",
+      "front": "Key terminology in Oxygen Level Monitoring Sensors",
+      "back": "PPG Waveform: Photoplethysmogram capturing arterial pulse volume changes.; Motion Artifact: Patient movement corrupting AC/DC optical ratios."
+    },
+    {
+      "id": "dl-m6-l05-fc-4",
+      "lesson_id": "dl-m6-l05",
+      "front": "Primary clinical use case of Oxygen Level Monitoring Sensors",
+      "back": "Continuous hypoxia detection (SpO2 < 92%) in respiratory wards."
+    },
+    {
+      "id": "dl-m6-l05-fc-5",
+      "lesson_id": "dl-m6-l05",
+      "front": "Key clinical safety rule for Oxygen Level Monitoring Sensors",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l06-fc-1",
+      "lesson_id": "dl-m6-l06",
+      "front": "What is Sensor Data Acquisition and Preprocessing?",
+      "back": "Before an ML model can trust a noisy SpO2 trace, digital filters smooth out brief movement spikes and flag disconnected sensor readings."
+    },
+    {
+      "id": "dl-m6-l06-fc-2",
+      "lesson_id": "dl-m6-l06",
+      "front": "Formal definition of Sensor Data Acquisition and Preprocessing",
+      "back": "Sensor preprocessing applies Nyquist sampling, artifact rejection, moving-average/butterworth filtering, and sliding-window feature extraction."
+    },
+    {
+      "id": "dl-m6-l06-fc-3",
+      "lesson_id": "dl-m6-l06",
+      "front": "Key terminology in Sensor Data Acquisition and Preprocessing",
+      "back": "Nyquist Rate: Sampling frequency f_s >= 2 f_max to prevent aliasing.; Sliding Window: Computing rolling mean, variance, and slope over fixed seconds."
+    },
+    {
+      "id": "dl-m6-l06-fc-4",
+      "lesson_id": "dl-m6-l06",
+      "front": "Primary clinical use case of Sensor Data Acquisition and Preprocessing",
+      "back": "Cleaning wearable PPG and temperature telemetry prior to ML inference."
+    },
+    {
+      "id": "dl-m6-l06-fc-5",
+      "lesson_id": "dl-m6-l06",
+      "front": "Key clinical safety rule for Sensor Data Acquisition and Preprocessing",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l07-fc-1",
+      "lesson_id": "dl-m6-l07",
+      "front": "What is Machine Learning for Health Monitoring?",
+      "back": "A single brief SpO2 dip might be a loose finger clip; an ML model checking SpO2, heart rate, and temperature together spots genuine clinical deterioration."
+    },
+    {
+      "id": "dl-m6-l07-fc-2",
+      "lesson_id": "dl-m6-l07",
+      "front": "Formal definition of Machine Learning for Health Monitoring",
+      "back": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features."
+    },
+    {
+      "id": "dl-m6-l07-fc-3",
+      "lesson_id": "dl-m6-l07",
+      "front": "Key terminology in Machine Learning for Health Monitoring",
+      "back": "Multivariate Anomaly: Joint deviation across correlated vitals.; Synthetic Validation: Using clearly labelled synthetic waveforms for safe lab testing."
+    },
+    {
+      "id": "dl-m6-l07-fc-4",
+      "lesson_id": "dl-m6-l07",
+      "front": "Primary clinical use case of Machine Learning for Health Monitoring",
+      "back": "Multivariate early-warning risk scoring on synthetic ICU streams."
+    },
+    {
+      "id": "dl-m6-l07-fc-5",
+      "lesson_id": "dl-m6-l07",
+      "front": "Key clinical safety rule for Machine Learning for Health Monitoring",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l08-fc-1",
+      "lesson_id": "dl-m6-l08",
+      "front": "What is Dashboard to Monitor Patient Health Status?",
+      "back": "A good clinical dashboard puts critical trends front and center without clutter, letting nurses acknowledge alerts and review recent history in seconds."
+    },
+    {
+      "id": "dl-m6-l08-fc-2",
+      "lesson_id": "dl-m6-l08",
+      "front": "Formal definition of Dashboard to Monitor Patient Health Status",
+      "back": "Clinical monitoring UIs aggregate time-series charts, threshold/ML risk badges, alert histories, and role-based audit actions."
+    },
+    {
+      "id": "dl-m6-l08-fc-3",
+      "lesson_id": "dl-m6-l08",
+      "front": "Key terminology in Dashboard to Monitor Patient Health Status",
+      "back": "Alert Triage: Color-coded Normal / Warning / Critical states with escalation.; Synthetic Data Labelling: Mandatory banner distinguishing lab demos from live patients."
+    },
+    {
+      "id": "dl-m6-l08-fc-4",
+      "lesson_id": "dl-m6-l08",
+      "front": "Primary clinical use case of Dashboard to Monitor Patient Health Status",
+      "back": "Real-time synthetic patient vitals dashboard in GyaanLab Virtual Lab."
+    },
+    {
+      "id": "dl-m6-l08-fc-5",
+      "lesson_id": "dl-m6-l08",
+      "front": "Key clinical safety rule for Dashboard to Monitor Patient Health Status",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l09-fc-1",
+      "lesson_id": "dl-m6-l09",
+      "front": "What is Industrial IoT Integration?",
+      "back": "Think of an IoT gateway on each hospital floor collecting encrypted sensor packets from 40 beds and reliably forwarding them to the central analytics engine."
+    },
+    {
+      "id": "dl-m6-l09-fc-2",
+      "lesson_id": "dl-m6-l09",
+      "front": "Formal definition of Industrial IoT Integration",
+      "back": "Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
+    },
+    {
+      "id": "dl-m6-l09-fc-3",
+      "lesson_id": "dl-m6-l09",
+      "front": "Key terminology in Industrial IoT Integration",
+      "back": "Edge Gateway: Local aggregator performing buffering and pre-filtering.; MQTT over TLS: Lightweight publish-subscribe telemetry protocol with transport encryption."
+    },
+    {
+      "id": "dl-m6-l09-fc-4",
+      "lesson_id": "dl-m6-l09",
+      "front": "Primary clinical use case of Industrial IoT Integration",
+      "back": "Hospital-wide smart bed and cold-chain vaccine temperature monitoring."
+    },
+    {
+      "id": "dl-m6-l09-fc-5",
+      "lesson_id": "dl-m6-l09",
+      "front": "Key clinical safety rule for Industrial IoT Integration",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l10-fc-1",
+      "lesson_id": "dl-m6-l10",
+      "front": "What is Complete Smart Healthcare Monitoring Architecture?",
+      "back": "Putting every layer together\u2014from the fingertip pulse oximeter to the encrypted gateway, ML model, and clinician alert\u2014forms a complete smart healthcare loop."
+    },
+    {
+      "id": "dl-m6-l10-fc-2",
+      "lesson_id": "dl-m6-l10",
+      "front": "Formal definition of Complete Smart Healthcare Monitoring Architecture",
+      "back": "Smart healthcare architecture unifies perception (sensors), network/gateway (IIoT), processing/ML analytics, and application/governance layers."
+    },
+    {
+      "id": "dl-m6-l10-fc-3",
+      "lesson_id": "dl-m6-l10",
+      "front": "Key terminology in Complete Smart Healthcare Monitoring Architecture",
+      "back": "4-Layer IoT Stack: Perception -> Transport/Gateway -> Analytics/ML -> Clinical Application.; Fail-Safe Design: Graceful degradation and local alarming if cloud connectivity drops."
+    },
+    {
+      "id": "dl-m6-l10-fc-4",
+      "lesson_id": "dl-m6-l10",
+      "front": "Primary clinical use case of Complete Smart Healthcare Monitoring Architecture",
+      "back": "Designing end-to-end smart ward monitoring architectures."
+    },
+    {
+      "id": "dl-m6-l10-fc-5",
+      "lesson_id": "dl-m6-l10",
+      "front": "Key clinical safety rule for Complete Smart Healthcare Monitoring Architecture",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    }
+  ]
+}

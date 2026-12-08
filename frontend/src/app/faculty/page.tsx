@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { useSubject } from "@/context/SubjectContext";
+import { SubjectSwitcher } from "@/components/SubjectSwitcher";
+import { DL_MODULES } from "@/data/dlmdaData";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -30,6 +33,7 @@ import {
   LogOut,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   RefreshCw
 } from "lucide-react";
 
@@ -202,10 +206,35 @@ const INITIAL_VISUALS: DraftVisual[] = [
 
 export default function FacultyStudioPage() {
   const { user, role, signOut } = useAuth();
+  const { activeSubjectId, activeSubject } = useSubject();
   const [activeTab, setActiveTab] = useState<"curriculum" | "students" | "visuals">("curriculum");
 
   // Curriculum State (Add/Delete Modules & Topics)
   const [modules, setModules] = useState<CurriculumModule[]>(INITIAL_MODULES);
+
+  useEffect(() => {
+    if (activeSubjectId === "subj-dlmda") {
+      setModules(
+        DL_MODULES.map((m) => ({
+          id: m.id,
+          moduleCode: `MODULE 0${m.module_number}`,
+          title: m.title,
+          description: m.description,
+          theoryHours: m.theory_hours,
+          coTarget: m.co_tags.join(", "),
+          topics: m.topics.map((t) => ({
+            id: t.id,
+            slug: t.slug,
+            title: t.title,
+            readTime: t.read_time_minutes,
+            coTag: t.co_tags[0] || "CO1",
+          })),
+        }))
+      );
+    } else {
+      setModules(INITIAL_MODULES);
+    }
+  }, [activeSubjectId]);
   const [isAddingModule, setIsAddingModule] = useState(false);
   const [newModCode, setNewModCode] = useState("");
   const [newModTitle, setNewModTitle] = useState("");
@@ -472,6 +501,7 @@ export default function FacultyStudioPage() {
             )}
 
             <div className="h-4 w-px bg-slate-200" />
+            <SubjectSwitcher />
             <UserNav />
           </div>
         </div>
@@ -487,7 +517,7 @@ export default function FacultyStudioPage() {
               Course Instructor &amp; Content Governance Portal
             </div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-              Faculty Workstation • AIDS 12605.1
+              Faculty Workstation • {activeSubject.course_code}
             </h1>
             <p className="text-xs text-slate-600 mt-1">
               Active Instructor: <span className="text-adani-purple font-mono font-bold">{user?.email || "faculty.fet@adani.edu.in"}</span>.
@@ -887,146 +917,43 @@ export default function FacultyStudioPage() {
               </div>
             </div>
 
-            {/* Student Directory Table */}
-            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-700">
-                  <thead className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
-                    <tr>
-                      <th className="px-5 py-3.5">Student</th>
-                      <th className="px-5 py-3.5">Roll No</th>
-                      <th className="px-5 py-3.5">Modules Cleared</th>
-                      <th className="px-5 py-3.5">Average Mastery</th>
-                      <th className="px-5 py-3.5">Status</th>
-                      <th className="px-5 py-3.5">Last Active</th>
-                      <th className="px-5 py-3.5 text-right">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {isLoadingStudents && students.length === 0 && (
-                      <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
-                          <div className="flex items-center justify-center gap-2">
-                            <RefreshCw className="w-4 h-4 animate-spin text-adani-purple" />
-                            <span>Loading registered students and live progress...</span>
-                          </div>
-                        </td>
-                      </tr>
-                    )}
+            {/* Minimal Student Name-Only Directory Cards (Sorted Alphabetically) */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+                <span>
+                  Showing {filteredStudents.length} of {totalStudents} registered students ({activeSubject.short_name})
+                </span>
+                <span>Click a student name to view authorized details</span>
+              </div>
 
-                    {!isLoadingStudents && filteredStudents.length === 0 && (
-                      <tr>
-                        <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
-                          No registered students found matching your search.
-                        </td>
-                      </tr>
-                    )}
+              {isLoadingStudents && students.length === 0 && (
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
+                  <RefreshCw className="w-4 h-4 animate-spin text-adani-purple" />
+                  <span>Loading registered students...</span>
+                </div>
+              )}
 
-                    {filteredStudents.map((st) => {
-                      const isExpanded = expandedStudentId === st.id;
-                      return (
-                        <React.Fragment key={st.id}>
-                          <tr className="hover:bg-slate-50/80 transition-colors">
-                            <td className="px-5 py-3.5">
-                              <span className="font-bold text-slate-900 block">{st.fullName}</span>
-                              <span className="text-[11px] text-slate-500 font-mono">{st.email}</span>
-                            </td>
-                            <td className="px-5 py-3.5 font-mono text-slate-700">
-                              {st.rollNo}
-                            </td>
-                            <td className="px-5 py-3.5">
-                              <span className="font-bold text-slate-900">{st.clearedModules}</span>
-                              <span className="text-slate-500"> / {st.totalModules}</span>
-                            </td>
-                            <td className="px-5 py-3.5">
-                              <div className="flex items-center gap-2">
-                                <span className={`font-bold font-mono ${st.averageScorePct > 75 ? "text-emerald-700" : "text-amber-700"}`}>
-                                  {st.averageScorePct}%
-                                </span>
-                                <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden border border-slate-200">
-                                  <div
-                                    className={`h-full ${st.averageScorePct > 75 ? "bg-emerald-500" : "bg-amber-500"}`}
-                                    style={{ width: `${Math.min(st.averageScorePct, 100)}%` }}
-                                  />
-                                </div>
-                              </div>
-                            </td>
-                            <td className="px-5 py-3.5">
-                              {st.status === "cleared" ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
-                                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                                  Cleared (&gt;75%)
-                                </span>
-                              ) : st.status === "needs_remediation" ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold border border-amber-200">
-                                  <AlertCircle className="w-3 h-3 text-amber-600" />
-                                  Needs Remediation
-                                </span>
-                              ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold border border-sky-200">
-                                  <Clock className="w-3 h-3 text-sky-600" />
-                                  Enrolled (Active)
-                                </span>
-                              )}
-                            </td>
-                            <td className="px-5 py-3.5 text-slate-500">
-                              {st.lastActive}
-                            </td>
-                            <td className="px-5 py-3.5 text-right">
-                              <button
-                                onClick={() => setExpandedStudentId(isExpanded ? null : st.id)}
-                                className="p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors inline-flex items-center gap-1 text-xs"
-                              >
-                                {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                              </button>
-                            </td>
-                          </tr>
+              {!isLoadingStudents && filteredStudents.length === 0 && (
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+                  No registered students found matching your search.
+                </div>
+              )}
 
-                          {/* Expanded Module-by-Module Scores */}
-                          {isExpanded && (
-                            <tr className="bg-slate-50/70">
-                              <td colSpan={7} className="px-5 py-4 border-b border-slate-200">
-                                <div className="space-y-2">
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-adani-purple block">
-                                    Module Assessment Performance Breakdown
-                                  </span>
-                                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                                    {st.moduleBreakdown.map((mb) => (
-                                      <div
-                                        key={mb.moduleCode}
-                                        className={`p-2.5 rounded-xl border bg-white ${
-                                          mb.isPassed
-                                            ? "border-emerald-200 shadow-sm"
-                                            : "border-amber-200 shadow-sm"
-                                        }`}
-                                      >
-                                        <span className="text-[10px] font-bold text-slate-500 block">
-                                          {mb.moduleCode}
-                                        </span>
-                                        <div className="flex items-baseline justify-between mt-1">
-                                          <span
-                                            className={`text-sm font-bold font-mono ${
-                                              mb.isPassed ? "text-emerald-700" : "text-amber-700"
-                                            }`}
-                                          >
-                                            {mb.scorePct > 0 ? `${mb.scorePct}%` : "Not Taken"}
-                                          </span>
-                                          <span className="text-[10px] text-slate-400">
-                                            {mb.attempts} att
-                                          </span>
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              </td>
-                            </tr>
-                          )}
-                        </React.Fragment>
-                      );
-                    })}
-                  </tbody>
-                </table>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {[...filteredStudents]
+                  .sort((a, b) => a.fullName.localeCompare(b.fullName))
+                  .map((st) => (
+                    <Link
+                      key={st.id}
+                      href={`/faculty/students/${encodeURIComponent(st.id)}?subject=${encodeURIComponent(activeSubjectId)}&name=${encodeURIComponent(st.fullName)}&email=${encodeURIComponent(st.email)}`}
+                      className="bg-white border border-slate-200 hover:border-adani-purple rounded-xl px-4 py-3.5 shadow-2xs hover:shadow-sm transition-all flex items-center justify-between gap-3 group"
+                    >
+                      <span className="text-sm font-bold text-slate-900 group-hover:text-adani-purple truncate">
+                        {st.fullName}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-adani-purple flex-shrink-0" />
+                    </Link>
+                  ))}
               </div>
             </div>
           </div>

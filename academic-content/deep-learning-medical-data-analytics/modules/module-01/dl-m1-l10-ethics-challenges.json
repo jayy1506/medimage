@@ -1,0 +1,508 @@
+{
+  "id": "dl-m1-l10",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 10,
+  "slug": "dl-m1-l10-ethics-challenges",
+  "title": "Healthcare AI Challenges, Ethics and Limitations",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+    "Summarize WHO core ethical principles for health AI."
+  ],
+  "introduction": "Technical accuracy alone does not make a medical AI system safe or ethical. Bias in historical care, hidden confounders, data privacy breaches, and unclear liability can harm patients if left unaddressed.",
+  "simple_explanation": "If a skin-lesion classifier was trained mostly on light skin tones, it can miss melanomas on darker skin\u2014showing why diverse data, fairness audits, and human accountability are non-negotiable.",
+  "formal_definition": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021).",
+  "key_terminology": [
+    [
+      "Dataset Shift",
+      "Mismatch between training cohort distribution and real-world deployment population."
+    ],
+    [
+      "Shortcut Learning",
+      "Model latching onto spurious artifacts (e.g., hospital watermark or portable X-ray tag) instead of pathology."
+    ],
+    [
+      "Informed Consent & Privacy",
+      "Protecting patient identity via HIPAA/DPDP compliance and de-identification."
+    ]
+  ],
+  "architecture": "Diverse Cohort Audit -> Shortcut & Subgroup Testing -> Privacy Safeguards -> Post-Market Drift Monitoring.",
+  "diagram": "ai-ml-dl-hierarchy.svg",
+  "working_steps": [
+    "Audit training data representation across age, sex, ethnicity, and hospital sites.",
+    "Test subgroup performance (sensitivity/specificity parity) and inspect Grad-CAM for shortcuts.",
+    "Enforce encryption, access control, and de-identification across all data stores.",
+    "Establish continuous post-deployment monitoring and human override protocols."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+  ],
+  "code": null,
+  "advantages": [
+    "Builds clinician and patient trust",
+    "Prevents silent demographic harm"
+  ],
+  "disadvantages": [
+    "Requires sustained multidisciplinary governance and external validation"
+  ],
+  "limitations": [
+    "Mathematical fairness criteria can conflict and require clinical context"
+  ],
+  "common_mistakes": [
+    "Assuming removing a sensitive column (e.g., race) automatically eliminates proxy bias"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Never deploy uncalibrated or un-audited models across underrepresented patient populations.",
+  "exam_points": [
+    "6 WHO ethical principles",
+    "Shortcut learning examples in radiology",
+    "Dataset shift"
+  ],
+  "revision_notes": [
+    "WHO principles: Autonomy, Safety, Transparency, Accountability, Inclusiveness, Sustainability."
+  ],
+  "summary": "Safe healthcare AI demands fairness audits, privacy protection, shortcut detection, and continuous human accountability.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Healthcare AI Challenges, Ethics and Limitations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Technical accuracy alone does not make a medical AI system safe or ethical. Bias in historical care, hidden confounders, data privacy breaches, and unclear liability can harm patients if left unaddressed."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "If a skin-lesion classifier was trained mostly on light skin tones, it can miss melanomas on darker skin\u2014showing why diverse data, fairness audits, and human accountability are non-negotiable."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021)."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "ai-ml-dl-hierarchy.svg",
+      "title": "Healthcare AI Challenges, Ethics and Limitations \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Audit training data representation across age, sex, ethnicity, and hospital sites.",
+        "Test subgroup performance (sensitivity/specificity parity) and inspect Grad-CAM for shortcuts.",
+        "Enforce encryption, access control, and de-identification across all data stores.",
+        "Establish continuous post-deployment monitoring and human override protocols."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Never deploy uncalibrated or un-audited models across underrepresented patient populations. Limitations: Mathematical fairness criteria can conflict and require clinical context"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "WHO principles: Autonomy, Safety, Transparency, Accountability, Inclusiveness, Sustainability."
+      ],
+      "summary": "Safe healthcare AI demands fairness audits, privacy protection, shortcut detection, and continuous human accountability."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l10-fc-1",
+      "lesson_id": "dl-m1-l10",
+      "front": "What is Healthcare AI Challenges, Ethics and Limitations?",
+      "back": "If a skin-lesion classifier was trained mostly on light skin tones, it can miss melanomas on darker skin\u2014showing why diverse data, fairness audits, and human accountability are non-negotiable."
+    },
+    {
+      "id": "dl-m1-l10-fc-2",
+      "lesson_id": "dl-m1-l10",
+      "front": "Formal definition of Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021)."
+    },
+    {
+      "id": "dl-m1-l10-fc-3",
+      "lesson_id": "dl-m1-l10",
+      "front": "Key terminology in Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Dataset Shift: Mismatch between training cohort distribution and real-world deployment population.; Shortcut Learning: Model latching onto spurious artifacts (e.g., hospital watermark or portable X-ray tag) instead of pathology.; Informed Consent & Privacy: Protecting patient identity via HIPAA/DPDP compliance and de-identification."
+    },
+    {
+      "id": "dl-m1-l10-fc-4",
+      "lesson_id": "dl-m1-l10",
+      "front": "Primary clinical use case of Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+    },
+    {
+      "id": "dl-m1-l10-fc-5",
+      "lesson_id": "dl-m1-l10",
+      "front": "Key clinical safety rule for Healthcare AI Challenges, Ethics and Limitations",
+      "back": "Never deploy uncalibrated or un-audited models across underrepresented patient populations."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l10-mcq-01",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+      "question_text": "Which statement best defines Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021)."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Healthcare AI Challenges, Ethics and Limitations is formally defined as: Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021)."
+    },
+    {
+      "id": "dl-m1-l10-mcq-02",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+      "question_text": "In the context of Healthcare AI Challenges, Ethics and Limitations, what does 'Dataset Shift' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Mismatch between training cohort distribution and real-world deployment population."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Dataset Shift': Mismatch between training cohort distribution and real-world deployment population.."
+    },
+    {
+      "id": "dl-m1-l10-mcq-03",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Summarize WHO core ethical principles for health AI.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Subgroup fairness auditing in chest X-ray classifiers before clinical rollout.."
+    },
+    {
+      "id": "dl-m1-l10-mcq-04",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Summarize WHO core ethical principles for health AI.",
+      "question_text": "What is the first operational step in the working pipeline of Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Audit training data representation across age, sex, ethnicity, and hospital sites."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Audit training data representation across age, sex, ethnicity, and hospital sites.."
+    },
+    {
+      "id": "dl-m1-l10-mcq-05",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Summarize WHO core ethical principles for health AI.",
+      "question_text": "Which outcome occurs at the final stage of Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Establish continuous post-deployment monitoring and human override protocols."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Establish continuous post-deployment monitoring and human override protocols.."
+    },
+    {
+      "id": "dl-m1-l10-mcq-06",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+      "question_text": "Which is a documented advantage of Healthcare AI Challenges, Ethics and Limitations in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Builds clinician and patient trust"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Builds clinician and patient trust."
+    },
+    {
+      "id": "dl-m1-l10-mcq-07",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Summarize WHO core ethical principles for health AI.",
+      "question_text": "Which limitation must engineers account for when deploying Healthcare AI Challenges, Ethics and Limitations clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Mathematical fairness criteria can conflict and require clinical context"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Mathematical fairness criteria can conflict and require clinical context."
+    },
+    {
+      "id": "dl-m1-l10-mcq-08",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Summarize WHO core ethical principles for health AI.",
+      "question_text": "Which common misconception should be avoided in Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Assuming removing a sensitive column (e.g., race) automatically eliminates proxy bias"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Assuming removing a sensitive column (e.g., race) automatically eliminates proxy bias."
+    },
+    {
+      "id": "dl-m1-l10-mcq-09",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+      "question_text": "Which clinical safety practice is mandatory when using Healthcare AI Challenges, Ethics and Limitations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never deploy uncalibrated or un-audited models across underrepresented patient populations."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Never deploy uncalibrated or un-audited models across underrepresented patient populations."
+    },
+    {
+      "id": "dl-m1-l10-mcq-10",
+      "lesson_id": "dl-m1-l10",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Analyze algorithmic bias, dataset shift, privacy risks, and accountability in healthcare AI.",
+      "question_text": "In Healthcare AI Challenges, Ethics and Limitations, what is the role of 'Shortcut Learning'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Model latching onto spurious artifacts (e.g., hospital watermark or portable X-ray tag) instead of pathology."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Shortcut Learning' means: Model latching onto spurious artifacts (e.g., hospital watermark or portable X-ray tag) instead of pathology.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l10-2m-1",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Healthcare AI Challenges, Ethics and Limitations in the context of medical data analytics and state one clinical use case.",
+        "answer": "Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021). Clinical use case: Subgroup fairness auditing in chest X-ray classifiers before clinical rollout."
+      },
+      {
+        "id": "dl-m1-l10-2m-2",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Healthcare AI Challenges, Ethics and Limitations in healthcare deployments.",
+        "answer": "Advantages: Builds clinician and patient trust; Prevents silent demographic harm. Limitations: Mathematical fairness criteria can conflict and require clinical context."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l10-3m-1",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Healthcare AI Challenges, Ethics and Limitations with reference to its core architecture.",
+        "answer": "Audit training data representation across age, sex, ethnicity, and hospital sites. Test subgroup performance (sensitivity/specificity parity) and inspect Grad-CAM for shortcuts. Enforce encryption, access control, and de-identification across all data stores. Establish continuous post-deployment monitoring and human override protocols."
+      },
+      {
+        "id": "dl-m1-l10-3m-2",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Healthcare AI Challenges, Ethics and Limitations.",
+        "answer": "Safety: Never deploy uncalibrated or un-audited models across underrepresented patient populations. Common mistake: Assuming removing a sensitive column (e.g., race) automatically eliminates proxy bias"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l10-5m-1",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Healthcare AI Challenges, Ethics and Limitations, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (ai-ml-dl-hierarchy.svg): Diverse Cohort Audit -> Shortcut & Subgroup Testing -> Privacy Safeguards -> Post-Market Drift Monitoring. Working: Audit training data representation across age, sex, ethnicity, and hospital sites. Test subgroup performance (sensitivity/specificity parity) and inspect Grad-CAM for shortcuts. Enforce encryption, access control, and de-identification across all data stores. Establish continuous post-deployment monitoring and human override protocols. Applications: Subgroup fairness auditing in chest X-ray classifiers before clinical rollout.."
+      },
+      {
+        "id": "dl-m1-l10-5m-2",
+        "lesson_id": "dl-m1-l10",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Healthcare AI Challenges, Ethics and Limitations. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Subgroup fairness auditing in chest X-ray classifiers before clinical rollout.. Advantages: Builds clinician and patient trust; Prevents silent demographic harm. Limitations: Mathematical fairness criteria can conflict and require clinical context. Clinical safety: Never deploy uncalibrated or un-audited models across underrepresented patient populations."
+      }
+    ]
+  },
+  "references": [
+    "ref-who-ai-2021"
+  ],
+  "related_lessons": [
+    "dl-m3-l10",
+    "dl-m5-l10"
+  ]
+}

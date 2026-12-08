@@ -1,0 +1,519 @@
+{
+  "id": "dl-m2-l01",
+  "module_id": "dl-mod-2",
+  "module_number": 2,
+  "order_index": 1,
+  "slug": "dl-m2-l01-nn-fundamentals",
+  "title": "Fundamentals of Neural Network Architecture",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+    "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics."
+  ],
+  "introduction": "A neural network organizes neurons into input, hidden, and output layers connected by learnable weight matrices and nonlinear activations.",
+  "simple_explanation": "Think of layers as an assembly line: raw inputs enter at the front, each station refines a partial representation, and the final station outputs a prediction.",
+  "formal_definition": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta.",
+  "key_terminology": [
+    [
+      "Input Layer",
+      "Receives normalized feature vectors without learnable weights."
+    ],
+    [
+      "Hidden Layer",
+      "Extracts intermediate latent combinations."
+    ],
+    [
+      "Output Layer",
+      "Produces logits or probabilities matching task targets."
+    ]
+  ],
+  "architecture": "Fundamentals of Neural Network Architecture structured computation flow.",
+  "diagram": "artificial-neural-network.svg",
+  "working_steps": [
+    "Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture.",
+    "Execute forward transformation through parameterized layers.",
+    "Compute objective loss and update weights using gradient optimization.",
+    "Evaluate generalization and clinical interpretability on held-out patients."
+  ],
+  "formula": {
+    "latex": "\\mathbf{h}^{(l)} = f\\!\\left(\\mathbf{W}^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{b}^{(l)}\\right)",
+    "symbols": "W^(l): weight matrix, b^(l): bias vector, f: activation"
+  },
+  "numerical": null,
+  "use_cases": [
+    "Constructing a 3-layer MLP for diabetes risk classification."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures structured patterns suited to Fundamentals of Neural Network Architecture",
+    "Supports end-to-end differentiable optimization"
+  ],
+  "disadvantages": [
+    "Requires careful hyperparameter and regularization tuning"
+  ],
+  "limitations": [
+    "Sensitive to domain shift if trained on narrow single-center data"
+  ],
+  "common_mistakes": [
+    "Applying Fundamentals of Neural Network Architecture without matching input preprocessing or patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+  "exam_points": [
+    "Architecture diagram of Fundamentals of Neural Network Architecture",
+    "Key equations and healthcare use case"
+  ],
+  "revision_notes": [
+    "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta.",
+    "Primary use: Constructing a 3-layer MLP for diabetes risk classification."
+  ],
+  "summary": "A neural network organizes neurons into input, hidden, and output layers connected by learnable weight matrices and nonlinear activations.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Fundamentals of Neural Network Architecture"
+    },
+    {
+      "type": "paragraph",
+      "text": "A neural network organizes neurons into input, hidden, and output layers connected by learnable weight matrices and nonlinear activations."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Think of layers as an assembly line: raw inputs enter at the front, each station refines a partial representation, and the final station outputs a prediction."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "artificial-neural-network.svg",
+      "title": "Fundamentals of Neural Network Architecture \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture.",
+        "Execute forward transformation through parameterized layers.",
+        "Compute objective loss and update weights using gradient optimization.",
+        "Evaluate generalization and clinical interpretability on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "\\mathbf{h}^{(l)} = f\\!\\left(\\mathbf{W}^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{b}^{(l)}\\right)",
+      "symbols": "W^(l): weight matrix, b^(l): bias vector, f: activation"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Constructing a 3-layer MLP for diabetes risk classification."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Limitations: Sensitive to domain shift if trained on narrow single-center data"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta.",
+        "Primary use: Constructing a 3-layer MLP for diabetes risk classification."
+      ],
+      "summary": "A neural network organizes neurons into input, hidden, and output layers connected by learnable weight matrices and nonlinear activations."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m2-l01-fc-1",
+      "lesson_id": "dl-m2-l01",
+      "front": "What is Fundamentals of Neural Network Architecture?",
+      "back": "Think of layers as an assembly line: raw inputs enter at the front, each station refines a partial representation, and the final station outputs a prediction."
+    },
+    {
+      "id": "dl-m2-l01-fc-2",
+      "lesson_id": "dl-m2-l01",
+      "front": "Formal definition of Fundamentals of Neural Network Architecture",
+      "back": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+    },
+    {
+      "id": "dl-m2-l01-fc-3",
+      "lesson_id": "dl-m2-l01",
+      "front": "Key terminology in Fundamentals of Neural Network Architecture",
+      "back": "Input Layer: Receives normalized feature vectors without learnable weights.; Hidden Layer: Extracts intermediate latent combinations.; Output Layer: Produces logits or probabilities matching task targets."
+    },
+    {
+      "id": "dl-m2-l01-fc-4",
+      "lesson_id": "dl-m2-l01",
+      "front": "Primary clinical use case of Fundamentals of Neural Network Architecture",
+      "back": "Constructing a 3-layer MLP for diabetes risk classification."
+    },
+    {
+      "id": "dl-m2-l01-fc-5",
+      "lesson_id": "dl-m2-l01",
+      "front": "Key clinical safety rule for Fundamentals of Neural Network Architecture",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m2-l01-mcq-01",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+      "question_text": "Which statement best defines Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Fundamentals of Neural Network Architecture is formally defined as: A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+    },
+    {
+      "id": "dl-m2-l01-mcq-02",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+      "question_text": "In the context of Fundamentals of Neural Network Architecture, what does 'Input Layer' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Receives normalized feature vectors without learnable weights."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Input Layer': Receives normalized feature vectors without learnable weights.."
+    },
+    {
+      "id": "dl-m2-l01-mcq-03",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Constructing a 3-layer MLP for diabetes risk classification."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Constructing a 3-layer MLP for diabetes risk classification.."
+    },
+    {
+      "id": "dl-m2-l01-mcq-04",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics.",
+      "question_text": "What is the first operational step in the working pipeline of Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture.."
+    },
+    {
+      "id": "dl-m2-l01-mcq-05",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics.",
+      "question_text": "Which outcome occurs at the final stage of Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate generalization and clinical interpretability on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate generalization and clinical interpretability on held-out patients.."
+    },
+    {
+      "id": "dl-m2-l01-mcq-06",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+      "question_text": "Which is a documented advantage of Fundamentals of Neural Network Architecture in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures structured patterns suited to Fundamentals of Neural Network Architecture"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures structured patterns suited to Fundamentals of Neural Network Architecture."
+    },
+    {
+      "id": "dl-m2-l01-mcq-07",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics.",
+      "question_text": "Which limitation must engineers account for when deploying Fundamentals of Neural Network Architecture clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Sensitive to domain shift if trained on narrow single-center data"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Sensitive to domain shift if trained on narrow single-center data."
+    },
+    {
+      "id": "dl-m2-l01-mcq-08",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Apply Fundamentals of Neural Network Architecture appropriately to medical data analytics.",
+      "question_text": "Which common misconception should be avoided in Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Applying Fundamentals of Neural Network Architecture without matching input preprocessing or patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Applying Fundamentals of Neural Network Architecture without matching input preprocessing or patient-level splits."
+    },
+    {
+      "id": "dl-m2-l01-mcq-09",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+      "question_text": "Which clinical safety practice is mandatory when using Fundamentals of Neural Network Architecture?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l01-mcq-10",
+      "lesson_id": "dl-m2-l01",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Fundamentals of Neural Network Architecture.",
+      "question_text": "In Fundamentals of Neural Network Architecture, what is the role of 'Hidden Layer'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Extracts intermediate latent combinations."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Hidden Layer' means: Extracts intermediate latent combinations.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m2-l01-2m-1",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Fundamentals of Neural Network Architecture in the context of medical data analytics and state one clinical use case.",
+        "answer": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta. Clinical use case: Constructing a 3-layer MLP for diabetes risk classification."
+      },
+      {
+        "id": "dl-m2-l01-2m-2",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Fundamentals of Neural Network Architecture in healthcare deployments.",
+        "answer": "Advantages: Captures structured patterns suited to Fundamentals of Neural Network Architecture; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m2-l01-3m-1",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Fundamentals of Neural Network Architecture with reference to its core architecture.",
+        "answer": "Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients."
+      },
+      {
+        "id": "dl-m2-l01-3m-2",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Fundamentals of Neural Network Architecture.",
+        "answer": "Safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Common mistake: Applying Fundamentals of Neural Network Architecture without matching input preprocessing or patient-level splits"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m2-l01-5m-1",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Fundamentals of Neural Network Architecture, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (artificial-neural-network.svg): Fundamentals of Neural Network Architecture structured computation flow. Working: Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients. Applications: Constructing a 3-layer MLP for diabetes risk classification.."
+      },
+      {
+        "id": "dl-m2-l01-5m-2",
+        "lesson_id": "dl-m2-l01",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Fundamentals of Neural Network Architecture. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Constructing a 3-layer MLP for diabetes risk classification.. Advantages: Captures structured patterns suited to Fundamentals of Neural Network Architecture; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data. Clinical safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015",
+    "ref-selvaraju-gradcam-2017"
+  ],
+  "related_lessons": [
+    "dl-m2-l03",
+    "dl-m2-l12"
+  ]
+}

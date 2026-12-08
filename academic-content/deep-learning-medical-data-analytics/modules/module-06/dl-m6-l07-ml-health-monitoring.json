@@ -1,0 +1,505 @@
+{
+  "id": "dl-m6-l07",
+  "module_id": "dl-mod-6",
+  "module_number": 6,
+  "order_index": 7,
+  "slug": "dl-m6-l07-ml-health-monitoring",
+  "title": "Machine Learning for Health Monitoring",
+  "difficulty": "Advanced",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain Machine Learning for Health Monitoring in smart healthcare.",
+    "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams."
+  ],
+  "introduction": "ML models detect multivariate anomalies and early deterioration trends across temperature, SpO2, heart rate, and weight\u2014reducing false alarms compared to static single-vital rules.",
+  "simple_explanation": "A single brief SpO2 dip might be a loose finger clip; an ML model checking SpO2, heart rate, and temperature together spots genuine clinical deterioration.",
+  "formal_definition": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features.",
+  "key_terminology": [
+    [
+      "Multivariate Anomaly",
+      "Joint deviation across correlated vitals."
+    ],
+    [
+      "Synthetic Validation",
+      "Using clearly labelled synthetic waveforms for safe lab testing."
+    ]
+  ],
+  "architecture": "Machine Learning for Health Monitoring sensing-to-analytics pipeline.",
+  "diagram": "patient-monitoring-system.svg",
+  "working_steps": [
+    "Acquire physiological signals using calibrated clinical transducers.",
+    "Apply anti-aliasing, filtering, and sliding-window preprocessing.",
+    "Transmit encrypted telemetry via edge gateway to ML analytics.",
+    "Render clinician alerts with human verification and synthetic-data labels."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Multivariate early-warning risk scoring on synthetic ICU streams."
+  ],
+  "code": null,
+  "advantages": [
+    "Enables continuous early detection across wards and home care"
+  ],
+  "disadvantages": [
+    "Sensor motion artifacts and connectivity dropouts"
+  ],
+  "limitations": [
+    "Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+  ],
+  "common_mistakes": [
+    "Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
+  "exam_points": [
+    "Architecture and principles of Machine Learning for Health Monitoring",
+    "Sensor noise & alarm fatigue"
+  ],
+  "revision_notes": [
+    "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features.",
+    "Use case: Multivariate early-warning risk scoring on synthetic ICU streams."
+  ],
+  "summary": "ML models detect multivariate anomalies and early deterioration trends across temperature, SpO2, heart rate, and weight\u2014reducing false alarms compared to static single-vital rules.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Machine Learning for Health Monitoring"
+    },
+    {
+      "type": "paragraph",
+      "text": "ML models detect multivariate anomalies and early deterioration trends across temperature, SpO2, heart rate, and weight\u2014reducing false alarms compared to static single-vital rules."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "A single brief SpO2 dip might be a loose finger clip; an ML model checking SpO2, heart rate, and temperature together spots genuine clinical deterioration."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "patient-monitoring-system.svg",
+      "title": "Machine Learning for Health Monitoring \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Acquire physiological signals using calibrated clinical transducers.",
+        "Apply anti-aliasing, filtering, and sliding-window preprocessing.",
+        "Transmit encrypted telemetry via edge gateway to ML analytics.",
+        "Render clinician alerts with human verification and synthetic-data labels."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Multivariate early-warning risk scoring on synthetic ICU streams."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features.",
+        "Use case: Multivariate early-warning risk scoring on synthetic ICU streams."
+      ],
+      "summary": "ML models detect multivariate anomalies and early deterioration trends across temperature, SpO2, heart rate, and weight\u2014reducing false alarms compared to static single-vital rules."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m6-l07-fc-1",
+      "lesson_id": "dl-m6-l07",
+      "front": "What is Machine Learning for Health Monitoring?",
+      "back": "A single brief SpO2 dip might be a loose finger clip; an ML model checking SpO2, heart rate, and temperature together spots genuine clinical deterioration."
+    },
+    {
+      "id": "dl-m6-l07-fc-2",
+      "lesson_id": "dl-m6-l07",
+      "front": "Formal definition of Machine Learning for Health Monitoring",
+      "back": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features."
+    },
+    {
+      "id": "dl-m6-l07-fc-3",
+      "lesson_id": "dl-m6-l07",
+      "front": "Key terminology in Machine Learning for Health Monitoring",
+      "back": "Multivariate Anomaly: Joint deviation across correlated vitals.; Synthetic Validation: Using clearly labelled synthetic waveforms for safe lab testing."
+    },
+    {
+      "id": "dl-m6-l07-fc-4",
+      "lesson_id": "dl-m6-l07",
+      "front": "Primary clinical use case of Machine Learning for Health Monitoring",
+      "back": "Multivariate early-warning risk scoring on synthetic ICU streams."
+    },
+    {
+      "id": "dl-m6-l07-fc-5",
+      "lesson_id": "dl-m6-l07",
+      "front": "Key clinical safety rule for Machine Learning for Health Monitoring",
+      "back": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m6-l07-mcq-01",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Explain Machine Learning for Health Monitoring in smart healthcare.",
+      "question_text": "Which statement best defines Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Machine Learning for Health Monitoring is formally defined as: Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features."
+    },
+    {
+      "id": "dl-m6-l07-mcq-02",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Explain Machine Learning for Health Monitoring in smart healthcare.",
+      "question_text": "In the context of Machine Learning for Health Monitoring, what does 'Multivariate Anomaly' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Joint deviation across correlated vitals."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Multivariate Anomaly': Joint deviation across correlated vitals.."
+    },
+    {
+      "id": "dl-m6-l07-mcq-03",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "easy",
+      "learning_objective": "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Multivariate early-warning risk scoring on synthetic ICU streams."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Multivariate early-warning risk scoring on synthetic ICU streams.."
+    },
+    {
+      "id": "dl-m6-l07-mcq-04",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams.",
+      "question_text": "What is the first operational step in the working pipeline of Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Acquire physiological signals using calibrated clinical transducers."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Acquire physiological signals using calibrated clinical transducers.."
+    },
+    {
+      "id": "dl-m6-l07-mcq-05",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams.",
+      "question_text": "Which outcome occurs at the final stage of Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Render clinician alerts with human verification and synthetic-data labels."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Render clinician alerts with human verification and synthetic-data labels.."
+    },
+    {
+      "id": "dl-m6-l07-mcq-06",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Explain Machine Learning for Health Monitoring in smart healthcare.",
+      "question_text": "Which is a documented advantage of Machine Learning for Health Monitoring in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Enables continuous early detection across wards and home care"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Enables continuous early detection across wards and home care."
+    },
+    {
+      "id": "dl-m6-l07-mcq-07",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams.",
+      "question_text": "Which limitation must engineers account for when deploying Machine Learning for Health Monitoring clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Synthetic lab demonstrations must never be presented as real clinical diagnoses"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Synthetic lab demonstrations must never be presented as real clinical diagnoses."
+    },
+    {
+      "id": "dl-m6-l07-mcq-08",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "hard",
+      "learning_objective": "Design and evaluate Machine Learning for Health Monitoring using synthetic sensor streams.",
+      "question_text": "Which common misconception should be avoided in Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Triggering unbuffered single-sample threshold alarms causing alarm fatigue."
+    },
+    {
+      "id": "dl-m6-l07-mcq-09",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "hard",
+      "learning_objective": "Explain Machine Learning for Health Monitoring in smart healthcare.",
+      "question_text": "Which clinical safety practice is mandatory when using Machine Learning for Health Monitoring?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+    },
+    {
+      "id": "dl-m6-l07-mcq-10",
+      "lesson_id": "dl-m6-l07",
+      "module_id": "dl-mod-6",
+      "difficulty": "medium",
+      "learning_objective": "Explain Machine Learning for Health Monitoring in smart healthcare.",
+      "question_text": "In Machine Learning for Health Monitoring, what is the role of 'Synthetic Validation'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Using clearly labelled synthetic waveforms for safe lab testing."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Synthetic Validation' means: Using clearly labelled synthetic waveforms for safe lab testing.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m6-l07-2m-1",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Machine Learning for Health Monitoring in the context of medical data analytics and state one clinical use case.",
+        "answer": "Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features. Clinical use case: Multivariate early-warning risk scoring on synthetic ICU streams."
+      },
+      {
+        "id": "dl-m6-l07-2m-2",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Machine Learning for Health Monitoring in healthcare deployments.",
+        "answer": "Advantages: Enables continuous early detection across wards and home care. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m6-l07-3m-1",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Machine Learning for Health Monitoring with reference to its core architecture.",
+        "answer": "Acquire physiological signals using calibrated clinical transducers. Apply anti-aliasing, filtering, and sliding-window preprocessing. Transmit encrypted telemetry via edge gateway to ML analytics. Render clinician alerts with human verification and synthetic-data labels."
+      },
+      {
+        "id": "dl-m6-l07-3m-2",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Machine Learning for Health Monitoring.",
+        "answer": "Safety: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms. Common mistake: Triggering unbuffered single-sample threshold alarms causing alarm fatigue"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m6-l07-5m-1",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Machine Learning for Health Monitoring, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (patient-monitoring-system.svg): Machine Learning for Health Monitoring sensing-to-analytics pipeline. Working: Acquire physiological signals using calibrated clinical transducers. Apply anti-aliasing, filtering, and sliding-window preprocessing. Transmit encrypted telemetry via edge gateway to ML analytics. Render clinician alerts with human verification and synthetic-data labels. Applications: Multivariate early-warning risk scoring on synthetic ICU streams.."
+      },
+      {
+        "id": "dl-m6-l07-5m-2",
+        "lesson_id": "dl-m6-l07",
+        "module_id": "dl-mod-6",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Machine Learning for Health Monitoring. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Multivariate early-warning risk scoring on synthetic ICU streams.. Advantages: Enables continuous early detection across wards and home care. Limitations: Synthetic lab demonstrations must never be presented as real clinical diagnoses. Clinical safety: Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms."
+      }
+    ]
+  },
+  "references": [
+    "ref-who-ai-2021",
+    "ref-lecun-2015"
+  ],
+  "related_lessons": [
+    "dl-m6-l02",
+    "dl-m6-l10"
+  ]
+}
