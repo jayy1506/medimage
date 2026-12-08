@@ -31,6 +31,8 @@ import {
   getQuickFormulasForSubject,
 } from "@/data/subjects";
 import { DL_FLASHCARDS, DL_PRACTICE_COUNTS, DL_PRACTICE_SUBJECTIVE_SAMPLE } from "@/data/dlmdaData";
+import { DLMDA_EQB_METADATA } from "@/data/dlmdaEqbData";
+import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
 import { BrandLogo } from "@/components/BrandLogo";
 import PlaygroundNavModal from "@/components/playground/PlaygroundNavModal";
 
@@ -47,6 +49,7 @@ export default function CourseDashboardPage() {
     moduleScores = {}
   } = useProgress();
   const [activeTab, setActiveTab] = useState<"modules" | "formulas" | "practice" | "flashcards" | "eqb">("modules");
+  const [eqbModuleId, setEqbModuleId] = useState<string>("dl-mod-1");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -415,17 +418,32 @@ export default function CourseDashboardPage() {
           </div>
         )}
 
-        {/* TAB 5: OFFICIAL EQB (CLEAN EMPTY STATE UNTIL OWNER PUBLISHES) */}
+        {/* TAB 5: OFFICIAL EQB (266 QUESTIONS FROM B.TECH_SEM-VIII_AIDS_DLMDA.xlsx) */}
         {activeTab === "eqb" && isDL && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm space-y-3">
-            <Award className="w-10 h-10 text-amber-500 mx-auto" />
-            <h2 className="text-base font-bold text-slate-900">Official University Examination Question Bank</h2>
-            <p className="text-sm font-medium text-slate-600">
-              {subjectMeta.official_eqb_empty_message || "Official EQB has not been published for this subject yet."}
-            </p>
-            <p className="text-xs text-slate-400">
-              Use the Practice Question Bank tab for self-study until the official EQB document is uploaded and approved by faculty.
-            </p>
+          <div className="space-y-4">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong>Official EQB Source:</strong> {DLMDA_EQB_METADATA.source_filename} (266 Questions: 100 BAQ, 100 SAQ, 66 LAQ).{" "}
+                <span className="text-amber-700">{DLMDA_EQB_METADATA.course_code_discrepancy_note}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {subjectModules.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setEqbModuleId(m.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                      eqbModuleId === m.id
+                        ? "bg-adani-navy text-white"
+                        : "bg-white text-slate-700 border border-amber-300 hover:bg-amber-100"
+                    }`}
+                  >
+                    M{m.module_number}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <FinalTestQuestionsPanel moduleId={eqbModuleId} showTopicFilter />
           </div>
         )}
       </main>

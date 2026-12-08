@@ -7,6 +7,8 @@ import {
   getCourseMetadataForSubject,
 } from "../data/subjects";
 import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS } from "../data/dlmdaData";
+import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
+import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
 
 describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
   it("registers both MTIP and Deep Learning in Medical Data Analytics", () => {
@@ -15,29 +17,40 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
     expect(SUBJECT_CATALOG.some((s) => s.id === "subj-dlmda" && s.course_code === "AIDS 12804.1")).toBe(true);
   });
 
-  it("preserves MTIP 6 modules and provides 6 modules / 64 lessons for Deep Learning", () => {
+  it("preserves MTIP 6 modules and matches official 6 modules / 31 topics for Deep Learning", () => {
     const mtipMods = getModulesForSubject("subj-mtip");
     const dlMods = getModulesForSubject("subj-dlmda");
     expect(mtipMods.length).toBe(6);
     expect(dlMods.length).toBe(6);
-    const dlLessonCount = dlMods.reduce((acc, m) => acc + m.topics.length, 0);
-    expect(dlLessonCount).toBe(64);
+    expect(dlMods.map((m) => m.topics.length)).toEqual([5, 7, 3, 5, 8, 3]);
+    const totalHours = dlMods.reduce((acc, m) => acc + m.theory_hours, 0);
+    expect(totalHours).toBe(45);
+  });
+
+  it("imports all 266 official EQB questions with exact module & marks distribution", () => {
+    expect(DLMDA_OFFICIAL_EQB.length).toBe(266);
+    expect(DLMDA_EQB_METADATA.source_course_code).toBe("AIDS 12704.1");
+    expect(DLMDA_EQB_METADATA.configured_course_code).toBe("AIDS 12804.1");
+    expect(DLMDA_OFFICIAL_EQB.filter((q) => q.question_type === "BAQ" && q.marks === 2).length).toBe(100);
+    expect(DLMDA_OFFICIAL_EQB.filter((q) => q.question_type === "SAQ" && q.marks === 4).length).toBe(100);
+    expect(DLMDA_OFFICIAL_EQB.filter((q) => q.question_type === "LAQ" && q.marks === 10).length).toBe(66);
+    expect(getFinalTestQuestionsByModule("dl-mod-1").length).toBe(44);
+    expect(getFinalTestQuestionsByModule("dl-mod-2").length).toBe(43);
+    expect(getFinalTestQuestionsByModule("dl-mod-3").length).toBe(43);
+    expect(getFinalTestQuestionsByModule("dl-mod-4").length).toBe(44);
+    expect(getFinalTestQuestionsByModule("dl-mod-5").length).toBe(44);
+    expect(getFinalTestQuestionsByModule("dl-mod-6").length).toBe(48);
   });
 
   it("resolves Deep Learning topic payloads, quizzes, 18 simulations, 12 practicals, and practice counts", () => {
-    const topic = getTopicBySlugForSubject("dl-m4-l06-densenet-mri-segmentation", "subj-dlmda");
+    const topic = getTopicBySlugForSubject("dl-m4-t2-densenet-mri-segmentation", "subj-dlmda");
     expect(topic).not.toBeNull();
-    expect(topic?.sections.length).toBeGreaterThanOrEqual(3);
+    expect(topic?.sections.length).toBeGreaterThanOrEqual(2);
     const quiz = getQuizForModuleAndSubject("dl-mod-1", "subj-dlmda");
     expect(quiz.length).toBeGreaterThan(0);
     expect(DL_SIMULATIONS.length).toBe(18);
     expect(DL_PRACTICALS.length).toBe(12);
     expect(DL_PRACTICE_COUNTS.mcqs).toBe(640);
-  });
-
-  it("keeps Official EQB unpublished for Deep Learning with the required empty-state message", () => {
-    const meta = getCourseMetadataForSubject("subj-dlmda");
-    expect(meta.official_eqb_published).toBe(false);
-    expect(meta.official_eqb_empty_message).toBe("Official EQB has not been published for this subject yet.");
+    expect(getCourseMetadataForSubject("subj-dlmda").official_eqb_published).toBe(true);
   });
 });

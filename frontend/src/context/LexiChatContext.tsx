@@ -21,7 +21,10 @@ interface LexiChatContextType {
   activeSessionId: string;
   isStreaming: boolean;
   statusText: string;
-  sendMessage: (content: string) => Promise<void>;
+  sendMessage: (
+    content: string,
+    overrides?: { subjectId?: string; subjectName?: string; eqbContext?: Record<string, unknown> }
+  ) => Promise<void>;
   stopStreaming: () => void;
   createNewSession: () => void;
   selectSession: (id: string) => void;
@@ -208,7 +211,10 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const sendMessage = useCallback(
-    async (content: string) => {
+    async (
+      content: string,
+      overrides?: { subjectId?: string; subjectName?: string; eqbContext?: Record<string, unknown> }
+    ) => {
       const trimmed = content.trim();
       if (!trimmed || isStreaming) return;
 
@@ -280,8 +286,9 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             messages: payloadMessages,
-            subjectId: activeSubjectId,
-            subjectName: activeSubject?.name,
+            subjectId: overrides?.subjectId || activeSubjectId,
+            subjectName: overrides?.subjectName || activeSubject?.name,
+            eqbContext: overrides?.eqbContext,
           }),
           signal: abortController.signal,
         });

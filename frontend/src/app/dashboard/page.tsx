@@ -317,7 +317,7 @@ export default function UnifiedCurriculumDashboard() {
                       6 Modules
                     </span>
                     <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
-                      64 Lessons
+                      31 Topics
                     </span>
                     <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
                       18 Virtual Labs
