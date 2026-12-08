@@ -120,59 +120,6 @@ export default function UnifiedCurriculumDashboard() {
 
       {/* MAIN DASHBOARD CONTENT */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* MY SUBJECTS (MULTI-SUBJECT WORKSPACE SWITCHER) */}
-        <section className="space-y-3" aria-label="My Subjects">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600">
-              My Enrolled Subjects
-            </h2>
-            <span className="text-xs font-semibold text-slate-500">
-              {authorizedSubjects.length} {authorizedSubjects.length === 1 ? "subject" : "subjects"} active
-            </span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {authorizedSubjects.map((subj) => {
-              const isSelected = subj.id === activeSubjectId;
-              return (
-                <div
-                  key={subj.id}
-                  className={`bg-white rounded-2xl p-5 border transition-all flex flex-col justify-between gap-4 ${
-                    isSelected
-                      ? "border-adani-cyan ring-2 ring-adani-cyan/15 shadow-sm"
-                      : "border-slate-200 hover:border-slate-300 shadow-xs"
-                  }`}
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-adani-navy">
-                        {subj.course_code}
-                      </span>
-                      <span className="text-xs font-medium text-slate-500">
-                        {subj.modules_count} Modules • {subj.teaching_hours} Hours
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 pt-1">{subj.name}</h3>
-                    <p className="text-xs text-slate-600 line-clamp-2">{subj.description}</p>
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="text-xs font-semibold text-slate-500">
-                      {isSelected ? "Active Workspace" : "Available"}
-                    </span>
-                    <Link
-                      href={`/course?subject=${subj.id}`}
-                      onClick={() => setActiveSubjectId(subj.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-adani-navy hover:bg-slate-800 text-white text-xs font-bold transition-colors"
-                    >
-                      <span>Continue Learning</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
         {/* STUDENT ACADEMIC OVERVIEW HERO */}
         <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
@@ -326,7 +273,8 @@ export default function UnifiedCurriculumDashboard() {
 
               <div className="pt-6 mt-4 border-t border-slate-200/80">
                 <Link
-                  href="/course"
+                  href="/course?subject=subj-mtip"
+                  onClick={() => setActiveSubjectId("subj-mtip")}
                   className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta hover:opacity-95 shadow-md transition-all flex items-center justify-center gap-2 group-hover:shadow-lg transform active:scale-98"
                 >
                   <BookOpen className="w-4 h-4" />
@@ -335,6 +283,61 @@ export default function UnifiedCurriculumDashboard() {
                 </Link>
               </div>
             </div>
+
+            {/* Active Course Card 2: Deep Learning in Medical Data Analytics (AIDS 12804.1) */}
+            {authorizedSubjects.some((s) => s.id === "subj-dlmda") && (
+              <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-adani-cyan/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta" />
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-adani-cyan font-mono shadow-2xs">
+                      AIDS 12804.1
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Active Course
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-adani-cyan transition-colors leading-snug">
+                      Deep Learning in Medical Data Analytics
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      B.Tech AI, ML &amp; Data Science • 45 Hours • Faculty of Eng &amp; Tech
+                    </p>
+                  </div>
+
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    Deep learning in healthcare systems, CNN/RNN/GAN models, X-ray &amp; MRI DenseNet segmentation, EHR representation &amp; clinical NLP, and smart IIoT patient monitoring.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500">
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      6 Modules
+                    </span>
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      64 Lessons
+                    </span>
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      18 Virtual Labs
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-6 mt-4 border-t border-slate-200/80">
+                  <Link
+                    href="/course?subject=subj-dlmda"
+                    onClick={() => setActiveSubjectId("subj-dlmda")}
+                    className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta hover:opacity-95 shadow-md transition-all flex items-center justify-center gap-2 group-hover:shadow-lg transform active:scale-98"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    <span>Enter Course Workstation</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {/* Upcoming Course Placeholder 1: Deep Learning for Clinical Diagnostics */}
             <div className="rounded-3xl bg-slate-50/50 border border-slate-200/80 flex flex-col justify-between p-6 opacity-75 hover:opacity-90 transition-opacity">
