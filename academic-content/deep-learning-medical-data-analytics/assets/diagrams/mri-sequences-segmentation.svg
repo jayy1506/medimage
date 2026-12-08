@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Multi-Sequence Brain MRI Input Channels & Tumor Segmentation Mask">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .navy { fill: #0B2545; }
+      .cyan { fill: #0077B6; }
+      .purple { fill: #662D91; }
+      .teal { fill: #0D9488; }
+      .amber { fill: #D97706; }
+      .rose { fill: #E11D48; }
+      .title { font: 700 18px system-ui, -apple-system, sans-serif; fill: #0B2545; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .lbl { font: 700 13px system-ui, -apple-system, sans-serif; fill: #FFFFFF; }
+      .darklbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0F172A; }
+      .small { font: 500 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+      .edge { stroke: #0B2545; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
+  <text x="28" y="34" class="title">Multi-Sequence Brain MRI Input Channels & Tumor Segmentation Mask</text>
+  <text x="28" y="54" class="sub">Four co-registered MRI sequences (T1, T2, FLAIR, T1c) mapped to pixel-level tumor labels</text>
+  
+  <rect class="card" x="28" y="88" width="136" height="120" rx="10"/><rect x="48" y="104" width="96" height="68" rx="8" fill="#1E293B"/><text x="96" y="142" text-anchor="middle" class="lbl">T1w</text><text x="96" y="194" text-anchor="middle" class="small">Anatomy</text>
+  <rect class="card" x="180" y="88" width="136" height="120" rx="10"/><rect x="200" y="104" width="96" height="68" rx="8" fill="#334155"/><text x="248" y="142" text-anchor="middle" class="lbl">T2w</text><text x="248" y="194" text-anchor="middle" class="small">Whole Fluid</text>
+  <rect class="card" x="28" y="226" width="136" height="120" rx="10"/><rect x="48" y="242" width="96" height="68" rx="8" fill="#0F172A"/><text x="96" y="280" text-anchor="middle" class="lbl">FLAIR</text><text x="96" y="332" text-anchor="middle" class="small">Edema (CSF Dark)</text>
+  <rect class="card" x="180" y="226" width="136" height="120" rx="10"/><rect x="200" y="242" width="96" height="68" rx="8" fill="#475569"/><text x="248" y="280" text-anchor="middle" class="lbl">T1c (Gad)</text><text x="248" y="332" text-anchor="middle" class="small">Enhancing Rim</text>
+  <line x1="330" y1="216" x2="394" y2="216" class="edge"/>
+  <rect x="394" y="162" width="194" height="108" rx="12" class="navy"/>
+  <text x="491" y="206" text-anchor="middle" class="lbl">4-Channel Encoder-Decoder</text>
+  <text x="491" y="228" text-anchor="middle" class="lbl">(FC-DenseNet / U-Net)</text>
+  <line x1="588" y1="216" x2="640" y2="216" class="edge"/>
+  <rect class="card" x="640" y="114" width="190" height="206" rx="12"/>
+  <text x="735" y="142" text-anchor="middle" class="darklbl">Predicted Mask</text>
+  <rect x="676" y="158" width="118" height="110" rx="10" fill="#0F172A"/>
+  <circle cx="735" cy="212" r="34" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="735" cy="212" r="20" fill="#EF4444"/>
+  <circle cx="735" cy="212" r="10" fill="#38BDF8"/>
+  <text x="735" y="294" text-anchor="middle" class="small">Red: Enhancing | Amber: Edema</text>
+        
+</svg>

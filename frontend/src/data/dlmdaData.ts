@@ -1,4 +1,4 @@
-// Auto-generated from official syllabus (31 official topics across 6 modules, 45 hours)
+// Auto-generated university-level digital textbook for DLMDA (31 official topics across 6 modules, 45 hours)
 import type { CurriculumModule } from './curriculumData';
 import type { TopicPayload } from '@/components/topic/DualPanelViewer';
 import type { QuizQuestionItem } from './quizDatabase';
@@ -15,11 +15,31 @@ export const DL_COURSE_METADATA = {
 };
 
 export const DL_QUICK_FORMULAS = [
-  { name: 'Artificial Neuron', formula: 'z = \\sum_{i=1}^n w_i x_i + b, \\; \\hat{y} = \\sigma(z)', notes: 'Weighted affine sum followed by nonlinear activation.' },
-  { name: '2D Conv Output Size', formula: 'O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1', notes: 'Spatial dimension after kernel K, padding P, stride S.' },
-  { name: 'Binary Cross-Entropy', formula: '\\mathcal{L}_{BCE} = -[y\\log(\\hat{y}) + (1-y)\\log(1-\\hat{y})]', notes: 'Primary binary disease screening loss.' },
-  { name: 'Dice & IoU', formula: '\\text{Dice} = \\frac{2TP}{2TP+FP+FN}, \\; \\text{IoU} = \\frac{TP}{TP+FP+FN}', notes: 'Standard MRI tumor segmentation overlap metrics.' },
-  { name: 'Pulse Oximetry Ratio', formula: 'R = \\frac{AC_{660}/DC_{660}}{AC_{940}/DC_{940}}', notes: 'Red vs IR pulsatile absorption ratio for SpO2.' }
+  {
+    "name": "Artificial Neuron",
+    "formula": "z = \\sum_{i=1}^n w_i x_i + b, \\; \\hat{y} = \\sigma(z)",
+    "notes": "Weighted affine sum followed by nonlinear activation."
+  },
+  {
+    "name": "2D Conv Output Size",
+    "formula": "O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1",
+    "notes": "Spatial dimension after kernel K, padding P, stride S."
+  },
+  {
+    "name": "Binary Cross-Entropy",
+    "formula": "\\mathcal{L}_{BCE} = -[y\\log(\\hat{y}) + (1-y)\\log(1-\\hat{y})]",
+    "notes": "Primary binary disease screening loss."
+  },
+  {
+    "name": "Dice & IoU",
+    "formula": "\\text{Dice} = \\frac{2TP}{2TP+FP+FN}, \\; \\text{IoU} = \\frac{TP}{TP+FP+FN}",
+    "notes": "Standard MRI tumor segmentation overlap metrics."
+  },
+  {
+    "name": "Pulse Oximetry Ratio",
+    "formula": "R = \\frac{AC_{660}/DC_{660}}{AC_{940}/DC_{940}}",
+    "notes": "Red vs IR pulsatile absorption ratio for SpO2."
+  }
 ];
 
 export const DL_MODULES: CurriculumModule[] = [
@@ -43,7 +63,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO1"
         ],
-        "read_time_minutes": 80,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -65,7 +85,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO1"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 35,
         "is_completed": false
       },
       {
@@ -76,7 +96,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO1"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -87,7 +107,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO1"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       }
     ]
@@ -123,7 +143,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 50,
         "is_completed": false
       },
       {
@@ -134,7 +154,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -145,7 +165,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 35,
         "is_completed": false
       },
       {
@@ -156,7 +176,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 35,
         "is_completed": false
       },
       {
@@ -167,7 +187,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 60,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -178,7 +198,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO2"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 45,
         "is_completed": false
       }
     ]
@@ -203,7 +223,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO3"
         ],
-        "read_time_minutes": 80,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -214,7 +234,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO3"
         ],
-        "read_time_minutes": 60,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -225,7 +245,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO3"
         ],
-        "read_time_minutes": 60,
+        "read_time_minutes": 45,
         "is_completed": false
       }
     ]
@@ -250,7 +270,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO4"
         ],
-        "read_time_minutes": 80,
+        "read_time_minutes": 40,
         "is_completed": false
       },
       {
@@ -261,7 +281,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO4"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -272,7 +292,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO4"
         ],
-        "read_time_minutes": 60,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -283,7 +303,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO4"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 45,
         "is_completed": false
       },
       {
@@ -294,7 +314,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO4"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       }
     ]
@@ -319,7 +339,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 40,
+        "read_time_minutes": 35,
         "is_completed": false
       },
       {
@@ -330,7 +350,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 35,
         "is_completed": false
       },
       {
@@ -341,7 +361,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 30,
         "is_completed": false
       },
       {
@@ -352,7 +372,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       },
       {
@@ -374,7 +394,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       },
       {
@@ -385,7 +405,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       },
       {
@@ -396,7 +416,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO5"
         ],
-        "read_time_minutes": 20,
+        "read_time_minutes": 40,
         "is_completed": false
       }
     ]
@@ -421,7 +441,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO6"
         ],
-        "read_time_minutes": 100,
+        "read_time_minutes": 65,
         "is_completed": false
       },
       {
@@ -432,7 +452,7 @@ export const DL_MODULES: CurriculumModule[] = [
         "co_tags": [
           "CO6"
         ],
-        "read_time_minutes": 60,
+        "read_time_minutes": 40,
         "is_completed": false
       },
       {
@@ -459,7 +479,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO1"
     ],
-    "read_time_minutes": 80,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-1",
@@ -471,65 +491,100 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m1-t1-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Artificial Intelligence (AI) enables computer systems to perform tasks that traditionally require human cognitive abilities, such as visual perception, diagnostic reasoning, and natural language understanding. In modern healthcare, AI acts as a clinical co-pilot that surfaces patterns across radiographs, laboratory trends, and clinical narratives.\n\n**Intuition:** Think of AI as a broad umbrella for any software that can sense its environment, reason about options, and recommend an action\u2014much like a triage nurse following a structured checklist, or a senior specialist recognizing subtle patterns from years of cases.\n\n**Formal Definition:** Artificial Intelligence is the field of computer science dedicated to designing rational agents that perceive their environment and choose actions maximizing expected task performance.\n\n**Architecture & Working:** Percept ingestion (vitals, images, text) -> Knowledge/Model inference engine -> Action/Recommendation output -> Clinician-in-the-loop feedback.\n- Ingest structured or unstructured clinical percepts from hospital systems.\n- Represent patient state using symbolic rules or learned statistical features.\n- Evaluate candidate hypotheses or risk scores against clinical criteria.\n- Present ranked recommendations with confidence/explanations to the clinician.\n\n**Clinical Use Cases:** Emergency department triage prioritization using rule-based and learned risk scores.; Automated drug-interaction and allergy alerting inside prescribing workflows.\n\n**Clinical Safety:** All clinical AI tools must operate under human-in-the-loop governance and WHO ethical oversight principles.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t1-0"
+        "title": "Definition, Historical Evolution & AI\u2013ML\u2013DL Hierarchy",
+        "formula_latex": "\\hat{y} = f_L\\big(f_{L-1}(\\dots f_1(W_1 x + b_1)\\dots)\\big)",
+        "linked_diagram_id": "diag-dl-m1-t1-1",
+        "content_markdown": "Deep Learning (DL) is a specialized subfield of Machine Learning (ML) that uses artificial neural networks with multiple stacked nonlinear processing layers to automatically learn hierarchical representations directly from raw data such as medical images, physiological waveforms, and clinical text.\n\n### Relationship Between AI, Machine Learning, and Deep Learning\n\n| Paradigm | Core Mechanism | Feature Engineering | Typical Healthcare Example |\n| :--- | :--- | :--- | :--- |\n| **Artificial Intelligence (AI)** | Broad umbrella of computer systems performing tasks requiring human intelligence (rules, search, logic, learning) | Hand-coded clinical rules or learned | Drug-allergy alert system using hospital pharmacy rules |\n| **Machine Learning (ML)** | Algorithms that learn statistical patterns from historical data without explicit step-by-step rules | **Manual** (clinicians/engineers define age, BMI, texture features) | Logistic Regression or Random Forest predicting 30-day ICU readmission |\n| **Deep Learning (DL)** | Multi-layer neural networks learning features and predictions **end-to-end** simultaneously | **Automatic** (early layers learn edges; deeper layers learn anatomy/pathology) | CNN classifying diabetic retinopathy from raw retinal fundus images |\n\n### Historical Milestones of Deep Learning\n1. **1943 (McCulloch\u2013Pitts Neuron):** First mathematical model of a binary threshold neuron.\n2. **1958 (Rosenblatt's Perceptron):** Single-layer linear classifier capable of learning weights from examples, though limited to linearly separable problems (e.g., unable to solve XOR).\n3. **1986 (Backpropagation Revival \u2014 Rumelhart, Hinton, Williams):** Popularized efficient gradient computation through multi-layer perceptrons using the chain rule.\n4. **1998 (LeNet-5 \u2014 LeCun):** Demonstrated Convolutional Neural Networks (CNNs) on handwritten digits.\n5. **2012\u2013Present (GPU & Big Medical Data Era):** AlexNet (2012), ResNet (2015), U-Net (2015 for biomedical segmentation), and Transformers (2017) enabled clinical-grade image analysis, EHR sequence modeling, and multimodal medical AI.\n\n**Exam Point:** Deep Learning eliminates manual feature crafting by composing multiple nonlinear layers, but requires larger labeled datasets, GPU compute, and rigorous external clinical validation compared to classical ML."
       },
       {
         "id": "dl-m1-t1-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "Introduction to Deep Learning",
-        "content_markdown": "Deep Learning (DL) is a specialized branch of machine learning that stacks multiple parameterized nonlinear layers to learn hierarchical representations automatically from raw data\u2014removing the need to hand-craft edge or texture descriptors for medical scans.\n\n**Intuition:** In a chest X-ray, early layers learn simple edges and brightness changes; middle layers combine edges into rib curves or lung markings; deeper layers recognize complex consolidations or nodules.\n\n**Formal Definition:** Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization.\n\n**Architecture & Working:** Raw Tensor Input -> Hierarchical Hidden Layers (Edges -> Parts -> Concepts) -> Task Output Head.\n- Feed raw pixels, waveforms, or token embeddings into the input layer.\n- Transform activations through stacked nonlinear layers extracting increasingly abstract features.\n- Compute task loss against ground truth (e.g., cross-entropy or Dice loss).\n- Propagate gradients backward to update all layer weights simultaneously.\n\n**Clinical Use Cases:** Automated diabetic retinopathy screening from retinal fundus photographs.; Brain tumor segmentation from multimodal MRI volumes.\n\n**Clinical Safety:** Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t1-1"
+        "title": "Biological vs Artificial Neuron, Layers, Weights, Biases & Activations",
+        "formula_latex": "z = \\sum_{i=1}^{n} w_i x_i + b, \\qquad \\text{ReLU}(z) = \\max(0, z), \\qquad \\sigma(z) = \\frac{1}{1 + e^{-z}}",
+        "linked_diagram_id": "diag-dl-m1-t1-2",
+        "content_markdown": "### Biological Neuron vs. Artificial Neuron\n\n| Biological Component | Biological Role | Artificial Neuron Equivalent | Mathematical Role |\n| :--- | :--- | :--- | :--- |\n| **Dendrites** | Receive electrochemical signals from neighboring neurons | **Input vector** $x_1, x_2, \\dots, x_n$ | Carries numerical clinical features (e.g., heart rate, pixel intensity) |\n| **Synapses** | Amplify or inhibit incoming signals based on synaptic strength | **Weights** $w_1, w_2, \\dots, w_n$ | Learnable parameters scaling each feature's importance |\n| **Soma (Cell Body)** | Aggregates all incoming signals; fires if threshold is exceeded | **Weighted sum + Bias** $z = \\sum w_i x_i + b$ | Computes net pre-activation evidence |\n| **Axon / Firing Threshold** | Transmits action potential downstream | **Activation function** $a = f(z)$ | Introduces nonlinearity so networks can model complex boundaries |\n\n### Input, Hidden, and Output Layers\n- **Input Layer:** Passes raw features (e.g., $224 \\times 224$ chest X-ray pixels or 12 tabular vitals) into the network without learnable weights.\n- **Hidden Layers:** Intermediate layers that transform representations progressively. A network with $\\ge 2$ hidden layers is considered a *deep* neural network.\n- **Output Layer:** Produces the final task prediction\u2014a single probability $\\hat{y} \\in (0, 1)$ via **Sigmoid** for binary classification, a probability distribution across $C$ classes via **Softmax**, or a continuous scalar (e.g., length of stay in days) via a **Linear** unit.\n\n### Common Activation Functions\nWhy do we need activations? Without nonlinear activations, any stack of linear layers collapses mathematically into a single linear equation $W_{\\text{eff}} x + b_{\\text{eff}}$.\n- **ReLU (Rectified Linear Unit):** $f(z) = \\max(0, z)$. Fast, avoids vanishing gradients for $z > 0$, standard default in hidden layers.\n- **Sigmoid:** $\\sigma(z) = \\frac{1}{1 + e^{-z}} \\in (0, 1)$. Interpretable as probability in binary output layers.\n- **Tanh:** $\\tanh(z) = \\frac{e^z - e^{-z}}{e^z + e^{-z}} \\in (-1, 1)$. Zero-centered hidden activation, common in RNN gates.\n\n### Solved Mathematical Examples (Weights, Bias, ReLU, Sigmoid)\n\nSuppose an artificial neuron receives three normalized patient triage features:\n$x_1 = 0.80$ (elevated temperature), $x_2 = 0.40$ (heart rate), $x_3 = 0.90$ (respiratory rate), with weights $w = [0.50, -0.30, 0.70]$ and bias $b = 0.10$.\n\n1. **Weighted Sum Calculation:**\n$$\\sum_{i=1}^{3} w_i x_i = (0.50)(0.80) + (-0.30)(0.40) + (0.70)(0.90) = 0.40 - 0.12 + 0.63 = 0.91$$\n\n2. **Bias Calculation (Net Logit $z$):**\n$$z = 0.91 + b = 0.91 + 0.10 = 1.01$$\n\n3. **ReLU Activation:**\n$$\\text{ReLU}(1.01) = \\max(0, 1.01) = 1.01$$\n*(If another neuron had $z = -0.65$, then $\\text{ReLU}(-0.65) = 0$.)*\n\n4. **Sigmoid Activation (Probability Output):**\n$$\\sigma(1.01) = \\frac{1}{1 + e^{-1.01}} = \\frac{1}{1 + 0.3642} \\approx 0.7330 \\; (73.3\\%)$$\n\n```python\nimport math\n\ndef relu(z: float) -> float:\n    return max(0.0, z)\n\ndef sigmoid(z: float) -> float:\n    return 1.0 / (1.0 + math.exp(-z))\n\n# Synthetic normalized patient triage features\nx = [0.80, 0.40, 0.90]\nw = [0.50, -0.30, 0.70]\nb = 0.10\n\nweighted_sum = sum(xi * wi for xi, wi in zip(x, w))\nz = weighted_sum + b\n\nprint(f\"Weighted sum = {weighted_sum:.4f}\")\nprint(f\"Net logit z  = {z:.4f}\")\nprint(f\"ReLU(z)      = {relu(z):.4f}\")\nprint(f\"Sigmoid(z)   = {sigmoid(z):.4f}\")\n```\nExpected Output: `Weighted sum = 0.9100 | Net logit z = 1.0100 | ReLU(z) = 1.0100 | Sigmoid(z) = 0.7330`"
       },
       {
         "id": "dl-m1-t1-sec-3",
         "section_number": 3,
-        "section_type": "architecture",
-        "title": "Comparison of AI, ML and Deep Learning",
-        "content_markdown": "Choosing between symbolic AI, classical ML, and Deep Learning is an engineering decision grounded in data modality, sample size, interpretability, and regulatory requirements.\n\n**Intuition:** Use explicit clinical rules when guidelines are exact (e.g., drug dosing limits), classical ML for structured lab tables, and Deep Learning for raw images, waveforms, or clinical text.\n\n**Formal Definition:** AI encompasses all intelligent decision systems; ML is the data-driven subset requiring feature engineering; DL is the multi-layer neural subset learning representations directly.\n\n**Architecture & Working:** Modality & Sample Size Assessment -> Paradigm Selection (Rules vs Classical ML vs Deep Learning).\n- Audit data modality (tabular vs image/text/signal) and labeled sample count.\n- Assess interpretability and clinical regulatory constraints.\n- Benchmark a simple interpretable baseline before escalating to deep architectures.\n\n**Clinical Use Cases:** Selecting XGBoost/Logistic Regression for ICU tabular risk vs CNN for chest X-ray screening.\n\n**Clinical Safety:** Always benchmark an interpretable classical baseline alongside any deep learning model.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t1-2"
-      },
-      {
-        "id": "dl-m1-t1-sec-4",
-        "section_number": 4,
-        "section_type": "architecture",
-        "title": "Artificial Neural Networks",
-        "content_markdown": "An Artificial Neural Network (ANN) composes interconnected artificial neurons inspired loosely by biological synapses. Each neuron computes an affine combination of its inputs followed by a nonlinear activation function.\n\n**Intuition:** Each neuron acts like a weighted voting committee: important clinical signs get larger weights, less relevant ones get smaller weights, and if the combined score crosses a threshold, the neuron fires strongly.\n\n**Formal Definition:** An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function.\n\n**Architecture & Working:** Input Vector x -> Linear Weighted Sum z = Wx + b -> Nonlinear Activation f(z) -> Output Layer.\n- Multiply each normalized input feature x_i by its weight w_i.\n- Sum the weighted products and add bias b to form logit z.\n- Apply a nonlinear activation function f(z) such as ReLU or Sigmoid.\n- Pass activations forward to subsequent layers to produce predictions.\n\n**Solved Numerical:** An artificial neuron receives clinical features x = [0.8, 0.4, 0.9] with weights w = [0.5, -0.3, 0.7] and bias b = 0.1. Compute z, ReLU(z), and Sigmoid(z).\n- Formula: `z = w1*x1 + w2*x2 + w3*x3 + b; Sigmoid(z) = 1 / (1 + exp(-z))`\n- Steps: z = (0.5*0.8) + (-0.3*0.4) + (0.7*0.9) + 0.1 = 0.40 - 0.12 + 0.63 + 0.10 = 1.01. ReLU(z) = 1.01. Sigmoid(z) = 0.733.\n- Answer: **z = 1.01, ReLU(z) = 1.01, Sigmoid(z) = 0.733**\n\n**Python Example (Single Artificial Neuron in Python):**\n```python\nimport math\n\nx = [0.8, 0.4, 0.9]\nw = [0.5, -0.3, 0.7]\nb = 0.1\nz = sum(xi * wi for xi, wi in zip(x, w)) + b\nsig = 1.0 / (1.0 + math.exp(-z))\nprint(f'z={z:.4f}, sigmoid={sig:.4f}')\n\n```\nExpected Output: `z=1.0100, sigmoid=0.7330`\n\n**Clinical Use Cases:** Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age.\n\n**Clinical Safety:** Normalize all physiological inputs consistently between training and inference.",
-        "formula_latex": "z = \\sum_{i=1}^{n} w_i x_i + b, \\quad \\hat{y} = \\sigma(z) = \\frac{1}{1 + e^{-z}}",
-        "linked_diagram_id": "diag-dl-m1-t1-3"
+        "section_type": "training",
+        "title": "Learning Paradigms, Forward/Backpropagation, Advantages & Healthcare Intro",
+        "formula_latex": "w_{\\text{new}} = w_{\\text{old}} - \\eta \\frac{\\partial \\mathcal{L}}{\\partial w}",
+        "linked_diagram_id": "diag-dl-m1-t1-5",
+        "content_markdown": "### How Deep Networks Learn from Data\n1. **Forward Propagation:** Input features flow layer-by-layer ($z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}$, $a^{(l)} = f(z^{(l)})$) to produce prediction $\\hat{y}$.\n2. **Loss Calculation:** A loss function $\\mathcal{L}(y, \\hat{y})$ measures prediction error against the ground truth label $y$.\n3. **Backpropagation:** Using the **chain rule of calculus**, gradients $\\frac{\\partial \\mathcal{L}}{\\partial W^{(l)}}$ flow backward from the output layer to earlier layers, quantifying how much each weight contributed to the error.\n4. **Parameter Update (Gradient Descent):** Weights shift opposite to the gradient scaled by learning rate $\\eta$: $W \\leftarrow W - \\eta \\nabla_W \\mathcal{L}$.\n5. **Training, Validation, and Testing:** The model learns weights on the **training set**, tunes hyperparameters/early-stopping on the **validation set**, and reports unbiased generalization on a **held-out test set** split at the **patient level** so scans from one patient never leak across splits.\n\n### Learning Paradigms in Medical AI\n- **Supervised Learning:** Learns from labeled pairs $(x_i, y_i)$\u2014e.g., chest X-rays labeled as normal vs. pneumonia, or brain MRIs paired with expert tumor masks.\n- **Unsupervised Learning:** Discovers hidden structure without labels\u2014e.g., patient phenotyping via clustering or anomaly detection with autoencoders.\n- **Self-Supervised Learning:** Creates supervisory pretext tasks from unlabeled medical data (e.g., predicting masked patches in CT scans or masked clinical tokens in BioBERT), dramatically reducing dependence on costly physician annotations.\n\n### Advantages, Limitations & Introduction to Healthcare Applications\n- **Advantages:** State-of-the-art accuracy on unstructured images/signals/text; automated hierarchical representation learning; scalable multimodal fusion.\n- **Limitations:** High labeled-data hunger, compute cost, vulnerability to domain shift across hospital scanners, and black-box opacity requiring Explainable AI (XAI).\n- **Healthcare Applications Preview:** Radiology screening (X-ray, CT, MRI), pathology whole-slide analysis, ECG arrhythmia detection, clinical NLP summarization, and IoT patient monitoring."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m1-t1-0",
-        "title": "Introduction to Artificial Intelligence \u2014 Diagram",
+        "id": "diag-dl-m1-t1-1",
+        "title": "Hierarchy of AI, Machine Learning, and Deep Learning",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg"
       },
       {
-        "id": "diag-dl-m1-t1-1",
-        "title": "Introduction to Deep Learning \u2014 Diagram",
+        "id": "diag-dl-m1-t1-2",
+        "title": "Biological Neuron vs Artificial Neuron (Perceptron)",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/biological-vs-artificial-neuron.svg"
+      },
+      {
+        "id": "diag-dl-m1-t1-3",
+        "title": "Artificial Neuron Architecture & Activation",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/artificial-neuron.svg"
+      },
+      {
+        "id": "diag-dl-m1-t1-4",
+        "title": "Multilayer Neural Network (Input, Hidden, Output)",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/deep-neural-network.svg"
       },
       {
-        "id": "diag-dl-m1-t1-3",
-        "title": "Artificial Neural Networks \u2014 Diagram",
+        "id": "diag-dl-m1-t1-5",
+        "title": "Deep Learning End-to-End Training Workflow",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/artificial-neuron.svg"
+        "code_or_markup": "/diagrams/dlmda/forward-propagation.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m1-t1",
-        "title": "1. Introduction to Deep Learning \u2014 Architecture Diagram",
+        "id": "va-dl-m1-t1-intro-deep-learning-1",
+        "title": "Hierarchy of AI, Machine Learning, and Deep Learning",
         "storage_url": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg",
-        "alt_text": "Educational diagram for 1. Introduction to Deep Learning",
+        "alt_text": "Hierarchy of AI, Machine Learning, and Deep Learning",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t1-intro-deep-learning-2",
+        "title": "Biological Neuron vs Artificial Neuron (Perceptron)",
+        "storage_url": "/diagrams/dlmda/biological-vs-artificial-neuron.svg",
+        "alt_text": "Biological Neuron vs Artificial Neuron (Perceptron)",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t1-intro-deep-learning-3",
+        "title": "Artificial Neuron Architecture & Activation",
+        "storage_url": "/diagrams/dlmda/artificial-neuron.svg",
+        "alt_text": "Artificial Neuron Architecture & Activation",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t1-intro-deep-learning-4",
+        "title": "Multilayer Neural Network (Input, Hidden, Output)",
+        "storage_url": "/diagrams/dlmda/deep-neural-network.svg",
+        "alt_text": "Multilayer Neural Network (Input, Hidden, Output)",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t1-intro-deep-learning-5",
+        "title": "Deep Learning End-to-End Training Workflow",
+        "storage_url": "/diagrams/dlmda/forward-propagation.svg",
+        "alt_text": "Deep Learning End-to-End Training Workflow",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -634,41 +689,72 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m1-t2-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Deep Learning unlocked breakthroughs across unstructured medical data: CNNs analyze radiology and pathology slides, RNNs/Transformers model longitudinal patient trajectories, and multimodal models fuse imaging with EHR notes.\n\n**Intuition:** Different medical data types need different neural specialists: CNNs act like radiologists reading images, while RNNs/Transformers act like historians reading a patient's timeline of visits.\n\n**Formal Definition:** Healthcare Deep Learning maps high-dimensional medical modalities (2D/3D scans, time-series, clinical text) to diagnostic, prognostic, and segmentation outputs.\n\n**Architecture & Working:** Imaging Branch (CNN) + Clinical Timeline Branch (RNN/Transformer) -> Fusion Layer -> Clinical Prediction.\n- Route each medical modality to an appropriate inductive-bias encoder.\n- Align temporal and spatial representations in a shared latent space.\n- Predict clinical endpoints with calibrated uncertainty estimates.\n\n**Clinical Use Cases:** Pneumonia and pneumothorax screening on chest X-rays; ECG arrhythmia classification\n\n**Clinical Safety:** Validate across external hospitals and demographic subgroups before clinical adoption.",
+        "title": "Healthcare Data Analytics & Five Modalities of Medical Data",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t2-0"
+        "linked_diagram_id": "diag-dl-m1-t2-1",
+        "content_markdown": "Modern hospitals generate petabytes of heterogeneous clinical data daily. Traditional manual chart review and rule-based alerts struggle to synthesize high-dimensional signals across radiology, laboratory panels, continuous ICU monitors, and narrative physician notes. Deep Learning enables scalable **healthcare data analytics** across five primary modalities:\n\n| Medical Data Modality | Examples & Formats | Dominant DL Architecture | Key Data Challenges |\n| :--- | :--- | :--- | :--- |\n| **1. Medical Imaging** | Chest X-rays (2D), CT/MRI volumes (3D DICOM), Retinal fundus, Histopathology | CNNs, ResNet, DenseNet, U-Net, Vision Transformers | Scanner vendor differences, 3D memory footprint, class imbalance |\n| **2. Electronic Health Records (EHR)** | Demographics, ICD codes, lab results, vitals, medication orders | MLPs, Tabular ensembles, RNNs, Temporal Transformers | Missing values, irregular sampling, hospital coding bias |\n| **3. Clinical Text** | Discharge summaries, radiology reports, pathology notes | BioBERT, ClinicalBERT, Seq2Seq Summarizers | Abbreviations, negation (\"no pneumothorax\"), typo noise |\n| **4. Physiological Signals** | 12-lead ECG, EEG brainwaves, PPG pulse waveforms | 1D-CNN, LSTM, GRU, Spectrogram CNNs | Motion artifacts, 50/60 Hz powerline noise, electrode drift |\n| **5. Healthcare Sensor Data** | Wearable SpO2, continuous glucose, ICU bedside telemetry | 1D-CNN, Anomaly Autoencoders, Lightweight Edge ML | Battery/bandwidth limits, sensor calibration drift, missing packets |"
       },
       {
         "id": "dl-m1-t2-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Healthcare AI Challenges, Ethics and Limitations",
-        "content_markdown": "Technical accuracy alone does not make a medical AI system safe or ethical. Bias in historical care, hidden confounders, data privacy breaches, and unclear liability can harm patients if left unaddressed.\n\n**Intuition:** If a skin-lesion classifier was trained mostly on light skin tones, it can miss melanomas on darker skin\u2014showing why diverse data, fairness audits, and human accountability are non-negotiable.\n\n**Formal Definition:** Healthcare AI governance encompasses fairness, transparency, privacy protection, robustness to distribution shift, and human accountability (WHO 2021).\n\n**Architecture & Working:** Diverse Cohort Audit -> Shortcut & Subgroup Testing -> Privacy Safeguards -> Post-Market Drift Monitoring.\n- Audit training data representation across age, sex, ethnicity, and hospital sites.\n- Test subgroup performance (sensitivity/specificity parity) and inspect Grad-CAM for shortcuts.\n- Enforce encryption, access control, and de-identification across all data stores.\n- Establish continuous post-deployment monitoring and human override protocols.\n\n**Clinical Use Cases:** Subgroup fairness auditing in chest X-ray classifiers before clinical rollout.\n\n**Clinical Safety:** Never deploy uncalibrated or un-audited models across underrepresented patient populations.",
+        "section_type": "applications",
+        "title": "Core Deep Learning Applications & Illustrative Clinical Case Studies",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t2-1"
+        "linked_diagram_id": "diag-dl-m1-t2-3",
+        "content_markdown": "### Key Clinical Applications of Deep Learning\n- **Medical Image Classification:** Categorizing entire scans (e.g., diabetic retinopathy grading or normal vs. abnormal chest radiographs).\n- **Disease Detection:** Localizing lesions with bounding boxes or flagging urgent findings (e.g., intracranial hemorrhage triage on non-contrast head CT).\n- **Medical Image Segmentation:** Pixel/voxel-level delineation of tumors, organs, or vessels (e.g., U-Net / FC-DenseNet brain tumor segmentation in MRI).\n- **Clinical Prediction:** Forecasting ICU mortality, sepsis onset, or 30-day hospital readmission from longitudinal EHR sequences.\n- **Drug Discovery:** Graph Neural Networks (GNNs) and generative models predicting protein-ligand binding affinity and molecular toxicity, accelerating preclinical screening.\n- **Personalized Medicine:** Combining genomic variants, histopathology, and EHR history to tailor oncology therapy dosing.\n- **Clinical Decision Support (CDS):** Integrating risk scores, explainability maps, and guideline reminders directly inside the clinician's EHR workflow.\n\n**Clinical Case:** **Illustrative Case Study 1 \u2014 Diabetic Retinopathy Triage (Imaging):** In a rural primary-care clinic without an on-site ophthalmologist, a lightweight CNN screens retinal fundus photographs in seconds, flagging referable retinopathy cases for specialist review. Illustrative outcome: reduces specialist backlog while preserving final diagnosis with the ophthalmologist.\n\n**Clinical Case:** **Illustrative Case Study 2 \u2014 Early Sepsis Alerting (Multimodal EHR + Vitals):** A temporal LSTM/Transformer monitors hourly heart rate, lactate, WBC count, and blood pressure trends in an ICU step-down unit to alert nurses hours before overt septic shock. Safe deployment requires calibrating alert thresholds to avoid alarm fatigue."
+      },
+      {
+        "id": "dl-m1-t2-sec-3",
+        "section_number": 3,
+        "section_type": "limitations",
+        "title": "Benefits, Technical Challenges & Clinical Validation Requirements",
+        "formula_latex": null,
+        "linked_diagram_id": "diag-dl-m1-t2-2",
+        "content_markdown": "### Benefits vs. Real-World Deployment Challenges\n- **Data Quality & Annotation Cost:** Clinical labels often come from noisy billing codes or imperfect radiology text mining rather than biopsy-confirmed ground truth.\n- **Model Generalization (Domain Shift):** A model trained on Hospital A's Siemens MRI scanner may drop sharply in accuracy on Hospital B's GE scanner or a different patient demographic.\n- **Explainability:** Clinicians require interpretable evidence (e.g., Grad-CAM attention regions, SHAP feature contributions) and calibrated confidence intervals rather than bare scores.\n- **Clinical Validation:** Retrospective accuracy on a single dataset is insufficient. Safe adoption requires external multi-center validation, prospective silent-mode clinical trials, post-market drift monitoring, and regulatory clearance (e.g., FDA SaMD / CDSCO).\n\n**Exam Point:** Never equate internal test accuracy with clinical readiness\u2014always verify **data quality, external multi-site generalization, explainability, and prospective clinical validation**."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m1-t2-0",
-        "title": "Deep Learning in Healthcare \u2014 Diagram",
+        "id": "diag-dl-m1-t2-1",
+        "title": "Deep Learning Healthcare Ecosystem",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/xray-disease-detection-pipeline.svg"
+        "code_or_markup": "/diagrams/dlmda/iiot-healthcare-integration.svg"
       },
       {
-        "id": "diag-dl-m1-t2-1",
-        "title": "Healthcare AI Challenges, Ethics and Limitations \u2014 Diagram",
+        "id": "diag-dl-m1-t2-2",
+        "title": "Medical Data Processing Pipeline",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg"
+        "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
+      },
+      {
+        "id": "diag-dl-m1-t2-3",
+        "title": "AI-Assisted Medical Imaging Workflow",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/xray-disease-detection-pipeline.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m1-t2",
-        "title": "2. Deep Learning in Healthcare \u2014 Architecture Diagram",
+        "id": "va-dl-m1-t2-dl-in-healthcare-1",
+        "title": "Deep Learning Healthcare Ecosystem",
+        "storage_url": "/diagrams/dlmda/iiot-healthcare-integration.svg",
+        "alt_text": "Deep Learning Healthcare Ecosystem",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t2-dl-in-healthcare-2",
+        "title": "Medical Data Processing Pipeline",
+        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
+        "alt_text": "Medical Data Processing Pipeline",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t2-dl-in-healthcare-3",
+        "title": "AI-Assisted Medical Imaging Workflow",
         "storage_url": "/diagrams/dlmda/xray-disease-detection-pipeline.svg",
-        "alt_text": "Educational diagram for 2. Deep Learning in Healthcare",
+        "alt_text": "AI-Assisted Medical Imaging Workflow",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -761,7 +847,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO1"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 35,
     "is_completed": false,
     "module": {
       "id": "dl-mod-1",
@@ -773,26 +859,72 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m1-t3-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Healthcare systems integrate AI across diagnostics, operational scheduling, pharmacy safety, and remote monitoring. Effective deployment requires seamless interoperability with PACS and EHR infrastructure.\n\n**Intuition:** AI in a hospital is like an air-traffic control assistant: it doesn't fly the plane alone, but helps clinicians spot delays, prioritize emergencies, and catch missed alerts.\n\n**Formal Definition:** Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management.\n\n**Architecture & Working:** Hospital Data Sources (EHR/PACS/Sensors) -> Interoperability Bus (FHIR/DICOM) -> AI Inference -> Clinician UI.\n- Subscribe to hospital events via HL7/FHIR or DICOMweb.\n- Validate input completeness and run inference within latency SLAs.\n- Deliver actionable alerts inside clinician dashboards with audit logging.\n\n**Clinical Use Cases:** Automated radiology worklist prioritization for suspected intracranial hemorrhage.; Operating room scheduling optimization.\n\n**Clinical Safety:** Maintain immutable audit trails of AI outputs and clinician overrides.",
+        "title": "Artificial Intelligence Branches, Expert Systems & CDSS",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t3-0"
+        "linked_diagram_id": "diag-dl-m1-t3-1",
+        "content_markdown": "Artificial Intelligence (AI) in healthcare encompasses computational systems designed to assist clinical reasoning, automate hospital workflows, and augment diagnostic precision across the care continuum.\n\n### Major Branches of Healthcare AI Compared\n\n| AI Paradigm | How Decisions Are Made | Strengths | Limitations | Realistic Hospital Example |\n| :--- | :--- | :--- | :--- | :--- |\n| **Rule-Based / Expert Systems** | Explicit `IF-THEN` knowledge base authored by domain physicians + inference engine | 100% transparent, auditable, zero training data needed | Brittle on ambiguous/multimodal inputs; hard to maintain thousands of rules | Drug\u2013drug interaction & renal dose ceiling alerts in e-prescribing |\n| **Machine Learning Systems** | Statistical decision boundaries learned from curated structured features | Strong on tabular EHR data; fast training; SHAP interpretable | Requires manual feature engineering | Sepsis & readmission risk scoring from lab panels |\n| **Deep Learning Systems** | Multi-layer neural representation learning from raw unstructured data | Superhuman pattern recognition on images, ECG, and text | Data-hungry, black-box risk, sensitive to scanner shift | Automated intracranial hemorrhage triage in CT worklists |\n\n### Clinical Decision Support Systems (CDSS)\nA **CDSS** links patient-specific data (from EHR, PACS imaging, and bedside monitors) with medical knowledge bases or ML/DL models to present timely, actionable guidance at the point of care\u2014such as antibiotic stewardship recommendations, radiology worklist reprioritization, or early deterioration warnings."
+      },
+      {
+        "id": "dl-m1-t3-sec-2",
+        "section_number": 2,
+        "section_type": "architecture",
+        "title": "Hospital Automation, Robotics, Monitoring & Human\u2013AI Collaboration",
+        "formula_latex": null,
+        "linked_diagram_id": "diag-dl-m1-t3-3",
+        "content_markdown": "### Hospital AI Ecosystem Roles\n- **AI-Assisted Diagnosis:** Acts as a *second reader* in radiology and pathology, prioritizing urgent studies (e.g., pneumothorax, stroke) so radiologists read critical scans first.\n- **Hospital Workflow Automation:** Automates ICD-10 medical coding, appointment no-show prediction, bed capacity forecasting, and prior-authorization document drafting.\n- **Continuous Patient Monitoring:** Streams bedside vitals and wearable telemetry through edge/cloud anomaly detectors to reduce undetected ward deterioration.\n- **Medical Robotics:** Combines computer vision and precision kinematics for minimally invasive surgical assistance, automated laboratory pipetting, and hospital pharmacy dispensing.\n- **Predictive Healthcare Analytics:** Forecasts ICU staffing demand, seasonal respiratory surge volume, and population chronic-disease risk.\n\n### Human-in-the-Loop (Human\u2013AI Collaboration)\nClinical AI is designed for **augmented intelligence**, not autonomous replacement. Optimal safety arises when AI surfaces prioritized evidence and calibrated uncertainty while the licensed clinician integrates patient history, physical examination, and patient preferences to make the final decision."
+      },
+      {
+        "id": "dl-m1-t3-sec-3",
+        "section_number": 3,
+        "section_type": "safety",
+        "title": "AI Reliability, Ethics, Patient Safety, Privacy & Algorithmic Bias",
+        "formula_latex": null,
+        "linked_diagram_id": "diag-dl-m1-t3-2",
+        "content_markdown": "### Ethical & Safety Pillars for Clinical AI\n1. **AI Reliability & Calibration:** Models must fail gracefully on out-of-distribution inputs (e.g., pediatric scans fed into an adult-trained model) and report calibrated confidence.\n2. **Patient Safety & Accountability:** Clear clinical governance must define who is accountable when an AI-assisted workflow errs, supported by audit logs and adverse-event reporting.\n3. **Privacy & Data Governance:** Patient data must be de-identified (removing PHI per HIPAA / DPDP standards), encrypted in transit and at rest, and trained with privacy-preserving methods (such as federated learning across hospitals) where possible.\n4. **Algorithmic Bias & Fairness:** If a dermatology or pulse-oximetry model is trained mostly on light skin tones, or an EHR cost-proxy model uses healthcare spending instead of illness severity, it will systematically under-diagnose underserved groups. Always audit subgroup metrics (sensitivity, false-negative rate) across age, sex, and ethnicity.\n\n**Exam Point:** Algorithmic bias in healthcare frequently stems from unrepresentative training cohorts or proxy labels (e.g., billing cost used as a proxy for clinical need)\u2014mandatory subgroup auditing is essential before deployment."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m1-t3-0",
-        "title": "Artificial Intelligence in Healthcare Systems \u2014 Diagram",
+        "id": "diag-dl-m1-t3-1",
+        "title": "AI-Based Healthcare System Architecture",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg"
+      },
+      {
+        "id": "diag-dl-m1-t3-2",
+        "title": "Clinical Decision Support Workflow",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/patient-monitoring-system.svg"
+      },
+      {
+        "id": "diag-dl-m1-t3-3",
+        "title": "Hospital AI Integration Architecture",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/iiot-healthcare-integration.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m1-t3",
-        "title": "3. Artificial Intelligence in the Healthcare System \u2014 Architecture Diagram",
+        "id": "va-dl-m1-t3-ai-healthcare-system-1",
+        "title": "AI-Based Healthcare System Architecture",
+        "storage_url": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg",
+        "alt_text": "AI-Based Healthcare System Architecture",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t3-ai-healthcare-system-2",
+        "title": "Clinical Decision Support Workflow",
         "storage_url": "/diagrams/dlmda/patient-monitoring-system.svg",
-        "alt_text": "Educational diagram for 3. Artificial Intelligence in the Healthcare System",
+        "alt_text": "Clinical Decision Support Workflow",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t3-ai-healthcare-system-3",
+        "title": "Hospital AI Integration Architecture",
+        "storage_url": "/diagrams/dlmda/iiot-healthcare-integration.svg",
+        "alt_text": "Hospital AI Integration Architecture",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -885,7 +1017,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO1"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-1",
@@ -897,41 +1029,58 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m1-t4-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Machine Learning (ML) shifts software from hand-coded rules to algorithms that learn statistical relationships directly from historical examples. Instead of writing thousands of brittle thresholds for blood pressure and glucose, ML fits parameters to patient cohorts.\n\n**Intuition:** Rather than memorizing a rigid recipe, ML studies hundreds of solved past cases to discover which combination of measurements predicts a condition, then tests itself on brand-new patients.\n\n**Formal Definition:** A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E.\n\n**Architecture & Working:** Raw Data -> Feature Engineering -> Train/Val/Test Split (patient-level) -> Model Fitting -> Cross-Validation & Calibration.\n- Collect and de-identify patient records with verified clinical labels.\n- Split data at the patient level into training, validation, and held-out test sets.\n- Extract domain-relevant features (e.g., age, BMI, lab ratios) and normalize scales.\n- Minimize a loss function on training data and evaluate generalization on held-out patients.\n\n**Python Example (Synthetic Clinical Logistic Regression):**\n```python\nimport math\n\ndef predict_risk(age_norm: float, sbp_norm: float) -> float:\n    z = 1.2 * age_norm + 0.9 * sbp_norm - 0.4\n    return round(1.0 / (1.0 + math.exp(-z)), 4)\n\nprint('Predicted risk:', predict_risk(0.75, 0.60))\n\n```\nExpected Output: `Predicted risk: 0.7388`\n\n**Clinical Use Cases:** 30-day hospital readmission prediction from structured EHR vitals and lab panels.; Sepsis early-warning risk scoring using gradient-boosted trees.\n\n**Clinical Safety:** Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding.",
-        "formula_latex": "\\hat{y} = \\sigma(\\mathbf{w}^\\top \\mathbf{x} + b)",
-        "linked_diagram_id": "diag-dl-m1-t4-0"
+        "title": "Traditional Programming vs ML, Learning Types & Preprocessing",
+        "formula_latex": null,
+        "linked_diagram_id": "diag-dl-m1-t4-1",
+        "content_markdown": "Machine Learning (ML) is the study of algorithms that improve their performance $P$ on a clinical task $T$ through experience $E$ (historical patient data), rather than following rigid human-written `IF-ELSE` rules.\n\n### Traditional Programming vs. Machine Learning\n- **Traditional Programming:** `(Rules + Patient Data) -> Output`. Works when thresholds are exact (e.g., fever $> 38.0^\\circ\\text{C}$), fails when dozens of interacting biomarkers govern prognosis.\n- **Machine Learning:** `(Patient Data + Known Outcomes) -> Learned Model Rules`. Discovers multivariate risk relationships directly from cohorts.\n\n### Core ML Tasks & Learning Modes\n- **Supervised Learning:** Labeled outcomes\u2014**Classification** (discrete classes: benign vs. malignant, disease stage) and **Regression** (continuous outcomes: systolic BP, hospital length of stay).\n- **Unsupervised Learning:** Unlabeled data\u2014**Clustering** (discovering asthma or sepsis sub-phenotypes using K-Means/hierarchical clustering).\n- **Semi-Supervised Learning:** Combines a small pool of expert-labeled scans with a large pool of unlabeled hospital records (e.g., pseudo-labeling).\n\n### Feature Engineering & Preprocessing Pipeline\n1. **Data Cleaning & Imputation:** Handle missing labs (mean/median/MICE imputation plus missingness indicator flags).\n2. **Feature Extraction & Selection:** Derive clinically meaningful ratios (e.g., BUN/Creatinine ratio, BMI) and prune noisy/collinear predictors via LASSO or mutual information.\n3. **Scaling:** Standardize continuous features ($z = (x - \\mu)/\\sigma$) *fitting scalers strictly on the training fold* to prevent data leakage.\n4. **Patient-Level Splitting:** Partition into **Training / Validation / Test** by `patient_id`. **Overfitting** occurs when a model memorizes training noise (high train accuracy, poor test accuracy); **Underfitting** occurs when the model is too simple to capture the underlying clinical signal (poor on both)."
       },
       {
         "id": "dl-m1-t4-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "Machine Learning in Healthcare",
-        "content_markdown": "Classical Machine Learning\u2014including logistic regression, random forests, and gradient boosting\u2014remains the workhorse for structured clinical datasets such as lab panels, demographics, and ICU vitals.\n\n**Intuition:** If a hospital spreadsheet has 50 columns of blood tests and vitals, tree-based ML models quickly learn clear risk rules like 'if lactate > 2.0 AND blood pressure drops, flag sepsis risk'.\n\n**Formal Definition:** Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering.\n\n**Architecture & Working:** Structured EHR Cohort -> Imputation & Scaling -> Balanced Training -> Calibrated Risk Score.\n- Define index time (prediction timestamp) to prevent future data leakage.\n- Impute missing vitals/labs using training-set statistics or missingness indicators.\n- Train regularized logistic regression or gradient-boosted trees with class weighting.\n- Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits.\n\n**Clinical Use Cases:** Early sepsis risk prediction; Diabetes complication risk stratification\n\n**Clinical Safety:** Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t4-1"
+        "title": "Classical ML Algorithms in Healthcare",
+        "formula_latex": "P(y=1\\mid x) = \\frac{1}{1 + e^{-(w^T x + b)}}",
+        "linked_diagram_id": "diag-dl-m1-t4-2",
+        "content_markdown": "### Essential ML Models for Tabular Clinical Data\n\n| Algorithm | Core Mathematical Idea | Healthcare Strengths | Watch-Outs |\n| :--- | :--- | :--- | :--- |\n| **Linear Regression** | Fits $\\hat{y} = w^T x + b$ minimizing MSE | Interpretable continuous predictions (e.g., eGFR, dosage) | Assumes linear additivity; sensitive to outliers |\n| **Logistic Regression** | Models log-odds $\\log\\frac{p}{1-p} = w^T x + b$ | Odds-ratio interpretability, well-calibrated probabilities | Struggles with nonlinear interactions unless engineered |\n| **Decision Trees** | Recursive feature splits maximizing Gini/Entropy purity | Mirrors clinical flowcharts; handles mixed data types | High variance; single trees overfit easily |\n| **Random Forests** | Bagged ensemble of decorrelated decision trees | Strong baseline on noisy EHR tables; built-in feature importance | Less transparent than a single tree |\n| **Support Vector Machines (SVM)** | Finds maximum-margin hyperplane (linear or RBF kernel) | Effective in high-dimensional radiomics/genomics with moderate $N$ | Slow on huge datasets; probabilities require Platt calibration |\n| **K-Nearest Neighbors (KNN)** | Predicts via majority vote of $K$ closest patients | Zero training phase; intuitive case-based reasoning | Very sensitive to feature scaling and irrelevant dimensions |"
+      },
+      {
+        "id": "dl-m1-t4-sec-3",
+        "section_number": 3,
+        "section_type": "numericals",
+        "title": "Solved Evaluation Metrics Numerical & Scikit-Learn Example",
+        "formula_latex": "\\text{Sensitivity} = \\frac{TP}{TP + FN}, \\quad \\text{Specificity} = \\frac{TN}{TN + FP}, \\quad F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}",
+        "linked_diagram_id": "diag-dl-m1-t4-1",
+        "content_markdown": "### Confusion Matrix & Solved Clinical Numerical\nA diabetes screening model is evaluated on **200 held-out test patients** with the following confusion matrix:\n- **True Positives ($TP$):** $45$ (diabetic, correctly flagged)\n- **False Negatives ($FN$):** $5$ (diabetic, missed!)\n- **False Positives ($FP$):** $15$ (healthy, falsely flagged)\n- **True Negatives ($TN$):** $135$ (healthy, correctly cleared)\n\n1. **Accuracy:** $\\frac{TP + TN}{TP + TN + FP + FN} = \\frac{45 + 135}{200} = \\frac{180}{200} = 0.90\\;(90.0\\%)$\n2. **Precision (PPV):** $\\frac{TP}{TP + FP} = \\frac{45}{45 + 15} = \\frac{45}{60} = 0.75\\;(75.0\\%)$\n3. **Recall / Sensitivity (TPR):** $\\frac{TP}{TP + FN} = \\frac{45}{45 + 5} = \\frac{45}{50} = 0.90\\;(90.0\\%)$\n4. **Specificity (TNR):** $\\frac{TN}{TN + FP} = \\frac{135}{135 + 15} = \\frac{135}{150} = 0.90\\;(90.0\\%)$\n5. **F1-Score:** $\\frac{2 \\times 0.75 \\times 0.90}{0.75 + 0.90} = \\frac{1.35}{1.65} \\approx 0.8182\\;(81.82\\%)$\n\n**Exam Point:** In imbalanced disease screening (e.g., 2% cancer prevalence), Accuracy alone is deceptive\u2014a dummy model predicting \"Healthy\" for everyone achieves 98% accuracy with **0% Sensitivity**! Always inspect **Sensitivity (Recall), Specificity, F1, and AUROC/AUPRC**.\n\n```python\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import classification_report, confusion_matrix\n\n# Synthetic clinical cohort (400 patients, 6 biomarker features)\nX, y = make_classification(\n    n_samples=400, n_features=6, n_informative=4,\n    weights=[0.75, 0.25], random_state=42\n)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, stratify=y, random_state=42\n)\n\n# Pipeline prevents scaler leakage from test set into training\nclf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))\nclf.fit(X_train, y_train)\ny_pred = clf.predict(X_test)\n\nprint(\"Confusion Matrix:\\n\", confusion_matrix(y_test, y_pred))\nprint(\"\\nMetrics:\\n\", classification_report(y_test, y_pred, digits=3))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m1-t4-0",
-        "title": "Introduction to Machine Learning \u2014 Diagram",
+        "id": "diag-dl-m1-t4-1",
+        "title": "End-to-End Machine Learning Healthcare Workflow",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg"
+        "code_or_markup": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg"
       },
       {
-        "id": "diag-dl-m1-t4-1",
-        "title": "Machine Learning in Healthcare \u2014 Diagram",
+        "id": "diag-dl-m1-t4-2",
+        "title": "Patient-Level Train, Validation, and Test Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m1-t4",
-        "title": "4. Machine Learning in Healthcare \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/ai-ml-dl-hierarchy.svg",
-        "alt_text": "Educational diagram for 4. Machine Learning in Healthcare",
+        "id": "va-dl-m1-t4-ml-in-healthcare-1",
+        "title": "End-to-End Machine Learning Healthcare Workflow",
+        "storage_url": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg",
+        "alt_text": "End-to-End Machine Learning Healthcare Workflow",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m1-t4-ml-in-healthcare-2",
+        "title": "Patient-Level Train, Validation, and Test Pipeline",
+        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
+        "alt_text": "Patient-Level Train, Validation, and Test Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1024,7 +1173,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO1"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-1",
@@ -1036,26 +1185,35 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m1-t5-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Over 70\u201380% of clinical narrative\u2014radiology impressions, discharge summaries, and nursing notes\u2014lives in unstructured text. Healthcare NLP extracts structured diagnoses, medications, and adverse events from this narrative.\n\n**Intuition:** A sentence like 'No evidence of pneumonia; rule out PE' contains medical terms ('pneumonia', 'PE'), but a naive keyword search fails because 'pneumonia' is negated and 'PE' could mean pulmonary embolism or pleural effusion.\n\n**Formal Definition:** Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text.\n\n**Architecture & Working:** Raw Clinical Note -> Sentence/Token Splitting -> Bio/Clinical Language Model -> NER + Negation -> Structured Codes.\n- De-identify Protected Health Information (names, dates, MRNs) before downstream NLP.\n- Tokenize clinical text handling medical abbreviations and punctuation.\n- Classify entity spans (Disease, Drug, Lab) and assertion status (Present, Negated, Uncertain).\n- Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts.\n\n**Python Example (Rule-Assisted Clinical Negation Check):**\n```python\ndef check_assertion(sentence: str, term: str) -> str:\n    s = sentence.lower()\n    idx = s.find(term.lower())\n    if idx == -1:\n        return 'ABSENT'\n    window = s[max(0, idx - 25):idx]\n    if any(neg in window for neg in ['no ', 'denies ', 'without ', 'negative for ']):\n        return 'NEGATED'\n    return 'PRESENT'\n\nprint(check_assertion('Chest X-ray shows no evidence of pneumonia.', 'pneumonia'))\n\n```\nExpected Output: `NEGATED`\n\n**Clinical Use Cases:** Automated ICD-10 billing coding from discharge summaries; Pharmacovigilance adverse drug reaction extraction\n\n**Clinical Safety:** De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy.",
+        "title": "Clinical NLP Pipeline, Normalization & Text Representations",
+        "formula_latex": "\\text{TF-IDF}(t, d) = \\text{TF}(t, d) \\times \\log\\left(\\frac{N}{\\text{DF}(t)}\\right)",
+        "linked_diagram_id": "diag-dl-m1-t5-1",
+        "content_markdown": "Natural Language Processing (NLP) enables computers to parse, structure, and reason over **unstructured clinical text** (progress notes, radiology impressions, discharge summaries), which accounts for roughly 80% of hospital documentation alongside **structured EHR tables** (ICD codes, numeric lab values).\n\n### Core Clinical Text Preprocessing Steps\n1. **Tokenization:** Splitting raw sentences into subwords or tokens (handling clinical units like `500mg` or `SpO2`).\n2. **Text Normalization:** Lowercasing, expanding standard abbreviations (`htn -> hypertension`), and stripping de-identified placeholders cleanly.\n3. **Stop-Word Removal:** Removing non-informative function words (*\"the\", \"is\", \"of\"*), while **preserving** critical clinical negations (`\"no\"`, `\"not\"`, `\"denies\"`, `\"without\"`).\n4. **Stemming vs. Lemmatization:** Stemming crudely chops suffixes (`\"pneumonia\" -> \"pneumon\"`), whereas **lemmatization** maps words to valid dictionary roots using grammar (`\"radiographs\" -> \"radiograph\"`).\n\n### Numerical Text Representations\n- **Bag of Words (BoW):** Counts token frequencies in a sparse vector, ignoring word order.\n- **TF-IDF:** Downweights ubiquitous hospital terms (e.g., *\"patient\"*) and highlights discriminative clinical terms (e.g., *\"pneumothorax\"*).\n- **Word Embeddings (Word2Vec / GloVe):** Dense low-dimensional vectors where semantically related concepts (`\"myocardial\"` and `\"infarction\"`) sit close together, though single vectors ignore polysemy.\n- **Transformers & Contextual Representations (BioBERT / ClinicalBERT):** Use self-attention to assign context-dependent embeddings\u2014distinguishing *\"discharge\"* (fluid) from *\"hospital discharge\"* automatically."
+      },
+      {
+        "id": "dl-m1-t5-sec-2",
+        "section_number": 2,
+        "section_type": "applications",
+        "title": "Clinical NER, Negation Detection, Applications & Worked Extraction",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m1-t5-0"
+        "linked_diagram_id": "diag-dl-m1-t5-1",
+        "content_markdown": "### Healthcare NLP Tasks & Limitations\n- **Clinical Named Entity Recognition (NER) & Medical Terminology Extraction:** Tagging spans as *Problem*, *Medication*, *Dosage*, or *Procedure* and linking them to standard ontologies (SNOMED CT, RxNorm, UMLS).\n- **Negation Detection (Critical Safety Step!):** Tools like NegEx or transformer classifiers determine whether a named entity is **present** (*\"confirmed pneumonia\"*) or **negated** (*\"no focal consolidation or pleural effusion\"*).\n- **Clinical Text Classification:** Routing radiology reports into normal vs. critical follow-up queues.\n- **Medical Document Summarization & Clinical Question Answering:** Condensing multi-week ICU notes into concise discharge handoffs and retrieving evidence-backed answers from clinical guidelines.\n- **Limitations:** Heavy jargon/abbreviations (`\"MS\"` = Multiple Sclerosis vs. Mitral Stenosis vs. Morphine Sulfate), copy-pasted note bloat, and hallucination risk in generative LLMs.\n\n### Worked Example: Extracting Information from a Synthetic Clinical Note\n**Synthetic Note:** *\"62yo male presents with persistent dry cough and fever 38.6\u00b0C. Denies chest pain. Prescribed Azithromycin 500 mg PO daily for 5 days. Chest X-ray shows no pneumothorax.\"*\n\n| Extracted Span | Entity Type | Normalized Concept | Assertion / Negation |\n| :--- | :--- | :--- | :--- |\n| `dry cough` | Symptom | Cough | **Present** |\n| `fever 38.6\u00b0C` | Symptom / Vital | Pyrexia | **Present** |\n| `chest pain` | Symptom | Chest Pain | **Negated** (`Denies`) |\n| `Azithromycin 500 mg PO daily` | Medication + Dose | Azithromycin (RxNorm) | **Active Order** |\n| `pneumothorax` | Finding | Pneumothorax | **Negated** (`no`) |\n\n```python\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\n\n# Toy synthetic clinical notes: 1 = respiratory finding, 0 = normal/negated\nnotes = [\n    \"bibasilar consolidation consistent with pneumonia\",\n    \"productive cough fever infiltrates in right lower lobe\",\n    \"clear lungs no focal consolidation no effusion\",\n    \"normal cardiac silhouette clear lung fields no acute disease\",\n]\nlabels = [1, 1, 0, 0]\n\nvec = TfidfVectorizer(ngram_range=(1, 2))\nX = vec.fit_transform(notes)\nmodel = LogisticRegression().fit(X, labels)\n\ntest_note = [\"no acute consolidation or pleural effusion\"]\npred = model.predict(vec.transform(test_note))[0]\nprint(\"Predicted label (1=Finding, 0=Normal):\", pred)\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m1-t5-0",
-        "title": "Natural Language Processing in Healthcare \u2014 Diagram",
+        "id": "diag-dl-m1-t5-1",
+        "title": "Clinical NLP Processing & Extraction Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/nlp-clinical-extraction.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m1-t5",
-        "title": "5. Natural Language Processing (NLP) in Healthcare \u2014 Architecture Diagram",
+        "id": "va-dl-m1-t5-nlp-in-healthcare-1",
+        "title": "Clinical NLP Processing & Extraction Pipeline",
         "storage_url": "/diagrams/dlmda/nlp-clinical-extraction.svg",
-        "alt_text": "Educational diagram for 5. Natural Language Processing (NLP) in Healthcare",
+        "alt_text": "Clinical NLP Processing & Extraction Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1160,35 +1318,49 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m2-t1-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Clinical adoption requires interpreting *why* a deep network flagged a scan, distinguishing genuine pathological cues from hospital-marker shortcuts.\n\n**Intuition:** An accurate model that looks at a 'PORTABLE' text stamp in the corner of an X-ray instead of the lung opacity is dangerous\u2014interpretability exposes such shortcuts.\n\n**Formal Definition:** Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy.\n\n**Architecture & Working:** Interpretation of Deep Learning Models in Medical Images structured computation flow.\n- Prepare normalized medical input tensors formatted for Interpretation of Deep Learning Models in Medical Images.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Auditing chest X-ray classifiers before multi-center clinical trials.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+        "title": "Black-Box Opacity, Explainable AI (XAI) & Local vs Global Methods",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m2-t1-0"
+        "linked_diagram_id": "diag-dl-m2-t1-1",
+        "content_markdown": "Deep neural networks often contain millions of interacting weights, earning the label **black-box models** because their internal decision logic is opaque to human clinicians. **Model interpretability** and **Explainable AI (XAI)** bridge this gap so radiologists and physicians can audit *why* a prediction was made, build calibrated **clinical trust**, and catch spurious shortcuts.\n\n### Local vs. Global Explanations\n- **Global Explanations:** Describe what the model has learned across the entire dataset (e.g., SHAP summary feature rankings across an EHR cohort, or visualizing what concepts neurons in layer 4 detect).\n- **Local Explanations:** Explain why the model predicted a specific outcome for *one individual patient scan* (e.g., a Grad-CAM heatmap on Patient X's chest radiograph).\n\n### Taxonomy of Medical Image Interpretation Methods\n- **Feature Visualization & Feature Maps:** Inspecting intermediate convolutional activations $A^k$ to verify early layers detect edges/lung borders and deeper layers respond to texture/nodules.\n- **Saliency Maps (Input Gradients):** Compute $\\left|\\frac{\\partial y^c}{\\partial X_{i,j}}\\right|$ to see which input pixels most change class score $y^c$; often noisy in practice.\n- **Class Activation Mapping (CAM):** Combines Global Average Pooling (GAP) over final feature maps with linear classifier weights, requiring architectural modification.\n- **Grad-CAM (Gradient-weighted CAM):** Generalizes CAM to *any* CNN without retraining by weighting final convolutional feature maps by their average class gradients.\n- **Occlusion Sensitivity:** Systematically slides a gray patch over the image and measures how much the predicted disease probability drops\u2014intuitive and model-agnostic, though computationally slow.\n- **LIME & SHAP:** Perturbation/game-theoretic local surrogates that attribute prediction shifts to superpixels (in images) or clinical variables (in EHR)."
       },
       {
         "id": "dl-m2-t1-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "Grad-CAM and Medical Image Explainability",
-        "content_markdown": "Grad-CAM uses gradients of a target diagnosis flowing into the final convolutional layer to highlight coarse spatial regions supporting the prediction.\n\n**Intuition:** Instead of asking every single pixel for its opinion, Grad-CAM asks the last spatial feature maps\u2014where high-level anatomy lives\u2014which regions mattered most for 'Pneumonia'.\n\n**Formal Definition:** Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k).\n\n**Architecture & Working:** Grad-CAM and Medical Image Explainability structured computation flow.\n- Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Overlaying heatmaps on chest radiographs to verify lung lesion localization.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "L^c_{\\text{Grad-CAM}} = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right), \\quad \\alpha_k^c = \\frac{1}{Z}\\sum_{i,j} \\frac{\\partial y^c}{\\partial A_{ij}^k}",
-        "linked_diagram_id": "diag-dl-m2-t1-1"
+        "title": "Grad-CAM Mathematics, Python Demonstration & Clinical Limitations",
+        "formula_latex": "\\alpha_k^c = \\frac{1}{Z} \\sum_i \\sum_j \\frac{\\partial y^c}{\\partial A_{i,j}^k}, \\qquad L_{\\text{Grad-CAM}}^c = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right)",
+        "linked_diagram_id": "diag-dl-m2-t1-1",
+        "content_markdown": "### Mathematical Formulation of Grad-CAM\nGiven a target class score $y^c$ (before Softmax) and final convolutional feature maps $A^k \\in \\mathbb{R}^{u \\times v}$ (with $Z = u \\cdot v$ spatial positions):\n1. **Neuron Importance Weight $\\alpha_k^c$:** Compute the global average of the gradient of $y^c$ with respect to each spatial pixel $(i, j)$ in feature map $k$:\n$$\\alpha_k^c = \\frac{1}{Z} \\sum_{i=1}^{u} \\sum_{j=1}^{v} \\frac{\\partial y^c}{\\partial A_{i,j}^k}$$\n2. **Weighted Combination & ReLU:** Take a weighted sum of feature maps and apply $\\text{ReLU}$ so only features with a *positive* influence on class $c$ are retained:\n$$L_{\\text{Grad-CAM}}^c = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right)$$\n3. **Overlay:** Bilinearly upsample $L_{\\text{Grad-CAM}}^c$ to the original image resolution and overlay as a translucent heatmap over the anatomical scan.\n\n```python\nimport numpy as np\n\n# Educational Grad-CAM computation over 2 feature maps (3x3)\nA = np.array([\n    [[0.2, 0.8, 0.9], [0.1, 0.7, 0.8], [0.0, 0.2, 0.3]],  # Feature map k=0\n    [[0.5, 0.1, 0.0], [0.4, 0.2, 0.1], [0.6, 0.3, 0.1]],  # Feature map k=1\n])\ngrads = np.array([\n    [[0.10, 0.40, 0.50], [0.10, 0.30, 0.40], [0.05, 0.10, 0.10]],\n    [[-0.2, -0.1, 0.0], [-0.1, -0.1, 0.0], [-0.2, -0.1, 0.0]],\n])\n\nalpha = grads.mean(axis=(1, 2))               # Global average pooling of gradients\ncam = np.maximum(0.0, np.tensordot(alpha, A, axes=(0, 0)))\ncam_norm = cam / (cam.max() + 1e-8)\n\nprint(\"Channel weights alpha:\", np.round(alpha, 4))\nprint(\"Normalized Grad-CAM (3x3):\\n\", np.round(cam_norm, 3))\n```\n\n### Common Explanation Failures, Model Uncertainty & Clinical Safety\n- **Coarse Spatial Resolution:** Final CNN feature maps (e.g., $7 \\times 7$) blur small lesions when upsampled to $512 \\times 512$.\n- **Confirmation Bias & Spurious Shortcuts:** A heatmap highlighting a portable X-ray text marker (`\"PORTABLE\"`) instead of the lung field exposes shortcut learning; conversely, a plausible-looking heatmap does not prove causal clinical reasoning.\n- **Model Uncertainty:** Even with a clean heatmap, high predictive entropy or out-of-distribution inputs require clinician review.\n\n**Exam Point:** Highlighted heatmap regions (Grad-CAM, Saliency, LIME) are **visual decision-support aids only**\u2014they **do not** independently establish a clinical diagnosis or replace radiologist/pathologist interpretation."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t1-0",
-        "title": "Interpretation of Deep Learning Models in Medical Images \u2014 Diagram",
+        "id": "diag-dl-m2-t1-1",
+        "title": "Grad-CAM Explainability Generation Workflow",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/gradcam-workflow.svg"
+      },
+      {
+        "id": "diag-dl-m2-t1-2",
+        "title": "CNN Feature Map Extraction & Classification",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/cnn-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t1",
-        "title": "1. Interpretation of deep learning models in medical images \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t1-interpretation-medical-images-1",
+        "title": "Grad-CAM Explainability Generation Workflow",
         "storage_url": "/diagrams/dlmda/gradcam-workflow.svg",
-        "alt_text": "Educational diagram for 1. Interpretation of deep learning models in medical images",
+        "alt_text": "Grad-CAM Explainability Generation Workflow",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t1-interpretation-medical-images-2",
+        "title": "CNN Feature Map Extraction & Classification",
+        "storage_url": "/diagrams/dlmda/cnn-architecture.svg",
+        "alt_text": "CNN Feature Map Extraction & Classification",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1281,7 +1453,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 50,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1292,42 +1464,64 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t2-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Convolutional Neural Networks (CNNs) exploit spatial locality and weight sharing to process 2D/3D medical images efficiently without exploding parameter counts.\n\n**Intuition:** Instead of assigning a separate weight to every pixel pair, a CNN slides small magnifying glasses (filters) across the scan to spot edges, textures, and lesions anywhere in the image.\n\n**Formal Definition:** A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads.\n\n**Architecture & Working:** Convolutional Neural Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for Convolutional Neural Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Detecting pulmonary nodules on chest radiographs and CT slices.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "(I * K)(i, j) = \\sum_{m}\\sum_{n} I(i+m, j+n) K(m, n)",
-        "linked_diagram_id": "diag-dl-m2-t2-0"
+        "section_type": "architecture",
+        "title": "Images as Tensors, Convolution, Padding, Stride & Receptive Field",
+        "formula_latex": "O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1, \\qquad \\text{Params} = (K_h \\cdot K_w \\cdot C_{\\text{in}} + 1) \\cdot C_{\\text{out}}",
+        "linked_diagram_id": "diag-dl-m2-t2-2",
+        "content_markdown": "Convolutional Neural Networks (CNNs) are specialized neural architectures designed for grid-structured data like 2D radiographs and 3D MRI volumes. Unlike flattened MLPs\u2014which destroy 2D spatial neighborhood relationships and explode in parameter count\u2014CNNs exploit **local receptive fields** and **weight sharing**.\n\n### Core CNN Building Blocks\n- **Images as Tensors:** A grayscale chest X-ray is a 3D tensor $(H \\times W \\times 1)$; an RGB dermatology photograph is $(H \\times W \\times 3)$; a multi-sequence brain MRI slice (T1, T2, FLAIR, T1c) is $(H \\times W \\times 4)$.\n- **Filters / Kernels & Feature Maps:** A small learnable filter $(K \\times K \\times C_{\\text{in}})$ slides across the image computing dot products to produce a 2D **feature map** highlighting edges, textures, or lesion boundaries.\n- **Padding ($P$):** Adding zeros around image borders (`Same` padding preserves spatial size; `Valid` uses $P=0$).\n- **Stride ($S$):** Step size of the kernel; $S=2$ halves spatial width and height.\n- **Receptive Field:** The region of the original input image that influences a given neuron; stacking $3 \\times 3$ conv layers expands the effective receptive field efficiently with fewer parameters.\n- **Pooling (Max vs. Average):** Max pooling takes the strongest local activation (preserves sharp edges/nodule peaks), while average pooling smooths local intensity; both reduce spatial resolution and add translation invariance.\n- **Batch Normalization, Flattening & Softmax:** BatchNorm stabilizes layer distributions during training; Flattening (or Global Average Pooling) converts feature maps into a vector for Fully Connected (FC) layers and **Softmax** class probabilities."
       },
       {
         "id": "dl-m2-t2-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Convolution, Padding, Stride and Pooling",
-        "content_markdown": "Convolution dimensions depend directly on input size N, padding P, kernel size K, and stride S, while pooling reduces spatial resolution and parameter count.\n\n**Intuition:** Padding adds a protective border around the scan so corner pixels aren't shrunk away; stride controls how big a step the filter takes; pooling summarizes regions by keeping the strongest signal.\n\n**Formal Definition:** 2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1.\n\n**Architecture & Working:** Convolution, Padding, Stride and Pooling structured computation flow.\n- Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Solved Numerical:** A 32x32 medical feature map passes through a 3x3 conv layer (P=1, S=1), followed by 2x2 max pooling (P=0, S=2) on a 28x28 map. Compute both output spatial sizes.\n- Formula: `O = floor((N + 2P - K)/S) + 1`\n- Steps: Conv: (32 + 2*1 - 3)/1 + 1 = 32. Pool: (28 + 0 - 2)/2 + 1 = 14.\n- Answer: **Conv output = 32x32; Pool output = 14x14**\n\n**Clinical Use Cases:** Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1",
-        "linked_diagram_id": "diag-dl-m2-t2-1"
+        "section_type": "numericals",
+        "title": "Five Solved CNN Numericals & Annotated Python CNN Implementation",
+        "formula_latex": "(I * K)(i, j) = \\sum_{m}\\sum_{n} I(i+m, j+n)K(m, n)",
+        "linked_diagram_id": "diag-dl-m2-t2-1",
+        "content_markdown": "### Five Solved CNN Numerical Examples\n\n1. **Output Feature Map Size (No Padding):** Input $N = 224 \\times 224$, kernel $K = 5$, padding $P = 0$, stride $S = 1$.\n$$O = \\left\\lfloor \\frac{224 + 2(0) - 5}{1} \\right\\rfloor + 1 = 220 \\implies 220 \\times 220$$\n\n2. **Output Feature Map Size (With Padding & Stride):** Input $N = 128 \\times 128$, $K = 3$, $P = 1$, $S = 2$.\n$$O = \\left\\lfloor \\frac{128 + 2(1) - 3}{2} \\right\\rfloor + 1 = \\left\\lfloor \\frac{127}{2} \\right\\rfloor + 1 = 63 + 1 = 64 \\implies 64 \\times 64$$\n\n3. **2D Convolution Patch Dot Product:** Compute single output cell for $3 \\times 3$ image patch $I = \\begin{bmatrix} 10 & 20 & 10 \\\\ 0 & 50 & 0 \\\\ 10 & 20 & 10 \\end{bmatrix}$ and kernel $K = \\begin{bmatrix} 0 & -1 & 0 \\\\ -1 & 4 & -1 \\\\ 0 & -1 & 0 \\end{bmatrix}$ (Laplacian edge filter).\n$$(I * K) = (20)(-1) + (0)(-1) + (50)(4) + (0)(-1) + (20)(-1) = -20 + 200 - 20 = 160$$\n\n4. **Max & Average Pooling Output Dimensions:** Input feature map $64 \\times 64 \\times 32$, pooling window $K_p = 2 \\times 2$, stride $S = 2$.\n$$O_{\\text{pool}} = \\left\\lfloor \\frac{64 - 2}{2} \\right\\rfloor + 1 = 32 \\implies 32 \\times 32 \\times 32$$\n*(Channels remain $32$; pooling operates independently per channel.)*\n\n5. **CNN Trainable Parameter Count:** A `Conv2D` layer has $C_{\\text{in}} = 3$ input channels, $C_{\\text{out}} = 32$ filters of size $3 \\times 3$ with bias.\n$$\\text{Params} = (3 \\times 3 \\times 3 + 1) \\times 32 = 28 \\times 32 = 896\\text{ parameters}$$\n\n```python\nimport torch\nimport torch.nn as nn\n\nclass MedicalImageCNN(nn.Module):\n    def __init__(self, num_classes: int = 2):\n        super().__init__()\n        # Block 1: 3x3 conv learns low-level edges -> BatchNorm -> ReLU -> MaxPool halves H,W\n        self.features = nn.Sequential(\n            nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),\n            nn.BatchNorm2d(16),\n            nn.ReLU(),\n            nn.MaxPool2d(kernel_size=2, stride=2),\n            # Block 2: 32 filters combine edges into anatomical textures\n            nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3, padding=1),\n            nn.BatchNorm2d(32),\n            nn.ReLU(),\n            nn.AdaptiveAvgPool2d((1, 1)),  # Global pooling shrinks 32xHxW -> 32x1x1\n        )\n        # Classifier maps 32 pooled features to class logits\n        self.classifier = nn.Linear(32, num_classes)\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        x = self.features(x)\n        x = torch.flatten(x, start_dim=1)\n        return self.classifier(x)\n\nmodel = MedicalImageCNN(num_classes=2)\nsample_xray = torch.randn(4, 1, 128, 128)  # Batch of 4 grayscale scans\nlogits = model(sample_xray)\nprint(\"Output logits shape:\", tuple(logits.shape))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t2-0",
-        "title": "Convolutional Neural Networks \u2014 Diagram",
+        "id": "diag-dl-m2-t2-1",
+        "title": "Complete Convolutional Neural Network Architecture",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/cnn-architecture.svg"
       },
       {
-        "id": "diag-dl-m2-t2-1",
-        "title": "Convolution, Padding, Stride and Pooling \u2014 Diagram",
+        "id": "diag-dl-m2-t2-2",
+        "title": "Sliding 2D Convolution Operation & Feature Map",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/convolution-operation.svg"
+      },
+      {
+        "id": "diag-dl-m2-t2-3",
+        "title": "Max Pooling & Spatial Downsampling",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/max-pooling.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t2",
-        "title": "2. Convolutional neural networks (CNNs) \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t2-cnn-1",
+        "title": "Complete Convolutional Neural Network Architecture",
         "storage_url": "/diagrams/dlmda/cnn-architecture.svg",
-        "alt_text": "Educational diagram for 2. Convolutional neural networks (CNNs)",
+        "alt_text": "Complete Convolutional Neural Network Architecture",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t2-cnn-2",
+        "title": "Sliding 2D Convolution Operation & Feature Map",
+        "storage_url": "/diagrams/dlmda/convolution-operation.svg",
+        "alt_text": "Sliding 2D Convolution Operation & Feature Map",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t2-cnn-3",
+        "title": "Max Pooling & Spatial Downsampling",
+        "storage_url": "/diagrams/dlmda/max-pooling.svg",
+        "alt_text": "Max Pooling & Spatial Downsampling",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1420,7 +1614,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1431,42 +1625,64 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t3-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Recurrent Neural Networks (RNNs) process sequential medical data\u2014such as ECG waveforms or longitudinal vitals\u2014by maintaining a hidden state vector updated at each time step.\n\n**Intuition:** An RNN reads a patient's chart visit by visit, carrying a running summary note in its memory (hidden state) from yesterday's visit to today's.\n\n**Formal Definition:** An RNN updates hidden state h_t = tanh(W_hh h_{t-1} + W_xh x_t + b) across sequence steps t = 1..T.\n\n**Architecture & Working:** Recurrent Neural Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for Recurrent Neural Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Predicting ICU deterioration from hourly heart rate and SpO2 sequences.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "\\mathbf{h}_t = \\tanh(\\mathbf{W}_{hh}\\mathbf{h}_{t-1} + \\mathbf{W}_{xh}\\mathbf{x}_t + \\mathbf{b}_h)",
-        "linked_diagram_id": "diag-dl-m2-t3-0"
+        "section_type": "architecture",
+        "title": "Sequential Data, RNN Unrolling, Sequence Topologies & BPTT",
+        "formula_latex": "h_t = \\tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h), \\qquad \\hat{y}_t = \\text{softmax}(W_{hy} h_t + b_y)",
+        "linked_diagram_id": "diag-dl-m2-t3-1",
+        "content_markdown": "Feedforward networks assume independent fixed-length inputs and cannot natively carry memory from past time steps. **Recurrent Neural Networks (RNNs)** maintain a hidden state vector $h_t$ updated recursively at each time step $t$, making them ideal for **sequential clinical data** such as ECG waveforms, ICU vitals trajectories, and clinical note tokens.\n\n### Sequence Input\u2013Output Topologies\n- **One-to-One:** Fixed input to fixed output (standard classifier).\n- **One-to-Many:** Single image to sequence (radiology image-to-report captioning).\n- **Many-to-One:** Sequence to single outcome (24-hour ICU vitals $\\rightarrow$ sepsis risk score).\n- **Many-to-Many:** Sequence to sequence (token-level clinical NER tagging, or continuous bedside arrhythmia classification).\n\n### Backpropagation Through Time (BPTT) & Gradient Pathologies\nUnrolling an RNN across $T$ steps reveals shared weights $W_{hh}$ multiplied repeatedly along the chain rule:\n- **Vanishing Gradients:** If singular values of $W_{hh}$ or $\\tanh'$ are $< 1$, gradients decay exponentially over long gaps, causing the RNN to forget early patient events (e.g., an allergy noted 40 steps earlier).\n- **Exploding Gradients:** If singular values $> 1$, gradients blow up to `NaN`\u2014mitigated via **gradient clipping** (`clip_grad_norm_`)."
       },
       {
         "id": "dl-m2-t3-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "LSTM and GRU Networks",
-        "content_markdown": "LSTM and GRU architectures introduce learned gating mechanisms to preserve long-range clinical dependencies and mitigate vanishing gradients in vanilla RNNs.\n\n**Intuition:** An LSTM acts like a smart notebook with three valves: a forget valve to erase old irrelevant labs, an input valve to write new symptoms, and an output valve to share what matters now.\n\n**Formal Definition:** Long Short-Term Memory (LSTM) uses forget, input, and output gates around a linear cell state C_t; GRU merges cell and hidden states into update and reset gates.\n\n**Architecture & Working:** LSTM and GRU Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for LSTM and GRU Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Doctor AI longitudinal diagnosis prediction across multi-year EHR timelines.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "\\mathbf{C}_t = \\mathbf{f}_t \\odot \\mathbf{C}_{t-1} + \\mathbf{i}_t \\odot \\tilde{\\mathbf{C}}_t",
-        "linked_diagram_id": "diag-dl-m2-t3-1"
+        "title": "LSTM & GRU Gates, Comparison, Numerical Example & Python Code",
+        "formula_latex": "f_t = \\sigma(W_f [h_{t-1}, x_t] + b_f), \\quad c_t = f_t \\odot c_{t-1} + i_t \\odot \\tilde{c}_t",
+        "linked_diagram_id": "diag-dl-m2-t3-2",
+        "content_markdown": "### RNN vs. LSTM vs. GRU Comparison\n\n| Architecture | Memory Mechanism | Gates Used | Parameters | Best Healthcare Fit |\n| :--- | :--- | :--- | :--- | :--- |\n| **Vanilla RNN** | Single hidden state $h_t$ | None | Lowest | Very short sequences ($< 10$ steps) |\n| **LSTM** | Separate cell state $c_t$ (\"constant error carousel\") + hidden state $h_t$ | **Forget ($f_t$), Input ($i_t$), Output ($o_t$)** | Highest ($4\\times$ RNN) | Long ICU stays, multi-year EHR trajectories, complex ECG strips |\n| **GRU** | Merges cell and hidden state into $h_t$ | **Update ($z_t$), Reset ($r_t$)** | Medium ($3\\times$ RNN) | Moderate-length clinical time series with smaller datasets |\n\n### Solved Hidden-State Numerical Example\nFor a 1D vanilla RNN at step $t=1$: $h_0 = 0.0$, input $x_1 = 0.5$, weights $W_{xh} = 0.8$, $W_{hh} = 0.6$, bias $b_h = 0.1$:\n$$h_1 = \\tanh(0.6 \\cdot 0.0 + 0.8 \\cdot 0.5 + 0.1) = \\tanh(0.50) \\approx 0.4621$$\nAt step $t=2$ with $x_2 = 1.0$:\n$$h_2 = \\tanh(0.6 \\cdot 0.4621 + 0.8 \\cdot 1.0 + 0.1) = \\tanh(1.1773) \\approx 0.8266$$\n\n```python\nimport torch\nimport torch.nn as nn\n\nclass ClinicalLSTMClassifier(nn.Module):\n    def __init__(self, input_features: int = 4, hidden_dim: int = 16):\n        super().__init__()\n        self.lstm = nn.LSTM(input_features, hidden_dim, batch_first=True)\n        self.head = nn.Linear(hidden_dim, 1)\n\n    def forward(self, seq: torch.Tensor) -> torch.Tensor:\n        # seq shape: (batch, time_steps, features) e.g., (8, 24, 4) for 24h ICU vitals\n        _, (h_last, _) = self.lstm(seq)\n        return torch.sigmoid(self.head(h_last[-1]))\n\nmodel = ClinicalLSTMClassifier()\nvitals_seq = torch.randn(8, 24, 4)\nprint(\"Risk probability shape:\", tuple(model(vitals_seq).shape))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t3-0",
-        "title": "Recurrent Neural Networks \u2014 Diagram",
+        "id": "diag-dl-m2-t3-1",
+        "title": "Folded vs Unrolled Recurrent Neural Network",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/rnn-architecture.svg"
       },
       {
-        "id": "diag-dl-m2-t3-1",
-        "title": "LSTM and GRU Networks \u2014 Diagram",
+        "id": "diag-dl-m2-t3-2",
+        "title": "LSTM Cell (Forget, Input, Output Gates)",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/lstm-architecture.svg"
+      },
+      {
+        "id": "diag-dl-m2-t3-3",
+        "title": "GRU Cell (Update & Reset Gates)",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/gru-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t3",
-        "title": "3. Recurrent neural networks (RNNs) \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t3-rnn-1",
+        "title": "Folded vs Unrolled Recurrent Neural Network",
         "storage_url": "/diagrams/dlmda/rnn-architecture.svg",
-        "alt_text": "Educational diagram for 3. Recurrent neural networks (RNNs)",
+        "alt_text": "Folded vs Unrolled Recurrent Neural Network",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t3-rnn-2",
+        "title": "LSTM Cell (Forget, Input, Output Gates)",
+        "storage_url": "/diagrams/dlmda/lstm-architecture.svg",
+        "alt_text": "LSTM Cell (Forget, Input, Output Gates)",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t3-rnn-3",
+        "title": "GRU Cell (Update & Reset Gates)",
+        "storage_url": "/diagrams/dlmda/gru-architecture.svg",
+        "alt_text": "GRU Cell (Update & Reset Gates)",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1559,7 +1775,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 35,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1570,27 +1786,36 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t4-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "A Restricted Boltzmann Machine (RBM) is a two-layer energy-based generative model with visible and hidden units and no intra-layer connections, enabling tractable Gibbs sampling.\n\n**Intuition:** Think of visible units as observed patient symptoms and hidden units as underlying syndromes; the bipartite rule means symptoms don't directly wire to each other, making inference fast.\n\n**Formal Definition:** An RBM defines a joint Boltzmann probability P(v, h) = exp(-E(v, h)) / Z over bipartite visible v and hidden h units.\n\n**Architecture & Working:** Restricted Boltzmann Machines structured computation flow.\n- Prepare normalized medical input tensors formatted for Restricted Boltzmann Machines.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Unsupervised feature discovery and pretraining on high-dimensional physiological signals.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "E(\\mathbf{v}, \\mathbf{h}) = -\\mathbf{a}^\\top \\mathbf{v} - \\mathbf{b}^\\top \\mathbf{h} - \\mathbf{v}^\\top \\mathbf{W} \\mathbf{h}",
-        "linked_diagram_id": "diag-dl-m2-t4-0"
+        "section_type": "architecture",
+        "title": "Energy-Based Models, RBM Architecture & Energy Equation",
+        "formula_latex": "E(v, h) = -\\sum_{i} a_i v_i - \\sum_{j} b_j h_j - \\sum_{i, j} v_i W_{ij} h_j, \\qquad P(v, h) = \\frac{e^{-E(v, h)}}{Z}",
+        "linked_diagram_id": "diag-dl-m2-t4-1",
+        "content_markdown": "A **Restricted Boltzmann Machine (RBM)** is an undirected **energy-based generative stochastic neural network** consisting of two layers: a **visible layer** $v \\in \\{0, 1\\}^m$ (representing observed clinical inputs) and a **hidden layer** $h \\in \\{0, 1\\}^n$ (representing latent factors).\n\n### Why \"Restricted\"?\n- A general **Boltzmann Machine** permits all-to-all connections (visible\u2013visible and hidden\u2013hidden), making exact inference intractable.\n- An **RBM restricts connections strictly to a bipartite graph**: every visible unit connects to every hidden unit, with **zero intra-layer connections**. This makes hidden units conditionally independent given visible units ($P(h\\mid v) = \\prod_j P(h_j\\mid v)$) and vice versa!\n\n### Term-by-Term Explanation of the Energy Equation\n$$E(v, h) = -a^T v - b^T h - v^T W h$$\n- $v_i$: Binary state of visible unit $i$ (e.g., presence of symptom $i$).\n- $h_j$: Binary state of latent hidden unit $j$ (e.g., underlying syndrome factor).\n- $a_i, b_j$: Visible and hidden bias vectors controlling baseline activation propensity.\n- $W_{ij}$: Symmetric connection weight between visible unit $i$ and hidden unit $j$.\n- $Z = \\sum_{v,h} e^{-E(v,h)}$: Partition function normalizing $P(v, h) = e^{-E(v, h)} / Z$ so low-energy states have high probability."
+      },
+      {
+        "id": "dl-m2-t4-sec-2",
+        "section_number": 2,
+        "section_type": "training",
+        "title": "Gibbs Sampling, Contrastive Divergence (CD-k), Healthcare Uses & Demo",
+        "formula_latex": "\\Delta W_{ij} = \\eta \\left( \\langle v_i h_j \\rangle_{\\text{data}} - \\langle v_i h_j \\rangle_{\\text{recon}} \\right)",
+        "linked_diagram_id": "diag-dl-m2-t4-1",
+        "content_markdown": "### Training via Contrastive Divergence (CD-$k$)\nExact computation of the partition function $Z$ is exponential in size. Hinton's **Contrastive Divergence** approximates the log-likelihood gradient in 4 fast steps:\n1. **Positive Phase:** Clamp training data $v^{(0)}$ and sample hidden probabilities $P(h_j=1\\mid v^{(0)}) = \\sigma(b_j + \\sum_i v_i^{(0)} W_{ij})$.\n2. **Reconstruction (Gibbs Step):** Sample binary $h^{(0)}$, then reconstruct visible probabilities $v^{(1)}$ via $P(v_i=1\\mid h^{(0)}) = \\sigma(a_i + \\sum_j W_{ij} h_j^{(0)})$.\n3. **Negative Phase:** Sample $h^{(1)}$ from $v^{(1)}$.\n4. **Weight Update:** $\\Delta W = \\eta (v^{(0)} h^{(0)T} - v^{(1)} h^{(1)T})$.\n\n- **Healthcare Applications & Limitations:** Unsupervised feature extraction from unlabeled MRI patches, missing-value imputation in sparse symptom questionnaires, and pretraining DBNs. Limited in modern pipelines because CD-$k$ mixes slowly on high-resolution images compared to CNNs/VAEs/Diffusion models.\n\n```python\nimport numpy as np\n\ndef sigmoid(x):\n    return 1.0 / (1.0 + np.exp(-x))\n\n# Tiny 4-visible -> 2-hidden RBM Contrastive Divergence (CD-1) demonstration\nrng = np.random.default_rng(7)\nv0 = np.array([[1.0, 1.0, 0.0, 0.0]])  # Synthetic binary symptom vector\nW = rng.normal(0, 0.1, size=(4, 2))\na = np.zeros((1, 4))\nb = np.zeros((1, 2))\n\np_h0 = sigmoid(v0 @ W + b)\nh0 = (rng.random(p_h0.shape) < p_h0).astype(float)\np_v1 = sigmoid(h0 @ W.T + a)\np_h1 = sigmoid(p_v1 @ W + b)\n\nW_updated = W + 0.1 * (v0.T @ p_h0 - p_v1.T @ p_h1)\nprint(\"Reconstruction error:\", round(float(np.mean((v0 - p_v1) ** 2)), 4))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t4-0",
-        "title": "Restricted Boltzmann Machines \u2014 Diagram",
+        "id": "diag-dl-m2-t4-1",
+        "title": "Restricted Boltzmann Machine (Bipartite Architecture & CD-k)",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/restricted-boltzmann-machine.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t4",
-        "title": "4. Restricted Boltzmann machines (RBMs) \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t4-rbm-1",
+        "title": "Restricted Boltzmann Machine (Bipartite Architecture & CD-k)",
         "storage_url": "/diagrams/dlmda/restricted-boltzmann-machine.svg",
-        "alt_text": "Educational diagram for 4. Restricted Boltzmann machines (RBMs)",
+        "alt_text": "Restricted Boltzmann Machine (Bipartite Architecture & CD-k)",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1683,7 +1908,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 35,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1694,27 +1919,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t5-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Deep Belief Networks (DBNs) stack multiple RBMs trained greedily layer by layer in an unsupervised fashion, followed by supervised fine-tuning.\n\n**Intuition:** Historically, before ReLU and ResNets, DBNs solved deep training by teaching one layer at a time to reconstruct its inputs before attaching a final label classifier.\n\n**Formal Definition:** A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning.\n\n**Architecture & Working:** Deep Belief Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for Deep Belief Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Historical EEG seizure feature pretraining with limited labeled epochs.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "P(\\mathbf{v}, \\mathbf{h}^{(1)}, \\mathbf{h}^{(2)}) = P(\\mathbf{v} \\mid \\mathbf{h}^{(1)}) P(\\mathbf{h}^{(1)}, \\mathbf{h}^{(2)})",
-        "linked_diagram_id": "diag-dl-m2-t5-0"
+        "section_type": "architecture",
+        "title": "DBN Architecture, Stacked RBM Pretraining & Fine-Tuning",
+        "formula_latex": "P(v, h^1, h^2, h^3) = P(v\\mid h^1) P(h^1\\mid h^2) P(h^2, h^3)",
+        "linked_diagram_id": "diag-dl-m2-t5-1",
+        "content_markdown": "A **Deep Belief Network (DBN)** is a hybrid probabilistic generative model formed by stacking multiple RBMs so that the hidden activations of one layer serve as the visible inputs for the next layer.\n\n### Crucial Architectural Distinction\n- **During Pretraining:** Layers are trained **bottom-up as individual undirected RBMs** using greedy layer-wise Contrastive Divergence (unsupervised).\n- **Final DBN Probabilistic Model:** Once stacked, the **top two layers form an undirected RBM** (associative memory), while all **lower connections become directed top-down generative edges** ($h^2 \\rightarrow h^1 \\rightarrow v$).\n\n### Two-Stage DBN Training Workflow\n1. **Stage 1 \u2014 Greedy Layer-Wise Unsupervised Pretraining:** Train $\\text{RBM}_1$ on raw unlabeled medical scans/EHR vectors. Freeze $\\text{RBM}_1$ weights, transform data into $h^{(1)}$, and train $\\text{RBM}_2$ on $h^{(1)}$. Repeat upward to initialize deep weights near a good basin of attraction.\n2. **Stage 2 \u2014 Supervised Fine-Tuning:** Append a Softmax/Sigmoid classification layer and fine-tune all weights end-to-end with backpropagation on labeled patient cases.\n\n### DBN vs. RBM vs. Standard DNN\n\n| Property | Single RBM | Deep Belief Network (DBN) | Standard DNN (MLP) |\n| :--- | :--- | :--- | :--- |\n| **Depth** | Shallow (1 hidden layer) | Deep (stacked hierarchy) | Deep (arbitrary layers) |\n| **Initialization** | Random | Greedy unsupervised RBM pretraining | Random (Xavier / He) |\n| **Directedness** | Undirected bipartite | Top 2 undirected; lower directed | Strictly directed feedforward |\n| **Best Use Case** | Simple feature encoding | Scarce labeled medical data + large unlabeled pool | Large labeled datasets with BatchNorm/ReLU |\n\n```python\nimport numpy as np\n\n# Educational 2-stage greedy pretraining representation flow (shapes only)\nX_unlabeled = np.random.binomial(1, 0.5, size=(10, 8)).astype(float)\nW1 = np.random.normal(0, 0.1, size=(8, 4))\nW2 = np.random.normal(0, 0.1, size=(4, 2))\nsig = lambda z: 1.0 / (1.0 + np.exp(-z))\n\nh1_features = sig(X_unlabeled @ W1)   # Output of RBM-1 becomes input to RBM-2\nh2_features = sig(h1_features @ W2)   # Deep hierarchical representation\nprint(\"DBN hierarchical shapes:\", X_unlabeled.shape, \"->\", h1_features.shape, \"->\", h2_features.shape)\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t5-0",
-        "title": "Deep Belief Networks \u2014 Diagram",
+        "id": "diag-dl-m2-t5-1",
+        "title": "Deep Belief Network (Stacked RBM Pretraining + Fine-Tuning)",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/deep-belief-network.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t5",
-        "title": "5. Deep belief networks (DBNs) \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t5-dbn-1",
+        "title": "Deep Belief Network (Stacked RBM Pretraining + Fine-Tuning)",
         "storage_url": "/diagrams/dlmda/deep-belief-network.svg",
-        "alt_text": "Educational diagram for 5. Deep belief networks (DBNs)",
+        "alt_text": "Deep Belief Network (Stacked RBM Pretraining + Fine-Tuning)",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1807,7 +2032,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 60,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1818,57 +2043,50 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t6-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "A neural network organizes neurons into input, hidden, and output layers connected by learnable weight matrices and nonlinear activations.\n\n**Intuition:** Think of layers as an assembly line: raw inputs enter at the front, each station refines a partial representation, and the final station outputs a prediction.\n\n**Formal Definition:** A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta.\n\n**Architecture & Working:** Fundamentals of Neural Network Architecture structured computation flow.\n- Prepare normalized medical input tensors formatted for Fundamentals of Neural Network Architecture.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Constructing a 3-layer MLP for diabetes risk classification.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "\\mathbf{h}^{(l)} = f\\!\\left(\\mathbf{W}^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{b}^{(l)}\\right)",
-        "linked_diagram_id": "diag-dl-m2-t6-0"
+        "section_type": "architecture",
+        "title": "DNN Depth, Width, Training Hyperparameters & Regularization",
+        "formula_latex": "\\mathcal{L}_{\\text{MSE}} = \\frac{1}{N}\\sum_{i=1}^N (y_i - \\hat{y}_i)^2, \\qquad \\mathcal{L}_{\\text{BCE}} = -\\big[y\\log\\hat{y} + (1-y)\\log(1-\\hat{y})\\big]",
+        "linked_diagram_id": "diag-dl-m2-t6-1",
+        "content_markdown": "A **Deep Neural Network (DNN)** stacks an input layer, multiple dense hidden layers (**depth** = number of layers; **width** = neurons per layer), and a task-specific output layer.\n\n### Training Mechanics & Regularization\n- **Epoch vs. Batch Size:** An **epoch** is one full pass over the entire training cohort; **batch size** (e.g., 32 patients) is the subset processed per gradient step.\n- **Learning Rate ($\\eta$) & Optimizers:** $\\eta$ scales weight updates; optimizers like **SGD with Momentum** and **Adam** adapt step sizes for faster convergence.\n- **Dropout & Batch Normalization:** **Dropout** randomly zeroes hidden units (e.g., $p=0.3$) during training to prevent co-adaptation/overfitting; **BatchNorm** normalizes layer activations per mini-batch, stabilizing deep gradient flow."
       },
       {
         "id": "dl-m2-t6-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Deep Neural Networks",
-        "content_markdown": "Deep Neural Networks (DNNs) extend shallow networks with many hidden layers, enabling compositional feature hierarchies at the cost of vanishing gradients if improperly initialized.\n\n**Intuition:** A shallow network tries to jump straight from raw numbers to a diagnosis in one leap; a deep network takes structured stepping stones.\n\n**Formal Definition:** A Deep Neural Network is a multilayer neural architecture with L >= 3 parameterized hidden transformations trained with gradient optimization.\n\n**Architecture & Working:** Deep Neural Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for Deep Neural Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Deep tabular mortality prediction across multi-hospital ICU cohorts.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "\\hat{\\mathbf{y}} = (f_L \\circ \\dots \\circ f_1)(\\mathbf{x})",
-        "linked_diagram_id": "diag-dl-m2-t6-1"
-      },
-      {
-        "id": "dl-m2-t6-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Comparison of Deep Learning Architectures",
-        "content_markdown": "Selecting between MLPs, CNNs, RNNs/LSTMs, DBNs, and GANs depends on whether the clinical task involves tabular vectors, spatial scans, temporal sequences, or synthesis.\n\n**Intuition:** Just as a hospital uses an X-ray machine for bones and an ECG for heart rhythm, engineers match the neural architecture to the structure of the medical data.\n\n**Formal Definition:** Architectural comparison evaluates inductive bias, parameter sharing, temporal memory, generative capability, and explainability across neural families.\n\n**Architecture & Working:** Comparison of Deep Learning Architectures structured computation flow.\n- Prepare normalized medical input tensors formatted for Comparison of Deep Learning Architectures.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Designing hybrid CNN+LSTM pipelines for ultrasound video analysis.\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m2-t6-2"
+        "section_type": "numericals",
+        "title": "Solved DNN Numericals (Forward, Loss, GD Update, Params) & Code",
+        "formula_latex": "w_{\\text{new}} = w_{\\text{old}} - \\eta \\frac{\\partial \\mathcal{L}}{\\partial w}",
+        "linked_diagram_id": "diag-dl-m2-t6-2",
+        "content_markdown": "### Solved Step-by-Step Numericals\n1. **Forward Propagation:** Input $x = 2.0$, weight $w = 0.4$, bias $b = 0.2$ $\\implies z = 0.4(2.0) + 0.2 = 1.0$, $\\hat{y} = \\sigma(1.0) \\approx 0.7311$.\n2. **Mean Squared Error (MSE):** If $y = 1.0$, $\\mathcal{L}_{\\text{MSE}} = (1.0 - 0.7311)^2 = (0.2689)^2 \\approx 0.0723$.\n3. **Binary Cross-Entropy (BCE):** For $y = 1$, $\\mathcal{L}_{\\text{BCE}} = -\\ln(0.7311) \\approx 0.3132$.\n4. **Gradient Descent Weight Update:** Given $w = 0.4$, gradient $\\frac{\\partial \\mathcal{L}}{\\partial w} = -0.5378$, and $\\eta = 0.1$:\n$$w_{\\text{new}} = 0.4 - (0.1)(-0.5378) = 0.4538$$\n5. **Parameter Calculation:** A `10 -> 32 -> 16 -> 1` DNN has $(10\\cdot 32 + 32) + (32\\cdot 16 + 16) + (16\\cdot 1 + 1) = 352 + 528 + 17 = 897$ trainable parameters.\n\n```python\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neural_network import MLPClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\nscaler = StandardScaler().fit(X_tr)\n\ndnn = MLPClassifier(hidden_layer_sizes=(64, 32), activation=\"relu\", max_iter=300, random_state=42)\ndnn.fit(scaler.transform(X_tr), y_tr)\nprint(f\"Held-out test accuracy: {dnn.score(scaler.transform(X_te), y_te):.4f}\")\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t6-0",
-        "title": "Fundamentals of Neural Network Architecture \u2014 Diagram",
-        "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/artificial-neural-network.svg"
-      },
-      {
         "id": "diag-dl-m2-t6-1",
-        "title": "Deep Neural Networks \u2014 Diagram",
+        "title": "Multilayer Deep Neural Network Architecture",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/deep-neural-network.svg"
       },
       {
         "id": "diag-dl-m2-t6-2",
-        "title": "Comparison of Deep Learning Architectures \u2014 Diagram",
+        "title": "Forward & Backpropagation Optimization Loop",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/cnn-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/backpropagation.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t6",
-        "title": "6. Deep neural network (DNN) \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/artificial-neural-network.svg",
-        "alt_text": "Educational diagram for 6. Deep neural network (DNN)",
+        "id": "va-dl-m2-t6-dnn-1",
+        "title": "Multilayer Deep Neural Network Architecture",
+        "storage_url": "/diagrams/dlmda/deep-neural-network.svg",
+        "alt_text": "Multilayer Deep Neural Network Architecture",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m2-t6-dnn-2",
+        "title": "Forward & Backpropagation Optimization Loop",
+        "storage_url": "/diagrams/dlmda/backpropagation.svg",
+        "alt_text": "Forward & Backpropagation Optimization Loop",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -1961,7 +2179,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO2"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-2",
@@ -1972,27 +2190,36 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m2-t7-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Generative Adversarial Networks (GANs) pit a Generator against a Discriminator in a minimax game to synthesize realistic data distributions, such as synthetic medical images for augmentation.\n\n**Intuition:** The Generator acts like an art forger trying to paint realistic chest X-rays, while the Discriminator acts like a radiology detective spotting fakes\u2014both improve together.\n\n**Formal Definition:** A GAN optimizes min_G max_D E[log D(x)] + E[log(1 - D(G(z)))], driving generated samples G(z) toward the real data distribution.\n\n**Architecture & Working:** Generative Adversarial Networks structured computation flow.\n- Prepare normalized medical input tensors formatted for Generative Adversarial Networks.\n- Execute forward transformation through parameterized layers.\n- Compute objective loss and update weights using gradient optimization.\n- Evaluate generalization and clinical interpretability on held-out patients.\n\n**Clinical Use Cases:** Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI).\n\n**Clinical Safety:** Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
-        "formula_latex": "\\min_G \\max_D V(D, G) = \\mathbb{E}_{x \\sim p_{data}}[\\log D(x)] + \\mathbb{E}_{z \\sim p_z}[\\log(1 - D(G(z)))]",
-        "linked_diagram_id": "diag-dl-m2-t7-0"
+        "section_type": "architecture",
+        "title": "Generative vs Discriminative, Adversarial Minimax Objective & Variants",
+        "formula_latex": "\\min_G \\max_D V(D, G) = \\mathbb{E}_{x \\sim p_{\\text{data}}}[\\log D(x)] + \\mathbb{E}_{z \\sim p_z}[\\log(1 - D(G(z)))]",
+        "linked_diagram_id": "diag-dl-m2-t7-1",
+        "content_markdown": "- **Discriminative Models** learn $P(y\\mid x)$ to separate classes (e.g., normal vs. tumor).\n- **Generative Models** learn $P(x)$ or $P(x\\mid y)$ to synthesize realistic new samples.\n\n### GAN Components & Minimax Game\nA **Generative Adversarial Network (GAN)** pits two neural networks against each other in a zero-sum game:\n- **Generator $G(z)$:** Maps random latent noise $z \\sim \\mathcal{N}(0, I)$ into a synthetic image $G(z)$ trying to fool $D$.\n- **Discriminator $D(x)$:** Outputs the probability that input $x$ came from real hospital scans rather than $G$.\n- **Minimax Objective:** $D$ maximizes $\\log D(x) + \\log(1 - D(G(z)))$ (correctly spotting real vs. fake), while $G$ minimizes $\\log(1 - D(G(z)))$ (maximizing fake realism). At Nash equilibrium, $p_g = p_{\\text{data}}$ and $D(x) = 0.5$.\n\n### Variants, Training Pathologies & Medical Applications\n- **DCGAN:** Replaces dense layers with strided/transposed convolutions and BatchNorm for sharp 2D images.\n- **Conditional GAN (cGAN):** Conditions $G(z, y)$ on class labels or segmentation masks (e.g., generating MRI with a desired tumor mask).\n- **Training Challenges:** **Mode collapse** (generator produces only a few repetitive lesion patterns) and oscillating **training instability** between $G$ and $D$.\n- **Medical Applications:** Data augmentation for rare diseases, CT-to-MRI cross-modality image translation, and low-dose CT / accelerated MRI image reconstruction."
+      },
+      {
+        "id": "dl-m2-t7-sec-2",
+        "section_number": 2,
+        "section_type": "safety",
+        "title": "Educational GAN Demo & Ethical/Clinical Validity Boundaries",
+        "formula_latex": null,
+        "linked_diagram_id": "diag-dl-m2-t7-1",
+        "content_markdown": "```python\nimport torch\nimport torch.nn as nn\n\n# Lightweight educational GAN step on 16-dim synthetic vectors\nG = nn.Sequential(nn.Linear(8, 16), nn.ReLU(), nn.Linear(16, 16), nn.Tanh())\nD = nn.Sequential(nn.Linear(16, 16), nn.LeakyReLU(0.2), nn.Linear(16, 1), nn.Sigmoid())\nbce = nn.BCELoss()\n\nreal_batch = torch.randn(4, 16)\nnoise = torch.randn(4, 8)\nfake_batch = G(noise)\n\nd_loss = bce(D(real_batch), torch.ones(4, 1)) + bce(D(fake_batch.detach()), torch.zeros(4, 1))\ng_loss = bce(D(fake_batch), torch.ones(4, 1))\nprint(f\"Demo step -> D_loss={d_loss.item():.4f}, G_loss={g_loss.item():.4f}\")\n```\n\n**Exam Point:** Synthetic medical images generated by GANs may look visually convincing yet hallucinate missing vessels or alter tumor margins. **Never claim synthetic medical images are clinically valid without quantitative radiologist evaluation and downstream diagnostic verification.**"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m2-t7-0",
-        "title": "Generative Adversarial Networks \u2014 Diagram",
+        "id": "diag-dl-m2-t7-1",
+        "title": "Generative Adversarial Network (Adversarial Minimax Loop)",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/gan-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m2-t7",
-        "title": "7. Generative adversarial network (GAN) \u2014 Architecture Diagram",
+        "id": "va-dl-m2-t7-gan-1",
+        "title": "Generative Adversarial Network (Adversarial Minimax Loop)",
         "storage_url": "/diagrams/dlmda/gan-architecture.svg",
-        "alt_text": "Educational diagram for 7. Generative adversarial network (GAN)",
+        "alt_text": "Generative Adversarial Network (Adversarial Minimax Loop)",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2085,7 +2312,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO3"
     ],
-    "read_time_minutes": 80,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-3",
@@ -2096,72 +2323,50 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m3-t1-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Designing a clinical DNN involves choosing layer depth, width, normalization, and residual connections to ensure stable optimization.\n\n**Intuition:** Think of DNN design like designing a multi-story hospital building: you need strong elevators (skip connections) and steady climate control (normalization) so signals reach every floor.\n\n**Formal Definition:** A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning.\n\n**Architecture & Working:** Deep Neural Network Architecture clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Multi-layer clinical risk prediction across standardized patient cohorts.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m3-t1-0"
+        "section_type": "architecture",
+        "title": "Architecture Design, Initialization, Chain Rule & Optimizers",
+        "formula_latex": "\\frac{\\partial \\mathcal{L}}{\\partial w_{ij}^{(1)}} = \\frac{\\partial \\mathcal{L}}{\\partial \\hat{y}} \\cdot \\frac{\\partial \\hat{y}}{\\partial z^{(2)}} \\cdot \\frac{\\partial z^{(2)}}{\\partial a^{(1)}} \\cdot \\frac{\\partial a^{(1)}}{\\partial z^{(1)}} \\cdot x_i",
+        "linked_diagram_id": "diag-dl-m3-t1-1",
+        "content_markdown": "Building an effective deep neural network for clinical tabular or multi-omic data requires principled choices across **depth, width, weight initialization, optimization, and regularization**\u2014going beyond basic perceptrons to reliable end-to-end training.\n\n### Architectural & Initialization Decisions\n- **Input & Output Design:** Input neurons match normalized clinical predictors ($d_{\\text{in}}$); output design depends on the clinical task (1 linear neuron for length-of-stay regression, 1 Sigmoid for binary risk, $C$ Softmax neurons for disease staging).\n- **Hidden Layer Width & Depth:** Funnel widths (e.g., `64 -> 32 -> 16`) compress high-dimensional biomarkers into compact patient risk manifolds.\n- **Weight Initialization:** Zero initialization fails due to symmetry breaking! Use **He (Kaiming) initialization** ($\\text{Var}(W) = 2/n_{\\text{in}}$) with **ReLU** and **Xavier (Glorot) initialization** ($\\text{Var}(W) = 2/(n_{\\text{in}} + n_{\\text{out}})$) with **Sigmoid/Tanh** to prevent vanishing/exploding variance at epoch 0.\n\n### Optimization Algorithms Compared\n- **SGD:** $w_{t+1} = w_t - \\eta g_t$. Simple, noisy mini-batch updates can help generalization but oscillate in narrow loss valleys.\n- **SGD with Momentum:** $v_t = \\beta v_{t-1} + (1 - \\beta) g_t$; accumulates velocity across consistent gradients to accelerate through plateaus.\n- **Adam Optimizer:** Combines momentum ($m_t$, first moment) and RMSProp ($v_t$, adaptive per-parameter second moment) with bias correction\u2014the standard default optimizer for clinical deep learning.\n\n### Generalization & Hyperparameter Tuning\n- **L2 Weight Decay, Dropout, and Early Stopping:** Halt training when validation loss rises for $k$ patience epochs, restoring the best checkpoint.\n- **Tuning:** Search learning rate ($10^{-4}$ to $10^{-2}$), dropout rate, and hidden sizes on the **validation** split only."
       },
       {
         "id": "dl-m3-t1-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Activation Functions",
-        "content_markdown": "Activation functions introduce nonlinearity so deep networks can learn complex boundaries; ReLU avoids positive-region saturation, while Sigmoid and Softmax map logits to probabilities.\n\n**Intuition:** ReLU acts like a simple one-way valve: negative signals are blocked at zero, while positive signals pass straight through without shrinking.\n\n**Formal Definition:** An activation function f: R -> R (or R^K -> [0,1]^K for Softmax) transforms pre-activation logits into bounded or non-linearly scaled activations.\n\n**Architecture & Working:** Activation Functions clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Binary disease screening (Sigmoid) and multi-class grading (Softmax).\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "\\text{ReLU}(z) = \\max(0, z), \\quad \\text{Softmax}(z_i) = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
-        "linked_diagram_id": "diag-dl-m3-t1-1"
-      },
-      {
-        "id": "dl-m3-t1-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Forward Propagation and Backpropagation",
-        "content_markdown": "Forward propagation computes predictions and loss, while backpropagation applies the multivariable chain rule to compute exact weight gradients.\n\n**Intuition:** Forward pass is taking an exam; backpropagation is reviewing the grading rubric from the final score back to each step to see which study habit needs adjustment.\n\n**Formal Definition:** Backpropagation computes dL/dW^(l) recursively from the output loss backward through each layer using the chain rule.\n\n**Architecture & Working:** Forward Propagation and Backpropagation clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Training neural classifiers end-to-end on diagnostic datasets.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "\\frac{\\partial L}{\\partial W^{(l)}} = \\frac{\\partial L}{\\partial z^{(l)}} \\left(a^{(l-1)}\\right)^\\top",
-        "linked_diagram_id": "diag-dl-m3-t1-2"
-      },
-      {
-        "id": "dl-m3-t1-sec-4",
-        "section_number": 4,
-        "section_type": "architecture",
-        "title": "Loss Functions and Optimization",
-        "content_markdown": "Loss functions quantify prediction error (MSE for regression, Binary Cross-Entropy for screening), while optimizers like SGD and Adam update parameters.\n\n**Intuition:** Loss is the height of an error mountain; gradient descent and Adam are smart hikers taking downhill steps toward the lowest valley.\n\n**Formal Definition:** Optimization minimizes empirical risk L(theta) = (1/N) sum l(y_i, f_theta(x_i)) via iterative parameter updates theta <- theta - eta * grad.\n\n**Architecture & Working:** Loss Functions and Optimization clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Solved Numerical:** For a positive pneumonia case (y = 1), the model predicts y_hat = 0.80. Compute the Binary Cross-Entropy loss.\n- Formula: `L_BCE = -[y*ln(y_hat) + (1-y)*ln(1-y_hat)]`\n- Steps: L_BCE = -ln(0.80) = 0.2231.\n- Answer: **L_BCE = 0.2231**\n\n**Clinical Use Cases:** Minimizing false negatives in clinical screening using weighted cross-entropy.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "\\mathcal{L}_{\\text{BCE}} = -\\big[y\\log(\\hat{y}) + (1-y)\\log(1-\\hat{y})\\big]",
-        "linked_diagram_id": "diag-dl-m3-t1-3"
+        "section_type": "numericals",
+        "title": "End-to-End Solved Backpropagation Numericals & PyTorch Training Loop",
+        "formula_latex": "m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t, \\qquad v_t = \\beta_2 v_{t-1} + (1-\\beta_2)g_t^2",
+        "linked_diagram_id": "diag-dl-m3-t1-2",
+        "content_markdown": "### Complete Solved Numerical (Forward -> Loss -> Backprop -> Weight Update -> Params)\nConsider a 2-layer scalar network `1 -> 1 -> 1` with **ReLU** in hidden layer 1 and **Sigmoid** output:\nInput $x = 1.5$, target $y = 1.0$, initial weights $w_1 = 0.5, b_1 = 0.1$, $w_2 = 0.8, b_2 = -0.2$, learning rate $\\eta = 0.1$.\n\n1. **Forward Propagation:**\n   - Hidden logit: $z_1 = w_1 x + b_1 = (0.5)(1.5) + 0.1 = 0.85$\n   - Hidden activation: $a_1 = \\text{ReLU}(0.85) = 0.85$\n   - Output logit: $z_2 = w_2 a_1 + b_2 = (0.8)(0.85) - 0.2 = 0.48$\n   - Output probability: $\\hat{y} = \\sigma(0.48) = \\frac{1}{1 + e^{-0.48}} \\approx 0.6177$\n2. **Binary Cross-Entropy Loss:**\n   - $\\mathcal{L} = -\\ln(0.6177) \\approx 0.4817$\n3. **Backpropagation (Chain Rule):**\n   - For BCE + Sigmoid, $\\frac{\\partial \\mathcal{L}}{\\partial z_2} = \\hat{y} - y = 0.6177 - 1.0 = -0.3823$\n   - Gradient wrt $w_2$: $\\frac{\\partial \\mathcal{L}}{\\partial w_2} = (\\hat{y} - y)\\cdot a_1 = (-0.3823)(0.85) \\approx -0.3250$\n   - Gradient wrt $a_1$: $\\frac{\\partial \\mathcal{L}}{\\partial a_1} = (-0.3823)(0.8) = -0.3058$\n   - Since $z_1 > 0$, $\\text{ReLU}'(z_1) = 1 \\implies \\frac{\\partial \\mathcal{L}}{\\partial w_1} = (-0.3058)(1)(1.5) = -0.4587$\n4. **Weight Updates ($\\eta = 0.1$):**\n   - $w_{2,\\text{new}} = 0.8 - (0.1)(-0.3250) = 0.8325$\n   - $w_{1,\\text{new}} = 0.5 - (0.1)(-0.4587) = 0.5459$\n5. **Trainable Parameter Count (`20 -> 64 -> 32 -> 1`):**\n   - $(20\\cdot 64 + 64) + (64\\cdot 32 + 32) + (32\\cdot 1 + 1) = 1344 + 2080 + 33 = 3,457$ parameters.\n\n```python\nimport torch\nimport torch.nn as nn\n\ntorch.manual_seed(0)\nmodel = nn.Sequential(\n    nn.Linear(8, 32), nn.ReLU(), nn.Dropout(0.2),\n    nn.Linear(32, 16), nn.ReLU(),\n    nn.Linear(16, 1)\n)\noptimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4)\ncriterion = nn.BCEWithLogitsLoss()\n\nX = torch.randn(32, 8)\ny = torch.randint(0, 2, (32, 1)).float()\n\nfor epoch in range(3):\n    optimizer.zero_grad()\n    loss = criterion(model(X), y)\n    loss.backward()\n    optimizer.step()\n    print(f\"Epoch {epoch+1}: BCE loss = {loss.item():.4f}\")\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m3-t1-0",
-        "title": "Deep Neural Network Architecture \u2014 Diagram",
-        "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/deep-neural-network.svg"
-      },
-      {
         "id": "diag-dl-m3-t1-1",
-        "title": "Activation Functions \u2014 Diagram",
-        "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/artificial-neuron.svg"
-      },
-      {
-        "id": "diag-dl-m3-t1-2",
-        "title": "Forward Propagation and Backpropagation \u2014 Diagram",
+        "title": "Deep Neural Network Computational Graph & Backpropagation",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/backpropagation.svg"
       },
       {
-        "id": "diag-dl-m3-t1-3",
-        "title": "Loss Functions and Optimization \u2014 Diagram",
+        "id": "diag-dl-m3-t1-2",
+        "title": "Forward Propagation & Optimization Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/forward-propagation.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m3-t1",
-        "title": "1. Deep Neural Network \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/deep-neural-network.svg",
-        "alt_text": "Educational diagram for 1. Deep Neural Network",
+        "id": "va-dl-m3-t1-dnn-1",
+        "title": "Deep Neural Network Computational Graph & Backpropagation",
+        "storage_url": "/diagrams/dlmda/backpropagation.svg",
+        "alt_text": "Deep Neural Network Computational Graph & Backpropagation",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m3-t1-dnn-2",
+        "title": "Forward Propagation & Optimization Pipeline",
+        "storage_url": "/diagrams/dlmda/forward-propagation.svg",
+        "alt_text": "Forward Propagation & Optimization Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2254,7 +2459,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO3"
     ],
-    "read_time_minutes": 60,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-3",
@@ -2265,51 +2470,64 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m3-t2-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Modern medical imaging relies on ResNet residual skip connections and DenseNet feature reuse to train deep networks reliably on specialized datasets.\n\n**Intuition:** Residual skip connections act like express bypass lanes so gradients don't get stuck in traffic across 50+ layers.\n\n**Formal Definition:** Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction.\n\n**Architecture & Working:** Deep Learning Architectures Applied in Healthcare clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** CheXNet chest radiograph screening (DenseNet-121).\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "\\mathbf{y} = \\mathcal{F}(\\mathbf{x}, \\{W_i\\}) + \\mathbf{x}",
-        "linked_diagram_id": "diag-dl-m3-t2-0"
+        "section_type": "architecture",
+        "title": "Comprehensive Healthcare Deep Learning Architecture Comparison",
+        "formula_latex": "y_{\\text{ResNet}} = \\mathcal{F}(x) + x, \\qquad x_{\\ell}^{\\text{DenseNet}} = H_{\\ell}([x_0, x_1, \\dots, x_{\\ell-1}])",
+        "linked_diagram_id": "diag-dl-m3-t2-2",
+        "content_markdown": "Selecting the right neural architecture in medical AI depends directly on **data modality, dataset size, spatial/temporal structure, compute budget, and clinical interpretability requirements**.\n\n### Master Architecture Comparison Table\n\n| Architecture | Input Data | Core Working Principle | Healthcare Applications | Advantages | Limitations |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **MLP / DNN** | Tabular EHR, biomarkers | Dense weighted affine transforms + nonlinear activations | Mortality, readmission, sepsis risk scoring | Simple, fast, works on curated tables | Ignores spatial/temporal order |\n| **CNN** | 2D/3D medical images | Local sliding kernels + pooling hierarchy | Chest X-ray screening, dermatology | Translation equivariant, parameter-efficient | Struggles with long-range global context |\n| **ResNet** | 2D/3D medical scans | Residual identity skip connections ($\\mathcal{F}(x) + x$) | CheXNet-style triage, fracture detection | Trains very deep networks without gradient decay | Larger parameter count than DenseNet |\n| **DenseNet** | Radiographs, MRI patches | Concatenates all prior feature maps ($[x_0, \\dots, x_{\\ell-1}]$) | CheXNet pneumonia detection, MRI classification | Strong feature reuse, compact parameters | Higher activation memory during backprop |\n| **U-Net** | CT/MRI slices & volumes | Symmetric encoder\u2013decoder + high-res skip concatenations | Brain tumor, cardiac, lung segmentation | Precise pixel-level localization with few scans | Fixed patch receptive field without attention |\n| **RNN / LSTM / GRU** | ECG, ICU vitals, EHR timelines | Recurrent hidden state + gating over time steps | ICU deterioration, arrhythmia classification | Captures variable-length temporal dynamics | Sequential steps slower to parallelize |\n| **Autoencoder** | High-dim EHR / images | Bottleneck encoder\u2013decoder reconstructing inputs | Denoising low-dose CT, anomaly detection | Unsupervised representation learning | Blurs sharp anatomical textures |\n| **GAN** | Latent noise + masks | Generator vs. Discriminator minimax game | Data augmentation, MRI-to-CT synthesis | Realistic visual synthesis | Mode collapse; unvalidated clinical anatomy |\n| **Transformer** | Clinical text, ViT patches, EHR | Multi-head self-attention across all tokens | BioBERT NER, clinical summarization, multimodal fusion | Captures long-range dependencies cleanly | Quadratic $O(N^2)$ attention cost; data-hungry |"
       },
       {
         "id": "dl-m3-t2-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Transfer Learning Using ResNet and DenseNet",
-        "content_markdown": "Transfer learning initializes medical classifiers with ImageNet-pretrained ResNet or DenseNet weights, cutting data needs and improving convergence.\n\n**Intuition:** Instead of teaching a student to see edges and shapes from scratch, transfer learning starts with a vision model that already understands textures and fine-tunes it for radiology.\n\n**Formal Definition:** Transfer learning transfers pretrained backbone parameters theta_base and adapts final task layers on a target medical dataset.\n\n**Architecture & Working:** Transfer Learning Using ResNet and DenseNet clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Fine-tuning DenseNet-121 on small hospital X-ray cohorts.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
+        "section_type": "applications",
+        "title": "Transfer Learning, Architecture Selection & Clinical Case Studies",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m3-t2-1"
-      },
-      {
-        "id": "dl-m3-t2-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Model Evaluation and Clinical Limitations",
-        "content_markdown": "Medical classifiers must be evaluated with sensitivity, specificity, precision, F1-score, AUROC, and calibration rather than raw accuracy alone.\n\n**Intuition:** Missing a sick patient (false negative) carries far higher clinical risk than a false alarm (false positive)\u2014so sensitivity and calibration are critical.\n\n**Formal Definition:** Clinical evaluation quantifies TP, TN, FP, FN confusion metrics, ROC/PR curves, calibration, and external cohort generalization.\n\n**Architecture & Working:** Model Evaluation and Clinical Limitations clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Solved Numerical:** A chest X-ray screening model yields TP=80, TN=90, FP=10, FN=20. Compute Accuracy, Precision, Sensitivity (Recall), Specificity, and F1-score.\n- Formula: `Acc=(TP+TN)/N, Prec=TP/(TP+FP), Rec=TP/(TP+FN), Spec=TN/(TN+FP), F1=2*Prec*Rec/(Prec+Rec)`\n- Steps: N=200. Acc=(80+90)/200=0.85. Prec=80/90=0.8889. Rec=80/100=0.8. Spec=90/100=0.9. F1=0.8421.\n- Answer: **Acc=0.85, Prec=0.8889, Rec=0.8, Spec=0.9, F1=0.8421**\n\n**Clinical Use Cases:** Auditing screening thresholds for radiology triage.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "\\text{Sensitivity} = \\frac{\\text{TP}}{\\text{TP}+\\text{FN}}, \\quad F_1 = \\frac{2\\cdot\\text{Prec}\\cdot\\text{Rec}}{\\text{Prec}+\\text{Rec}}",
-        "linked_diagram_id": "diag-dl-m3-t2-2"
+        "linked_diagram_id": "diag-dl-m3-t2-1",
+        "content_markdown": "### Transfer Learning & Architecture Selection Workflow\nBecause annotated medical datasets are often limited ($10^3$\u2013$10^4$ scans rather than millions), **Transfer Learning** initializes a ResNet or DenseNet backbone with pretrained weights (e.g., ImageNet or RadImageNet), replaces the final classifier head, and either **freezes early edge detectors** (feature extraction) or **fine-tunes all layers** with a small learning rate ($10^{-4}$).\n\n**Clinical Case:** **Case Study 1 \u2014 Thoracic Triage (DenseNet-121 + Transfer Learning):** A radiology worklist triage tool uses DenseNet-121 pretrained weights fine-tuned on frontal chest radiographs with multi-label binary cross-entropy to flag pneumothorax and pleural effusion for rapid radiologist review.\n\n**Clinical Case:** **Case Study 2 \u2014 Automated Organ Contouring (3D U-Net):** In radiotherapy planning, a U-Net segments organs-at-risk on planning CT volumes to assist dosimetrists, who still inspect and refine every contour slice-by-slice before treatment."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m3-t2-0",
-        "title": "Deep Learning Architectures Applied in Healthcare \u2014 Diagram",
+        "id": "diag-dl-m3-t2-1",
+        "title": "DenseNet Dense Connectivity & Feature Reuse",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/densenet-dense-connections.svg"
       },
       {
         "id": "diag-dl-m3-t2-2",
-        "title": "Model Evaluation and Clinical Limitations \u2014 Diagram",
+        "title": "ResNet, U-Net & Transformer Healthcare Architectures",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/xray-disease-detection-pipeline.svg"
+        "code_or_markup": "/diagrams/dlmda/resnet-unet-transformer.svg"
+      },
+      {
+        "id": "diag-dl-m3-t2-3",
+        "title": "MRI / Biomedical Segmentation Encoder-Decoder",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/mri-segmentation-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m3-t2",
-        "title": "2. Deep Learning Architectures Applied in the Healthcare Field \u2014 Architecture Diagram",
+        "id": "va-dl-m3-t2-dl-architectures-healthcare-1",
+        "title": "DenseNet Dense Connectivity & Feature Reuse",
         "storage_url": "/diagrams/dlmda/densenet-dense-connections.svg",
-        "alt_text": "Educational diagram for 2. Deep Learning Architectures Applied in the Healthcare Field",
+        "alt_text": "DenseNet Dense Connectivity & Feature Reuse",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m3-t2-dl-architectures-healthcare-2",
+        "title": "ResNet, U-Net & Transformer Healthcare Architectures",
+        "storage_url": "/diagrams/dlmda/resnet-unet-transformer.svg",
+        "alt_text": "ResNet, U-Net & Transformer Healthcare Architectures",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m3-t2-dl-architectures-healthcare-3",
+        "title": "MRI / Biomedical Segmentation Encoder-Decoder",
+        "storage_url": "/diagrams/dlmda/mri-segmentation-architecture.svg",
+        "alt_text": "MRI / Biomedical Segmentation Encoder-Decoder",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2402,7 +2620,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO3"
     ],
-    "read_time_minutes": 60,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-3",
@@ -2413,45 +2631,50 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m3-t3-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Chest X-rays are 2D projection radiographs governed by differential photon attenuation across air, soft tissue, and bone.\n\n**Intuition:** Dense bone absorbs many X-rays and looks bright white; air-filled lungs let photons pass through and look dark.\n\n**Formal Definition:** Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM).\n\n**Architecture & Working:** Medical X-Ray Image Fundamentals clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": "I = I_0 e^{-\\mu x}",
-        "linked_diagram_id": "diag-dl-m3-t3-0"
+        "section_type": "architecture",
+        "title": "X-Ray Preprocessing, Dataset Leakage & Transfer Learning Formulations",
+        "formula_latex": "\\mathcal{L}_{\\text{multi-label}} = -\\frac{1}{C}\\sum_{c=1}^{C} \\big[ y_c\\log(\\hat{y}_c) + (1-y_c)\\log(1-\\hat{y}_c) \\big]",
+        "linked_diagram_id": "diag-dl-m3-t3-1",
+        "content_markdown": "Chest radiography (X-ray) is the most frequently ordered medical imaging exam worldwide. Digital radiographs store 12-to-16-bit grayscale intensities (often DICOM) capturing differential X-ray attenuation across air-filled lungs, soft tissue, and dense bone.\n\n### Dataset Preparation & Preventing Data Leakage\n1. **Resizing & Normalization:** Resize radiographs consistently (e.g., $224 \\times 224$ or $512 \\times 512$) and normalize intensities to match pretrained backbone statistics.\n2. **Clinically Safe Augmentation:** Apply small rotations ($\\pm 10^\\circ$), brightness/contrast jitter, and horizontal flips *only when anatomical laterality does not invalidate the label* (never horizontally flip situs inversus or dextrocardia!).\n3. **Patient-Level Splitting (Mandatory!):** A single ICU patient often has 5\u201310 repeat daily chest X-rays. Splitting at the *image level* leaks identical anatomy, chest tubes, and ECG leads into both train and test sets\u2014artificially inflating accuracy! Always group-split by **`patient_id`**.\n\n### Classification Formulations\n- **Binary Classification:** Single finding (Normal vs. Pneumonia) with 1 Sigmoid output.\n- **Multiclass Classification:** Mutually exclusive labels (Normal vs. Bacterial vs. Viral) with Softmax.\n- **Multilabel Classification:** Co-occurring thoracic findings (e.g., Cardiomegaly + Pleural Effusion + Atelectasis simultaneously) using $C$ independent **Sigmoid** outputs trained with summed BCE loss."
       },
       {
         "id": "dl-m3-t3-sec-2",
         "section_number": 2,
-        "section_type": "architecture",
-        "title": "Medical Image Preprocessing",
-        "content_markdown": "Preprocessing standardizes resolution, intensity range, and contrast (e.g., CLAHE and z-score normalization) before feeding scans into neural networks.\n\n**Intuition:** Before comparing radiographs from two different hospitals, you resize them to the same frame and balance brightness so the model focuses on anatomy rather than exposure settings.\n\n**Formal Definition:** Medical image preprocessing transforms raw DICOM/PNG matrices into standardized float tensors via resizing, intensity normalization, and contrast enhancement.\n\n**Architecture & Working:** Medical Image Preprocessing clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Preparing multi-center chest X-rays for ResNet/DenseNet inference.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m3-t3-1"
-      },
-      {
-        "id": "dl-m3-t3-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Disease Detection Using Deep Learning from X-Ray Images",
-        "content_markdown": "Deep CNNs classify single or multi-label thoracic pathologies from chest X-rays using sigmoid multi-label heads and binary cross-entropy loss.\n\n**Intuition:** Since a single patient can have both pneumonia and pleural effusion at once, multi-label X-ray models output an independent probability for each condition.\n\n**Formal Definition:** Multi-label X-ray classification optimizes summed binary cross-entropy across C thoracic labels using a shared CNN backbone.\n\n**Architecture & Working:** Disease Detection Using Deep Learning from X-Ray Images clinical deep learning pipeline.\n- Standardize input medical tensors and labels.\n- Run forward computation through activation and backbone layers.\n- Compute task loss and backpropagate gradients.\n- Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).\n\n**Clinical Use Cases:** Automated triage flagging suspected pneumothorax or pneumonia.\n\n**Clinical Safety:** Never deploy uncalibrated clinical classifiers without external prospective validation.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m3-t3-2"
+        "section_type": "numericals",
+        "title": "Solved X-Ray Evaluation Numerical, PyTorch Transfer Learning & Safety",
+        "formula_latex": "\\text{Sensitivity} = \\frac{TP}{TP+FN}, \\quad \\text{Specificity} = \\frac{TN}{TN+FP}, \\quad F_1 = \\frac{2TP}{2TP+FP+FN}",
+        "linked_diagram_id": "diag-dl-m3-t3-2",
+        "content_markdown": "### Solved Chest X-Ray Triage Numerical\nOn an external hospital test set of **250 patients**: $TP = 54$, $FN = 6$, $FP = 20$, $TN = 170$.\n- **Accuracy:** $\\frac{54 + 170}{250} = \\frac{224}{250} = 0.896\\;(89.6\\%)$\n- **Precision:** $\\frac{54}{54 + 20} = \\frac{54}{74} \\approx 0.7297\\;(72.97\\%)$\n- **Recall / Sensitivity:** $\\frac{54}{54 + 6} = \\frac{54}{60} = 0.900\\;(90.0\\%)$\n- **Specificity:** $\\frac{170}{170 + 20} = \\frac{170}{190} \\approx 0.8947\\;(89.47\\%)$\n- **F1-Score:** $\\frac{2(54)}{2(54) + 20 + 6} = \\frac{108}{134} \\approx 0.8060\\;(80.60\\%)$\n\n```python\nimport torch\nimport torch.nn as nn\nimport torchvision.models as models\n\n# Transfer Learning with DenseNet-121 for 3-finding multi-label thoracic screening\nbackbone = models.densenet121(weights=None)  # Use weights='DEFAULT' when online\nfor param in backbone.features.parameters():\n    param.requires_grad = False              # Freeze low-level edge filters first\n\nin_feats = backbone.classifier.in_features\nbackbone.classifier = nn.Linear(in_feats, 3) # 3 findings: Effusion, Consolidation, Pneumothorax\n\nx = torch.randn(2, 3, 224, 224)\nprobs = torch.sigmoid(backbone(x))           # Independent probabilities for multilabel\nprint(\"Predicted multi-label probabilities shape:\", tuple(probs.shape))\n```\n\n### External Validation, Dataset Bias & Clinical Safety\n- **Dataset Bias:** Models frequently latch onto hospital site tokens, projection type (AP portable ICU vs. PA upright outpatient), or chest drains rather than lung parenchymal pathology. Pair predictions with **Grad-CAM** overlays and test on **external multi-center cohorts**.\n- **Educational Scope Notice:** Educational models built in coursework are for learning architecture and validation methodology\u2014**never** present an uncalibrated academic prototype as a clinically validated diagnostic device."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m3-t3-0",
-        "title": "Medical X-Ray Image Fundamentals \u2014 Diagram",
+        "id": "diag-dl-m3-t3-1",
+        "title": "Complete X-Ray Disease Detection & Grad-CAM Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/xray-disease-detection-pipeline.svg"
+      },
+      {
+        "id": "diag-dl-m3-t3-2",
+        "title": "Evaluation Metrics & Confusion Matrix",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m3-t3",
-        "title": "3. Disease Detection using Deep Learning from X-ray Images \u2014 Architecture Diagram",
+        "id": "va-dl-m3-t3-disease-detection-xray-1",
+        "title": "Complete X-Ray Disease Detection & Grad-CAM Pipeline",
         "storage_url": "/diagrams/dlmda/xray-disease-detection-pipeline.svg",
-        "alt_text": "Educational diagram for 3. Disease Detection using Deep Learning from X-ray Images",
+        "alt_text": "Complete X-Ray Disease Detection & Grad-CAM Pipeline",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m3-t3-disease-detection-xray-2",
+        "title": "Evaluation Metrics & Confusion Matrix",
+        "storage_url": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg",
+        "alt_text": "Evaluation Metrics & Confusion Matrix",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2544,7 +2767,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO4"
     ],
-    "read_time_minutes": 80,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-4",
@@ -2556,59 +2779,49 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m4-t1-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Magnetic Resonance Imaging (MRI) uses strong magnetic fields and radiofrequency pulses\u2014zero ionizing radiation\u2014to visualize soft-tissue contrast across T1, T1ce, T2, and FLAIR sequences.\n\n**Intuition:** Think of MRI sequences as different camera filters for the brain: T1 shows anatomy clearly, T1ce highlights active blood-brain barrier breakdown with contrast dye, and FLAIR highlights fluid edema.\n\n**Formal Definition:** MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes.\n\n**Architecture & Working:** Introduction to MRI neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Multimodal brain tumor delineation in BraTS cohorts.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
+        "title": "MRI Physics Principles & Four Standard Brain MRI Sequences",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t1-0"
+        "linked_diagram_id": "diag-dl-m4-t1-1",
+        "content_markdown": "**Magnetic Resonance Imaging (MRI)** produces high-contrast soft-tissue images without ionizing radiation. Inside a strong static magnetic field ($B_0$, typically 1.5T or 3.0T), hydrogen protons in tissue align and are perturbed by **radiofrequency (RF) pulses**; as protons relax back to equilibrium, receiver coils measure tissue-specific relaxation times ($T_1$ and $T_2$) to reconstruct 3D voxel volumes.\n\n### Four Essential Brain Tumor MRI Sequences\n\n| MRI Sequence | CSF Appearance | Tumor / Edema Appearance | Primary Clinical Segmentation Role |\n| :--- | :--- | :--- | :--- |\n| **T1-Weighted (T1w)** | Dark | Hypointense (dark) core | Baseline anatomical reference (gray vs. white matter) |\n| **T2-Weighted (T2w)** | Bright | Hyperintense (bright) tumor + surrounding fluid | Sensitive to overall fluid and whole-tumor extent |\n| **FLAIR** | **Dark** (CSF suppressed) | Bright peritumoral **edema** | Separates infiltrative edema cleanly from bright ventricles |\n| **T1 Contrast-Enhanced (T1c)** | Dark | Bright **enhancing tumor rim** (gadolinium leakage) | Delineates active blood\u2013brain barrier breakdown and necrotic core |"
       },
       {
         "id": "dl-m4-t1-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "Brain Tumor Fundamentals",
-        "content_markdown": "Gliomas are primary brain tumors partitioned clinically into subregions: necrotic/non-enhancing tumor core, enhancing tumor, and peritumoral edema.\n\n**Intuition:** A brain tumor isn't a single uniform blob\u2014radiologists track the active bright core, dead center, and surrounding swelling separately for surgery and radiation planning.\n\n**Formal Definition:** Neuro-oncological imaging characterizes gliomas by anatomical compartment boundaries and WHO molecular/histopathological grading.\n\n**Architecture & Working:** Brain Tumor Fundamentals neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Pre-surgical tumor volume quantification.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
+        "title": "Classification vs Detection vs Semantic/Instance Segmentation & MRI Challenges",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t1-1"
-      },
-      {
-        "id": "dl-m4-t1-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Medical Image Segmentation",
-        "content_markdown": "Medical image segmentation assigns an anatomical or pathological class label to every pixel (2D) or voxel (3D), enabling exact volume and boundary measurement.\n\n**Intuition:** Instead of just saying 'tumor present' or drawing a loose rectangle, segmentation colors in the exact silhouette of the tumor pixel by pixel.\n\n**Formal Definition:** Semantic segmentation learns a dense mapping f: R^{H x W x C} -> {0..K-1}^{H x W} predicting per-pixel class probabilities.\n\n**Architecture & Working:** Medical Image Segmentation neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Automated organ and tumor contouring for radiotherapy planning.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": "\\mathcal{L}_{\\text{Dice}} = 1 - \\frac{2\\sum_i p_i g_i + \\epsilon}{\\sum_i p_i + \\sum_i g_i + \\epsilon}",
-        "linked_diagram_id": "diag-dl-m4-t1-2"
-      },
-      {
-        "id": "dl-m4-t1-sec-4",
-        "section_number": 4,
-        "section_type": "architecture",
-        "title": "Classification, Detection and Segmentation Comparison",
-        "content_markdown": "Classification outputs image-level labels, object detection outputs bounding boxes, and segmentation outputs pixel-level masks.\n\n**Intuition:** Classification says 'there is a tumor'; detection draws a box around it; segmentation traces its exact irregular border.\n\n**Formal Definition:** Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation.\n\n**Architecture & Working:** Classification, Detection and Segmentation Comparison neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Choosing segmentation over classification when tumor volume tracking is required.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t1-3"
+        "linked_diagram_id": "diag-dl-m4-t1-2",
+        "content_markdown": "### Vision Task Hierarchy in Brain MRI\n- **Classification:** Assigns one label to an entire slice/volume (*\"Tumor Present\"* vs. *\"Normal\"*).\n- **Object Detection:** Draws a coarse rectangular **bounding box** around the lesion.\n- **Semantic Segmentation:** Assigns a **pixel/voxel-level class label** (e.g., `0 = Background`, `1 = Necrotic Core`, `2 = Edema`, `3 = Enhancing Tumor`) producing a **ground truth mask** aligned voxel-for-voxel with the MRI volume.\n- **Instance Segmentation:** Further distinguishes separate individual lesion instances of the same class (e.g., counting discrete brain metastases).\n\n### Challenges Unique to Brain MRI Segmentation\n1. **Multi-Sequence Co-Registration:** T1, T2, FLAIR, and T1c must be spatially aligned into the exact same voxel grid.\n2. **Non-Standard Intensity Scales:** Unlike CT Hounsfield Units, raw MRI pixel values are arbitrary across scanners\u2014requiring per-volume z-score normalization ($\\frac{I - \\mu}{\\sigma}$).\n3. **Severe Class Imbalance:** Tumor voxels often occupy $< 2\\%$ of the 3D brain volume, biasing naive cross-entropy toward background."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m4-t1-0",
-        "title": "Introduction to MRI \u2014 Diagram",
+        "id": "diag-dl-m4-t1-1",
+        "title": "Brain MRI Contrast Sequences & Segmentation Task",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg"
+        "code_or_markup": "/diagrams/dlmda/mri-sequences-segmentation.svg"
       },
       {
         "id": "diag-dl-m4-t1-2",
-        "title": "Medical Image Segmentation \u2014 Diagram",
+        "title": "Brain Tumor Segmentation Pipeline Overview",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/mri-segmentation-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m4-t1",
-        "title": "1. Introduction \u2014 Architecture Diagram",
+        "id": "va-dl-m4-t1-introduction-1",
+        "title": "Brain MRI Contrast Sequences & Segmentation Task",
+        "storage_url": "/diagrams/dlmda/mri-sequences-segmentation.svg",
+        "alt_text": "Brain MRI Contrast Sequences & Segmentation Task",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m4-t1-introduction-2",
+        "title": "Brain Tumor Segmentation Pipeline Overview",
         "storage_url": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg",
-        "alt_text": "Educational diagram for 1. Introduction",
+        "alt_text": "Brain Tumor Segmentation Pipeline Overview",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2701,7 +2914,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO4"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-4",
@@ -2712,42 +2925,50 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m4-t2-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "DenseNet connects each layer to every subsequent layer within a dense block via feature concatenation, maximizing feature reuse and gradient flow.\n\n**Intuition:** Instead of overwriting earlier notes, every layer in a DenseNet block keeps all previous feature maps clipped together in a growing folder.\n\n**Formal Definition:** In a DenseNet block, layer l receives concatenated feature maps x_l = H_l([x_0, x_1, ..., x_{l-1}]).\n\n**Architecture & Working:** DenseNet Architecture neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Parameter-efficient feature extraction in radiology CNNs.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": "\\mathbf{x}_\\ell = H_\\ell\\!\\left([\\mathbf{x}_0, \\mathbf{x}_1, \\dots, \\mathbf{x}_{\\ell-1}]\\right)",
-        "linked_diagram_id": "diag-dl-m4-t2-0"
+        "section_type": "architecture",
+        "title": "DenseNet Dense Blocks, Growth Rate & Transition Layers",
+        "formula_latex": "x_{\\ell} = H_{\\ell}\\big([x_0, x_1, \\dots, x_{\\ell-1}]\\big), \\qquad C_{\\ell} = C_0 + \\ell \\cdot k",
+        "linked_diagram_id": "diag-dl-m4-t2-1",
+        "content_markdown": "### DenseNet Fundamentals & Concatenation Formula\nIn a standard DenseNet **Dense Block**, layer $\\ell$ receives the **channel-wise concatenation** (not addition!) of feature maps from *all* preceding layers inside the block:\n$$x_{\\ell} = H_{\\ell}([x_0, x_1, \\dots, x_{\\ell-1}])$$\nwhere $H_{\\ell}(\\cdot)$ is a composite **BatchNorm $\\rightarrow$ ReLU $\\rightarrow$ $3\\times 3$ Conv** operation producing $k$ new feature maps, and **$k$ is the growth rate** (e.g., $k = 12$ or $k = 16$).\n- **Feature Reuse:** Earlier low-level MRI boundary features remain directly accessible to deeper layers without re-learning redundant filters.\n- **Solved Growth-Rate Calculation:** If a Dense Block starts with $C_0 = 48$ channels, has $L = 4$ layers, and growth rate $k = 12$, the output channels are $C_4 = 48 + 4(12) = 96$ channels.\n- **Transition Layers:** Between dense blocks, a Transition Layer (`BatchNorm -> 1x1 Conv -> 2x2 AvgPool`) compresses channels (by factor $\\theta = 0.5$) and halves spatial $H \\times W$ resolution to control memory."
       },
       {
         "id": "dl-m4-t2-sec-2",
         "section_number": 2,
         "section_type": "architecture",
-        "title": "Building a DenseNet-Based Architecture for MRI Segmentation",
-        "content_markdown": "A standard DenseNet classifier ends in global pooling and cannot output pixel masks on its own; pixel-level segmentation requires coupling the DenseNet encoder with a transposed-convolution/upsampling decoder and skip connections (FC-DenseNet / U-DenseNet).\n\n**Intuition:** A DenseNet classifier compresses an image down to a single label; to paint a pixel-by-pixel mask, you must attach an expanding decoder path that restores full image resolution using skip connections.\n\n**Formal Definition:** DenseNet-based segmentation (e.g., FC-DenseNet) pairs a contracting dense encoder with an expanding decoder path and skip-concatenations to recover spatial boundaries.\n\n**Architecture & Working:** Building a DenseNet-Based Architecture for MRI Segmentation neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Multi-scale brain tumor segmentation on BraTS MRI slices.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
+        "title": "FC-DenseNet Encoder\u2013Decoder Architecture & PyTorch Segmentation Network",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t2-1"
+        "linked_diagram_id": "diag-dl-m4-t2-2",
+        "content_markdown": "### Crucial Architectural Distinction: Classifier vs. Segmentation Network\n**Do not confuse a standard DenseNet classifier with a pixel-level segmentation network!**\n- A **standard DenseNet classifier** ends with Global Average Pooling + Softmax, discarding spatial coordinates to output a single class vector `(B, C)`.\n- **DenseNet-based MRI Segmentation (FC-DenseNet / Tiramisu)** keeps the DenseNet encoder (extracting multi-scale MRI context from $C_{\\text{in}} = 4$ input channels: T1, T2, FLAIR, T1c) and attaches a **symmetric Segmentation Decoder** using **transposed convolutions / bilinear upsampling** + **skip connections** from encoder dense blocks to recover full-resolution pixel-level logits `(B, C_out, H, W)`.\n\n```python\nimport torch\nimport torch.nn as nn\n\nclass DenseLayer(nn.Module):\n    def __init__(self, in_ch: int, growth_rate: int = 12):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.BatchNorm2d(in_ch), nn.ReLU(inplace=True),\n            nn.Conv2d(in_ch, growth_rate, kernel_size=3, padding=1, bias=False),\n        )\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return torch.cat([x, self.net(x)], dim=1)  # Concatenate along channel axis\n\nclass MiniFCDenseNet(nn.Module):\n    def __init__(self, in_mri_channels: int = 4, num_seg_classes: int = 4, k: int = 12):\n        super().__init__()\n        self.stem = nn.Conv2d(in_mri_channels, 24, kernel_size=3, padding=1)\n        self.enc_dense = nn.Sequential(DenseLayer(24, k), DenseLayer(24 + k, k))  # -> 48 ch\n        self.down = nn.MaxPool2d(2)\n        self.bottleneck = DenseLayer(48, k)                                       # -> 60 ch\n        self.up = nn.ConvTranspose2d(60, 32, kernel_size=2, stride=2)\n        self.head = nn.Conv2d(32 + 48, num_seg_classes, kernel_size=1)            # Skip concat!\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        s0 = self.enc_dense(self.stem(x))                 # (B, 48, H, W)\n        b = self.bottleneck(self.down(s0))                # (B, 60, H/2, W/2)\n        u = torch.cat([self.up(b), s0], dim=1)            # (B, 80, H, W)\n        return self.head(u)                               # (B, 4, H, W) pixel logits\n\nnet = MiniFCDenseNet()\nmri_slice = torch.randn(2, 4, 128, 128)  # 4 sequences: T1, T2, FLAIR, T1c\nprint(\"Segmentation output mask logits:\", tuple(net(mri_slice).shape))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m4-t2-0",
-        "title": "DenseNet Architecture \u2014 Diagram",
+        "id": "diag-dl-m4-t2-1",
+        "title": "DenseNet Dense Block & Feature Concatenation",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/densenet-dense-connections.svg"
       },
       {
-        "id": "diag-dl-m4-t2-1",
-        "title": "Building a DenseNet-Based Architecture for MRI Segmentation \u2014 Diagram",
+        "id": "diag-dl-m4-t2-2",
+        "title": "FC-DenseNet Encoder-Decoder for MRI Segmentation",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/mri-segmentation-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m4-t2",
-        "title": "2. Building a DenseNet architecture for MRI image segmentation \u2014 Architecture Diagram",
+        "id": "va-dl-m4-t2-densenet-mri-segmentation-1",
+        "title": "DenseNet Dense Block & Feature Concatenation",
         "storage_url": "/diagrams/dlmda/densenet-dense-connections.svg",
-        "alt_text": "Educational diagram for 2. Building a DenseNet architecture for MRI image segmentation",
+        "alt_text": "DenseNet Dense Block & Feature Concatenation",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m4-t2-densenet-mri-segmentation-2",
+        "title": "FC-DenseNet Encoder-Decoder for MRI Segmentation",
+        "storage_url": "/diagrams/dlmda/mri-segmentation-architecture.svg",
+        "alt_text": "FC-DenseNet Encoder-Decoder for MRI Segmentation",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2840,7 +3061,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO4"
     ],
-    "read_time_minutes": 60,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-4",
@@ -2851,51 +3072,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m4-t3-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Preparing multimodal MRI datasets requires co-registering T1, T1ce, T2, and FLAIR volumes, anonymizing DICOM/NIfTI headers, and splitting strictly by patient ID.\n\n**Intuition:** If two slices from the same patient appear in both training and test sets, the model memorizes that patient's brain shape\u2014inflating scores artificially.\n\n**Formal Definition:** MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits.\n\n**Architecture & Working:** MRI Dataset Preparation neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Curating BraTS-style multimodal neuro-oncology datasets.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t3-0"
-      },
-      {
-        "id": "dl-m4-t3-sec-2",
-        "section_number": 2,
-        "section_type": "architecture",
-        "title": "MRI Preprocessing and Augmentation",
-        "content_markdown": "Unlike CT Hounsfield Units, MRI intensities are arbitrary across scanners, requiring z-score normalization, bias-field correction, and geometry-preserving spatial augmentation.\n\n**Intuition:** Because MRI brightness isn't calibrated to a universal scale like CT, each brain volume is normalized to zero mean and unit standard deviation before training.\n\n**Formal Definition:** MRI preprocessing applies skull stripping, N4 bias-field correction, foreground z-score normalization, and paired image-mask geometric augmentations.\n\n**Architecture & Working:** MRI Preprocessing and Augmentation neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Improving segmentation robustness across 1.5T and 3T MRI scanners.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t3-1"
-      },
-      {
-        "id": "dl-m4-t3-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Neural Network Training for Brain Tumor Segmentation",
-        "content_markdown": "Training segmentation networks balances severe foreground/background class imbalance using combined Dice + Cross-Entropy loss and learning-rate scheduling.\n\n**Intuition:** Because a tumor may cover only 2% of brain pixels, plain accuracy would score 98% by predicting 'all healthy'\u2014Dice + Cross-Entropy forces the model to overlap the tumor accurately.\n\n**Formal Definition:** Segmentation training optimizes hybrid loss L = L_BCE + L_Dice with validation Dice monitoring and checkpointing.\n\n**Architecture & Working:** Neural Network Training for Brain Tumor Segmentation neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Training DenseNet encoder-decoder models on synthetic brain MRI phantoms.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t3-2"
+        "section_type": "training",
+        "title": "MRI Dataset Pipeline, Class Imbalance, Dice Loss & Training Loop",
+        "formula_latex": "\\mathcal{L}_{\\text{Dice}} = 1 - \\frac{2\\sum_{i} p_i g_i + \\epsilon}{\\sum_{i} p_i + \\sum_{i} g_i + \\epsilon}, \\qquad \\mathcal{L}_{\\text{Total}} = 0.5\\,\\mathcal{L}_{\\text{CE}} + 0.5\\,\\mathcal{L}_{\\text{Dice}}",
+        "linked_diagram_id": "diag-dl-m4-t3-1",
+        "content_markdown": "### MRI Dataset Preparation & Reproducibility\n1. **Image\u2013Mask Pairing & Registration:** Pair every multi-channel MRI volume `(4, H, W, D)` with its neuroradiologist-verified ground truth mask `(H, W, D)` after skull stripping, spatial registration, and isotropic voxel resampling (e.g., $1\\times 1\\times 1\\text{ mm}^3$).\n2. **Per-Patient Brain Z-Score Normalization:** Normalize non-zero brain voxels to zero mean and unit variance inside each sequence.\n3. **Patient-Level Split (Never Slice-Level!):** Adjacent axial slices from the same patient look nearly identical; splitting slices randomly causes severe data leakage. Split strictly by **`patient_id`** into Train / Val / Test.\n4. **Synchronized Data Augmentation:** Apply identical geometric transforms (random flip, rotation, elastic deformation) to *both* the MRI slice and its segmentation mask.\n\n### Handling Class Imbalance with Combined Loss\nBecause tumor voxels are tiny relative to healthy brain background, **Cross-Entropy** alone under-penalizes small tumor misses. **Soft Dice Loss** directly optimizes spatial overlap!\n\n### Solved Dice Loss Numerical\nFor 4 tumor pixels with predicted probabilities $p = [0.9, 0.8, 0.2, 0.1]$ and ground truth $g = [1, 1, 0, 0]$ (with $\\epsilon = 0$):\n- Intersection $\\sum p_i g_i = 0.9(1) + 0.8(1) + 0 + 0 = 1.7$\n- Sum $\\sum p_i + \\sum g_i = (0.9 + 0.8 + 0.2 + 0.1) + (1 + 1 + 0 + 0) = 2.0 + 2.0 = 4.0$\n- **Dice Score** $= \\frac{2(1.7)}{4.0} = 0.85$ $\\implies$ **Dice Loss** $= 1 - 0.85 = 0.15$.\n\n```python\nimport torch\nimport torch.nn as nn\n\ndef soft_dice_loss(logits: torch.Tensor, targets: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:\n    probs = torch.sigmoid(logits)\n    num = 2.0 * (probs * targets).sum(dim=(1, 2, 3)) + eps\n    den = probs.sum(dim=(1, 2, 3)) + targets.sum(dim=(1, 2, 3)) + eps\n    return (1.0 - num / den).mean()\n\nbce = nn.BCEWithLogitsLoss()\n# Example batch in a properly structured segmentation training step\nlogits = torch.randn(2, 1, 64, 64, requires_grad=True)\nmask = torch.randint(0, 2, (2, 1, 64, 64)).float()\ntotal_loss = 0.5 * bce(logits, mask) + 0.5 * soft_dice_loss(logits, mask)\ntotal_loss.backward()\nprint(\"Combined BCE + Dice segmentation loss:\", round(total_loss.item(), 4))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m4-t3-0",
-        "title": "MRI Dataset Preparation \u2014 Diagram",
+        "id": "diag-dl-m4-t3-1",
+        "title": "Brain Tumor MRI Segmentation Training & Loss Workflow",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg"
-      },
-      {
-        "id": "diag-dl-m4-t3-2",
-        "title": "Neural Network Training for Brain Tumor Segmentation \u2014 Diagram",
-        "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/mri-segmentation-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m4-t3",
-        "title": "3. Neural network training for segmentation of brain tumor \u2014 Architecture Diagram",
+        "id": "va-dl-m4-t3-training-brain-tumor-1",
+        "title": "Brain Tumor MRI Segmentation Training & Loss Workflow",
         "storage_url": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg",
-        "alt_text": "Educational diagram for 3. Neural network training for segmentation of brain tumor",
+        "alt_text": "Brain Tumor MRI Segmentation Training & Loss Workflow",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -2988,7 +3185,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO4"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 45,
     "is_completed": false,
     "module": {
       "id": "dl-mod-4",
@@ -2999,36 +3196,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m4-t4-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Inference on held-out patient MRI volumes runs sliding-window or slice-wise prediction, applies probability thresholding (e.g., 0.5), and optional morphological post-processing.\n\n**Intuition:** After the trained model outputs a probability map for every pixel, thresholding turns soft probabilities into a crisp tumor contour overlay for radiologist review.\n\n**Formal Definition:** Segmentation inference maps unseen patient MRI tensors through frozen model weights and thresholds posterior probabilities into discrete masks.\n\n**Architecture & Working:** Testing Trained Neural Networks to Obtain Segmented Images neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Generating contour overlays for neuro-radiology review.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t4-0"
-      },
-      {
-        "id": "dl-m4-t4-sec-2",
-        "section_number": 2,
-        "section_type": "architecture",
-        "title": "Dice Coefficient and Intersection over Union",
-        "content_markdown": "Dice Similarity Coefficient (DSC) and Intersection over Union (IoU / Jaccard) measure spatial overlap between predicted and ground-truth masks.\n\n**Intuition:** If your predicted mask overlaps heavily with the radiologist's ground-truth mask with few extra or missed pixels, both Dice and IoU approach 1.0.\n\n**Formal Definition:** Dice = 2*TP / (2*TP + FP + FN) and IoU = TP / (TP + FP + FN), related monotonically by IoU = Dice / (2 - Dice).\n\n**Architecture & Working:** Dice Coefficient and Intersection over Union neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Solved Numerical:** A brain tumor segmentation mask has TP=420, FP=80, and FN=60 pixels. Compute the Dice coefficient and IoU.\n- Formula: `Dice = 2*TP / (2*TP + FP + FN); IoU = TP / (TP + FP + FN)`\n- Steps: Dice = 840 / (840 + 80 + 60) = 840 / 980 = 0.8571. IoU = 420 / (420 + 80 + 60) = 420 / 560 = 0.75.\n- Answer: **Dice = 0.8571, IoU = 0.75**\n\n**Clinical Use Cases:** Quantitative benchmarking of tumor segmentation masks.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
-        "formula_latex": "\\text{Dice} = \\frac{2\\,\\text{TP}}{2\\,\\text{TP}+\\text{FP}+\\text{FN}}, \\quad \\text{IoU} = \\frac{\\text{TP}}{\\text{TP}+\\text{FP}+\\text{FN}}",
-        "linked_diagram_id": "diag-dl-m4-t4-1"
+        "section_type": "numericals",
+        "title": "Checkpoint Inference, Postprocessing, Metrics & Solved Numerical",
+        "formula_latex": "\\text{Dice} = \\frac{2TP}{2TP + FP + FN}, \\qquad \\text{IoU (Jaccard)} = \\frac{TP}{TP + FP + FN}",
+        "linked_diagram_id": "diag-dl-m4-t4-1",
+        "content_markdown": "### From Checkpoint Inference to Clinical Overlay\n1. **Load Best Checkpoint (`model.eval()` + `torch.no_grad()`):** Run inference on unseen test volumes without dropout or BatchNorm updates.\n2. **Thresholding / Argmax:** Apply `probs > 0.5` for binary masks or `argmax(probs, dim=1)` for multi-region tumor masks.\n3. **Postprocessing:** Remove isolated tiny false-positive speckles via connected-component filtering and fill small interior holes before generating translucent color overlays on T1c/FLAIR slices.\n4. **Boundary Sensitivity (Hausdorff Distance 95%):** Overlap metrics (Dice/IoU) miss thin boundary spikes; **HD95** measures the 95th-percentile surface distance (in mm) between predicted and ground-truth contours.\n\n### Solved Pixel-Level Segmentation Evaluation Numerical\nA $10\\times 10 = 100$-pixel MRI patch has ground truth tumor area ($TP + FN = 20$) and predicted tumor pixels ($TP + FP = 18$), with $TP = 15$, $FN = 5$, $FP = 3$, $TN = 77$:\n1. **Dice Coefficient:** $\\frac{2(15)}{2(15) + 3 + 5} = \\frac{30}{38} \\approx 0.7895\\;(78.95\\%)$\n2. **IoU (Jaccard Index):** $\\frac{15}{15 + 3 + 5} = \\frac{15}{23} \\approx 0.6522\\;(65.22\\%)$\n3. **Pixel Accuracy:** $\\frac{15 + 77}{100} = 0.9200\\;(92.0\\%)$ *(Note how background $TN=77$ inflates Pixel Accuracy!)*\n4. **Precision:** $\\frac{15}{15 + 3} = \\frac{15}{18} \\approx 0.8333$\n5. **Recall (Sensitivity):** $\\frac{15}{15 + 5} = \\frac{15}{20} = 0.7500$\n\n```python\nimport numpy as np\n\ndef evaluate_mask(pred_probs: np.ndarray, gt_mask: np.ndarray, thresh: float = 0.5):\n    pred = (pred_probs >= thresh).astype(np.int32)\n    gt = gt_mask.astype(np.int32)\n    tp = int(np.sum((pred == 1) & (gt == 1)))\n    fp = int(np.sum((pred == 1) & (gt == 0)))\n    fn = int(np.sum((pred == 0) & (gt == 1)))\n    tn = int(np.sum((pred == 0) & (gt == 0)))\n    dice = (2 * tp) / max(2 * tp + fp + fn, 1)\n    iou = tp / max(tp + fp + fn, 1)\n    return {\"Dice\": round(dice, 4), \"IoU\": round(iou, 4), \"PixAcc\": round((tp + tn) / pred.size, 4)}\n\ngt = np.array([[0, 1, 1], [0, 1, 1], [0, 0, 0]])\nprobs = np.array([[0.1, 0.9, 0.8], [0.2, 0.7, 0.3], [0.6, 0.1, 0.0]])\nprint(evaluate_mask(probs, gt))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m4-t4-0",
-        "title": "Testing Trained Neural Networks to Obtain Segmented Images \u2014 Diagram",
+        "id": "diag-dl-m4-t4-1",
+        "title": "Segmentation Inference, Thresholding & Evaluation Metrics",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg"
+        "code_or_markup": "/diagrams/dlmda/mri-segmentation-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m4-t4",
-        "title": "4. Testing the trained neural network to obtain segmented images \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg",
-        "alt_text": "Educational diagram for 4. Testing the trained neural network to obtain segmented images",
+        "id": "va-dl-m4-t4-testing-segmented-images-1",
+        "title": "Segmentation Inference, Thresholding & Evaluation Metrics",
+        "storage_url": "/diagrams/dlmda/mri-segmentation-architecture.svg",
+        "alt_text": "Segmentation Inference, Thresholding & Evaluation Metrics",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3121,7 +3309,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO4"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-4",
@@ -3132,27 +3320,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m4-t5-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Tumor segmentation isolates spatial subregions, whereas glioma grading (e.g., High-Grade vs Low-Grade Glioma) requires an additional classification head or downstream radiomic/histopathologic/molecular features\u2014segmentation alone does not determine tumor grade.\n\n**Intuition:** Tracing the outline of a tumor tells you *where* and *how big* it is, not its biological grade\u2014grading requires analyzing texture, contrast enhancement, or molecular pathology.\n\n**Formal Definition:** Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade.\n\n**Architecture & Working:** High-Grade Glioma Classification neuroimaging segmentation stage.\n- Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).\n- Apply foreground z-score normalization and paired augmentations.\n- Run DenseNet-encoder + segmentation-decoder forward/backward pass.\n- Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.\n\n**Clinical Use Cases:** Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation.\n\n**Clinical Safety:** Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
+        "section_type": "applications",
+        "title": "Glioma Grading (HGG vs LGG), ROI Extraction & Clinical Limitations",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m4-t5-0"
+        "linked_diagram_id": "diag-dl-m4-t5-1",
+        "content_markdown": "### Glioma Fundamentals & Historical vs. Contemporary Grading\nGliomas are primary brain tumors graded by aggressiveness. Historical benchmark datasets (such as BraTS) labeled scans into **Low-Grade Glioma (LGG, WHO Grades II)** and **High-Grade Glioma (HGG, WHO Grades III\u2013IV)** based on imaging features like ring contrast enhancement, central necrosis, and irregular infiltrative margins. Contemporary WHO CNS5 guidelines integrate **histopathology and molecular markers** (such as *IDH* mutation and *1p/19q* codeletion) alongside radiology.\n\n### Segmentation-Guided Classification Pipeline\n1. **MRI Preprocessing & Tumor ROI Extraction:** Run the trained MRI segmentation network to isolate the bounding ROI around the tumor core and edema, reducing irrelevant healthy-brain background clutter.\n2. **Feature Extraction & Classification:** Feed the cropped multi-sequence ROI (T1, T2, FLAIR, T1c) into a **DenseNet / 3D CNN** classifier using Global Average Pooling to output HGG vs. LGG probabilities.\n3. **Evaluation:** Report AUROC, Sensitivity (catching HGG reliably), Specificity, Confusion Matrix, and predictive uncertainty.\n\n```python\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix, roc_auc_score\n\n# Educational classifier using ROI-derived imaging features [enhancing_ratio, edema_vol, texture_entropy]\nrng = np.random.default_rng(42)\nX_roi = np.vstack([\n    rng.normal([0.15, 12.0, 2.1], 0.3, size=(30, 3)),  # Synthetic LGG-like ROI features\n    rng.normal([0.65, 38.0, 4.3], 0.4, size=(30, 3)),  # Synthetic HGG-like ROI features\n])\ny_grade = np.array([0]*30 + [1]*30)\n\nclf = LogisticRegression().fit(X_roi[:40], y_grade[:40])\nprobs = clf.predict_proba(X_roi[40:])[:, 1]\nprint(\"Test AUROC:\", round(roc_auc_score(y_grade[40:], probs), 4))\nprint(\"Confusion Matrix:\\n\", confusion_matrix(y_grade[40:], (probs >= 0.5).astype(int)))\n```\n\n**Exam Point:** **MRI findings and automated tumor segmentation alone do not definitively establish tumor grade.** Definitive glioma grading requires **histopathology and molecular/genetic testing** (e.g., IDH status)\u2014MRI models provide non-invasive preoperative decision support only."
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m4-t5-0",
-        "title": "High-Grade Glioma Classification \u2014 Diagram",
+        "id": "diag-dl-m4-t5-1",
+        "title": "MRI-Based High-Grade Glioma (HGG) Classification Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m4-t5",
-        "title": "5. Classification of tumors as high grade (HGG) \u2014 Architecture Diagram",
+        "id": "va-dl-m4-t5-hgg-classification-1",
+        "title": "MRI-Based High-Grade Glioma (HGG) Classification Pipeline",
         "storage_url": "/diagrams/dlmda/brain-tumor-segmentation-pipeline.svg",
-        "alt_text": "Educational diagram for 5. Classification of tumors as high grade (HGG)",
+        "alt_text": "MRI-Based High-Grade Glioma (HGG) Classification Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3245,7 +3433,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 40,
+    "read_time_minutes": 35,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -3257,35 +3445,26 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m5-t1-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Electronic Health Records (EHR) are longitudinal digital patient charts spanning multiple care settings, labs, medications, and clinical notes. (Note: 'HER' in the original syllabus is preserved as a typographical variant of EHR.)\n\n**Intuition:** Think of an EHR as a lifelong shareable digital health passport that follows a patient across primary care, labs, and hospitals.\n\n**Formal Definition:** An EHR is a longitudinal, interoperable digital repository of patient medical history, diagnostics, treatments, and clinical narratives across care organizations.\n\n**Architecture & Working:** Overview of Electronic Health Records clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Longitudinal disease progression modeling across hospital networks.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+        "title": "EHR vs EMR, Digital Patient Records & Interoperability Standards",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t1-0"
-      },
-      {
-        "id": "dl-m5-t1-sec-2",
-        "section_number": 2,
-        "section_type": "architecture",
-        "title": "Difference Between EHR and EMR",
-        "content_markdown": "An Electronic Medical Record (EMR) is a single-clinic digital chart, whereas an EHR is designed for cross-organization interoperability and patient-centered continuity.\n\n**Intuition:** An EMR is like a paper folder kept inside one doctor's clinic\u2014just digitized; an EHR is built so every specialist and hospital can securely share the same up-to-date record.\n\n**Formal Definition:** EMR denotes an intra-practice digital treatment record; EHR denotes an interoperable, multi-institutional longitudinal health record.\n\n**Architecture & Working:** Difference Between EHR and EMR clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Designing multi-hospital ML pipelines requiring FHIR-standardized EHR feeds.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t1-1"
+        "linked_diagram_id": "diag-dl-m5-t1-1",
+        "content_markdown": "*(Syllabus note: Official syllabus lists both \"EHR\" and typographical variant \"HER\"; both refer to Electronic Health Records.)*\n\nAn **Electronic Health Record (EHR)** is a longitudinal, interoperable digital repository of a patient's medical journey across multiple care settings, whereas an **Electronic Medical Record (EMR)** typically represents the digital chart confined to a single clinic or practice.\n\n### Core Modules of a Hospital EHR\n- **Patient Demographics & Encounters:** Age, sex, admission/discharge timestamps, clinic visits, emergency triage notes.\n- **Medical History & Diagnoses:** Chronic comorbidities and acute diagnoses standardized via **ICD-10**.\n- **Medications & Procedures:** Prescriptions (`RxNorm`), inpatient infusions, and surgical/diagnostic procedures (`CPT`).\n- **Laboratory & Vital Records:** Numeric blood panels (`LOINC`-coded HbA1c, creatinine, WBC) and bedside vitals.\n- **Clinical Documentation & Imaging References:** Narrative progress notes plus PACS/DICOM pointers to radiology studies.\n- **Interoperability Standards:** **HL7 FHIR** (RESTful JSON patient resources), **ICD-10**, **SNOMED CT**, **LOINC**, and **RxNorm** enable models trained at Hospital A to map concepts consistently at Hospital B.\n\n**Clinical Example:** **Fictional Patient Record (`PT-88412`):** *\"Meera Nair, 58F, Outpatient Cardiology Visit (2025-11-04): ICD-10 `I10` (Essential Hypertension), Lab LOINC `4548-4` HbA1c = 6.9%, Medication RxNorm Metformin 500 mg BID, PACS Chest PA study attached.\"*"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t1-0",
-        "title": "Overview of Electronic Health Records \u2014 Diagram",
+        "id": "diag-dl-m5-t1-1",
+        "title": "Hospital Electronic Health Record (EHR) Architecture",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t1",
-        "title": "1. Overview of EHR \u2014 Architecture Diagram",
+        "id": "va-dl-m5-t1-overview-ehr-1",
+        "title": "Hospital Electronic Health Record (EHR) Architecture",
         "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 1. Overview of EHR",
+        "alt_text": "Hospital Electronic Health Record (EHR) Architecture",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3378,7 +3557,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 35,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -3390,26 +3569,26 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m5-t2-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "EHR data is uniquely challenging for AI: high-dimensional, irregularly sampled, sparse/missing-not-at-random, noisy, and multimodal.\n\n**Intuition:** Unlike clean textbook spreadsheets, hospital charts have blood tests taken only when doctors suspect trouble\u2014so the *timing* and *missingness* themselves carry clinical clues.\n\n**Formal Definition:** EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types.\n\n**Architecture & Working:** Characteristics of EHR clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Incorporating time-elapsed delta-t features into longitudinal RNNs.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+        "title": "Eight Defining Characteristics of EHR Data & Handling Techniques",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t2-0"
+        "linked_diagram_id": "diag-dl-m5-t2-1",
+        "content_markdown": "Unlike clean benchmark image datasets, raw EHR tables exhibit severe structural and statistical quirks that directly break naive ML/DL pipelines if ignored.\n\n### EHR Data Characteristics, Challenges & Mitigation Table\n\n| Characteristic | Clinical Example | Modeling Challenge | Recommended Handling Technique |\n| :--- | :--- | :--- | :--- |\n| **Longitudinal & Temporal** | Multiple admissions over 5 years | Event order matters (drug before vs. after AKI) | RNNs, LSTMs, Time-Aware Attention, $\\Delta t$ encodings |\n| **Irregular Sampling** | Blood glucose checked hourly in ICU, yearly in clinic | Fixed-step RNNs assume uniform $\\Delta t$ | Time-decay mechanisms (GRU-D), resampling + mask vectors |\n| **Missing Values (Informative!)** | Troponin only ordered when chest pain is suspected | Missingness is *not random* (MNAR) | Impute value **+ add binary missingness indicator** |\n| **Heterogeneity & Multimodality** | Tabular labs + DICOM images + free-text notes | Different schemas and dimensions | Multimodal fusion encoders |\n| **High Dimensionality & Sparsity** | 70,000+ possible ICD-10 codes; a patient has ~8 | Sparse one-hot vectors overfit quickly | Dense medical concept embeddings (`word2vec` / Med2Vec) |\n| **Redundancy** | Copy-pasted daily progress notes | Inflates token counts without new signal | Deduplication & temporal change detection |\n| **Data Quality & Consistency** | Mixed units (`mg/dL` vs `mmol/L`) | Silent feature corruption | Unit harmonization & range validation |\n| **Privacy & Sampling Bias** | Sicker patients get more frequent tests | Models learn hospital billing habits over biology | De-identification + subgroup fairness auditing |"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t2-0",
-        "title": "Characteristics of EHR \u2014 Diagram",
+        "id": "diag-dl-m5-t2-1",
+        "title": "Longitudinal & Multimodal EHR Characteristics",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/ehr-multimodal-fusion.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t2",
-        "title": "2. Characteristics of EHR \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 2. Characteristics of EHR",
+        "id": "va-dl-m5-t2-characteristics-ehr-1",
+        "title": "Longitudinal & Multimodal EHR Characteristics",
+        "storage_url": "/diagrams/dlmda/ehr-multimodal-fusion.svg",
+        "alt_text": "Longitudinal & Multimodal EHR Characteristics",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3502,7 +3681,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 30,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -3514,26 +3693,26 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "id": "dl-m5-t3-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "EHR records combine structured administrative/billing codes (ICD-10, CPT), semi-structured laboratory measurements and vitals, and unstructured clinical notes and imaging reports.\n\n**Intuition:** An EHR folder contains neat tables (blood pressure, sodium levels), standardized billing codes, and free-text doctor stories\u2014all needing different processing.\n\n**Formal Definition:** EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives.\n\n**Architecture & Working:** Categories of EHR Data clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Fusing ICD codes, lab trends, and discharge notes for readmission prediction.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+        "title": "Structured, Unstructured, Time-Series & Administrative EHR Categories",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t3-0"
+        "linked_diagram_id": "diag-dl-m5-t3-1",
+        "content_markdown": "EHR variables span four statistical data types (**Numerical**, **Categorical**, **Textual**, **Temporal**) grouped across clinical categories:\n- **Demographic & Administrative:** Age, sex, insurance/encounter type, admission source, timestamps.\n- **Vital Signs & Clinical Observations:** Continuous or episodic time-series (HR, SpO2, BP, Temp, GCS).\n- **Laboratory Results:** Quantitative assays (serum creatinine, hemoglobin, lactate) with reference ranges.\n- **Diagnoses, Procedures & Medications:** Discrete coded ontologies (ICD-10, CPT, RxNorm).\n- **Clinical Notes & Imaging Reports:** Unstructured narrative text and structured/free-text radiology impressions.\n\n### Complete Synthetic EHR Sample Record (Explained Field-by-Field)\n\n| Field | Sample Value | Data Type | EHR Category | Preprocessing Needed |\n| :--- | :--- | :--- | :--- | :--- |\n| `patient_id` | `SYN-9042` | Identifier | Administrative | Used **only** for patient-level split, never as model input |\n| `age_years` | `67` | Numerical | Demographic | Standardize $(x - \\mu)/\\sigma$ |\n| `admission_type` | `EMERGENCY` | Categorical | Administrative | One-hot or learned embedding |\n| `heart_rate_bpm` | `112` | Time-series numeric | Vital Signs | Aggregate window stats (mean/max) or sequence input |\n| `serum_lactate_mmol` | `2.8` | Numerical | Laboratory | Log-transform + missingness flag |\n| `primary_icd10` | `J18.9` (Pneumonia) | Categorical code | Diagnosis | Concept embedding |\n| `clinical_note` | `\"Fever, productive cough...\"` | Textual | Unstructured Note | Tokenize -> BioBERT / TF-IDF |\n| `admit_timestamp` | `2026-01-14T08:20Z` | Temporal | Timestamp | Compute $\\Delta t$ between events; avoid future leakage |"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t3-0",
-        "title": "Categories of EHR Data \u2014 Diagram",
+        "id": "diag-dl-m5-t3-1",
+        "title": "EHR Data Classification Hierarchy",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t3",
-        "title": "3. Categories of EHR data \u2014 Architecture Diagram",
+        "id": "va-dl-m5-t3-categories-ehr-data-1",
+        "title": "EHR Data Classification Hierarchy",
         "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 3. Categories of EHR data",
+        "alt_text": "EHR Data Classification Hierarchy",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3626,7 +3805,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -3637,27 +3816,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m5-t4-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Classical ML pipelines aggregate EHR histories over fixed observation windows (e.g., last 24h) into summary statistics (min, max, mean, slope) for logistic regression or GBDT models.\n\n**Intuition:** Before feeding messy visit histories to a tree model, engineers summarize each patient's recent window\u2014like 'max creatinine' and 'min systolic BP' in the past 24 hours.\n\n**Formal Definition:** Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML.\n\n**Architecture & Working:** Machine Learning in EHR clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Predicting 30-day unplanned readmission and acute kidney injury.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+        "section_type": "architecture",
+        "title": "ML vs DL in EHR, Temporal Data Leakage & Python Risk Prediction",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t4-0"
+        "linked_diagram_id": "diag-dl-m5-t4-1",
+        "content_markdown": "### Classical ML vs. Deep Learning for EHR Analytics\n\n| Dimension | Classical ML (LogReg, Random Forest, XGBoost) | Deep Learning (DNN, LSTM, Transformer) |\n| :--- | :--- | :--- |\n| **Tabular Baseline** | Often **matches or beats** DL on static tabular summaries | Requires careful regularization on pure static tables |\n| **Longitudinal Sequences** | Requires manual window aggregation (`max_hr_24h`) | Models raw irregular event sequences natively |\n| **Multimodal Fusion** | Hard to combine text + images + labs jointly | End-to-end multimodal joint representations |\n| **Sample Efficiency** | Strong with $10^2$\u2013$10^4$ patients | Typically needs $10^4$\u2013$10^6$ encounters |\n\n### Preventing Temporal Data Leakage & Ensuring Fairness\n- **Temporal Data Leakage:** If predicting *in-hospital mortality at 24h after admission*, you MUST strictly exclude features recorded *after* hour 24 (such as discharge ICD codes or palliative consult orders!). Also validate prospectively across time (train on 2022\u20132024, test on 2025).\n- **Healthcare Fairness:** Measure calibration and Equalized Odds across age, sex, and socioeconomic groups.\n\n```python\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import roc_auc_score\n\n# Synthetic EHR risk prediction: [age_norm, hr_max, lactate, missing_lactate_flag]\nrng = np.random.default_rng(12)\nX = rng.normal(size=(200, 4))\nX[:, 3] = (rng.random(200) > 0.7).astype(float)\ny = ((0.9 * X[:, 0] + 1.1 * X[:, 2] + rng.normal(0, 0.5, 200)) > 0.8).astype(int)\n\nrf = RandomForestClassifier(n_estimators=50, max_depth=4, random_state=12).fit(X[:150], y[:150])\nprobs = rf.predict_proba(X[150:])[:, 1]\nprint(\"Held-out AUROC:\", round(roc_auc_score(y[150:], probs), 4))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t4-0",
-        "title": "Machine Learning in EHR \u2014 Diagram",
+        "id": "diag-dl-m5-t4-1",
+        "title": "ML vs Deep Learning EHR Risk Prediction Pipeline",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t4",
-        "title": "4. Machine Learning and Deep Learning in EHR \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 4. Machine Learning and Deep Learning in EHR",
+        "id": "va-dl-m5-t4-ml-dl-ehr-1",
+        "title": "ML vs Deep Learning EHR Risk Prediction Pipeline",
+        "storage_url": "/diagrams/dlmda/ml-workflow-confusion-matrix.svg",
+        "alt_text": "ML vs Deep Learning EHR Risk Prediction Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3761,36 +3940,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m5-t5-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Deep EHR architectures (e.g., Doctor AI, RETAIN, Transformers) learn dense visit embeddings and model irregular sequences directly without brittle manual window aggregation.\n\n**Intuition:** Instead of flattening a patient's 5-year history into one summary row, deep sequence models read visits in order and learn which past events still matter today.\n\n**Formal Definition:** Deep EHR models map discrete clinical code sequences and continuous vitals into dense temporal representations via RNNs, attention, or Transformers.\n\n**Architecture & Working:** Deep Learning Analysis of EHR clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Longitudinal heart failure onset prediction from multi-visit EHR.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t5-0"
-      },
-      {
-        "id": "dl-m5-t5-sec-2",
-        "section_number": 2,
         "section_type": "architecture",
-        "title": "Data Privacy, Security and Clinical Applications",
-        "content_markdown": "EHR analytics must enforce strict de-identification (HIPAA Safe Harbor / DPDP), role-based access control, encryption, and federated or on-premise safeguards against re-identification.\n\n**Intuition:** Even after removing a patient's name, rare combinations of ZIP code, birth date, and rare diagnosis can still reveal identity\u2014so strict privacy engineering is essential.\n\n**Formal Definition:** Healthcare data governance combines de-identification, RBAC, audit logging, encryption at rest/transit, and privacy-preserving learning.\n\n**Architecture & Working:** Data Privacy, Security and Clinical Applications clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Privacy-preserving multi-center EHR modeling and audit logging.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t5-1"
+        "title": "Temporal Modeling, Attention Mechanisms & Multimodal EHR Fusion",
+        "formula_latex": "\\alpha_t = \\frac{\\exp(e_t)}{\\sum_{k=1}^T \\exp(e_k)}, \\qquad c = \\sum_{t=1}^{T} \\alpha_t h_t",
+        "linked_diagram_id": "diag-dl-m5-t5-1",
+        "content_markdown": "Deep EHR analysis models a patient's medical record as a sequence of clinical visits $V_1, V_2, \\dots, V_T$, embedding discrete codes into dense vectors $e_t$ and tracking disease progression over time.\n\n### Core Deep EHR Architectures\n- **Recurrent & Time-Aware Models (LSTM / GRU-D):** Track evolving physiological state; GRU-D decays stale lab memories smoothly toward empirical means when $\\Delta t$ since the last measurement grows large.\n- **Attention Mechanisms & Transformers (RETAIN / BEHRT):** Assign learnable attention weights $\\alpha_t$ to past visits and codes\u2014simultaneously boosting long-range accuracy *and* highlighting *which past visit/diagnosis* drove the risk score.\n- **Autoencoders (Deep Patient):** Compress noisy, sparse EHR histories into dense denoising latent embeddings useful for unsupervised phenotyping.\n- **Multimodal Fusion:** Encode vitals (1D-CNN/LSTM), clinical notes (ClinicalBERT), and chest X-rays (DenseNet) into aligned latent vectors, then fuse via concatenation or cross-attention for unified outcome prediction.\n\n### Practical Patient Sequence Analysis Example\n```python\nimport torch\nimport torch.nn as nn\n\n# Mini Temporal Attention model over 5 patient visits (each embedded in 8 dims)\nvisits = torch.randn(1, 5, 8)\nattn_scores = nn.Linear(8, 1)(visits).squeeze(-1)        # (1, 5)\nattn_weights = torch.softmax(attn_scores, dim=-1)        # Sum to 1.0 across visits\npatient_vec = torch.bmm(attn_weights.unsqueeze(1), visits).squeeze(1)\nprint(\"Visit attention weights:\", [round(w, 3) for w in attn_weights[0].tolist()])\nprint(\"Fused patient representation shape:\", tuple(patient_vec.shape))\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t5-0",
-        "title": "Deep Learning Analysis of EHR \u2014 Diagram",
+        "id": "diag-dl-m5-t5-1",
+        "title": "Temporal Attention & Multimodal EHR Fusion Architecture",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/ehr-multimodal-fusion.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t5",
-        "title": "5. Deep Learning Analysis of EHR \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 5. Deep Learning Analysis of EHR",
+        "id": "va-dl-m5-t5-dl-analysis-ehr-1",
+        "title": "Temporal Attention & Multimodal EHR Fusion Architecture",
+        "storage_url": "/diagrams/dlmda/ehr-multimodal-fusion.svg",
+        "alt_text": "Temporal Attention & Multimodal EHR Fusion Architecture",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -3883,7 +4053,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -3894,27 +4064,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m5-t6-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Clinical information extraction applies NER, relation extraction, and ontology linking to turn free-text clinical notes into structured Problem-Medication-Lab tuples.\n\n**Intuition:** Reading 'Started Metformin 500 mg BID for Type 2 Diabetes' and automatically filling a clean structured table of Drug, Dose, Frequency, and Indication.\n\n**Formal Definition:** Clinical IE extracts typed entities (Problem, Treatment, Test), assertion status (Present/Negated), and semantic relations from unstructured medical text.\n\n**Architecture & Working:** Clinical Information Extraction clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Automated medication reconciliation and clinical trial eligibility matching.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+        "section_type": "applications",
+        "title": "Clinical NER, Relation/Temporal Extraction & Fictional Note Walkthrough",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t6-0"
+        "linked_diagram_id": "diag-dl-m5-t6-1",
+        "content_markdown": "Clinical information extraction converts unstructured physician narratives into structured knowledge triples (**Problems, Medications, Dosages, Symptoms, Lab Values, Relations, and Timestamps**).\n\n### Evolution of Extraction Methods\n1. **Rule-Based (Regex + UMLS Dictionaries + NegEx):** Deterministic, interpretable, great for structured patterns like `BP 130/80 mmHg` or `HbA1c 7.4%`, brittle on varied phrasing.\n2. **Classical ML (CRF / BiLSTM-CRF):** Learns sequence BIO tags (`B-MED`, `I-MED`, `O`) using neighboring word context.\n3. **Transformer-Based (BioBERT / ClinicalBERT):** Uses bidirectional self-attention to jointly resolve ambiguous abbreviations, negation scope, and drug\u2013adverse-event relations.\n\n### Fictional Clinical Note & Structured Extraction Table\n**Fictional Note:** *\"2026-02-10: 54M admitted for worsening dyspnea. Serum creatinine 2.1 mg/dL. Started Furosemide 40 mg IV once daily. Denies orthopnea.\"*\n\n| Span | Entity Type | Value / Attribute | Temporal / Negation Status |\n| :--- | :--- | :--- | :--- |\n| `2026-02-10` | Temporal Anchor | Admission date | Current encounter |\n| `worsening dyspnea` | Symptom | Dyspnea | **Present** (progressive) |\n| `Serum creatinine` | Lab Test | `2.1 mg/dL` | Measured at admission |\n| `Furosemide` | Medication | `40 mg IV`, `once daily` | **Active** (`Drug -> Dose` relation) |\n| `orthopnea` | Symptom | Orthopnea | **Negated** (`Denies`) |\n\n```python\nimport re\n\nnote = \"2026-02-10: Serum creatinine 2.1 mg/dL. Started Furosemide 40 mg IV. Denies orthopnea.\"\nmeds = re.findall(r\"([A-Z][a-z]+)\\s+(\\d+\\s*mg)\\s+(IV|PO|IM)\", note)\nlabs = re.findall(r\"(creatinine|lactate|glucose)\\s+(\\d+\\.\\d+\\s*mg/dL)\", note, re.I)\nnegated = re.findall(r\"(?:Denies|No)\\s+([a-z]+)\", note, re.I)\nprint(\"Medications:\", meds, \"| Labs:\", labs, \"| Negated:\", negated)\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t6-0",
-        "title": "Clinical Information Extraction \u2014 Diagram",
+        "id": "diag-dl-m5-t6-1",
+        "title": "Clinical Information Extraction & NER Workflow",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/nlp-clinical-extraction.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t6",
-        "title": "6. Extraction of information \u2014 Architecture Diagram",
+        "id": "va-dl-m5-t6-extraction-of-information-1",
+        "title": "Clinical Information Extraction & NER Workflow",
         "storage_url": "/diagrams/dlmda/nlp-clinical-extraction.svg",
-        "alt_text": "Educational diagram for 6. Extraction of information",
+        "alt_text": "Clinical Information Extraction & NER Workflow",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -4007,7 +4177,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -4018,27 +4188,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m5-t7-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Patient representation learning (e.g., Med2Vec, Patient2Vec) compresses sparse thousands-of-codes EHR vectors into compact, semantically meaningful patient embeddings.\n\n**Intuition:** Similar to how word embeddings place 'aspirin' near 'ibuprofen', medical concept embeddings place related diagnoses and treatments close together in vector space.\n\n**Formal Definition:** EHR representation learning maps sparse high-dimensional medical code histories into low-dimensional dense vectors preserving clinical similarity.\n\n**Architecture & Working:** EHR Representation clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Patient similarity retrieval and cohort phenotyping.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t7-0"
+        "section_type": "architecture",
+        "title": "One-Hot, Multi-Hot, Matrix, Graph & Dense Patient Embeddings",
+        "formula_latex": "e_c = E^T v_c \\in \\mathbb{R}^d, \\qquad z_{\\text{norm}} = \\frac{x - \\mu}{\\sigma}",
+        "linked_diagram_id": "diag-dl-m5-t7-1",
+        "content_markdown": "Raw EHR events must be converted into numerical geometries before neural networks can process them:\n\n- **One-Hot vs. Multi-Hot Encoding:** One-hot encodes a *single* mutually exclusive category (e.g., Sex: `[1, 0]`); **Multi-Hot** marks *all* co-occurring diagnoses in a visit (`[1, 0, 1, 0]` for Hypertension + Diabetes). Both suffer extreme sparsity across 70,000 ICD codes.\n- **Dense Medical Concept Embeddings:** Learns compact $d$-dimensional vectors ($d = 64\\text{\u2013}256$) where clinically related codes (e.g., *Type 2 Diabetes* and *Metformin*) cluster nearby.\n- **Matrix / Temporal Sequence Representation:** Stacks visit vectors across time ($T \\times d$ matrix) for CNN/RNN/Transformer ingestion.\n- **Graph Representation:** Models patients, visits, diagnoses, and medications as heterogeneous nodes so Graph Neural Networks (GNNs) capture co-morbidity hierarchies.\n- **Autoencoder & Transformer Contextual Embeddings:** Compress multimodal patient timelines into fixed-length patient representations.\n\n### Solved Multi-Hot & Normalization Example\nVocabulary: `[Hypertension, Diabetes, Asthma, CKD]`. Patient A has Hypertension + CKD and Age = 65 (cohort $\\mu = 50, \\sigma = 10$):\n- Multi-Hot vector = `[1, 0, 0, 1]`\n- Normalized Age = $\\frac{65 - 50}{10} = +1.5$\n- Combined Feature Vector = `[1, 0, 0, 1, 1.5]`\n\n```python\nimport numpy as np\n\nvocab = {\"HTN\": 0, \"DM\": 1, \"Asthma\": 2, \"CKD\": 3}\npatient_codes = [\"HTN\", \"CKD\"]\nmulti_hot = np.zeros(len(vocab), dtype=int)\nfor c in patient_codes:\n    multi_hot[vocab[c]] = 1\nprint(\"Multi-hot diagnosis vector:\", multi_hot.tolist())\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t7-0",
-        "title": "EHR Representation \u2014 Diagram",
+        "id": "diag-dl-m5-t7-1",
+        "title": "EHR Encoding & Dense Patient Embeddings",
         "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
+        "code_or_markup": "/diagrams/dlmda/ehr-multimodal-fusion.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t7",
-        "title": "7. EHR representation \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 7. EHR representation",
+        "id": "va-dl-m5-t7-ehr-representation-1",
+        "title": "EHR Encoding & Dense Patient Embeddings",
+        "storage_url": "/diagrams/dlmda/ehr-multimodal-fusion.svg",
+        "alt_text": "EHR Encoding & Dense Patient Embeddings",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -4131,7 +4301,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO5"
     ],
-    "read_time_minutes": 20,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-5",
@@ -4142,27 +4312,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m5-t8-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "EHR representations are evaluated intrinsically (clinical concept similarity/clustering) and extrinsically (downstream AUROC, AUPRC, and calibration on mortality or readmission).\n\n**Intuition:** A good patient embedding isn't just mathematically neat\u2014it must group clinically similar patients together AND improve real downstream risk predictions.\n\n**Formal Definition:** Representation evaluation combines intrinsic semantic coherence checks with extrinsic downstream predictive performance and subgroup fairness audits.\n\n**Architecture & Working:** Evaluation of EHR Representations clinical data pipeline.\n- Ingest and de-identify structured and unstructured EHR records.\n- Handle irregular timestamps and informative missingness.\n- Encode clinical concepts into dense representations.\n- Evaluate predictive performance and privacy compliance.\n\n**Clinical Use Cases:** Benchmarking Med2Vec vs bag-of-codes baselines.\n\n**Clinical Safety:** Never expose un-anonymized PHI or train external models on raw patient identifiers.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m5-t8-0"
+        "section_type": "numericals",
+        "title": "Intrinsic vs Extrinsic Evaluation, Solved Similarity Numericals & Metrics",
+        "formula_latex": "\\cos(\\theta) = \\frac{u \\cdot v}{\\|u\\|\\|v\\|}, \\qquad d_{\\text{Euc}}(u, v) = \\sqrt{\\sum_{i=1}^d (u_i - v_i)^2}",
+        "linked_diagram_id": "diag-dl-m5-t8-1",
+        "content_markdown": "How do we prove an EHR embedding actually preserves clinical meaning? We combine **Intrinsic Evaluation** (properties of the embedding space itself) and **Extrinsic Evaluation** (performance on downstream clinical tasks).\n\n- **Intrinsic Evaluation:** Cosine/Euclidean semantic similarity between known medical pairs, Autoencoder reconstruction MSE, clustering quality (Silhouette score), and 2D UMAP/t-SNE visualization.\n- **Extrinsic Evaluation:** Training a linear probe on frozen embeddings for readmission/mortality prediction measured via **AUROC**, **AUPRC** (crucial for rare outcomes!), **F1-score**, Precision, Recall, and external multi-hospital generalization.\n\n### Solved Representation Evaluation Numericals\nGiven two patient embeddings $u = [3, 4]$ and $v = [6, 8]$, and an Autoencoder reconstruction $\\hat{x} = [0.9, 0.2]$ of $x = [1.0, 0.0]$:\n1. **Cosine Similarity:** $u \\cdot v = 3(6) + 4(8) = 50$, $\\|u\\| = 5$, $\\|v\\| = 10 \\implies \\cos(\\theta) = \\frac{50}{5 \\times 10} = 1.000$ (identical clinical direction!).\n2. **Euclidean Distance:** $d_{\\text{Euc}}(u, v) = \\sqrt{(6-3)^2 + (8-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.0$.\n3. **Reconstruction MSE:** $\\frac{(1.0 - 0.9)^2 + (0.0 - 0.2)^2}{2} = \\frac{0.01 + 0.04}{2} = 0.025$.\n\n```python\nimport numpy as np\nfrom sklearn.metrics import roc_auc_score, average_precision_score\n\nu, v = np.array([3.0, 4.0]), np.array([6.0, 8.0])\ncos_sim = np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))\neuc_dist = np.linalg.norm(u - v)\nprint(f\"Cosine Similarity = {cos_sim:.4f}, Euclidean Distance = {euc_dist:.4f}\")\n\n# Downstream extrinsic evaluation on imbalanced clinical cohort\ny_true = np.array([0, 0, 0, 1, 0, 1, 0, 0, 1, 0])\ny_prob = np.array([0.1, 0.2, 0.15, 0.85, 0.3, 0.72, 0.05, 0.4, 0.91, 0.22])\nprint(f\"AUROC = {roc_auc_score(y_true, y_prob):.4f}, AUPRC = {average_precision_score(y_true, y_prob):.4f}\")\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m5-t8-0",
-        "title": "Evaluation of EHR Representations \u2014 Diagram",
+        "id": "diag-dl-m5-t8-1",
+        "title": "EHR Representation Intrinsic & Extrinsic Evaluation Pipeline",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/ehr-data-processing-architecture.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m5-t8",
-        "title": "8. Evaluation of representation \u2014 Architecture Diagram",
+        "id": "va-dl-m5-t8-evaluation-representation-1",
+        "title": "EHR Representation Intrinsic & Extrinsic Evaluation Pipeline",
         "storage_url": "/diagrams/dlmda/ehr-data-processing-architecture.svg",
-        "alt_text": "Educational diagram for 8. Evaluation of representation",
+        "alt_text": "EHR Representation Intrinsic & Extrinsic Evaluation Pipeline",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -4255,7 +4425,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO6"
     ],
-    "read_time_minutes": 100,
+    "read_time_minutes": 65,
     "is_completed": false,
     "module": {
       "id": "dl-mod-6",
@@ -4264,80 +4434,84 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     },
     "sections": [
       {
-        "id": "dl-m6-t1-sec-subtopics",
+        "id": "dl-m6-t1-sec-1",
         "section_number": 1,
         "section_type": "overview",
-        "title": "Official Subtopics: Temperature, Weight & Oxygen Level (SpO2) Sensors",
-        "content_markdown": "This official syllabus topic encompasses three physiological monitoring sensor subtopics:\n- **Subtopic 1.1: Temperature Sensor** (NTC thermistors, RTDs, IR thermopiles, Steinhart-Hart calibration)\n- **Subtopic 1.2: Weight Sensor** (Strain-gauge load cells, Wheatstone bridge, CHF fluid-retention tracking)\n- **Subtopic 1.3: Oxygen Level Monitoring Sensor** (Dual-wavelength 660 nm / 940 nm PPG pulse oximetry, Beer-Lambert ratio-of-ratios)",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t1-0"
+        "title": "Biomedical Sensor Fundamentals, Signal Conditioning & ADC",
+        "formula_latex": "\\text{LSB Resolution} = \\frac{V_{\\text{ref}}}{2^N}",
+        "linked_diagram_id": "diag-dl-m6-t1-1",
+        "content_markdown": "Continuous patient monitoring relies on **biomedical sensors (transducers)** that convert physiological quantities (body temperature, weight, arterial oxygen saturation) into conditioned electrical signals sampled by a microcontroller for ML/DL analytics.\n\n### Key Sensor Metrology & Acquisition Concepts\n- **Accuracy vs. Precision:** Accuracy measures closeness to the true physiological value; Precision measures repeatability across repeated readings.\n- **Resolution & Sensitivity:** Resolution is the smallest detectable change (set by ADC bit-depth $N$, e.g., $10$-bit = $1024$ levels, $12$-bit = $4096$ levels); Sensitivity is output change per unit physiological input ($\\Delta V / \\Delta x$).\n- **Calibration & Noise:** Periodic calibration removes offset/gain drift; **signal conditioning** (instrumentation amplification + analog low-pass/notch filtering) removes 50/60 Hz mains hum and aliasing before **Analog-to-Digital Conversion (ADC)** at sampling rate $f_s \\ge 2 f_{\\max}$ (Nyquist theorem).\n- **Patient Safety:** Medical sensors require galvanic isolation, leakage-current limits, and fail-safe disconnected-lead alerts."
       },
       {
         "id": "dl-m6-t1-sec-2",
         "section_number": 2,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Intelligent healthcare analytics combines descriptive, predictive, and prescriptive ML over streaming physiological and operational data to improve patient outcomes.\n\n**Intuition:** Descriptive analytics tells you what happened yesterday; predictive analytics warns you who might deteriorate in the next 4 hours; prescriptive analytics suggests timely clinical review.\n\n**Formal Definition:** Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry.\n\n**Architecture & Working:** Intelligent Healthcare Analytics sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Continuous ward early-warning risk monitoring.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t1-0"
+        "section_type": "architecture",
+        "title": "Subtopic 6.1.1 \u2014 Temperature Sensor",
+        "formula_latex": "\\frac{1}{T} = \\frac{1}{T_0} + \\frac{1}{B}\\ln\\left(\\frac{R}{R_0}\\right), \\qquad T(^\\circ\\text{F}) = \\frac{9}{5}T(^\\circ\\text{C}) + 32",
+        "linked_diagram_id": "diag-dl-m6-t1-1",
+        "content_markdown": "### Subtopic 6.1.1 \u2014 Temperature Sensor\n\nContinuous temperature tracking detects early postoperative infection, sepsis-associated fever spikes, or neonatal hypothermia.\n\n#### Sensing Technologies Compared\n- **Thermistors (NTC):** Semiconductor resistors whose resistance drops sharply as temperature rises (nonlinear, high sensitivity, low cost; modeled via Beta / Steinhart\u2013Hart equation).\n- **RTDs (e.g., Pt100):** Platinum resistance elements with near-linear positive slope and high stability.\n- **Thermocouples:** Seebeck-effect junctions covering wide industrial ranges, lower sensitivity near $37^\\circ\\text{C}$.\n- **Digital IC & Non-Contact IR Sensors:** `DS18B20` (1-Wire digital probe, $\\pm 0.5^\\circ\\text{C}$) and `MLX90614` (infrared thermopile over I2C for non-contact forehead screening).\n\n#### Acquisition, Filtering & Solved Temperature Numerical\n1. **ADC & Filtering:** An NTC voltage divider feeds a microcontroller ADC; a rolling **moving-average filter** suppresses transient contact noise before fever thresholding ($> 38.0^\\circ\\text{C}$).\n2. **Solved Numerical:** Convert a fever reading of $38.5^\\circ\\text{C}$ to Fahrenheit and Kelvin:\n   - $T(^\\circ\\text{F}) = \\frac{9}{5}(38.5) + 32 = 69.3 + 32 = 101.3^\\circ\\text{F}$\n   - $T(\\text{K}) = 38.5 + 273.15 = 311.65\\text{ K}$\n3. **Limitations:** Ambient drafts, probe placement looseness, and IR emissivity shifts on sweaty skin cause measurement error.\n\n```python\nimport numpy as np\n\n# Synthetic body temperature stream (deg C) with a noisy spike smoothed by moving average\nraw_temps = np.array([36.8, 36.9, 37.0, 39.8, 37.1, 38.4, 38.6, 38.7])\nsmoothed = np.convolve(raw_temps, np.ones(3) / 3.0, mode=\"valid\")\nprint(\"Smoothed temps (C):\", np.round(smoothed, 2).tolist())\nprint(\"Fever alert triggered (>38.0 C):\", any(t > 38.0 for t in smoothed))\n```"
       },
       {
         "id": "dl-m6-t1-sec-3",
         "section_number": 3,
         "section_type": "architecture",
-        "title": "Temperature Sensors",
-        "content_markdown": "Clinical temperature sensing uses thermistors, RTDs, or infrared thermopiles with ADC conversion and calibration to detect fever (>38.0 C) or hypothermia (<35.0 C).\n\n**Intuition:** A thermistor changes its electrical resistance as body temperature rises; a microcontroller reads that voltage and converts it into degrees Celsius.\n\n**Formal Definition:** Temperature transducers convert thermal energy into voltage/resistance signals governed by Steinhart-Hart or linear sensitivity curves.\n\n**Architecture & Working:** Temperature Sensors sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Continuous neonatal and sepsis fever monitoring.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": "\\frac{1}{T} = A + B\\ln(R) + C(\\ln R)^3",
-        "linked_diagram_id": "diag-dl-m6-t1-1"
+        "title": "Subtopic 6.1.2 \u2014 Weight Sensor",
+        "formula_latex": "\\text{Weight (kg)} = \\frac{\\text{Raw\\_ADC} - \\text{Tare\\_Offset}}{\\text{Calibration\\_Factor}}",
+        "linked_diagram_id": "diag-dl-m6-t1-2",
+        "content_markdown": "### Subtopic 6.1.2 \u2014 Weight Sensor\n\nDaily automated patient weight tracking is vital in congestive heart failure (detecting sudden fluid retention), dialysis fluid balance, and pediatric growth monitoring.\n\n#### Load Cells, Strain Gauges, Wheatstone Bridge & HX711\n- **Strain Gauge & Load Cell:** Mechanical deformation bends an aluminum beam, stretching bonded resistive foil gauges and changing resistance linearly with applied force.\n- **Wheatstone Bridge:** Four strain gauges wired in a diamond bridge convert millivolt resistance imbalances ($\\sim 1\\text{\u2013}2\\text{ mV/V}$) into a differential voltage while canceling thermal drift.\n- **HX711 24-Bit ADC Amplifier:** Amplifies the tiny microvolt bridge output (programmable gain $128\\times$) and outputs 24-bit digital counts over a 2-wire clock/data bus to a microcontroller.\n- **Tare & Calibration:** **Tare** records the unloaded baseline count; placing a known reference mass $M_{\\text{cal}}$ yields $\\text{Scale} = (\\text{Reading}_{\\text{cal}} - \\text{Tare})/M_{\\text{cal}}$.\n\n#### Solved Calibration Numerical & Playground Simulation\nSuppose Tare = `102,400` counts. Placing a known $5.0\\text{ kg}$ calibration weight reads `207,400` counts:\n- $\\text{Calibration Factor} = \\frac{207,400 - 102,400}{5.0} = \\frac{105,000}{5.0} = 21,000\\text{ counts/kg}$.\n- If a patient stands on the scale and reads `1,467,400` counts:\n  $$\\text{Weight} = \\frac{1,467,400 - 102,400}{21,000} = \\frac{1,365,000}{21,000} = 65.0\\text{ kg}$$\n\n```python\n# Simulated HX711 weight acquisition & fluid-retention delta check\ntare_offset = 102400\ncal_factor = 21000.0\nraw_counts = [1467400, 1469500, 1511500]  # 3 daily readings\nweights_kg = [round((c - tare_offset) / cal_factor, 2) for c in raw_counts]\nprint(\"Daily weights (kg):\", weights_kg)\nprint(\"24h gain > 1.5 kg alert:\", (weights_kg[-1] - weights_kg[-2]) > 1.5)\n```"
       },
       {
         "id": "dl-m6-t1-sec-4",
         "section_number": 4,
         "section_type": "architecture",
-        "title": "Weight Sensors",
-        "content_markdown": "Smart clinical scales use strain-gauge load cells in a Wheatstone bridge to track rapid fluid weight gain (>2 kg in 3 days)\u2014an early warning sign in heart failure.\n\n**Intuition:** When a patient steps on a smart scale, tiny metal strain gauges bend slightly, changing resistance so the bridge circuit measures weight precisely.\n\n**Formal Definition:** Load-cell weight sensors measure mechanical strain via differential bridge voltage proportional to applied mass.\n\n**Architecture & Working:** Weight Sensors sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Daily home weight tracking in congestive heart failure programs.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t1-2"
-      },
-      {
-        "id": "dl-m6-t1-sec-5",
-        "section_number": 5,
-        "section_type": "architecture",
-        "title": "Oxygen Level Monitoring Sensors",
-        "content_markdown": "Pulse oximeters shine Red (660 nm) and Infrared (940 nm) LEDs through tissue to measure arterial oxygen saturation (SpO2) via Beer-Lambert differential absorption.\n\n**Intuition:** Oxygen-rich blood absorbs more infrared light while oxygen-poor blood absorbs more red light\u2014comparing the two pulsatile signals estimates SpO2 painlessly.\n\n**Formal Definition:** Pulse oximetry computes SpO2 from the ratio-of-ratios R = (AC_red / DC_red) / (AC_ir / DC_ir) of pulsatile photoplethysmography (PPG) waveforms.\n\n**Architecture & Working:** Oxygen Level Monitoring Sensors sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Continuous hypoxia detection (SpO2 < 92%) in respiratory wards.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": "R = \\frac{\\text{AC}_{660}/\\text{DC}_{660}}{\\text{AC}_{940}/\\text{DC}_{940}}",
-        "linked_diagram_id": "diag-dl-m6-t1-3"
-      },
-      {
-        "id": "dl-m6-t1-sec-6",
-        "section_number": 6,
-        "section_type": "architecture",
-        "title": "Sensor Data Acquisition and Preprocessing",
-        "content_markdown": "Raw sensor streams suffer from motion noise, baseline wander, and dropouts, requiring anti-aliasing sampling (Nyquist), bandpass/median filtering, and sliding-window normalization.\n\n**Intuition:** Before an ML model can trust a noisy SpO2 trace, digital filters smooth out brief movement spikes and flag disconnected sensor readings.\n\n**Formal Definition:** Sensor preprocessing applies Nyquist sampling, artifact rejection, moving-average/butterworth filtering, and sliding-window feature extraction.\n\n**Architecture & Working:** Sensor Data Acquisition and Preprocessing sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Cleaning wearable PPG and temperature telemetry prior to ML inference.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t1-4"
+        "title": "Subtopic 6.1.3 \u2014 Oxygen Level Monitoring Sensor",
+        "formula_latex": "R = \\frac{\\text{AC}_{\\text{Red}} / \\text{DC}_{\\text{Red}}}{\\text{AC}_{\\text{IR}} / \\text{DC}_{\\text{IR}}}",
+        "linked_diagram_id": "diag-dl-m6-t1-3",
+        "content_markdown": "### Subtopic 6.1.3 \u2014 Oxygen Level Monitoring Sensor\n\nPulse oximetry non-invasively estimates **peripheral arterial oxygen saturation ($\\text{SpO}_2$)** and pulse rate using **Photoplethysmography (PPG)**.\n\n#### Optical Physics, PPG Waveform & Ratio-of-Ratios ($R$)\n- **Dual-Wavelength Illumination:** Oxygenated hemoglobin ($\\text{HbO}_2$) absorbs more **Infrared (~940 nm)** light, whereas deoxygenated hemoglobin ($\\text{Hb}$) absorbs more **Red (~660 nm)** light.\n- **AC vs. DC Components:** As arterial blood pulses during systole, light absorption fluctuates slightly (**AC** pulsatile component) on top of steady absorption by venous blood, bone, and tissue (**DC** baseline).\n- **Ratio-of-Ratios ($R$):** Normalizing AC by DC at both wavelengths cancels LED brightness and skin thickness differences:\n$$R = \\frac{\\text{AC}_{660} / \\text{DC}_{660}}{\\text{AC}_{940} / \\text{DC}_{940}}$$\n- **Educational Hardware Examples:** Integrated modules like **MAX30100** and **MAX30102** combine Red/IR LEDs, a photodetector, ambient light cancellation, and an I2C ADC FIFO for microcontroller prototyping.\n\n#### Measurement Uncertainty & Clinical Safety Caveat\n- **Artifacts & Limitations:** Motion artifacts, cold peripheral vasoconstriction, nail polish, ambient fluorescent flicker, and darker skin-tone calibration bias degrade accuracy.\n- **Mandatory Scientific Accuracy Note:** Commercial pulse oximeters rely on **device-specific empirical calibration curves** validated against invasive arterial blood gas ($\\text{SaO}_2$) co-oximetry cohorts. **Do not treat any simplified textbook linear approximation of $R$ as a universal clinically accurate $\\text{SpO}_2$ formula.**\n\n```python\nimport numpy as np\n\n# Educational PPG AC/DC ratio-of-ratios & bandpass smoothing demo\nt = np.linspace(0, 2, 200)  # 2 seconds @ 100 Hz (72 bpm -> 1.2 Hz)\nred_ppg = 1000.0 + 12.0 * np.sin(2 * np.pi * 1.2 * t)\nir_ppg = 1200.0 + 28.0 * np.sin(2 * np.pi * 1.2 * t)\n\nR = (np.std(red_ppg) / np.mean(red_ppg)) / (np.std(ir_ppg) / np.mean(ir_ppg))\nprint(f\"Computed normalized Ratio-of-Ratios R = {R:.4f} (requires empirical device lookup)\")\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m6-t1-0",
-        "title": "Intelligent Healthcare Analytics \u2014 Diagram",
-        "diagram_type": "svg",
-        "code_or_markup": "/diagrams/dlmda/patient-monitoring-system.svg"
-      },
-      {
         "id": "diag-dl-m6-t1-1",
-        "title": "Temperature Sensors \u2014 Diagram",
+        "title": "Biomedical Sensor-to-Microcontroller Architecture",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/healthcare-sensor-architecture.svg"
+      },
+      {
+        "id": "diag-dl-m6-t1-2",
+        "title": "Wheatstone Bridge & HX711 Load Cell Acquisition",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/wheatstone-hx711.svg"
+      },
+      {
+        "id": "diag-dl-m6-t1-3",
+        "title": "Pulse Oximeter (Red/IR PPG) Architecture",
+        "diagram_type": "svg",
+        "code_or_markup": "/diagrams/dlmda/pulse-oximeter-ppg.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m6-t1",
-        "title": "1. Health Status Monitoring Sensors (Temperature, Weight & SpO2) \u2014 Architecture Diagram",
-        "storage_url": "/diagrams/dlmda/patient-monitoring-system.svg",
-        "alt_text": "Educational diagram for 1. Health Status Monitoring Sensors (Temperature, Weight & SpO2)",
+        "id": "va-dl-m6-t1-health-monitoring-sensors-1",
+        "title": "Biomedical Sensor-to-Microcontroller Architecture",
+        "storage_url": "/diagrams/dlmda/healthcare-sensor-architecture.svg",
+        "alt_text": "Biomedical Sensor-to-Microcontroller Architecture",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m6-t1-health-monitoring-sensors-2",
+        "title": "Wheatstone Bridge & HX711 Load Cell Acquisition",
+        "storage_url": "/diagrams/dlmda/wheatstone-hx711.svg",
+        "alt_text": "Wheatstone Bridge & HX711 Load Cell Acquisition",
+        "license": "CC-BY-4.0 GyaanLab Academic",
+        "status": "approved"
+      },
+      {
+        "id": "va-dl-m6-t1-health-monitoring-sensors-3",
+        "title": "Pulse Oximeter (Red/IR PPG) Architecture",
+        "storage_url": "/diagrams/dlmda/pulse-oximeter-ppg.svg",
+        "alt_text": "Pulse Oximeter (Red/IR PPG) Architecture",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -4430,7 +4604,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
     "co_tags": [
       "CO6"
     ],
-    "read_time_minutes": 60,
+    "read_time_minutes": 40,
     "is_completed": false,
     "module": {
       "id": "dl-mod-6",
@@ -4441,45 +4615,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m6-t2-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Modern remote and inpatient monitoring systems acquire continuous multi-parameter vitals (HR, SpO2, Temp, Weight) and transmit alerts when physiological trends cross safe bounds.\n\n**Intuition:** Instead of checking vitals once every 8 hours, continuous wearable sensors watch trends around the clock and alert nurses early.\n\n**Formal Definition:** A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards.\n\n**Architecture & Working:** Patient Health Monitoring Systems sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Post-discharge heart failure and COPD home monitoring.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t2-0"
-      },
-      {
-        "id": "dl-m6-t2-sec-2",
-        "section_number": 2,
         "section_type": "architecture",
-        "title": "Machine Learning for Health Monitoring",
-        "content_markdown": "ML models detect multivariate anomalies and early deterioration trends across temperature, SpO2, heart rate, and weight\u2014reducing false alarms compared to static single-vital rules.\n\n**Intuition:** A single brief SpO2 dip might be a loose finger clip; an ML model checking SpO2, heart rate, and temperature together spots genuine clinical deterioration.\n\n**Formal Definition:** Multivariate health monitoring applies anomaly detection, time-series classifiers, and early-warning scoring to windowed physiological features.\n\n**Architecture & Working:** Machine Learning for Health Monitoring sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Multivariate early-warning risk scoring on synthetic ICU streams.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
+        "title": "Dashboard Architecture, Real-Time Streams, Threshold vs ML Alerts & Privacy",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t2-1"
-      },
-      {
-        "id": "dl-m6-t2-sec-3",
-        "section_number": 3,
-        "section_type": "architecture",
-        "title": "Dashboard to Monitor Patient Health Status",
-        "content_markdown": "Effective monitoring dashboards display live vital trends, clear severity tiers, alert acknowledgment workflows, and explicit disclaimers when displaying synthetic demo data.\n\n**Intuition:** A good clinical dashboard puts critical trends front and center without clutter, letting nurses acknowledge alerts and review recent history in seconds.\n\n**Formal Definition:** Clinical monitoring UIs aggregate time-series charts, threshold/ML risk badges, alert histories, and role-based audit actions.\n\n**Architecture & Working:** Dashboard to Monitor Patient Health Status sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Real-time synthetic patient vitals dashboard in GyaanLab Virtual Lab.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t2-2"
+        "linked_diagram_id": "diag-dl-m6-t2-1",
+        "content_markdown": "A **Patient Health Monitoring Dashboard** unifies streaming temperature, weight, and $\\text{SpO}_2$ telemetry into actionable longitudinal views for clinicians and caregivers.\n\n### End-to-End Dashboard Data Pipeline\n1. **Sensor Ingestion & Validation:** Edge gateways publish JSON payloads (`patient_id`, `timestamp`, `temp_c`, `weight_kg`, `spo2_pct`) over MQTT/HTTPS; backend validators reject physiologically impossible dropouts (`temp < 25\u00b0C` or `spo2 == 0` probe-off events).\n2. **Storage & Time-Series Charts:** Clean telemetry streams into an encrypted hosted database with real-time WebSocket/SSE chart updates and historical trend queries.\n3. **Hybrid Alert Generation:**\n   - **Rule-Based Thresholds:** Instant flags for sustained hypoxia ($\\text{SpO}_2 < 92\\%$) or fever ($T > 38.0^\\circ\\text{C}$), using persistence windows (e.g., 3 consecutive readings) to suppress transient motion spikes and prevent **alarm fatigue**.\n   - **ML Anomaly Detection:** Multivariate models (Isolation Forest / Autoencoder) detect subtle combined shifts (rising temperature + dropping $\\text{SpO}_2$ + weight gain) before single static thresholds trip.\n4. **Access Control & Privacy:** Enforce RBAC (`patient_id` ownership and assigned-faculty/clinician scoping), TLS encryption, and audit logging.\n\n```python\nfrom sklearn.ensemble import IsolationForest\nimport numpy as np\n\n# Synthetic patient dashboard stream: [temp_C, weight_kg, spo2_pct]\nnormal_vitals = np.array([\n    [36.7, 65.0, 98], [36.8, 65.1, 98], [36.9, 65.0, 97],\n    [36.8, 65.2, 98], [37.0, 65.1, 97], [38.9, 67.4, 90],  # Last reading = multi-sensor anomaly\n])\nclf = IsolationForest(contamination=0.15, random_state=42).fit(normal_vitals[:-1])\npreds = clf.predict(normal_vitals)  # 1 = normal, -1 = anomaly\nprint(\"Dashboard anomaly flags (1=OK, -1=ALERT):\", preds.tolist())\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m6-t2-0",
-        "title": "Patient Health Monitoring Systems \u2014 Diagram",
+        "id": "diag-dl-m6-t2-1",
+        "title": "Patient Health Monitoring Dashboard & Alert Architecture",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/patient-monitoring-system.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m6-t2",
-        "title": "2. Dashboard to Monitor Patient Health Status \u2014 Architecture Diagram",
+        "id": "va-dl-m6-t2-patient-monitoring-dashboard-1",
+        "title": "Patient Health Monitoring Dashboard & Alert Architecture",
         "storage_url": "/diagrams/dlmda/patient-monitoring-system.svg",
-        "alt_text": "Educational diagram for 2. Dashboard to Monitor Patient Health Status",
+        "alt_text": "Patient Health Monitoring Dashboard & Alert Architecture",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }
@@ -4583,36 +4739,27 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
       {
         "id": "dl-m6-t3-sec-1",
         "section_number": 1,
-        "section_type": "overview",
-        "title": "Concept Overview, Definition & Intuition",
-        "content_markdown": "Industrial IoT (IIoT) patterns\u2014edge gateways, MQTT/TLS brokers, time-series ingestion, and device health telemetry\u2014enable scalable hospital-wide sensor fleets.\n\n**Intuition:** Think of an IoT gateway on each hospital floor collecting encrypted sensor packets from 40 beds and reliably forwarding them to the central analytics engine.\n\n**Formal Definition:** Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services.\n\n**Architecture & Working:** Industrial IoT Integration sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Hospital-wide smart bed and cold-chain vaccine temperature monitoring.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
-        "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t3-0"
-      },
-      {
-        "id": "dl-m6-t3-sec-2",
-        "section_number": 2,
         "section_type": "architecture",
-        "title": "Complete Smart Healthcare Monitoring Architecture",
-        "content_markdown": "End-to-end smart healthcare integrates biosensors, edge conditioning, IIoT gateways, time-series storage, ML risk scoring, clinician dashboards, and HIPAA/DPDP security controls.\n\n**Intuition:** Putting every layer together\u2014from the fingertip pulse oximeter to the encrypted gateway, ML model, and clinician alert\u2014forms a complete smart healthcare loop.\n\n**Formal Definition:** Smart healthcare architecture unifies perception (sensors), network/gateway (IIoT), processing/ML analytics, and application/governance layers.\n\n**Architecture & Working:** Complete Smart Healthcare Monitoring Architecture sensing-to-analytics pipeline.\n- Acquire physiological signals using calibrated clinical transducers.\n- Apply anti-aliasing, filtering, and sliding-window preprocessing.\n- Transmit encrypted telemetry via edge gateway to ML analytics.\n- Render clinician alerts with human verification and synthetic-data labels.\n\n**Clinical Use Cases:** Designing end-to-end smart ward monitoring architectures.\n\n**Clinical Safety:** Never treat simulated sensor dashboards as real patient monitoring; enforce fail-safe local alarms.",
+        "title": "IIoT-Enabled Healthcare Systems, Edge vs Cloud ML & Deployment",
         "formula_latex": null,
-        "linked_diagram_id": "diag-dl-m6-t3-1"
+        "linked_diagram_id": "diag-dl-m6-t3-1",
+        "content_markdown": "The **Internet of Medical Things (IoMT / Healthcare IIoT)** connects wearable sensors, smart infusion pumps, and ICU telemetry gateways to machine learning inference pipelines across four architectural tiers:\n\n1. **Perception / Sensor Layer:** Temperature, HX711 weight, and PPG/SpO2 transducers plus microcontrollers.\n2. **Network & Gateway Layer:** Bluetooth Low Energy (BLE), Wi-Fi, LoRaWAN, and MQTT brokers buffering packets reliably during network drops.\n3. **Edge vs. Cloud Processing Layer:**\n   - **Edge ML (TinyML / Microcontrollers):** Runs quantized anomaly filters locally in milliseconds with zero internet dependence and stronger data privacy.\n   - **Cloud ML:** Trains deep population models, stores longitudinal EHR cohorts, and manages fleet-wide model updates.\n4. **Application & Clinical Action Layer:** Hospital command centers, remote chronic-care alerts, and predictive maintenance of medical imaging hardware (CT tube thermal drift).\n\n### Real-World Risks & Safeguards\n- **Cybersecurity & Device Tampering:** Enforce mutual TLS, signed firmware updates, and strict network segmentation for bedside IoMT devices.\n- **Concept Drift & Connectivity Loss:** Continuously monitor sensor dropout rates and distribution shift over time; fallback safely to local bedside threshold alarms whenever cloud connectivity fails.\n\n```python\n# Lightweight Edge-ML threshold + z-score anomaly check suitable for microcontroller deployment\nbaseline_mean, baseline_std = 97.8, 0.7\nlive_spo2_window = [98.0, 97.5, 92.0]\nz_scores = [round((x - baseline_mean) / baseline_std, 2) for x in live_spo2_window]\nprint(\"Edge SpO2 z-scores:\", z_scores, \"| Edge alert:\", min(z_scores) < -3.0)\n```"
       }
     ],
     "diagrams": [
       {
-        "id": "diag-dl-m6-t3-0",
-        "title": "Industrial IoT Integration \u2014 Diagram",
+        "id": "diag-dl-m6-t3-1",
+        "title": "Industrial & Healthcare IIoT + Machine Learning Stack",
         "diagram_type": "svg",
         "code_or_markup": "/diagrams/dlmda/iiot-healthcare-integration.svg"
       }
     ],
     "visual_assets": [
       {
-        "id": "va-dl-m6-t3",
-        "title": "3. Integration of Health Monitoring System with Industrial IoT \u2014 Architecture Diagram",
+        "id": "va-dl-m6-t3-iiot-integration-1",
+        "title": "Industrial & Healthcare IIoT + Machine Learning Stack",
         "storage_url": "/diagrams/dlmda/iiot-healthcare-integration.svg",
-        "alt_text": "Educational diagram for 3. Integration of Health Monitoring System with Industrial IoT",
+        "alt_text": "Industrial & Healthcare IIoT + Machine Learning Stack",
         "license": "CC-BY-4.0 GyaanLab Academic",
         "status": "approved"
       }

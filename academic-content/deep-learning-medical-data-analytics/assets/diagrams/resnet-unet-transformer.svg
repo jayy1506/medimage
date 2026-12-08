@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Core Healthcare Deep Architectures: ResNet, U-Net & Transformer">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .navy { fill: #0B2545; }
+      .cyan { fill: #0077B6; }
+      .purple { fill: #662D91; }
+      .teal { fill: #0D9488; }
+      .amber { fill: #D97706; }
+      .rose { fill: #E11D48; }
+      .title { font: 700 18px system-ui, -apple-system, sans-serif; fill: #0B2545; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .lbl { font: 700 13px system-ui, -apple-system, sans-serif; fill: #FFFFFF; }
+      .darklbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0F172A; }
+      .small { font: 500 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+      .edge { stroke: #0B2545; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
+  <text x="28" y="34" class="title">Core Healthcare Deep Architectures: ResNet, U-Net & Transformer</text>
+  <text x="28" y="54" class="sub">Identity skip blocks (classification), encoder-decoder skips (segmentation), self-attention (text/EHR)</text>
+  
+  <rect class="card" x="28" y="80" width="248" height="304" rx="12"/>
+  <text x="152" y="108" text-anchor="middle" class="darklbl">ResNet Residual Block</text>
+  <rect x="92" y="138" width="120" height="44" rx="8" class="cyan"/><text x="152" y="165" text-anchor="middle" class="lbl">Conv -> BN -> ReLU</text>
+  <rect x="92" y="214" width="120" height="44" rx="8" class="cyan"/><text x="152" y="241" text-anchor="middle" class="lbl">Conv -> BN</text>
+  <path d="M 152 120 L 242 120 L 242 294 L 170 294" class="edge"/>
+  <circle cx="152" cy="294" r="18" class="navy"/><text x="152" y="299" text-anchor="middle" class="lbl">+</text>
+  <text x="152" y="352" text-anchor="middle" class="small">y = F(x) + x prevents vanishing gradients</text>
+
+  <rect class="card" x="304" y="80" width="252" height="304" rx="12"/>
+  <text x="430" y="108" text-anchor="middle" class="darklbl">U-Net Encoder-Decoder</text>
+  <rect x="328" y="138" width="76" height="40" rx="8" class="navy"/><text x="366" y="162" text-anchor="middle" class="lbl">Enc 1</text>
+  <rect x="348" y="204" width="76" height="40" rx="8" class="navy"/><text x="386" y="228" text-anchor="middle" class="lbl">Enc 2</text>
+  <rect x="388" y="270" width="84" height="38" rx="8" class="purple"/><text x="430" y="293" text-anchor="middle" class="lbl">Bottleneck</text>
+  <rect x="456" y="138" width="76" height="40" rx="8" class="teal"/><text x="494" y="162" text-anchor="middle" class="lbl">Dec 1</text>
+  <rect x="436" y="204" width="76" height="40" rx="8" class="teal"/><text x="474" y="228" text-anchor="middle" class="lbl">Dec 2</text>
+  <line x1="404" y1="158" x2="456" y2="158" class="edge"/>
+  <line x1="424" y1="224" x2="436" y2="224" class="edge"/>
+  <text x="430" y="352" text-anchor="middle" class="small">Skip concatenations preserve lesion borders</text>
+
+  <rect class="card" x="584" y="80" width="248" height="304" rx="12"/>
+  <text x="708" y="108" text-anchor="middle" class="darklbl">Transformer Self-Attention</text>
+  <rect x="614" y="142" width="188" height="44" rx="8" class="purple"/><text x="708" y="169" text-anchor="middle" class="lbl">Queries (Q), Keys (K), Values (V)</text>
+  <rect x="614" y="216" width="188" height="48" rx="8" class="amber"/><text x="708" y="244" text-anchor="middle" class="lbl">Softmax(QK^T / sqrt(d)) V</text>
+  <line x1="708" y1="186" x2="708" y2="216" class="edge"/>
+  <text x="708" y="352" text-anchor="middle" class="small">Global context for BioBERT &amp; EHR events</text>
+        
+</svg>

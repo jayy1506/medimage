@@ -46,7 +46,13 @@ export default function MermaidDiagram({
       .join("\n");
   };
 
+  const isSvgAssetPath = Boolean(code && code.trim().startsWith("/") && code.trim().endsWith(".svg"));
+
   useEffect(() => {
+    if (isSvgAssetPath) {
+      setSvgContent("");
+      return;
+    }
     (mermaid.initialize as any)({
       startOnLoad: false,
       suppressErrorRendering: true,
@@ -96,7 +102,7 @@ export default function MermaidDiagram({
 
   // Wire click and hover handlers on rendered SVG nodes
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (isSvgAssetPath || !containerRef.current) return;
 
     const nodes = containerRef.current.querySelectorAll(".node");
     nodes.forEach((node) => {
@@ -251,15 +257,29 @@ export default function MermaidDiagram({
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
             >
-              <div
-                style={{
-                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel * 1.3})`,
-                  transformOrigin: "center center",
-                  transition: isDragging ? "none" : "transform 0.15s ease-out"
-                }}
-                className="w-full flex justify-center [&>svg]:max-w-none [&>svg]:h-auto"
-                dangerouslySetInnerHTML={{ __html: svgContent }}
-              />
+              {isSvgAssetPath ? (
+                <img
+                  src={code.trim()}
+                  alt={title || "Architecture Diagram"}
+                  draggable={false}
+                  style={{
+                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel * 1.15})`,
+                    transformOrigin: "center center",
+                    transition: isDragging ? "none" : "transform 0.15s ease-out"
+                  }}
+                  className="max-w-full max-h-[75vh] h-auto object-contain select-none"
+                />
+              ) : (
+                <div
+                  style={{
+                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel * 1.3})`,
+                    transformOrigin: "center center",
+                    transition: isDragging ? "none" : "transform 0.15s ease-out"
+                  }}
+                  className="w-full flex justify-center [&>svg]:max-w-none [&>svg]:h-auto"
+                  dangerouslySetInnerHTML={{ __html: svgContent }}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -276,16 +296,30 @@ export default function MermaidDiagram({
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <div
-          ref={containerRef}
-          style={{
-            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
-            transformOrigin: "center center",
-            transition: isDragging ? "none" : "transform 0.15s ease-out"
-          }}
-          className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
-          dangerouslySetInnerHTML={{ __html: svgContent }}
-        />
+        {isSvgAssetPath ? (
+          <img
+            src={code.trim()}
+            alt={title || "Architecture Diagram"}
+            draggable={false}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+              transformOrigin: "center center",
+              transition: isDragging ? "none" : "transform 0.15s ease-out"
+            }}
+            className="max-w-full max-h-[480px] h-auto object-contain select-none"
+          />
+        ) : (
+          <div
+            ref={containerRef}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+              transformOrigin: "center center",
+              transition: isDragging ? "none" : "transform 0.15s ease-out"
+            }}
+            className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
+            dangerouslySetInnerHTML={{ __html: svgContent }}
+          />
+        )}
 
         {/* Hover Tooltip */}
         {tooltip && (

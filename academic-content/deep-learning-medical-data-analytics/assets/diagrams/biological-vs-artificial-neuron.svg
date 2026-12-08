@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Biological Neuron vs. Artificial Neuron (Perceptron)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .navy { fill: #0B2545; }
+      .cyan { fill: #0077B6; }
+      .purple { fill: #662D91; }
+      .teal { fill: #0D9488; }
+      .amber { fill: #D97706; }
+      .rose { fill: #E11D48; }
+      .title { font: 700 18px system-ui, -apple-system, sans-serif; fill: #0B2545; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .lbl { font: 700 13px system-ui, -apple-system, sans-serif; fill: #FFFFFF; }
+      .darklbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0F172A; }
+      .small { font: 500 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+      .edge { stroke: #0B2545; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
+  <text x="28" y="34" class="title">Biological Neuron vs. Artificial Neuron (Perceptron)</text>
+  <text x="28" y="54" class="sub">Structural and functional analogy from synaptic inputs to weighted activation output</text>
+  
+  <rect class="card" x="28" y="76" width="380" height="312" rx="12"/>
+  <text x="48" y="102" class="darklbl">Biological Neuron</text>
+  <circle cx="150" cy="220" r="44" fill="#E0F2FE" stroke="#0077B6" stroke-width="2.5"/>
+  <text x="150" y="216" text-anchor="middle" class="darklbl">Soma</text>
+  <text x="150" y="232" text-anchor="middle" class="small">(Cell Body)</text>
+  <line x1="64" y1="170" x2="112" y2="198" class="edge"/>
+  <line x1="64" y1="220" x2="106" y2="220" class="edge"/>
+  <line x1="64" y1="270" x2="112" y2="242" class="edge"/>
+  <text x="48" y="156" class="small">Dendrites &amp; Synapses</text>
+  <line x1="194" y1="220" x2="340" y2="220" class="edge"/>
+  <text x="268" y="208" text-anchor="middle" class="small">Axon (Action Potential)</text>
+  <text x="218" y="356" text-anchor="middle" class="small">Fires when electrochemical potential exceeds threshold</text>
+
+  <rect class="card" x="452" y="76" width="380" height="312" rx="12"/>
+  <text x="472" y="102" class="darklbl">Artificial Neuron</text>
+  <rect x="472" y="154" width="56" height="28" rx="6" class="cyan"/><text x="500" y="172" text-anchor="middle" class="lbl">x1, w1</text>
+  <rect x="472" y="206" width="56" height="28" rx="6" class="cyan"/><text x="500" y="224" text-anchor="middle" class="lbl">x2, w2</text>
+  <rect x="472" y="258" width="56" height="28" rx="6" class="cyan"/><text x="500" y="276" text-anchor="middle" class="lbl">x3, w3</text>
+  <circle cx="626" cy="220" r="38" fill="#F3E8FF" stroke="#662D91" stroke-width="2.5"/>
+  <text x="626" y="216" text-anchor="middle" class="darklbl">Sum + b</text>
+  <text x="626" y="232" text-anchor="middle" class="small">z = Wx + b</text>
+  <rect x="706" y="198" width="102" height="44" rx="8" class="navy"/>
+  <text x="757" y="218" text-anchor="middle" class="lbl">f(z)</text>
+  <text x="757" y="234" text-anchor="middle" class="lbl">ReLU / Sigmoid</text>
+  <line x1="528" y1="168" x2="592" y2="202" class="edge"/>
+  <line x1="528" y1="220" x2="588" y2="220" class="edge"/>
+  <line x1="528" y1="272" x2="592" y2="238" class="edge"/>
+  <line x1="664" y1="220" x2="706" y2="220" class="edge"/>
+  <text x="642" y="356" text-anchor="middle" class="small">Output y_hat = f(sum(w_i * x_i) + b)</text>
+        
+</svg>

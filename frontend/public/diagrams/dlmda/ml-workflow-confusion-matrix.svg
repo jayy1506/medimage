@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Healthcare Machine Learning Workflow & Confusion Matrix">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .navy { fill: #0B2545; }
+      .cyan { fill: #0077B6; }
+      .purple { fill: #662D91; }
+      .teal { fill: #0D9488; }
+      .amber { fill: #D97706; }
+      .rose { fill: #E11D48; }
+      .title { font: 700 18px system-ui, -apple-system, sans-serif; fill: #0B2545; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .lbl { font: 700 13px system-ui, -apple-system, sans-serif; fill: #FFFFFF; }
+      .darklbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0F172A; }
+      .small { font: 500 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+      .edge { stroke: #0B2545; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
+  <text x="28" y="34" class="title">Healthcare Machine Learning Workflow & Confusion Matrix</text>
+  <text x="28" y="54" class="sub">Patient-level splitting, model fitting, and clinical evaluation metrics</text>
+  
+  <rect x="28" y="92" width="142" height="58" rx="10" class="navy"/><text x="99" y="118" text-anchor="middle" class="lbl">1. Patient Data</text><text x="99" y="135" text-anchor="middle" class="lbl">EHR / Labs</text>
+  <line x1="170" y1="121" x2="206" y2="121" class="edge"/>
+  <rect x="206" y="92" width="166" height="58" rx="10" class="cyan"/><text x="289" y="118" text-anchor="middle" class="lbl">2. Patient-Level Split</text><text x="289" y="135" text-anchor="middle" class="lbl">Train / Val / Test</text>
+  <line x1="372" y1="121" x2="408" y2="121" class="edge"/>
+  <rect x="408" y="92" width="174" height="58" rx="10" class="purple"/><text x="495" y="118" text-anchor="middle" class="lbl">3. Model Training</text><text x="495" y="135" text-anchor="middle" class="lbl">LogReg / RF / SVM</text>
+  <line x1="582" y1="121" x2="618" y2="121" class="edge"/>
+  <rect x="618" y="92" width="212" height="58" rx="10" class="teal"/><text x="724" y="118" text-anchor="middle" class="lbl">4. Clinical Evaluation</text><text x="724" y="135" text-anchor="middle" class="lbl">Sensitivity, Spec, F1</text>
+
+  <rect class="card" x="28" y="182" width="802" height="206" rx="12"/>
+  <text x="52" y="210" class="darklbl">Confusion Matrix (Actual vs. Predicted)</text>
+  <rect x="210" y="230" width="145" height="62" rx="6" fill="#DCFCE7" stroke="#16A34A"/><text x="282" y="258" text-anchor="middle" class="darklbl">TP (True Pos)</text><text x="282" y="276" text-anchor="middle" class="small">Disease Caught</text>
+  <rect x="365" y="230" width="145" height="62" rx="6" fill="#FEE2E2" stroke="#DC2626"/><text x="437" y="258" text-anchor="middle" class="darklbl">FN (False Neg)</text><text x="437" y="276" text-anchor="middle" class="small">Missed Case!</text>
+  <rect x="210" y="302" width="145" height="62" rx="6" fill="#FEF3C7" stroke="#D97706"/><text x="282" y="330" text-anchor="middle" class="darklbl">FP (False Pos)</text><text x="282" y="348" text-anchor="middle" class="small">False Alarm</text>
+  <rect x="365" y="302" width="145" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="437" y="330" text-anchor="middle" class="darklbl">TN (True Neg)</text><text x="437" y="348" text-anchor="middle" class="small">Healthy Cleared</text>
+  <text x="545" y="254" class="darklbl">Sensitivity = TP / (TP + FN)</text>
+  <text x="545" y="282" class="darklbl">Specificity = TN / (TN + FP)</text>
+  <text x="545" y="310" class="darklbl">Precision = TP / (TP + FP)</text>
+  <text x="545" y="338" class="darklbl">F1 = 2 * Prec * Rec / (Prec + Rec)</text>
+        
+</svg>
