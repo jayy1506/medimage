@@ -597,11 +597,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Artificial Intelligence is the field of computer science dedicated to designing rational agents that perceive their environment and choose actions maximizing expected task performance."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "Artificial Intelligence is the field of computer science dedicated to designing rational agents that perceive their environment and choose actions maximizing expected task performance."
           },
           {
             "id": "C",
@@ -609,10 +609,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "Introduction to Artificial Intelligence is formally defined as: Artificial Intelligence is the field of computer science dedicated to designing rational agents that perceive their environment and choose actions maximizing expected task performance."
       },
       {
@@ -622,22 +622,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "An entity that maps percept sequences to optimal actions given a performance measure."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An entity that maps percept sequences to optimal actions given a performance measure."
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'Rational Agent': An entity that maps percept sequences to optimal actions given a performance measure.."
       },
       {
@@ -647,7 +647,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Emergency department triage prioritization using rule-based and learned risk scores."
           },
           {
             "id": "B",
@@ -655,14 +655,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "Emergency department triage prioritization using rule-based and learned risk scores."
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Emergency department triage prioritization using rule-based and learned risk scores.."
       }
     ],
@@ -792,22 +792,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Combining imaging features with clinical vitals and text notes."
           },
           {
+            "id": "B",
+            "text": "An encrypted patient insurance ID"
+          },
+          {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Multimodal Fusion': Combining imaging features with clinical vitals and text notes.."
       },
       {
@@ -817,22 +817,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Pneumonia and pneumothorax screening on chest X-rays"
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Pneumonia and pneumothorax screening on chest X-rays."
       }
     ],
@@ -937,22 +937,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
-          },
-          {
-            "id": "B",
             "text": "A static manual rulebook that never updates from data"
           },
           {
+            "id": "B",
+            "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A hardware-only imaging tube inside a CT gantry"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Artificial Intelligence in Healthcare Systems is formally defined as: Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
       },
       {
@@ -962,22 +962,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "A physical X-ray collimator blade"
           },
           {
             "id": "B",
-            "text": "Modern interoperability standard for exchanging structured healthcare resources."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "Modern interoperability standard for exchanging structured healthcare resources."
           },
           {
             "id": "D",
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'HL7 FHIR': Modern interoperability standard for exchanging structured healthcare resources.."
       },
       {
@@ -987,22 +987,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "Automated radiology worklist prioritization for suspected intracranial hemorrhage."
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Automated radiology worklist prioritization for suspected intracranial hemorrhage.."
       }
     ],
@@ -1093,22 +1093,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
-          },
-          {
-            "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+          },
+          {
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "Introduction to Machine Learning is formally defined as: A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
       },
       {
@@ -1118,22 +1118,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant)."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
+            "id": "C",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant)."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'Supervised Learning': Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant).."
       },
       {
@@ -1143,22 +1143,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "30-day hospital readmission prediction from structured EHR vitals and lab panels."
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "C",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
+            "id": "D",
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: 30-day hospital readmission prediction from structured EHR vitals and lab panels.."
       }
     ],
@@ -1226,22 +1226,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
-          },
-          {
-            "id": "B",
             "text": "A static manual rulebook that never updates from data"
           },
           {
+            "id": "B",
+            "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A hardware-only imaging tube inside a CT gantry"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Natural Language Processing in Healthcare is formally defined as: Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
       },
       {
@@ -1259,11 +1259,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
         "correct_option_id": "B",
@@ -1280,18 +1280,18 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Automated ICD-10 billing coding from discharge summaries"
           },
           {
             "id": "C",
-            "text": "Automated ICD-10 billing coding from discharge summaries"
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Automated ICD-10 billing coding from discharge summaries."
       }
     ],
@@ -1373,7 +1373,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
+            "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
             "id": "B",
@@ -1381,14 +1381,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
           },
           {
             "id": "D",
             "text": "An unvalidated hospital billing spreadsheet"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Interpretation of Deep Learning Models in Medical Images is formally defined as: Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
       },
       {
@@ -1398,22 +1398,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Gradient of class score with respect to input pixels."
           },
           {
+            "id": "B",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Saliency Map': Gradient of class score with respect to input pixels.."
       },
       {
@@ -1423,7 +1423,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
@@ -1435,7 +1435,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
         "correct_option_id": "C",
@@ -1534,22 +1534,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
-          },
-          {
-            "id": "B",
             "text": "A static manual rulebook that never updates from data"
           },
           {
+            "id": "B",
+            "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A hardware-only imaging tube inside a CT gantry"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Convolutional Neural Networks is formally defined as: A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
       },
       {
@@ -1563,18 +1563,18 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Each neuron connects only to a small spatial patch."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "An encrypted patient insurance ID"
+          },
+          {
+            "id": "D",
+            "text": "Each neuron connects only to a small spatial patch."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'Local Receptive Field': Each neuron connects only to a small spatial patch.."
       },
       {
@@ -1584,22 +1584,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Detecting pulmonary nodules on chest radiographs and CT slices."
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Detecting pulmonary nodules on chest radiographs and CT slices.."
       }
     ],
@@ -1699,7 +1699,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "C",
@@ -1707,7 +1707,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
         "correct_option_id": "A",
@@ -1720,22 +1720,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "Summary vector encoding sequence history up to step t."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "Summary vector encoding sequence history up to step t."
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'Hidden State (h_t)': Summary vector encoding sequence history up to step t.."
       },
       {
@@ -1749,18 +1749,18 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Predicting ICU deterioration from hourly heart rate and SpO2 sequences."
           },
           {
             "id": "C",
-            "text": "Predicting ICU deterioration from hourly heart rate and SpO2 sequences."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Predicting ICU deterioration from hourly heart rate and SpO2 sequences.."
       }
     ],
@@ -1853,11 +1853,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "Assigns lower energy to probable symptom-factor configurations."
           },
           {
             "id": "B",
-            "text": "Assigns lower energy to probable symptom-factor configurations."
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "C",
@@ -1865,10 +1865,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A hospital DICOM PACS network port number"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Energy Function E(v,h)': Assigns lower energy to probable symptom-factor configurations.."
       },
       {
@@ -1878,22 +1878,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Unsupervised feature discovery and pretraining on high-dimensional physiological signals."
           },
           {
+            "id": "C",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Unsupervised feature discovery and pretraining on high-dimensional physiological signals.."
       }
     ],
@@ -1952,22 +1952,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
-          },
-          {
-            "id": "B",
             "text": "A static manual rulebook that never updates from data"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Deep Belief Networks is formally defined as: A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
       },
       {
@@ -1977,22 +1977,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "A physical X-ray collimator blade"
           },
           {
             "id": "B",
-            "text": "Training each RBM sequentially using the previous layer's hidden activations."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "Training each RBM sequentially using the previous layer's hidden activations."
           },
           {
             "id": "D",
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'Greedy Layer-wise Pretraining': Training each RBM sequentially using the previous layer's hidden activations.."
       },
       {
@@ -2002,22 +2002,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Historical EEG seizure feature pretraining with limited labeled epochs."
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
-            "text": "Historical EEG seizure feature pretraining with limited labeled epochs."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Historical EEG seizure feature pretraining with limited labeled epochs.."
       }
     ],
@@ -2099,22 +2099,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
-          },
-          {
-            "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "C",
+            "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Fundamentals of Neural Network Architecture is formally defined as: A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
       },
       {
@@ -2124,7 +2124,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
@@ -2132,11 +2132,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
         "correct_option_id": "B",
@@ -2149,22 +2149,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Constructing a 3-layer MLP for diabetes risk classification."
           },
           {
+            "id": "C",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Constructing a 3-layer MLP for diabetes risk classification.."
       }
     ],
@@ -2236,15 +2236,15 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
         "correct_option_id": "A",
@@ -2257,22 +2257,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
-            "text": "Maps latent noise z to synthetic data samples."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "An encrypted patient insurance ID"
+          },
+          {
+            "id": "C",
+            "text": "Maps latent noise z to synthetic data samples."
+          },
+          {
+            "id": "D",
+            "text": "A hospital DICOM PACS network port number"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'Generator G(z)': Maps latent noise z to synthetic data samples.."
       },
       {
@@ -2282,22 +2282,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI)."
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI).."
       }
     ],
@@ -2379,22 +2379,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
-          },
-          {
-            "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
+          },
+          {
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "Deep Neural Network Architecture is formally defined as: A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
       },
       {
@@ -2429,22 +2429,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
+            "id": "B",
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
             "id": "C",
-            "text": "Multi-layer clinical risk prediction across standardized patient cohorts."
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Multi-layer clinical risk prediction across standardized patient cohorts."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Multi-layer clinical risk prediction across standardized patient cohorts.."
       }
     ],
@@ -2540,22 +2540,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
-          },
-          {
-            "id": "B",
             "text": "A static manual rulebook that never updates from data"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "A hardware-only imaging tube inside a CT gantry"
+          },
+          {
+            "id": "C",
+            "text": "Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
           },
           {
             "id": "D",
             "text": "An unvalidated hospital billing spreadsheet"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Deep Learning Architectures Applied in Healthcare is formally defined as: Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
       },
       {
@@ -2565,22 +2565,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
-            "text": "Learns residual mappings F(x) + x via identity skip connections."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "An encrypted patient insurance ID"
+          },
+          {
+            "id": "C",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
+            "id": "D",
+            "text": "Learns residual mappings F(x) + x via identity skip connections."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'ResNet': Learns residual mappings F(x) + x via identity skip connections.."
       },
       {
@@ -2590,22 +2590,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "CheXNet chest radiograph screening (DenseNet-121)."
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: CheXNet chest radiograph screening (DenseNet-121).."
       }
     ],
@@ -2687,7 +2687,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
@@ -2699,10 +2699,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Medical X-Ray Image Fundamentals is formally defined as: Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
       },
       {
@@ -2712,22 +2712,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Standard medical image format bundling pixel arrays with acquisition metadata."
           },
           {
+            "id": "B",
+            "text": "An encrypted patient insurance ID"
+          },
+          {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'DICOM': Standard medical image format bundling pixel arrays with acquisition metadata.."
       },
       {
@@ -2741,18 +2741,18 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.."
       }
     ],
@@ -2834,7 +2834,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
+            "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
             "id": "B",
@@ -2842,14 +2842,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Introduction to MRI is formally defined as: MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
       },
       {
@@ -2867,11 +2867,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
         "correct_option_id": "B",
@@ -2884,22 +2884,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "Multimodal brain tumor delineation in BraTS cohorts."
+          },
+          {
+            "id": "C",
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Multimodal brain tumor delineation in BraTS cohorts.."
       }
     ],
@@ -2985,15 +2985,15 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A hardware-only imaging tube inside a CT gantry"
           }
         ],
         "correct_option_id": "A",
@@ -3006,11 +3006,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "Number of new feature maps contributed by each layer."
           },
           {
             "id": "B",
-            "text": "Number of new feature maps contributed by each layer."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
@@ -3021,7 +3021,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Growth Rate (k)': Number of new feature maps contributed by each layer.."
       },
       {
@@ -3031,22 +3031,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "Parameter-efficient feature extraction in radiology CNNs."
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
+            "id": "D",
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Parameter-efficient feature extraction in radiology CNNs.."
       }
     ],
@@ -3105,11 +3105,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
           },
           {
             "id": "C",
@@ -3120,7 +3120,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
             "text": "An unvalidated hospital billing spreadsheet"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "MRI Dataset Preparation is formally defined as: MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
       },
       {
@@ -3130,22 +3130,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Standard 3D/4D neuroimaging volume format."
           },
           {
+            "id": "B",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'NIfTI (.nii.gz)': Standard 3D/4D neuroimaging volume format.."
       },
       {
@@ -3155,22 +3155,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
+            "id": "B",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
             "id": "C",
-            "text": "Curating BraTS-style multimodal neuro-oncology datasets."
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Curating BraTS-style multimodal neuro-oncology datasets."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Curating BraTS-style multimodal neuro-oncology datasets.."
       }
     ],
@@ -3233,11 +3233,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "D",
@@ -3254,7 +3254,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "A physical X-ray collimator blade"
           },
           {
             "id": "B",
@@ -3262,7 +3262,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
@@ -3279,22 +3279,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Generating contour overlays for neuro-radiology review."
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
-            "text": "Generating contour overlays for neuro-radiology review."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Generating contour overlays for neuro-radiology review.."
       }
     ],
@@ -3353,22 +3353,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
-          },
-          {
-            "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "B",
+            "text": "Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
+          },
+          {
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "High-Grade Glioma Classification is formally defined as: Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
       },
       {
@@ -3378,22 +3378,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Histopathological and molecular (IDH, 1p/19q) glioma classification."
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "A physical X-ray collimator blade"
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "An encrypted patient insurance ID"
+          },
+          {
+            "id": "D",
+            "text": "A hospital DICOM PACS network port number"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'WHO Grading': Histopathological and molecular (IDH, 1p/19q) glioma classification.."
       },
       {
@@ -3403,22 +3403,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
-          },
-          {
-            "id": "B",
             "text": "Generating synthetic hospital electricity tariffs"
           },
           {
+            "id": "B",
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
+          },
+          {
             "id": "C",
-            "text": "Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation."
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation.."
       }
     ],
@@ -3477,11 +3477,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "An EHR is a longitudinal, interoperable digital repository of patient medical history, diagnostics, treatments, and clinical narratives across care organizations."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An EHR is a longitudinal, interoperable digital repository of patient medical history, diagnostics, treatments, and clinical narratives across care organizations."
           },
           {
             "id": "C",
@@ -3489,10 +3489,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "B",
         "explanation": "Overview of Electronic Health Records is formally defined as: An EHR is a longitudinal, interoperable digital repository of patient medical history, diagnostics, treatments, and clinical narratives across care organizations."
       },
       {
@@ -3502,22 +3502,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
-            "text": "Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR)."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "An encrypted patient insurance ID"
+          },
+          {
+            "id": "C",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
+            "id": "D",
+            "text": "Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR)."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'EHR': Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR).."
       },
       {
@@ -3527,22 +3527,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Longitudinal disease progression modeling across hospital networks."
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
-            "text": "Longitudinal disease progression modeling across hospital networks."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Longitudinal disease progression modeling across hospital networks.."
       }
     ],
@@ -3601,7 +3601,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
+            "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
             "id": "B",
@@ -3609,14 +3609,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
           },
           {
             "id": "D",
             "text": "An unvalidated hospital billing spreadsheet"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Characteristics of EHR is formally defined as: EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
       },
       {
@@ -3630,7 +3630,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Absence of a lab order reflects clinical judgment."
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "C",
@@ -3638,10 +3638,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "Absence of a lab order reflects clinical judgment."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'Informative Missingness': Absence of a lab order reflects clinical judgment.."
       },
       {
@@ -3651,7 +3651,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
@@ -3659,14 +3659,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "Incorporating time-elapsed delta-t features into longitudinal RNNs."
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Incorporating time-elapsed delta-t features into longitudinal RNNs."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Incorporating time-elapsed delta-t features into longitudinal RNNs.."
       }
     ],
@@ -3725,11 +3725,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "C",
@@ -3737,10 +3737,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Categories of EHR Data is formally defined as: EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
       },
       {
@@ -3750,11 +3750,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
@@ -3762,10 +3762,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'Structured Codes': ICD-10 diagnoses, RxNorm drugs, LOINC lab codes.."
       },
       {
@@ -3775,22 +3775,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
-            "text": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Fusing ICD codes, lab trends, and discharge notes for readmission prediction.."
       }
     ],
@@ -3849,11 +3849,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "C",
@@ -3861,10 +3861,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Machine Learning in EHR is formally defined as: Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
       },
       {
@@ -3882,11 +3882,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
         "correct_option_id": "B",
@@ -3899,7 +3899,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
@@ -3911,7 +3911,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
         "correct_option_id": "C",
@@ -3977,15 +3977,15 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "C",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
         "correct_option_id": "A",
@@ -3998,7 +3998,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "A physical X-ray collimator blade"
           },
           {
             "id": "B",
@@ -4006,7 +4006,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
@@ -4027,18 +4027,18 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "C",
-            "text": "Longitudinal heart failure onset prediction from multi-visit EHR."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Longitudinal heart failure onset prediction from multi-visit EHR."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Longitudinal heart failure onset prediction from multi-visit EHR.."
       }
     ],
@@ -4097,22 +4097,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Clinical IE extracts typed entities (Problem, Treatment, Test), assertion status (Present/Negated), and semantic relations from unstructured medical text."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
+            "id": "C",
+            "text": "Clinical IE extracts typed entities (Problem, Treatment, Test), assertion status (Present/Negated), and semantic relations from unstructured medical text."
+          },
+          {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Clinical Information Extraction is formally defined as: Clinical IE extracts typed entities (Problem, Treatment, Test), assertion status (Present/Negated), and semantic relations from unstructured medical text."
       },
       {
@@ -4122,22 +4122,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
-          },
-          {
-            "id": "B",
             "text": "Identifying entity boundaries and semantic types."
           },
           {
-            "id": "C",
+            "id": "B",
             "text": "A physical X-ray collimator blade"
+          },
+          {
+            "id": "C",
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "D",
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Clinical NER': Identifying entity boundaries and semantic types.."
       },
       {
@@ -4147,11 +4147,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
@@ -4159,7 +4159,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
         "correct_option_id": "C",
@@ -4221,22 +4221,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "EHR representation learning maps sparse high-dimensional medical code histories into low-dimensional dense vectors preserving clinical similarity."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
+            "id": "C",
+            "text": "A static manual rulebook that never updates from data"
+          },
+          {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "EHR representation learning maps sparse high-dimensional medical code histories into low-dimensional dense vectors preserving clinical similarity."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "EHR Representation is formally defined as: EHR representation learning maps sparse high-dimensional medical code histories into low-dimensional dense vectors preserving clinical similarity."
       },
       {
@@ -4246,11 +4246,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "Two-level embedding learning code-level and visit-level representations."
           },
           {
             "id": "B",
-            "text": "Two-level embedding learning code-level and visit-level representations."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
@@ -4261,7 +4261,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Med2Vec': Two-level embedding learning code-level and visit-level representations.."
       },
       {
@@ -4271,22 +4271,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
-          },
-          {
-            "id": "C",
             "text": "Patient similarity retrieval and cohort phenotyping."
           },
           {
+            "id": "C",
+            "text": "Replacing licensed radiologists without clinical oversight"
+          },
+          {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Generating synthetic hospital electricity tariffs"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "B",
         "explanation": "A core clinical application is: Patient similarity retrieval and cohort phenotyping.."
       }
     ],
@@ -4345,7 +4345,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Representation evaluation combines intrinsic semantic coherence checks with extrinsic downstream predictive performance and subgroup fairness audits."
+            "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
             "id": "B",
@@ -4353,14 +4353,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A hardware-only imaging tube inside a CT gantry"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "Representation evaluation combines intrinsic semantic coherence checks with extrinsic downstream predictive performance and subgroup fairness audits."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Evaluation of EHR Representations is formally defined as: Representation evaluation combines intrinsic semantic coherence checks with extrinsic downstream predictive performance and subgroup fairness audits."
       },
       {
@@ -4370,22 +4370,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "Code similarity, clustering purity, and physician concept alignment."
-          },
-          {
-            "id": "C",
             "text": "A physical X-ray collimator blade"
           },
           {
+            "id": "C",
+            "text": "A hospital DICOM PACS network port number"
+          },
+          {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "Code similarity, clustering purity, and physician concept alignment."
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "D",
         "explanation": "Key concept 'Intrinsic Evaluation': Code similarity, clustering purity, and physician concept alignment.."
       },
       {
@@ -4395,11 +4395,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "C",
@@ -4407,7 +4407,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
         "correct_option_id": "C",
@@ -4524,22 +4524,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
-          },
-          {
-            "id": "B",
-            "text": "A static manual rulebook that never updates from data"
-          },
-          {
-            "id": "C",
             "text": "A hardware-only imaging tube inside a CT gantry"
           },
           {
-            "id": "D",
+            "id": "B",
             "text": "An unvalidated hospital billing spreadsheet"
+          },
+          {
+            "id": "C",
+            "text": "Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
+          },
+          {
+            "id": "D",
+            "text": "A static manual rulebook that never updates from data"
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "C",
         "explanation": "Intelligent Healthcare Analytics is formally defined as: Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
       },
       {
@@ -4557,11 +4557,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
         "correct_option_id": "B",
@@ -4574,7 +4574,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Continuous ward early-warning risk monitoring."
           },
           {
             "id": "B",
@@ -4582,14 +4582,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "Continuous ward early-warning risk monitoring."
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "D",
             "text": "Bypassing HIPAA and DPDP patient consent rules"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Continuous ward early-warning risk monitoring.."
       }
     ],
@@ -4648,7 +4648,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "B",
@@ -4660,10 +4660,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Patient Health Monitoring Systems is formally defined as: A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
       },
       {
@@ -4673,22 +4673,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "An encrypted patient insurance ID"
           },
           {
             "id": "B",
-            "text": "Remote Patient Monitoring outside hospital walls."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
-            "text": "A physical X-ray collimator blade"
+            "text": "Remote Patient Monitoring outside hospital walls."
           },
           {
             "id": "D",
-            "text": "An encrypted patient insurance ID"
+            "text": "A physical X-ray collimator blade"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "C",
         "explanation": "Key concept 'RPM': Remote Patient Monitoring outside hospital walls.."
       },
       {
@@ -4698,22 +4698,22 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "B",
-            "text": "Generating synthetic hospital electricity tariffs"
+            "text": "Replacing licensed radiologists without clinical oversight"
           },
           {
             "id": "C",
-            "text": "Post-discharge heart failure and COPD home monitoring."
+            "text": "Generating synthetic hospital electricity tariffs"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Post-discharge heart failure and COPD home monitoring."
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "D",
         "explanation": "A core clinical application is: Post-discharge heart failure and COPD home monitoring.."
       }
     ],
@@ -4772,11 +4772,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
+            "text": "A static manual rulebook that never updates from data"
           },
           {
             "id": "B",
-            "text": "A static manual rulebook that never updates from data"
+            "text": "An unvalidated hospital billing spreadsheet"
           },
           {
             "id": "C",
@@ -4784,10 +4784,10 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "D",
-            "text": "An unvalidated hospital billing spreadsheet"
+            "text": "Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
           }
         ],
-        "correct_option_id": "A",
+        "correct_option_id": "D",
         "explanation": "Industrial IoT Integration is formally defined as: Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
       },
       {
@@ -4797,11 +4797,11 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "A hospital DICOM PACS network port number"
+            "text": "Local aggregator performing buffering and pre-filtering."
           },
           {
             "id": "B",
-            "text": "Local aggregator performing buffering and pre-filtering."
+            "text": "A hospital DICOM PACS network port number"
           },
           {
             "id": "C",
@@ -4812,7 +4812,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
             "text": "An encrypted patient insurance ID"
           }
         ],
-        "correct_option_id": "B",
+        "correct_option_id": "A",
         "explanation": "Key concept 'Edge Gateway': Local aggregator performing buffering and pre-filtering.."
       },
       {
@@ -4822,7 +4822,7 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
         "options": [
           {
             "id": "A",
-            "text": "Replacing licensed radiologists without clinical oversight"
+            "text": "Hospital-wide smart bed and cold-chain vaccine temperature monitoring."
           },
           {
             "id": "B",
@@ -4830,14 +4830,14 @@ export const DL_TOPICS_BY_SLUG: Record<string, TopicPayload> = {
           },
           {
             "id": "C",
-            "text": "Hospital-wide smart bed and cold-chain vaccine temperature monitoring."
+            "text": "Bypassing HIPAA and DPDP patient consent rules"
           },
           {
             "id": "D",
-            "text": "Bypassing HIPAA and DPDP patient consent rules"
+            "text": "Replacing licensed radiologists without clinical oversight"
           }
         ],
-        "correct_option_id": "C",
+        "correct_option_id": "A",
         "explanation": "A core clinical application is: Hospital-wide smart bed and cold-chain vaccine temperature monitoring.."
       }
     ],
@@ -4864,11 +4864,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
       "correct_option_id": "A",
@@ -4882,11 +4882,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An entity that maps percept sequences to optimal actions given a performance measure."
         },
         {
           "id": "B",
-          "text": "An entity that maps percept sequences to optimal actions given a performance measure."
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "C",
@@ -4894,10 +4894,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Rational Agent': An entity that maps percept sequences to optimal actions given a performance measure.."
     },
     {
@@ -4912,18 +4912,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Emergency department triage prioritization using rule-based and learned risk scores."
         },
         {
           "id": "C",
-          "text": "Emergency department triage prioritization using rule-based and learned risk scores."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Emergency department triage prioritization using rule-based and learned risk scores.."
     },
     {
@@ -4934,11 +4934,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Healthcare Deep Learning maps high-dimensional medical modalities (2D/3D scans, time-series, clinical text) to diagnostic, prognostic, and segmentation outputs."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -4946,10 +4946,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Healthcare Deep Learning maps high-dimensional medical modalities (2D/3D scans, time-series, clinical text) to diagnostic, prognostic, and segmentation outputs."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Deep Learning in Healthcare is formally defined as: Healthcare Deep Learning maps high-dimensional medical modalities (2D/3D scans, time-series, clinical text) to diagnostic, prognostic, and segmentation outputs."
     },
     {
@@ -4960,22 +4960,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Combining imaging features with clinical vitals and text notes."
         },
         {
+          "id": "B",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Multimodal Fusion': Combining imaging features with clinical vitals and text notes.."
     },
     {
@@ -4986,7 +4986,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
@@ -4998,7 +4998,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Replacing licensed radiologists without clinical oversight"
         }
       ],
       "correct_option_id": "C",
@@ -5012,22 +5012,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
+          "id": "C",
+          "text": "Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
+        },
+        {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A static manual rulebook that never updates from data"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "Artificial Intelligence in Healthcare Systems is formally defined as: Healthcare AI systems embed predictive and assistive models into clinical information workflows (EHR, PACS, LIS) under regulatory quality management."
     },
     {
@@ -5038,7 +5038,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
@@ -5046,11 +5046,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
       "correct_option_id": "B",
@@ -5064,11 +5064,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "C",
@@ -5076,7 +5076,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -5090,22 +5090,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+          "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "D",
           "text": "An unvalidated hospital billing spreadsheet"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "Introduction to Machine Learning is formally defined as: A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
     },
     {
@@ -5146,18 +5146,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
-        },
-        {
-          "id": "C",
           "text": "30-day hospital readmission prediction from structured EHR vitals and lab panels."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
+          "id": "D",
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: 30-day hospital readmission prediction from structured EHR vitals and lab panels.."
     },
     {
@@ -5168,7 +5168,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
@@ -5180,10 +5180,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Natural Language Processing in Healthcare is formally defined as: Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
     },
     {
@@ -5194,11 +5194,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'."
         },
         {
           "id": "B",
-          "text": "Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
@@ -5209,7 +5209,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
           "text": "An encrypted patient insurance ID"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Negation Detection': Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'.."
     },
     {
@@ -5220,22 +5220,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
-        },
-        {
-          "id": "C",
           "text": "Automated ICD-10 billing coding from discharge summaries"
         },
         {
+          "id": "C",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Automated ICD-10 billing coding from discharge summaries."
     }
   ],
@@ -5248,11 +5248,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -5260,10 +5260,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Interpretation of Deep Learning Models in Medical Images is formally defined as: Explainable AI (XAI) for medical imaging provides visual attribution maps, concept explanations, or uncertainty estimates aligned with clinical anatomy."
     },
     {
@@ -5274,22 +5274,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
-          "text": "Gradient of class score with respect to input pixels."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Gradient of class score with respect to input pixels."
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Saliency Map': Gradient of class score with respect to input pixels.."
     },
     {
@@ -5300,22 +5300,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Auditing chest X-ray classifiers before multi-center clinical trials."
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "C",
-          "text": "Auditing chest X-ray classifiers before multi-center clinical trials."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Auditing chest X-ray classifiers before multi-center clinical trials.."
     },
     {
@@ -5326,11 +5326,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -5338,10 +5338,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Convolutional Neural Networks is formally defined as: A CNN is a neural architecture using local receptive fields, shared convolutional kernels, pooling, and fully connected or global pooled heads."
     },
     {
@@ -5352,11 +5352,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "Each neuron connects only to a small spatial patch."
         },
         {
           "id": "B",
-          "text": "Each neuron connects only to a small spatial patch."
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "C",
@@ -5364,10 +5364,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Local Receptive Field': Each neuron connects only to a small spatial patch.."
     },
     {
@@ -5382,18 +5382,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Detecting pulmonary nodules on chest radiographs and CT slices."
         },
         {
           "id": "C",
-          "text": "Detecting pulmonary nodules on chest radiographs and CT slices."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Detecting pulmonary nodules on chest radiographs and CT slices.."
     },
     {
@@ -5404,22 +5404,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "An RNN updates hidden state h_t = tanh(W_hh h_{t-1} + W_xh x_t + b) across sequence steps t = 1..T."
-        },
-        {
-          "id": "B",
           "text": "A static manual rulebook that never updates from data"
         },
         {
+          "id": "B",
+          "text": "An RNN updates hidden state h_t = tanh(W_hh h_{t-1} + W_xh x_t + b) across sequence steps t = 1..T."
+        },
+        {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "Recurrent Neural Networks is formally defined as: An RNN updates hidden state h_t = tanh(W_hh h_{t-1} + W_xh x_t + b) across sequence steps t = 1..T."
     },
     {
@@ -5430,22 +5430,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Summary vector encoding sequence history up to step t."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "D",
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Hidden State (h_t)': Summary vector encoding sequence history up to step t.."
     },
     {
@@ -5456,22 +5456,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "Predicting ICU deterioration from hourly heart rate and SpO2 sequences."
+        },
+        {
+          "id": "C",
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Predicting ICU deterioration from hourly heart rate and SpO2 sequences.."
     },
     {
@@ -5482,22 +5482,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "An RBM defines a joint Boltzmann probability P(v, h) = exp(-E(v, h)) / Z over bipartite visible v and hidden h units."
-        },
-        {
-          "id": "B",
           "text": "A static manual rulebook that never updates from data"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "C",
+          "text": "An RBM defines a joint Boltzmann probability P(v, h) = exp(-E(v, h)) / Z over bipartite visible v and hidden h units."
         },
         {
           "id": "D",
           "text": "An unvalidated hospital billing spreadsheet"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "Restricted Boltzmann Machines is formally defined as: An RBM defines a joint Boltzmann probability P(v, h) = exp(-E(v, h)) / Z over bipartite visible v and hidden h units."
     },
     {
@@ -5508,22 +5508,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Assigns lower energy to probable symptom-factor configurations."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "D",
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Energy Function E(v,h)': Assigns lower energy to probable symptom-factor configurations.."
     },
     {
@@ -5534,7 +5534,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
@@ -5542,14 +5542,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "Unsupervised feature discovery and pretraining on high-dimensional physiological signals."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Unsupervised feature discovery and pretraining on high-dimensional physiological signals."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Unsupervised feature discovery and pretraining on high-dimensional physiological signals.."
     },
     {
@@ -5560,11 +5560,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -5572,10 +5572,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Deep Belief Networks is formally defined as: A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
     },
     {
@@ -5586,22 +5586,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Training each RBM sequentially using the previous layer's hidden activations."
         },
         {
+          "id": "B",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Greedy Layer-wise Pretraining': Training each RBM sequentially using the previous layer's hidden activations.."
     },
     {
@@ -5612,22 +5612,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Historical EEG seizure feature pretraining with limited labeled epochs."
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "C",
-          "text": "Historical EEG seizure feature pretraining with limited labeled epochs."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Historical EEG seizure feature pretraining with limited labeled epochs.."
     },
     {
@@ -5638,22 +5638,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
-        },
-        {
-          "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "An unvalidated hospital billing spreadsheet"
+        },
+        {
+          "id": "C",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "D",
+          "text": "A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Fundamentals of Neural Network Architecture is formally defined as: A feedforward neural network defines a directed acyclic graph of affine layers and elementwise nonlinearities parameterized by weights theta."
     },
     {
@@ -5664,22 +5664,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
-          "text": "Receives normalized feature vectors without learnable weights."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Receives normalized feature vectors without learnable weights."
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Input Layer': Receives normalized feature vectors without learnable weights.."
     },
     {
@@ -5694,18 +5694,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "C",
-          "text": "Constructing a 3-layer MLP for diabetes risk classification."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Constructing a 3-layer MLP for diabetes risk classification."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Constructing a 3-layer MLP for diabetes risk classification.."
     },
     {
@@ -5724,11 +5724,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
       "correct_option_id": "A",
@@ -5746,7 +5746,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Maps latent noise z to synthetic data samples."
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "C",
@@ -5754,10 +5754,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "Maps latent noise z to synthetic data samples."
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "D",
       "explanation": "Key concept 'Generator G(z)': Maps latent noise z to synthetic data samples.."
     },
     {
@@ -5768,22 +5768,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI)."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
+          "id": "D",
+          "text": "Replacing licensed radiologists without clinical oversight"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Synthetic MRI/CT augmentation for rare lesions and cross-modality synthesis (CT-to-MRI).."
     }
   ],
@@ -5796,11 +5796,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
         },
         {
           "id": "C",
@@ -5811,7 +5811,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
           "text": "An unvalidated hospital billing spreadsheet"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "Deep Neural Network Architecture is formally defined as: A Deep Neural Network architecture specifies layer topology, width, normalization, and output parameterization for hierarchical feature learning."
     },
     {
@@ -5822,7 +5822,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
@@ -5830,11 +5830,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
       "correct_option_id": "B",
@@ -5848,7 +5848,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Multi-layer clinical risk prediction across standardized patient cohorts."
         },
         {
           "id": "B",
@@ -5856,14 +5856,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "Multi-layer clinical risk prediction across standardized patient cohorts."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Multi-layer clinical risk prediction across standardized patient cohorts.."
     },
     {
@@ -5874,11 +5874,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -5886,10 +5886,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Deep Learning Architectures Applied in Healthcare is formally defined as: Healthcare deep architectures combine residual or dense connectivity with global pooling to stabilize deep feature extraction."
     },
     {
@@ -5900,7 +5900,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
@@ -5908,11 +5908,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
       "correct_option_id": "B",
@@ -5930,7 +5930,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "C",
@@ -5938,7 +5938,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -5978,7 +5978,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
@@ -5990,7 +5990,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
       "correct_option_id": "B",
@@ -6004,22 +6004,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
+          "id": "B",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
           "id": "C",
-          "text": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.."
     }
   ],
@@ -6032,7 +6032,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
@@ -6040,14 +6040,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "Introduction to MRI is formally defined as: MRI measures nuclear magnetic relaxation times (T1 longitudinal, T2 transverse) of hydrogen protons to reconstruct high-contrast multi-sequence 3D tissue volumes."
     },
     {
@@ -6058,7 +6058,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
@@ -6066,7 +6066,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "D",
@@ -6084,22 +6084,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "Multimodal brain tumor delineation in BraTS cohorts."
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
+          "id": "D",
+          "text": "Replacing licensed radiologists without clinical oversight"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Multimodal brain tumor delineation in BraTS cohorts.."
     },
     {
@@ -6110,22 +6110,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "In a DenseNet block, layer l receives concatenated feature maps x_l = H_l([x_0, x_1, ..., x_{l-1}])."
+          "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "In a DenseNet block, layer l receives concatenated feature maps x_l = H_l([x_0, x_1, ..., x_{l-1}])."
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "D",
           "text": "An unvalidated hospital billing spreadsheet"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "DenseNet Architecture is formally defined as: In a DenseNet block, layer l receives concatenated feature maps x_l = H_l([x_0, x_1, ..., x_{l-1}])."
     },
     {
@@ -6140,18 +6140,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Number of new feature maps contributed by each layer."
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Number of new feature maps contributed by each layer."
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Growth Rate (k)': Number of new feature maps contributed by each layer.."
     },
     {
@@ -6166,18 +6166,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Parameter-efficient feature extraction in radiology CNNs."
         },
         {
           "id": "C",
-          "text": "Parameter-efficient feature extraction in radiology CNNs."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Parameter-efficient feature extraction in radiology CNNs.."
     },
     {
@@ -6188,22 +6188,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
-        },
-        {
-          "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
-          "id": "D",
+          "id": "B",
+          "text": "MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
+        },
+        {
+          "id": "C",
           "text": "An unvalidated hospital billing spreadsheet"
+        },
+        {
+          "id": "D",
+          "text": "A static manual rulebook that never updates from data"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "MRI Dataset Preparation is formally defined as: MRI curation aligns multi-sequence NIfTI volumes to a common anatomical space and enforces patient-level cohort splits."
     },
     {
@@ -6214,7 +6214,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
@@ -6226,7 +6226,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
       "correct_option_id": "B",
@@ -6244,7 +6244,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "C",
@@ -6252,7 +6252,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -6292,22 +6292,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Converting sigmoid probability >= 0.5 into binary foreground mask."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "D",
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Thresholding': Converting sigmoid probability >= 0.5 into binary foreground mask.."
     },
     {
@@ -6318,22 +6318,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
+          "id": "B",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
           "id": "C",
-          "text": "Generating contour overlays for neuro-radiology review."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating contour overlays for neuro-radiology review."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Generating contour overlays for neuro-radiology review.."
     },
     {
@@ -6344,22 +6344,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
-        },
-        {
-          "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "An unvalidated hospital billing spreadsheet"
+        },
+        {
+          "id": "C",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "D",
+          "text": "Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "High-Grade Glioma Classification is formally defined as: Glioma classification combines segmented ROI features (or multi-task classification heads) with clinical/molecular WHO criteria; segmentation masks alone do not establish grade."
     },
     {
@@ -6370,7 +6370,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
@@ -6378,11 +6378,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
       "correct_option_id": "B",
@@ -6396,22 +6396,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
-        },
-        {
-          "id": "C",
           "text": "Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation."
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
+          "id": "C",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "D",
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Assisting neuro-oncology planning with ROI-guided radiomics + molecular correlation.."
     }
   ],
@@ -6428,15 +6428,15 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
       "correct_option_id": "A",
@@ -6450,11 +6450,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR)."
         },
         {
           "id": "B",
-          "text": "Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR)."
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "C",
@@ -6462,10 +6462,10 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'EHR': Interoperable longitudinal patient record across providers (note: 'HER' in syllabus = EHR).."
     },
     {
@@ -6476,7 +6476,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Longitudinal disease progression modeling across hospital networks."
         },
         {
           "id": "B",
@@ -6484,14 +6484,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "Longitudinal disease progression modeling across hospital networks."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
           "text": "Bypassing HIPAA and DPDP patient consent rules"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Longitudinal disease progression modeling across hospital networks.."
     },
     {
@@ -6502,22 +6502,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
+          "id": "C",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Characteristics of EHR is formally defined as: EHR datasets exhibit irregular temporal sampling, informative missingness, high cardinality of medical codes, and heterogeneous data types."
     },
     {
@@ -6532,18 +6532,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Absence of a lab order reflects clinical judgment."
-        },
-        {
-          "id": "C",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "D",
+          "text": "Absence of a lab order reflects clinical judgment."
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "D",
       "explanation": "Key concept 'Informative Missingness': Absence of a lab order reflects clinical judgment.."
     },
     {
@@ -6554,11 +6554,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "C",
@@ -6566,7 +6566,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -6580,7 +6580,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
@@ -6588,14 +6588,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "Categories of EHR Data is formally defined as: EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
     },
     {
@@ -6606,11 +6606,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
         },
         {
           "id": "B",
-          "text": "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
@@ -6621,7 +6621,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
           "text": "An encrypted patient insurance ID"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Structured Codes': ICD-10 diagnoses, RxNorm drugs, LOINC lab codes.."
     },
     {
@@ -6632,22 +6632,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
-        },
-        {
-          "id": "C",
           "text": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
         },
         {
+          "id": "C",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Fusing ICD codes, lab trends, and discharge notes for readmission prediction.."
     },
     {
@@ -6658,7 +6658,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
+          "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
           "id": "B",
@@ -6666,14 +6666,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Machine Learning in EHR is formally defined as: Windowed feature aggregation converts irregular longitudinal EHR tables into fixed-length tabular vectors for supervised ML."
     },
     {
@@ -6684,22 +6684,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
-          "text": "Historical lookback interval before prediction index time."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Historical lookback interval before prediction index time."
         },
         {
           "id": "D",
           "text": "An encrypted patient insurance ID"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Observation Window': Historical lookback interval before prediction index time.."
     },
     {
@@ -6714,7 +6714,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "C",
@@ -6722,7 +6722,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -6736,22 +6736,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Deep EHR models map discrete clinical code sequences and continuous vitals into dense temporal representations via RNNs, attention, or Transformers."
-        },
-        {
-          "id": "B",
-          "text": "A static manual rulebook that never updates from data"
-        },
-        {
-          "id": "C",
           "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "An unvalidated hospital billing spreadsheet"
+        },
+        {
+          "id": "C",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "D",
+          "text": "Deep EHR models map discrete clinical code sequences and continuous vitals into dense temporal representations via RNNs, attention, or Transformers."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Deep Learning Analysis of EHR is formally defined as: Deep EHR models map discrete clinical code sequences and continuous vitals into dense temporal representations via RNNs, attention, or Transformers."
     },
     {
@@ -6762,22 +6762,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
-          "text": "Dense vector mapping sparse ICD/medication IDs into semantic space."
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Dense vector mapping sparse ICD/medication IDs into semantic space."
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A physical X-ray collimator blade"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Code Embedding': Dense vector mapping sparse ICD/medication IDs into semantic space.."
     },
     {
@@ -6788,22 +6788,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "C",
-          "text": "Longitudinal heart failure onset prediction from multi-visit EHR."
+          "text": "Generating synthetic hospital electricity tariffs"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Longitudinal heart failure onset prediction from multi-visit EHR."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Longitudinal heart failure onset prediction from multi-visit EHR.."
     },
     {
@@ -6840,7 +6840,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
@@ -6848,7 +6848,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "A hospital DICOM PACS network port number"
         },
         {
           "id": "D",
@@ -6896,11 +6896,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "A static manual rulebook that never updates from data"
         },
         {
           "id": "D",
@@ -6918,22 +6918,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "B",
-          "text": "Two-level embedding learning code-level and visit-level representations."
-        },
-        {
-          "id": "C",
           "text": "A physical X-ray collimator blade"
         },
         {
+          "id": "C",
+          "text": "Two-level embedding learning code-level and visit-level representations."
+        },
+        {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Med2Vec': Two-level embedding learning code-level and visit-level representations.."
     },
     {
@@ -6944,22 +6944,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
+          "id": "B",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
           "id": "C",
-          "text": "Patient similarity retrieval and cohort phenotyping."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Patient similarity retrieval and cohort phenotyping."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Patient similarity retrieval and cohort phenotyping.."
     },
     {
@@ -6974,7 +6974,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "A static manual rulebook that never updates from data"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "C",
@@ -6982,7 +6982,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A static manual rulebook that never updates from data"
         }
       ],
       "correct_option_id": "A",
@@ -6996,22 +6996,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
           "text": "Code similarity, clustering purity, and physician concept alignment."
         },
         {
-          "id": "C",
+          "id": "B",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "C",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "D",
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "A",
       "explanation": "Key concept 'Intrinsic Evaluation': Code similarity, clustering purity, and physician concept alignment.."
     },
     {
@@ -7022,22 +7022,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
-        },
-        {
-          "id": "C",
           "text": "Benchmarking Med2Vec vs bag-of-codes baselines."
         },
         {
+          "id": "C",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "B",
       "explanation": "A core clinical application is: Benchmarking Med2Vec vs bag-of-codes baselines.."
     }
   ],
@@ -7050,22 +7050,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
-        },
-        {
-          "id": "B",
           "text": "A static manual rulebook that never updates from data"
         },
         {
+          "id": "B",
+          "text": "Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
+        },
+        {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "B",
       "explanation": "Intelligent Healthcare Analytics is formally defined as: Intelligent healthcare analytics applies streaming ingestion, statistical/ML modeling, and decision-support dashboards to clinical and sensor telemetry."
     },
     {
@@ -7076,7 +7076,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "B",
@@ -7084,11 +7084,11 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "An encrypted patient insurance ID"
         },
         {
           "id": "D",
-          "text": "An encrypted patient insurance ID"
+          "text": "A hospital DICOM PACS network port number"
         }
       ],
       "correct_option_id": "B",
@@ -7106,7 +7106,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Generating synthetic hospital electricity tariffs"
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "C",
@@ -7114,7 +7114,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Generating synthetic hospital electricity tariffs"
         }
       ],
       "correct_option_id": "C",
@@ -7128,7 +7128,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "B",
@@ -7136,14 +7136,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "A hardware-only imaging tube inside a CT gantry"
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "C",
       "explanation": "Patient Health Monitoring Systems is formally defined as: A patient health monitoring system integrates physiological sensors, signal conditioning, telemetry transport, anomaly/risk detection, and clinician dashboards."
     },
     {
@@ -7154,22 +7154,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "A hospital DICOM PACS network port number"
-        },
-        {
-          "id": "B",
-          "text": "Remote Patient Monitoring outside hospital walls."
-        },
-        {
-          "id": "C",
           "text": "A physical X-ray collimator blade"
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "An encrypted patient insurance ID"
+        },
+        {
+          "id": "C",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "D",
+          "text": "Remote Patient Monitoring outside hospital walls."
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "D",
       "explanation": "Key concept 'RPM': Remote Patient Monitoring outside hospital walls.."
     },
     {
@@ -7180,22 +7180,22 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
-        },
-        {
-          "id": "B",
           "text": "Generating synthetic hospital electricity tariffs"
         },
         {
+          "id": "B",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        },
+        {
           "id": "C",
-          "text": "Post-discharge heart failure and COPD home monitoring."
+          "text": "Replacing licensed radiologists without clinical oversight"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Post-discharge heart failure and COPD home monitoring."
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "D",
       "explanation": "A core clinical application is: Post-discharge heart failure and COPD home monitoring.."
     },
     {
@@ -7206,7 +7206,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
+          "text": "A hardware-only imaging tube inside a CT gantry"
         },
         {
           "id": "B",
@@ -7214,14 +7214,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "A hardware-only imaging tube inside a CT gantry"
+          "text": "An unvalidated hospital billing spreadsheet"
         },
         {
           "id": "D",
-          "text": "An unvalidated hospital billing spreadsheet"
+          "text": "Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
         }
       ],
-      "correct_option_id": "A",
+      "correct_option_id": "D",
       "explanation": "Industrial IoT Integration is formally defined as: Healthcare IIoT connects edge medical gateways over encrypted MQTT/HTTPS protocols to cloud/on-prem stream processors and ML inference services."
     },
     {
@@ -7236,18 +7236,18 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "B",
-          "text": "Local aggregator performing buffering and pre-filtering."
+          "text": "A physical X-ray collimator blade"
         },
         {
           "id": "C",
-          "text": "A physical X-ray collimator blade"
+          "text": "Local aggregator performing buffering and pre-filtering."
         },
         {
           "id": "D",
           "text": "An encrypted patient insurance ID"
         }
       ],
-      "correct_option_id": "B",
+      "correct_option_id": "C",
       "explanation": "Key concept 'Edge Gateway': Local aggregator performing buffering and pre-filtering.."
     },
     {
@@ -7258,7 +7258,7 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
       "options": [
         {
           "id": "A",
-          "text": "Replacing licensed radiologists without clinical oversight"
+          "text": "Hospital-wide smart bed and cold-chain vaccine temperature monitoring."
         },
         {
           "id": "B",
@@ -7266,14 +7266,14 @@ export const DL_QUIZ_REGISTRY: Record<string, QuizQuestionItem[]> = {
         },
         {
           "id": "C",
-          "text": "Hospital-wide smart bed and cold-chain vaccine temperature monitoring."
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
         },
         {
           "id": "D",
-          "text": "Bypassing HIPAA and DPDP patient consent rules"
+          "text": "Replacing licensed radiologists without clinical oversight"
         }
       ],
-      "correct_option_id": "C",
+      "correct_option_id": "A",
       "explanation": "A core clinical application is: Hospital-wide smart bed and cold-chain vaccine temperature monitoring.."
     }
   ]

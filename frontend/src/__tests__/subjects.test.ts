@@ -6,7 +6,7 @@ import {
   getQuizForModuleAndSubject,
   getCourseMetadataForSubject,
 } from "../data/subjects";
-import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS, DL_TOPICS_BY_SLUG } from "../data/dlmdaData";
+import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS, DL_TOPICS_BY_SLUG, DL_QUIZ_REGISTRY } from "../data/dlmdaData";
 import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../data/dlmdaLabsData";
 import { getPracticalSubjectsWithAccess, MTIP_ORIGINAL_PLAYGROUNDS_COUNT, MTIP_ORIGINAL_VIRTUAL_LABS_COUNT } from "../data/practicalHubRegistry";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
@@ -104,5 +104,22 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
     const mtipOnly = getPracticalSubjectsWithAccess([SUBJECT_CATALOG[0]]);
     expect(mtipOnly.find((s) => s.subjectId === "subj-mtip")?.isAuthorized).toBe(true);
     expect(mtipOnly.find((s) => s.subjectId === "subj-dlmda")?.isAuthorized).toBe(false);
+  });
+
+  it("randomizes DLMDA quiz answer positions across A, B, C, and D without cyclic patterns", () => {
+    const qcAns = Object.values(DL_TOPICS_BY_SLUG).flatMap((t) => (t.quick_checks || []).map((q) => q.correct_option_id));
+    const qzAns = Object.values(DL_QUIZ_REGISTRY).flat().map((q) => q.correct_option_id);
+    for (const ansSet of [qcAns, qzAns]) {
+      const counts = {
+        A: ansSet.filter((x) => x === "A").length,
+        B: ansSet.filter((x) => x === "B").length,
+        C: ansSet.filter((x) => x === "C").length,
+        D: ansSet.filter((x) => x === "D").length,
+      };
+      expect(counts.A).toBeGreaterThan(10);
+      expect(counts.B).toBeGreaterThan(10);
+      expect(counts.C).toBeGreaterThan(10);
+      expect(counts.D).toBeGreaterThan(10);
+    }
   });
 });

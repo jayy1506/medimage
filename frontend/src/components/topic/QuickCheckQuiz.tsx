@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { CheckCircle2, XCircle, HelpCircle, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 
 export interface QuickCheckQuestion {
@@ -17,14 +17,31 @@ interface QuickCheckQuizProps {
 }
 
 export default function QuickCheckQuiz({ questions }: QuickCheckQuizProps) {
+  const [shuffledQuestions, setShuffledQuestions] = useState<QuickCheckQuestion[]>(questions);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
-  if (!questions || questions.length === 0) return null;
+  useEffect(() => {
+    setShuffledQuestions(
+      questions.map((q) => {
+        const opts = [...q.options];
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        return { ...q, options: opts };
+      })
+    );
+    setCurrentIndex(0);
+    setSelectedAnswers({});
+    setRevealed({});
+  }, [questions]);
 
-  const total = questions.length;
-  const currentQ = questions[currentIndex] || questions[0];
+  if (!shuffledQuestions || shuffledQuestions.length === 0) return null;
+
+  const total = shuffledQuestions.length;
+  const currentQ = shuffledQuestions[currentIndex] || shuffledQuestions[0];
   const userChoice = selectedAnswers[currentQ.id];
   const isAnswered = revealed[currentQ.id];
   const isCorrect = userChoice === currentQ.correct_option_id;
@@ -126,7 +143,8 @@ export default function QuickCheckQuiz({ questions }: QuickCheckQuizProps) {
 
         {/* Options Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          {currentQ.options.map((opt) => {
+          {currentQ.options.map((opt, oIdx) => {
+            const displayLetter = ["A", "B", "C", "D"][oIdx] || opt.id;
             let btnStyle = "border-slate-200 hover:border-adani-cyan/60 hover:bg-slate-50 text-slate-700 bg-white";
             if (isAnswered) {
               if (opt.id === currentQ.correct_option_id) {
@@ -152,7 +170,7 @@ export default function QuickCheckQuiz({ questions }: QuickCheckQuizProps) {
                     ? "bg-red-600 text-white"
                     : "bg-slate-100 text-slate-700"
                 }`}>
-                  {opt.id}
+                  {displayLetter}
                 </span>
                 <span className="flex-1 leading-snug">{opt.text}</span>
               </button>
