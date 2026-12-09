@@ -1,57 +1,66 @@
-# MTIP Video Learning Resource Integration Report
+# MTIP Video Lecture Integration & UI Cleanup Report
 
-**Branch:** `feature/mtip-video-resources`  
+**Branch:** `feature/mtip-video-preview`  
 **Subject:** Medical Text & Image Processing (MTIP — `AIDS 12605.1`)  
 **DLMDA Preservation:** Zero modifications to DLMDA curriculum, labs, videos, or assessments.
 
 ---
 
-## 1. Source Data & Inventory Reconciliation
+## 1. Curriculum & Video Inventory Summary
 
-- **Workbook Availability:** `GyaanLab_MTIP_YouTube_Resources.xlsx` was not present on disk in the repository or `.user_uploaded`; all 36 main topic rows (`M01-T01` through `M06-T07`) and 128 semicolon-delimited suggested subtopics were ingested directly from the user-supplied tabular dataset and spreadsheet screenshot (`media_1796798862796_683b8268.jpg`).
-- **Normalized Manifest & Registry:**
-  - `academic-content/mtip-video-manifest.json`
-  - `frontend/src/data/mtipVideoResources.ts`
-- **Verified Counts:**
-  - **36** main MTIP topics (`M01-T01`–`M06-T07`), mapped 1:1 to all 36 canonical `ALL_MODULES` topic slugs (`m1-t1-radiology` .. `m6-t7-surface-rendering-marching-cubes`).
-  - **128** suggested subtopic discovery resources.
-  - **164** total YouTube search discovery URLs (`youtube_search`, `pending_review`).
-  - **0** fabricated YouTube video IDs; **0** search result URLs embedded as `<iframe>`.
-  - Existing **12** verified MTIP video lectures in `TOPIC_VIDEOS_REGISTRY` (Modules 1 & 2) remain intact with privacy-enhanced click-to-load `youtube-nocookie.com` embeds.
-
----
-
-## 2. Architecture, UI & Security Changes
-
-### Database & Importer (`backend/`)
-- **`backend/app/models/subject.py`**: Added `LearningResource` table (`subject_id`, `module_id`, `topic_id`, `subtopic_id`, `import_id`, `title`, `description`, `provider`, `resource_type`, `source_url`, `video_url`, `youtube_video_id`, `thumbnail_url`, `channel_name`, `duration_seconds`, `language`, `display_order`, `review_status`, `is_embeddable`, `is_active`, `created_by`, `verified_by`, `verified_at`, with unique constraint `uq_subject_resource_import_id`).
-- **`backend/scripts/import_mtip_videos.py`**: Idempotent CLI importer supporting `--dry-run` and Excel/manifest validation.
-- **`backend/app/api/v1/subjects.py`**: Added `GET /api/v1/subjects/{subject_id}/video-resources`, `POST /video-resources`, `PATCH /video-resources/{resource_id}`, and `POST /video-resources/import` with:
-  - Strict HTTPS + hostname-parsed YouTube validation (`youtube.com`, `youtu.be`, `youtube-nocookie.com`), rejecting HTTP, `javascript:`, HTML `<`/`>`, and lookalike domains.
-  - Spreadsheet formula-injection sanitization (`=`, `+`, `-`, `@` prefix neutralization).
-  - Role-based authorization (`admin` for import/publish, `faculty` scoped to assigned subjects, `student` read-only for `approved` & `is_active` resources) and `AuditLog` entries.
-
-### Student, Faculty, Admin & Lexi AI (`frontend/`)
-- **`frontend/src/components/topic/DualPanelViewer.tsx`**: Extended the `Video Lectures` tab (desktop & mobile) to render both approved `YouTubeVideoPlayer` embeds and the `Explore YouTube Lectures` discovery card (`mtipDiscovery` + `mtipSubtopics`), marking external link clicks as `"Opened"` without altering mastery quiz completion rules.
-- **`frontend/src/app/admin/curriculum/page.tsx`**: Added the `Video Resources (36 / 128)` governance tab with module/status/search filters, dry-run validation KPIs, approve/reject controls, and HTTPS YouTube URL verification.
-- **`frontend/src/app/faculty/page.tsx`**: Added `MTIP Video Resource Discovery & Recommendations (36 Topics)` under `subj-mtip` so faculty can recommend verified URLs or flag broken links.
-- **`frontend/src/app/api/chat/route.ts`**: Added topic-scoped MTIP video resource grounding for Lexi AI when `!isDl` and the user asks about videos/lectures/topics, citing only stored links without injecting the full 164-row catalog into the prompt.
+- **Total Canonical MTIP Topics:** 36 (`M01-T01` through `M06-T07` across Modules 1–6: 8 + 5 + 5 + 4 + 7 + 7)
+- **Topics Successfully Mapped:** 36 / 36 (100% mapped to canonical `ALL_MODULES` slugs in `frontend/src/data/topicVideos.ts`)
+- **YouTube oEmbed Validation (`2026-12-09`):**
+  - **36 / 36** direct video URLs returned **HTTP 200** and `embeddable: true` via `https://www.youtube.com/oembed`.
+  - Real YouTube `title` and `author_name` (channel) were retrieved directly from oEmbed for all 36 videos.
+  - **35 / 36** topics carry `reviewStatus: "approved"` (displaying the green `Verified` badge).
+  - **1 / 36** topic (`M06-T02` / `m6-t2-interpolation-volume-regularization`, video `H1VPqkSuiGM` — *Visualization - Direct Volume Rendering*) is flagged as `reviewStatus: "pending_review"` (no `Verified` badge shown) because the source sheet notes it as a partial candidate pending a dedicated interpolation/resampling lecture.
+- **Videos Replaced:** 0 (all 36 candidate video IDs from the supplied table passed HTTP 200 oEmbed availability and embeddability checks).
+- **Remaining Unresolved Topics:** `M06-T02` (`m6-t2-interpolation-volume-regularization`) has a working embeddable partial candidate (`H1VPqkSuiGM`) and remains `pending_review` until a dedicated interpolation/resampling lecture is curated.
 
 ---
 
-## 3. Automated Verification Results
+## 2. Removed Search-Resource UI Elements
+
+Completely removed from the student-facing topic viewer (`frontend/src/components/topic/DualPanelViewer.tsx`):
+- `Explore YouTube Lectures` heading & card container
+- `Search Topic Lectures on YouTube` button & `youtube.com/results?search_query=...` links
+- `Pending Review` badge
+- `Suggested Subtopics` heading & subtopic search chips
+- Internal resource import IDs (`M01-T01` .. `M06-T07`)
+
+Underlying administrative review records and official subtopics in `frontend/src/data/mtipVideoResources.ts` (used by Admin Curriculum Governance and Faculty Studio) remain preserved.
+
+---
+
+## 3. Modified Files
+
+- `frontend/src/data/topicVideos.ts` — Populated `TOPIC_VIDEOS_REGISTRY` with all 36 validated MTIP direct YouTube video entries (canonical slugs, oEmbed titles/channels, `language: "English"`, `embeddable: true`, `youtube-nocookie.com` click-to-load playback).
+- `frontend/src/components/topic/DualPanelViewer.tsx` — Removed search-resource UI; restored pure DLMDA-matching `YouTubeVideoPlayer` rendering for Video Lectures, Pipeline Diagram, and Clinical Scan tabs.
+- `frontend/src/__tests__/topicVideos.test.ts` — Added unit test validating all 36 canonical MTIP topics map to direct embeddable YouTube URLs without search-result links.
+- `MTIP_VIDEO_INTEGRATION_REPORT.md` — Updated with full 36-topic validation and test evidence.
+
+---
+
+## 4. Verification & Build Results
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Offline Manifest Dry-Run | `python backend/scripts/import_mtip_videos.py --dry-run` | **Passed** (`topics_checked: 36`, `subtopics_checked: 128`, `total_urls_checked: 164`, `errors: []`, `valid: true`) |
-| Backend Test Suite | `cd backend; python -m pytest -v` | **25 passed, 0 failed** (including 5 new tests in `backend/tests/test_mtip_videos.py` with mocked `AsyncSession`; local PostgreSQL not running on host) |
-| Frontend TypeScript | `cd frontend; npx tsc --noEmit` | **Passed** (0 errors) |
-| Frontend Unit Tests | `cd frontend; npm test` | **3 test files passed, 19 tests passed** (including all 36 MTIP topics + 128 subtopics in `frontend/src/__tests__/topicVideos.test.ts`) |
+| YouTube oEmbed Validation (36 URLs) | Python `urllib.request` against `youtube.com/oembed` | **36 / 36 HTTP 200** (`embeddable: true`) |
+| TypeScript Compilation | `cd frontend; npx tsc --noEmit` | **Passed** (`0` errors) |
+| Unit Tests | `cd frontend; npm test` (`vitest run`) | **3 test files passed, 20 tests passed** (including all 36 MTIP topics, 34 DLMDA entries, and 164 admin discovery entries) |
+| ESLint | `cd frontend; npm run lint` | **Not run cleanly** — pre-existing Next 16 `next lint` script / ESLint v9 flat-config mismatch (`eslint.config.js` absent) |
 | Production Build | `cd frontend; npm run build` | **Passed** (`next build` compiled cleanly, 29 routes generated) |
+| Browser Auth Gate Check | Browser visit to `http://localhost:3005/course/mod-1/m1-t4-attenuation-imaging` | **Verified** — redirected unauthenticated session to `/login` ("Sign In \| GyaanLab") |
+| Authenticated Desktop & Mobile Screenshots | Browser inspection of Video Lectures card | **Pending user sign-in** — auth gate blocked unauthenticated access (no auth bypass attempted) |
 
 ---
 
-## 4. Remaining Manual / Operational Notes
+## 5. Rollback Instructions
 
-1. When PostgreSQL is active in your target environment, run Alembic/schema sync and execute `python backend/scripts/import_mtip_videos.py` (without `--dry-run`) to populate `learning_resources`.
-2. As faculty/admins curate direct lecture links for the 36 `pending_review` MTIP topics in Admin Curriculum Governance, update `verifiedVideoUrl` and `reviewStatus: "approved"` to enable click-to-load `youtube-nocookie.com` embeds.
+To revert the MTIP student video preview changes without affecting earlier commits:
+```bash
+git checkout feature/mtip-video-resources
+# or revert the feature/mtip-video-preview commit:
+git revert HEAD
+```

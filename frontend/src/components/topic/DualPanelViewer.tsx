@@ -16,8 +16,7 @@ import {
   AlertCircle,
   Award,
   ArrowRight,
-  Film,
-  ExternalLink
+  Film
 } from "lucide-react";
 import MermaidDiagram from "@/components/diagrams/MermaidDiagram";
 import QuickCheckQuiz, { QuickCheckQuestion } from "@/components/topic/QuickCheckQuiz";
@@ -31,7 +30,6 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SUBTOPIC_5_MCQS_REGISTRY } from "@/data/subtopicQuizDatabase";
 import YouTubeVideoPlayer from "@/components/topic/YouTubeVideoPlayer";
 import { getTopicVideos } from "@/data/topicVideos";
-import { getMtipDiscoveryForTopic, getMtipSubtopicsForTopic } from "@/data/mtipVideoResources";
 import ClinicalScanViewer from "@/components/topic/ClinicalScanViewer";
 import { getLabsForTopic } from "@/data/dlmdaLabsData";
 
@@ -99,24 +97,13 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
   const isCompleted = isTopicCompleted(topic.slug);
   const [highlightedNode, setHighlightedNode] = useState<string | undefined>(undefined);
   const topicVideos = getTopicVideos(topic.slug);
-  const mtipDiscovery = getMtipDiscoveryForTopic(topic.slug);
-  const mtipSubtopics = getMtipSubtopicsForTopic(topic.slug);
-  const hasVideoTab = topicVideos.length > 0 || Boolean(mtipDiscovery);
+  const hasVideoTab = topicVideos.length > 0;
 
   const [visualTab, setVisualTab] = useState<"video" | "diagram" | "scan" | "interactive">(
     hasVideoTab ? "video" : "diagram"
   );
   const [mobileView, setMobileView] = useState<"theory" | "video" | "scan" | "diagram">("theory");
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
-  const [openedResourceIds, setOpenedResourceIds] = useState<Set<string>>(() => new Set());
-
-  const markResourceOpened = (id: string) => {
-    setOpenedResourceIds((prev) => {
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-  };
 
   // IntersectionObserver for scroll-synchronization
   useEffect(() => {
@@ -317,59 +304,6 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                   metadata={vid}
                 />
               ))}
-
-              {mtipDiscovery && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-adani-cyan">
-                        {mtipDiscovery.importId} • {mtipDiscovery.moduleTitle}
-                      </span>
-                      <h4 className="text-xs font-bold text-slate-900 mt-0.5">
-                        Explore YouTube Lectures
-                      </h4>
-                    </div>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                      {openedResourceIds.has(mtipDiscovery.importId) ? "Opened" : "Pending Review"}
-                    </span>
-                  </div>
-                  <a
-                    href={mtipDiscovery.youtubeSearchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => markResourceOpened(mtipDiscovery.importId)}
-                    className="flex items-center justify-between w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-adani-cyan/40 text-xs font-semibold text-adani-navy transition-colors"
-                  >
-                    <span>Search Topic Lectures on YouTube</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-adani-cyan shrink-0" />
-                  </a>
-                  {mtipSubtopics.length > 0 && (
-                    <div className="space-y-1.5 pt-1 border-t border-slate-100">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                        Suggested Subtopics ({mtipSubtopics.length})
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {mtipSubtopics.map((sub) => (
-                          <a
-                            key={sub.resourceId}
-                            href={sub.youtubeSearchUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => markResourceOpened(sub.resourceId)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 text-[11px] font-medium text-slate-700 hover:text-adani-navy border border-slate-200 transition-colors"
-                          >
-                            <span>{sub.subtopicTitle}</span>
-                            {openedResourceIds.has(sub.resourceId) && (
-                              <span className="text-[9px] font-bold text-emerald-600">(Opened)</span>
-                            )}
-                            <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
           </div>
         )}
@@ -736,59 +670,6 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                       metadata={vid}
                     />
                   ))}
-
-                  {mtipDiscovery && (
-                    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-adani-cyan">
-                            {mtipDiscovery.importId} • {mtipDiscovery.moduleTitle}
-                          </span>
-                          <h4 className="text-xs font-bold text-slate-900 mt-0.5">
-                            Explore YouTube Lectures
-                          </h4>
-                        </div>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                          {openedResourceIds.has(mtipDiscovery.importId) ? "Opened" : "Pending Review"}
-                        </span>
-                      </div>
-                      <a
-                        href={mtipDiscovery.youtubeSearchUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => markResourceOpened(mtipDiscovery.importId)}
-                        className="flex items-center justify-between w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-adani-cyan/40 text-xs font-semibold text-adani-navy transition-colors"
-                      >
-                        <span>Search Topic Lectures on YouTube</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-adani-cyan shrink-0" />
-                      </a>
-                      {mtipSubtopics.length > 0 && (
-                        <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                            Suggested Subtopics ({mtipSubtopics.length})
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {mtipSubtopics.map((sub) => (
-                              <a
-                                key={sub.resourceId}
-                                href={sub.youtubeSearchUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => markResourceOpened(sub.resourceId)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 text-[11px] font-medium text-slate-700 hover:text-adani-navy border border-slate-200 transition-colors"
-                              >
-                                <span>{sub.subtopicTitle}</span>
-                                {openedResourceIds.has(sub.resourceId) && (
-                                  <span className="text-[9px] font-bold text-emerald-600">(Opened)</span>
-                                )}
-                                <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               ) : visualTab === "diagram" && linkedDiagram ? (
                 <MermaidDiagram

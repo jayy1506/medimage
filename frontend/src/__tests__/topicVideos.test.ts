@@ -36,15 +36,31 @@ describe("YouTube Video Lecture integration", () => {
     expect(embed).toContain("fs=1");
   });
 
-  it("maps Module 1 Topics 1, 2, 3, 5, 6, 7, 8 without unrequested Topic 4", () => {
+  it("maps Module 1 Topics 1 through 8 to validated YouTube video IDs", () => {
     expect(getTopicVideos("m1-t1-radiology").map((v) => extractYouTubeVideoId(v.url))).toEqual(["T2gdCk6SOIc"]);
     expect(getTopicVideos("m1-t2-electromagnetic-spectrum").map((v) => extractYouTubeVideoId(v.url))).toEqual(["qokg3JEV4hg"]);
     expect(getTopicVideos("m1-t3-xray-physics").map((v) => extractYouTubeVideoId(v.url))).toEqual(["BWbr3LDunv8"]);
-    expect(getTopicVideos("m1-t4-attenuation-imaging")).toEqual([]);
+    expect(getTopicVideos("m1-t4-attenuation-imaging").map((v) => extractYouTubeVideoId(v.url))).toEqual(["HoXU_rzdU5o"]);
     expect(getTopicVideos("m1-t5-computed-tomography").map((v) => extractYouTubeVideoId(v.url))).toEqual(["mvMO7CsU2To"]);
     expect(getTopicVideos("m1-t6-mri-tomography").map((v) => extractYouTubeVideoId(v.url))).toEqual(["4AMWhOWeCVE"]);
     expect(getTopicVideos("m1-t7-ultrasound").map((v) => extractYouTubeVideoId(v.url))).toEqual(["kxNxB-XZUR0"]);
     expect(getTopicVideos("m1-t8-nuclear-medicine").map((v) => extractYouTubeVideoId(v.url))).toEqual(["_NSyAEi12M0"]);
+  });
+
+  it("maps all 36 canonical MTIP topics to direct embeddable YouTube videos without search-result URLs", () => {
+    const allMtipSlugs = ALL_MODULES.flatMap((m) => m.topics.map((t) => t.slug));
+    expect(allMtipSlugs.length).toBe(36);
+    for (const slug of allMtipSlugs) {
+      const vids = getTopicVideos(slug);
+      expect(vids.length).toBeGreaterThanOrEqual(1);
+      for (const v of vids) {
+        expect(v.embeddable).toBe(true);
+        expect(v.url.includes("results?search_query=")).toBe(false);
+        expect(extractYouTubeVideoId(v.url)).not.toBeNull();
+        expect(Boolean(v.title)).toBe(true);
+        expect(Boolean(v.channelName)).toBe(true);
+      }
+    }
   });
 
   it("maps Module 2 Topics 1 through 5", () => {
