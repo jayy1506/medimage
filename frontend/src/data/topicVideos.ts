@@ -1,4 +1,5 @@
 import { DLMDA_VIDEOS_REGISTRY } from "./dlmdaVideos";
+import { AIN_VIDEOS_REGISTRY } from "./ainVideos";
 
 export interface TopicVideoItem {
   id: string;
@@ -726,5 +727,10 @@ export const TOPIC_VIDEOS_REGISTRY: Record<string, TopicVideoItem[]> = {
 };
 
 export function getTopicVideos(topicSlug: string): TopicVideoItem[] {
-  return TOPIC_VIDEOS_REGISTRY[topicSlug] || DLMDA_VIDEOS_REGISTRY[topicSlug] || [];
+  return (
+    TOPIC_VIDEOS_REGISTRY[topicSlug] ||
+    DLMDA_VIDEOS_REGISTRY[topicSlug] ||
+    AIN_VIDEOS_REGISTRY[topicSlug] ||
+    []
+  );
 }

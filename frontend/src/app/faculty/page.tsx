@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useSubject } from "@/context/SubjectContext";
 import { DL_MODULES } from "@/data/dlmdaData";
+import { AIN_MODULES } from "@/data/ainData";
 import { DLMDA_VIDEOS_REGISTRY } from "@/data/dlmdaVideos";
 import { MTIP_TOPIC_VIDEO_DISCOVERY, type MtipTopicVideoDiscovery } from "@/data/mtipVideoResources";
 import type { TopicVideoItem } from "@/data/topicVideos";
@@ -237,9 +238,15 @@ export default function FacultyStudioPage() {
   const [modules, setModules] = useState<CurriculumModule[]>(INITIAL_MODULES);
 
   useEffect(() => {
-    if (activeSubjectId === "subj-dlmda") {
+    const sourceMods =
+      activeSubjectId === "subj-dlmda"
+        ? DL_MODULES
+        : activeSubjectId === "subj-ain"
+        ? AIN_MODULES
+        : null;
+    if (sourceMods) {
       setModules(
-        DL_MODULES.map((m) => ({
+        sourceMods.map((m) => ({
           id: m.id,
           moduleCode: `MODULE 0${m.module_number}`,
           title: m.title,

@@ -11,6 +11,9 @@ import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../da
 import { getPracticalSubjectsWithAccess, MTIP_ORIGINAL_PLAYGROUNDS_COUNT, MTIP_ORIGINAL_VIRTUAL_LABS_COUNT } from "../data/practicalHubRegistry";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
 import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
+import { AIN_MODULES, AIN_TOPICS_BY_SLUG, AIN_QUIZ_REGISTRY } from "../data/ainData";
+import { AIN_VIRTUAL_LABS, AIN_PLAYGROUNDS } from "../data/ainLabsData";
+import { getTopicVideos } from "../data/topicVideos";
 
 describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
   it("registers both MTIP and Deep Learning in Medical Data Analytics", () => {
@@ -90,11 +93,11 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
   });
 
   it("validates Practical Learning Hub subject selection & enrolment authorization", () => {
-    const both = getPracticalSubjectsWithAccess(SUBJECT_CATALOG);
-    expect(both.length).toBe(2);
-    expect(both.every((s) => s.isAuthorized)).toBe(true);
-    const mtip = both.find((s) => s.subjectId === "subj-mtip")!;
-    const dlmda = both.find((s) => s.subjectId === "subj-dlmda")!;
+    const allThree = getPracticalSubjectsWithAccess(SUBJECT_CATALOG);
+    expect(allThree.length).toBe(3);
+    expect(allThree.every((s) => s.isAuthorized)).toBe(true);
+    const mtip = allThree.find((s) => s.subjectId === "subj-mtip")!;
+    const dlmda = allThree.find((s) => s.subjectId === "subj-dlmda")!;
     expect(mtip.metrics.virtualLabsCount).toBe(MTIP_ORIGINAL_VIRTUAL_LABS_COUNT);
     expect(mtip.metrics.experimentsCount).toBe(MTIP_ORIGINAL_PLAYGROUNDS_COUNT);
     expect(dlmda.metrics.virtualLabsCount).toBe(29);
@@ -121,5 +124,37 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
       expect(counts.C).toBeGreaterThan(10);
       expect(counts.D).toBeGreaterThan(10);
     }
+  });
+
+  it("integrates AI for Neurology (CSME 15809.1) with 6 modules, 48 topics, 45 hours, 8 labs, and 8 playgrounds", () => {
+    const ainSubj = SUBJECT_CATALOG.find((s) => s.id === "subj-ain");
+    expect(ainSubj).toBeDefined();
+    expect(ainSubj?.course_code).toBe("CSME 15809.1");
+    expect(ainSubj?.slug).toBe("ai-for-neurology");
+
+    const ainMods = getModulesForSubject("subj-ain");
+    expect(ainMods.length).toBe(6);
+    expect(ainMods.map((m) => m.topics.length)).toEqual([8, 8, 8, 8, 8, 8]);
+    expect(ainMods.reduce((acc, m) => acc + m.theory_hours, 0)).toBe(45);
+
+    const allSlugs = ainMods.flatMap((m) => m.topics.map((t) => t.slug));
+    expect(allSlugs.length).toBe(48);
+    for (const slug of allSlugs) {
+      const topic = getTopicBySlugForSubject(slug, "subj-ain");
+      expect(topic).not.toBeNull();
+      expect(topic?.sections.length).toBe(6);
+      expect((topic?.quick_checks || []).length).toBe(10);
+      expect(topic?.diagrams.length).toBeGreaterThanOrEqual(1);
+      expect(topic?.visual_assets.length).toBeGreaterThanOrEqual(1);
+      const vids = getTopicVideos(slug);
+      expect(vids.length).toBe(1);
+      expect(vids[0].reviewStatus).toBe("pending_review");
+      expect(vids[0].embeddable).toBe(false);
+    }
+
+    expect(AIN_VIRTUAL_LABS.length).toBe(8);
+    expect(AIN_PLAYGROUNDS.length).toBe(8);
+    expect(AIN_QUIZ_REGISTRY["ain-final"].length).toBe(12);
+    expect(getQuizForModuleAndSubject("ain-mod-1", "subj-ain").length).toBe(16);
   });
 });

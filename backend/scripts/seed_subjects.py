@@ -37,6 +37,17 @@ SUBJECTS = [
         "modules_count": 6,
         "icon": "Brain",
     },
+    {
+        "id": "subj-ain",
+        "slug": "ai-for-neurology",
+        "course_code": "CSME 15809.1",
+        "name": "AI for Neurology",
+        "short_name": "AIN",
+        "description": "AI, machine learning, and deep learning for neurological imaging, EEG signal analysis, clinical records, ethics, and clinical deployment.",
+        "teaching_hours": 45,
+        "modules_count": 6,
+        "icon": "Cpu",
+    },
 ]
 
 
@@ -72,7 +83,7 @@ async def seed_subjects() -> None:
                     session.add(FacultySubjectAssignment(user_id=u.id, subject_id="subj-mtip"))
 
         await session.commit()
-        print("[SEED_SUBJECTS] Seeded subj-mtip & subj-dlmda and preserved existing MTIP enrolments.")
+        print("[SEED_SUBJECTS] Seeded subj-mtip, subj-dlmda & subj-ain and preserved existing enrolments.")
 
 
 async def rollback_dlmda() -> None:
@@ -81,15 +92,27 @@ async def rollback_dlmda() -> None:
         await session.execute(delete(FacultySubjectAssignment).where(FacultySubjectAssignment.subject_id == "subj-dlmda"))
         await session.execute(delete(Subject).where(Subject.id == "subj-dlmda"))
         await session.commit()
-        print("[SEED_SUBJECTS] Rolled back subj-dlmda safely; subj-mtip preserved.")
+        print("[SEED_SUBJECTS] Rolled back subj-dlmda safely; other subjects preserved.")
+
+
+async def rollback_ain() -> None:
+    async with AsyncSessionLocal() as session:
+        await session.execute(delete(SubjectEnrolment).where(SubjectEnrolment.subject_id == "subj-ain"))
+        await session.execute(delete(FacultySubjectAssignment).where(FacultySubjectAssignment.subject_id == "subj-ain"))
+        await session.execute(delete(Subject).where(Subject.id == "subj-ain"))
+        await session.commit()
+        print("[SEED_SUBJECTS] Rolled back subj-ain safely; subj-mtip & subj-dlmda preserved.")
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rollback", action="store_true", help="Remove subj-dlmda seed data cleanly")
+    parser.add_argument("--rollback-ain", action="store_true", help="Remove subj-ain seed data cleanly")
     args = parser.parse_args()
     if args.rollback:
         await rollback_dlmda()
+    elif args.rollback_ain:
+        await rollback_ain()
     else:
         await seed_subjects()
 

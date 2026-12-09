@@ -8,6 +8,13 @@ import {
   DL_COURSE_METADATA,
   DL_QUICK_FORMULAS,
 } from "./dlmdaData";
+import {
+  AIN_MODULES,
+  AIN_TOPICS_BY_SLUG,
+  AIN_QUIZ_REGISTRY,
+  AIN_COURSE_METADATA,
+  AIN_QUICK_FORMULAS,
+} from "./ainData";
 import type { TopicPayload } from "@/components/topic/DualPanelViewer";
 
 export interface SubjectInfo {
@@ -49,6 +56,18 @@ export const SUBJECT_CATALOG: SubjectInfo[] = [
     modules_count: 6,
     icon: "Brain",
   },
+  {
+    id: "subj-ain",
+    slug: "ai-for-neurology",
+    course_code: "CSME 15809.1",
+    name: "AI for Neurology",
+    short_name: "AIN",
+    description:
+      "AI, machine learning, and deep learning for neurological imaging, EEG signal analysis, clinical records, ethics, and clinical deployment.",
+    teaching_hours: 45,
+    modules_count: 6,
+    icon: "Cpu",
+  },
 ];
 
 export function getSubjectById(subjectId: string): SubjectInfo {
@@ -59,12 +78,18 @@ export function getModulesForSubject(subjectId: string): CurriculumModule[] {
   if (subjectId === "subj-dlmda" || subjectId === "dlmda") {
     return DL_MODULES;
   }
+  if (subjectId === "subj-ain" || subjectId === "ai-for-neurology") {
+    return AIN_MODULES;
+  }
   return ALL_MODULES;
 }
 
 export function getCourseMetadataForSubject(subjectId: string) {
   if (subjectId === "subj-dlmda" || subjectId === "dlmda") {
     return DL_COURSE_METADATA;
+  }
+  if (subjectId === "subj-ain" || subjectId === "ai-for-neurology") {
+    return AIN_COURSE_METADATA;
   }
   return {
     ...STUDENT_NOTE_METADATA,
@@ -78,6 +103,9 @@ export function getQuickFormulasForSubject(subjectId: string) {
   if (subjectId === "subj-dlmda" || subjectId === "dlmda") {
     return DL_QUICK_FORMULAS;
   }
+  if (subjectId === "subj-ain" || subjectId === "ai-for-neurology") {
+    return AIN_QUICK_FORMULAS;
+  }
   return QUICK_FORMULAS;
 }
 
@@ -85,8 +113,14 @@ export function getTopicBySlugForSubject(slug: string, subjectId?: string): Topi
   if (DL_TOPICS_BY_SLUG[slug]) {
     return DL_TOPICS_BY_SLUG[slug];
   }
-  if (subjectId === "subj-dlmda") {
+  if (AIN_TOPICS_BY_SLUG[slug]) {
+    return AIN_TOPICS_BY_SLUG[slug];
+  }
+  if (subjectId === "subj-dlmda" || subjectId === "dlmda") {
     return DL_TOPICS_BY_SLUG[slug] || null;
+  }
+  if (subjectId === "subj-ain" || subjectId === "ai-for-neurology") {
+    return AIN_TOPICS_BY_SLUG[slug] || null;
   }
   return TOPICS_DATA_REGISTRY[slug] || null;
 }
@@ -94,6 +128,9 @@ export function getTopicBySlugForSubject(slug: string, subjectId?: string): Topi
 export function getQuizForModuleAndSubject(moduleId: string, subjectId?: string): QuizQuestionItem[] {
   if (moduleId.startsWith("dl-mod-") || subjectId === "subj-dlmda") {
     return DL_QUIZ_REGISTRY[moduleId] || DL_QUIZ_REGISTRY["dl-mod-1"] || [];
+  }
+  if (moduleId.startsWith("ain-mod-") || moduleId === "ain-final" || subjectId === "subj-ain") {
+    return AIN_QUIZ_REGISTRY[moduleId] || AIN_QUIZ_REGISTRY["ain-mod-1"] || [];
   }
   return MODULE_QUIZ_REGISTRY[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"] || [];
 }

@@ -2,6 +2,7 @@
 import { SUBJECT_CATALOG, type SubjectInfo } from "./subjects";
 import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS } from "./dlmdaLabsData";
 import { DL_PRACTICALS } from "./dlmdaData";
+import { AIN_VIRTUAL_LABS, AIN_PLAYGROUNDS } from "./ainLabsData";
 
 export interface PracticalSubjectConfig {
   subjectId: string;
@@ -74,6 +75,28 @@ export const PRACTICAL_HUB_REGISTRY: PracticalSubjectConfig[] = [
       experimentsCount: DL_PRACTICALS.length,
       experimentsLabel: "Playground Experiments",
       categoriesCount: DLMDA_LAB_CATEGORIES.length,
+    },
+  },
+  {
+    subjectId: "subj-ain",
+    abbreviation: "AIN",
+    fullName: "AI for Neurology",
+    courseCode: "CSME 15809.1",
+    description:
+      "Explore stroke triage, Alzheimer's & Parkinson's analytics, EEG seizure detection, MRI tumor segmentation, XAI, and clinical fairness.",
+    illustration: "/diagrams/ain/brain-anatomy-lobes.svg",
+    illustrationAlt: "AI for Neurology brain imaging, EEG and clinical AI schematic",
+    enterRoute: "/playground/ain-labs",
+    virtualLabRoute: "/playground/ain-labs",
+    playgroundRoute: "/playground/ain-playgrounds",
+    badgeClasses: "bg-indigo-100 text-indigo-800 border-indigo-200",
+    accentBorderClasses: "border-slate-200 hover:border-indigo-500 focus-within:ring-indigo-500",
+    buttonClasses: "bg-indigo-600 hover:bg-indigo-700 text-white",
+    metrics: {
+      virtualLabsCount: AIN_VIRTUAL_LABS.length,
+      virtualLabsLabel: "Virtual Labs",
+      experimentsCount: AIN_PLAYGROUNDS.length,
+      experimentsLabel: "Interactive Playgrounds",
     },
   },
 ];

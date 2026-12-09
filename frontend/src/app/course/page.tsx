@@ -61,6 +61,7 @@ export default function CourseDashboardPage() {
   const subjectMeta = getCourseMetadataForSubject(activeSubjectId);
   const subjectFormulas = getQuickFormulasForSubject(activeSubjectId);
   const isDL = activeSubjectId === "subj-dlmda";
+  const isAIN = activeSubjectId === "subj-ain";
 
   const subjectTopicsCount = subjectModules.reduce((acc, m) => acc + m.topics.length, 0);
   const progressPct = totalTopicsCount > 0 ? Math.round((completedTopicsCount / totalTopicsCount) * 100) : 0;
@@ -131,6 +132,8 @@ export default function CourseDashboardPage() {
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               {isDL
                 ? "Complete 6-module, 64-lesson curriculum covering Deep Learning in Healthcare Systems, CNN/RNN/GAN models, MRI segmentation, EHR analytics, and smart IIoT monitoring."
+                : isAIN
+                ? "Complete 6-module, 48-lesson curriculum covering AI/ML/DL fundamentals, neurological disorders (Stroke, Alzheimer's, Parkinson's, Epilepsy, MS), MRI & EEG analytics, ethics, and clinical deployment."
                 : "Comprehensive accredited learning modules for B.Tech Semester VI. Every topic includes detailed physics, mathematical derivations, worked clinical examples, and verified application questions."}
             </p>
 

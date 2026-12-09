@@ -144,6 +144,7 @@ export async function POST(req: NextRequest) {
 
       const activeSubjId = (parsed.data.subjectId || "subj-mtip").trim().toLowerCase();
       const isDl = activeSubjId === "subj-dlmda";
+      const isAin = activeSubjId === "subj-ain" || activeSubjId === "ai-for-neurology";
       const eqbCtx = parsed.data.eqbContext as Record<string, any> | undefined;
       const cacheKey = `${activeSubjId}:${eqbCtx?.questionId || ""}:${eqbCtx?.marks || ""}:${userQuery}`;
 
@@ -151,6 +152,8 @@ export async function POST(req: NextRequest) {
       if (OFF_TOPIC_RE.test(userQuery) && !ACADEMIC_OVERRIDE_RE.test(userQuery)) {
         const refusal = isDl
           ? "I am Lexi, your GyaanLab Academic Assistant for Deep Learning in Medical Data Analytics (AIDS 12804.1). Please ask a course-related question!"
+          : isAin
+          ? "I am Lexi, your GyaanLab Academic Assistant for AI for Neurology (CSME 15809.1). Please ask a course-related question!"
           : OFF_TOPIC_REFUSAL;
         await sendEvent({ type: "token", text: refusal });
         await sendEvent({ type: "done" });
@@ -166,7 +169,7 @@ export async function POST(req: NextRequest) {
       if (isLexiMockMode) {
         const mockSources = [
           {
-            file: isDl ? "AIDS 12804.1 (DLMDA)" : "GyaanLab Dev Mode",
+            file: isDl ? "AIDS 12804.1 (DLMDA)" : isAin ? "CSME 15809.1 (AI for Neurology)" : "GyaanLab Dev Mode",
             section: eqbCtx?.topicTitle || "Local Academic Mock Engine",
           },
         ];
@@ -262,7 +265,7 @@ export async function POST(req: NextRequest) {
       }
 
       // Topic-scoped video resource retrieval (never sends entire video database)
-      if (!isDl && /(video|lecture|youtube|watch|radon|dicom|hounsfield|fourier|otsu|marching)/i.test(userQuery)) {
+      if (!isDl && !isAin && /(video|lecture|youtube|watch|radon|dicom|hounsfield|fourier|otsu|marching)/i.test(userQuery)) {
         const qLower = userQuery.toLowerCase();
         const matchTopic = MTIP_TOPIC_VIDEO_DISCOVERY.find((t) =>
           qLower.includes(t.topicTitle.toLowerCase().split(" ")[0]) ||
@@ -287,6 +290,10 @@ Note clearly at the end that this is a GyaanLab AI-generated educational model a
         ? `You are Lexi, an expert university professor and AI Academic Assistant for Deep Learning in Medical Data Analytics (AIDS 12804.1).
 SCOPE RULE: Answer educational and academic questions in Deep Learning, CNNs, RNNs/LSTM/GRU, RBM/DBN, DNN, GANs, Grad-CAM, X-ray & MRI Brain Tumor Segmentation (DenseNet, Dice/IoU, HGG), EHR Analytics & Clinical NLP, Smart Healthcare Sensors (Temp, Weight, SpO2) & IIoT, math, and Python. Do NOT switch to MTIP radiation physics unless asked. Never fabricate citations or clinical findings.
 Use simple English, Markdown headings/bullets, LaTeX ($...$ / $$...$$), and valid \`\`\`mermaid\`\`\` diagrams when helpful.${eqbGuidance}${contextSection}`
+        : isAin
+        ? `You are Lexi, an expert university professor and AI Academic Assistant for AI for Neurology (CSME 15809.1).
+SCOPE RULE: Answer educational and academic questions in AI, ML, and Deep Learning for Neurology (stroke, Alzheimer's, Parkinson's, epilepsy/EEG, multiple sclerosis, brain tumor segmentation, clinical NLP, healthcare AI ethics, HIPAA/Indian DPDP Act privacy, algorithmic bias/fairness, and clinical deployment challenges). Do NOT switch to unrelated courses unless asked, and NEVER provide personalized neurological diagnoses or treatment prescriptions. Never fabricate citations or clinical findings.
+Use simple English, Markdown headings/bullets, LaTeX ($...$ / $$...$$), and valid \`\`\`mermaid\`\`\` diagrams when helpful.${contextSection}`
         : `You are Lexi, an education-only AI Academic Assistant for ${PROJECT_NAME} (AIDS 12605.1).
 SCOPE RULE: Answer ONLY educational and academic questions (medical imaging, radiology, DICOM, AI/ML, math, science, engineering, coding, and GyaanLab course help). If a query is irrelevant or non-educational (entertainment, sports, crypto, gossip, shopping, personal advice), politely refuse in 1-2 sentences.
 Be concise and accurate; give detailed answers only when asked (e.g. 10-mark exam questions).
