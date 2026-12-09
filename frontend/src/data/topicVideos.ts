@@ -726,11 +726,24 @@ export const TOPIC_VIDEOS_REGISTRY: Record<string, TopicVideoItem[]> = {
   ],
 };
 
+const RUNTIME_VIDEO_OVERRIDES: Record<string, Partial<TopicVideoItem>> = {};
+
+export function setTopicVideoOverride(videoId: string, patch: Partial<TopicVideoItem>): void {
+  RUNTIME_VIDEO_OVERRIDES[videoId] = {
+    ...(RUNTIME_VIDEO_OVERRIDES[videoId] || {}),
+    ...patch,
+  };
+}
+
 export function getTopicVideos(topicSlug: string): TopicVideoItem[] {
-  return (
+  const base =
     TOPIC_VIDEOS_REGISTRY[topicSlug] ||
     DLMDA_VIDEOS_REGISTRY[topicSlug] ||
     AIN_VIDEOS_REGISTRY[topicSlug] ||
-    []
+    [];
+  return base.map((item) =>
+    RUNTIME_VIDEO_OVERRIDES[item.id]
+      ? { ...item, ...RUNTIME_VIDEO_OVERRIDES[item.id] }
+      : item
   );
 }

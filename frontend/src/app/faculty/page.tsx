@@ -9,7 +9,7 @@ import { AIN_MODULES } from "@/data/ainData";
 import { DLMDA_VIDEOS_REGISTRY } from "@/data/dlmdaVideos";
 import { AIN_VIDEOS_REGISTRY } from "@/data/ainVideos";
 import { MTIP_TOPIC_VIDEO_DISCOVERY, type MtipTopicVideoDiscovery } from "@/data/mtipVideoResources";
-import type { TopicVideoItem } from "@/data/topicVideos";
+import { setTopicVideoOverride, extractYouTubeVideoId, type TopicVideoItem } from "@/data/topicVideos";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -1713,11 +1713,21 @@ export default function FacultyStudioPage() {
                       type="button"
                       onClick={() => {
                         setAinVideos((prev) =>
-                          prev.map((item) => ({
-                            ...item,
-                            reviewStatus: "approved",
-                            embeddable: Boolean(item.url),
-                          }))
+                          prev.map((item) => {
+                            const directUrl = item.url || "";
+                            const canEmbed = Boolean(extractYouTubeVideoId(directUrl));
+                            setTopicVideoOverride(item.id, {
+                              url: directUrl,
+                              externalUrl: item.externalUrl || directUrl,
+                              reviewStatus: "approved",
+                              embeddable: canEmbed,
+                            });
+                            return {
+                              ...item,
+                              reviewStatus: "approved",
+                              embeddable: canEmbed,
+                            };
+                          })
                         );
                         showAlert(`Approved all ${ainVideos.length} AI for Neurology video resources.`);
                       }}
@@ -1774,9 +1784,16 @@ export default function FacultyStudioPage() {
                           <td className="px-3 py-2 flex gap-1.5">
                             <button
                               onClick={() => {
+                                const canEmbed = Boolean(extractYouTubeVideoId(vid.url || ""));
+                                setTopicVideoOverride(vid.id, {
+                                  url: vid.url || "",
+                                  externalUrl: vid.externalUrl || vid.url || "",
+                                  reviewStatus: "approved",
+                                  embeddable: canEmbed,
+                                });
                                 setAinVideos((prev) =>
                                   prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: Boolean(item.url) } : item
+                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: canEmbed } : item
                                   )
                                 );
                                 showAlert(`Approved AIN video ${vid.topicCode || vid.id}.`);
@@ -1787,6 +1804,10 @@ export default function FacultyStudioPage() {
                             </button>
                             <button
                               onClick={() => {
+                                setTopicVideoOverride(vid.id, {
+                                  reviewStatus: "unavailable",
+                                  embeddable: false,
+                                });
                                 setAinVideos((prev) =>
                                   prev.map((item) =>
                                     item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
