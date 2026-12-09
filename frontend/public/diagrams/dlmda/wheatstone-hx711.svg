@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Weight Sensor Architecture: Load Cell, Wheatstone Bridge & HX711">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Weight Sensor Architecture: Load Cell, Wheatstone Bridge &amp; HX711">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
-  <text x="28" y="34" class="title">Weight Sensor Architecture: Load Cell, Wheatstone Bridge & HX711</text>
+  <text x="28" y="34" class="title">Weight Sensor Architecture: Load Cell, Wheatstone Bridge &amp; HX711</text>
   <text x="28" y="54" class="sub">Converting microvolt strain-gauge bridge output into calibrated digital mass readings</text>
   
   <rect x="28" y="156" width="160" height="84" rx="10" class="navy"/><text x="108" y="192" text-anchor="middle" class="lbl">Load Cell Beam</text><text x="108" y="212" text-anchor="middle" class="lbl">4 Strain Gauges</text>

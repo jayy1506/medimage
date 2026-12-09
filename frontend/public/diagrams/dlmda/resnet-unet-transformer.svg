@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Core Healthcare Deep Architectures: ResNet, U-Net & Transformer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Core Healthcare Deep Architectures: ResNet, U-Net &amp; Transformer">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
-  <text x="28" y="34" class="title">Core Healthcare Deep Architectures: ResNet, U-Net & Transformer</text>
+  <text x="28" y="34" class="title">Core Healthcare Deep Architectures: ResNet, U-Net &amp; Transformer</text>
   <text x="28" y="54" class="sub">Identity skip blocks (classification), encoder-decoder skips (segmentation), self-attention (text/EHR)</text>
   
   <rect class="card" x="28" y="80" width="248" height="304" rx="12"/>

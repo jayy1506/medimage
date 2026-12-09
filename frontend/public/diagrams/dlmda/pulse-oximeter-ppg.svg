@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Pulse Oximetry (MAX30102) & PPG Ratio-of-Ratios Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Pulse Oximetry (MAX30102) &amp; PPG Ratio-of-Ratios Pipeline">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
@@ -21,8 +21,8 @@
     </style>
   </defs>
   <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
-  <text x="28" y="34" class="title">Pulse Oximetry (MAX30102) & PPG Ratio-of-Ratios Pipeline</text>
-  <text x="28" y="54" class="sub">Dual-wavelength Red (660 nm) & Infrared (940 nm) optical absorption for SpO2 monitoring</text>
+  <text x="28" y="34" class="title">Pulse Oximetry (MAX30102) &amp; PPG Ratio-of-Ratios Pipeline</text>
+  <text x="28" y="54" class="sub">Dual-wavelength Red (660 nm) &amp; Infrared (940 nm) optical absorption for SpO2 monitoring</text>
   
   <rect x="28" y="122" width="176" height="132" rx="10" class="rose"/><text x="116" y="166" text-anchor="middle" class="lbl">Dual LEDs</text><text x="116" y="188" text-anchor="middle" class="lbl">Red (660 nm)</text><text x="116" y="210" text-anchor="middle" class="lbl">IR (940 nm)</text>
   <line x1="204" y1="188" x2="246" y2="188" class="edge"/>

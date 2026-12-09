@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Multi-Sequence Brain MRI Input Channels & Tumor Segmentation Mask">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Multi-Sequence Brain MRI Input Channels &amp; Tumor Segmentation Mask">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
-  <text x="28" y="34" class="title">Multi-Sequence Brain MRI Input Channels & Tumor Segmentation Mask</text>
+  <text x="28" y="34" class="title">Multi-Sequence Brain MRI Input Channels &amp; Tumor Segmentation Mask</text>
   <text x="28" y="54" class="sub">Four co-registered MRI sequences (T1, T2, FLAIR, T1c) mapped to pixel-level tumor labels</text>
   
   <rect class="card" x="28" y="88" width="136" height="120" rx="10"/><rect x="48" y="104" width="96" height="68" rx="8" fill="#1E293B"/><text x="96" y="142" text-anchor="middle" class="lbl">T1w</text><text x="96" y="194" text-anchor="middle" class="small">Anatomy</text>

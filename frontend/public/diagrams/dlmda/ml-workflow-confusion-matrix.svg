@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Healthcare Machine Learning Workflow & Confusion Matrix">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Healthcare Machine Learning Workflow &amp; Confusion Matrix">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B2545"/>
@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect class="bg" x="0" y="0" width="860" height="420" rx="16"/>
-  <text x="28" y="34" class="title">Healthcare Machine Learning Workflow & Confusion Matrix</text>
+  <text x="28" y="34" class="title">Healthcare Machine Learning Workflow &amp; Confusion Matrix</text>
   <text x="28" y="54" class="sub">Patient-level splitting, model fitting, and clinical evaluation metrics</text>
   
   <rect x="28" y="92" width="142" height="58" rx="10" class="navy"/><text x="99" y="118" text-anchor="middle" class="lbl">1. Patient Data</text><text x="99" y="135" text-anchor="middle" class="lbl">EHR / Labs</text>
