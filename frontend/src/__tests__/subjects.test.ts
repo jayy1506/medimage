@@ -139,6 +139,8 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
 
     const allSlugs = ainMods.flatMap((m) => m.topics.map((t) => t.slug));
     expect(allSlugs.length).toBe(48);
+    let approvedAinVids = 0;
+    let pendingAinVids = 0;
     for (const slug of allSlugs) {
       const topic = getTopicBySlugForSubject(slug, "subj-ain");
       expect(topic).not.toBeNull();
@@ -148,9 +150,17 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
       expect(topic?.visual_assets.length).toBeGreaterThanOrEqual(1);
       const vids = getTopicVideos(slug);
       expect(vids.length).toBe(1);
-      expect(vids[0].reviewStatus).toBe("pending_review");
-      expect(vids[0].embeddable).toBe(false);
+      if (vids[0].reviewStatus === "approved") {
+        expect(vids[0].embeddable).toBe(true);
+        approvedAinVids++;
+      } else {
+        expect(vids[0].reviewStatus).toBe("pending_review");
+        expect(vids[0].embeddable).toBe(false);
+        pendingAinVids++;
+      }
     }
+    expect(approvedAinVids).toBe(18);
+    expect(pendingAinVids).toBe(30);
 
     expect(AIN_VIRTUAL_LABS.length).toBe(8);
     expect(AIN_PLAYGROUNDS.length).toBe(8);

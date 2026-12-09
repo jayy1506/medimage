@@ -761,6 +761,19 @@ export default function AdminCurriculumPage() {
                 <option value="rejected">Rejected</option>
                 <option value="broken">Broken</option>
               </select>
+              <button
+                type="button"
+                onClick={() => {
+                  const next: Record<string, MtipVideoReviewStatus> = {};
+                  for (const item of MTIP_TOPIC_VIDEO_DISCOVERY) {
+                    next[item.importId] = "approved";
+                  }
+                  setVideoStatusOverrides((prev) => ({ ...prev, ...next }));
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+              >
+                Approve All ({MTIP_TOPIC_VIDEO_DISCOVERY.length})
+              </button>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs divide-y divide-slate-100">

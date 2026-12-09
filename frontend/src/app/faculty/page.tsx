@@ -7,6 +7,7 @@ import { useSubject } from "@/context/SubjectContext";
 import { DL_MODULES } from "@/data/dlmdaData";
 import { AIN_MODULES } from "@/data/ainData";
 import { DLMDA_VIDEOS_REGISTRY } from "@/data/dlmdaVideos";
+import { AIN_VIDEOS_REGISTRY } from "@/data/ainVideos";
 import { MTIP_TOPIC_VIDEO_DISCOVERY, type MtipTopicVideoDiscovery } from "@/data/mtipVideoResources";
 import type { TopicVideoItem } from "@/data/topicVideos";
 import { RouteGuard } from "@/components/auth/RouteGuard";
@@ -191,7 +192,7 @@ const INITIAL_VISUALS: DraftVisual[] = [
   {
     id: "vis-1",
     title: "Radon Transform Sinogram Projection Model",
-    storage_url: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+    storage_url: "/diagrams/mtip/radon-sinogram.svg",
     alt_text: "Sinogram projection mapping showing Radon angle theta vs radial distance s",
     license: "CC BY 4.0",
     prompt: "A high-precision educational schematic of 1D parallel projections forming a 2D sinogram for CT reconstruction",
@@ -200,10 +201,31 @@ const INITIAL_VISUALS: DraftVisual[] = [
   {
     id: "vis-2",
     title: "Floyd-Steinberg Error Diffusion Pattern",
-    storage_url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+    storage_url: "/diagrams/mtip/floyd-steinberg-dithering.svg",
     alt_text: "Dithering quantization matrix demonstrating diffuse noise spreading",
     license: "Educational Non-Commercial",
     prompt: "Microscopic view of 4-bit quantization dithering showing spatial error diffusion across adjacent pixels",
+    status: "draft"
+  }
+];
+
+const INITIAL_AIN_VISUALS: DraftVisual[] = [
+  {
+    id: "ain-vis-1",
+    title: "Ischemic vs Hemorrhagic Stroke CT/MRI Triage",
+    storage_url: "/diagrams/ain/stroke-ischemic-vs-hemorrhagic.svg",
+    alt_text: "Ischemic vs hemorrhagic stroke imaging and AI triage workflow",
+    license: "CC-BY-4.0 GyaanLab Academic",
+    prompt: "Educational schematic comparing acute ischemic vs hemorrhagic stroke imaging",
+    status: "draft"
+  },
+  {
+    id: "ain-vis-2",
+    title: "EEG Frequency Bands & Seizure Detection",
+    storage_url: "/diagrams/ain/eeg-waveforms-bands.svg",
+    alt_text: "EEG frequency bands and ictal spike-and-wave detection pipeline",
+    license: "CC-BY-4.0 GyaanLab Academic",
+    prompt: "Educational schematic of EEG Delta, Theta, Alpha, Beta bands and artifact filtering",
     status: "draft"
   }
 ];
@@ -428,12 +450,21 @@ export default function FacultyStudioPage() {
   const [dlmdaVideos, setDlmdaVideos] = useState<TopicVideoItem[]>(() =>
     Object.values(DLMDA_VIDEOS_REGISTRY).flat()
   );
+  const [ainVideos, setAinVideos] = useState<TopicVideoItem[]>(() =>
+    Object.values(AIN_VIDEOS_REGISTRY).flat()
+  );
   const [mtipVideos, setMtipVideos] = useState<MtipTopicVideoDiscovery[]>(() =>
     MTIP_TOPIC_VIDEO_DISCOVERY.map((item) => ({ ...item }))
   );
   const [mtipVideoModuleFilter, setMtipVideoModuleFilter] = useState<string>("all");
   useEffect(() => {
-    setVisuals(activeSubjectId === "subj-dlmda" ? INITIAL_DLMDA_VISUALS : INITIAL_VISUALS);
+    setVisuals(
+      activeSubjectId === "subj-dlmda"
+        ? INITIAL_DLMDA_VISUALS
+        : activeSubjectId === "subj-ain"
+        ? INITIAL_AIN_VISUALS
+        : INITIAL_VISUALS
+    );
   }, [activeSubjectId]);
   const [successAlert, setSuccessAlert] = useState<string | null>(null);
 
@@ -983,13 +1014,29 @@ export default function FacultyStudioPage() {
                       Review, edit URLs, approve, or hide YouTube resources across all 31 official topics and 3 sensor subtopics.
                     </p>
                   </div>
-                  <div className="flex gap-2 text-[11px] font-bold">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
                       Approved: {dlmdaVideos.filter((v) => v.reviewStatus === "approved").length}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
                       Pending/Unavailable: {dlmdaVideos.filter((v) => v.reviewStatus !== "approved").length}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDlmdaVideos((prev) =>
+                          prev.map((item) => ({
+                            ...item,
+                            reviewStatus: "approved",
+                            embeddable: Boolean(item.url),
+                          }))
+                        );
+                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      }}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Approve All
+                    </button>
                   </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
@@ -1199,13 +1246,29 @@ export default function FacultyStudioPage() {
                       Review, edit URLs, approve, or hide YouTube resources across all 31 official topics and 3 sensor subtopics.
                     </p>
                   </div>
-                  <div className="flex gap-2 text-[11px] font-bold">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
                       Approved: {dlmdaVideos.filter((v) => v.reviewStatus === "approved").length}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
                       Pending/Unavailable: {dlmdaVideos.filter((v) => v.reviewStatus !== "approved").length}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDlmdaVideos((prev) =>
+                          prev.map((item) => ({
+                            ...item,
+                            reviewStatus: "approved",
+                            embeddable: Boolean(item.url),
+                          }))
+                        );
+                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      }}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Approve All
+                    </button>
                   </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
@@ -1293,14 +1356,26 @@ export default function FacultyStudioPage() {
         {/* TAB 3: VISUAL & SCHEMATIC APPROVALS */}
         {activeTab === "visuals" && (
           <div className="space-y-4">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
-                AI-Synthesized Clinical Schematics &amp; Approvals
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Review and approve clinical visual models generated for course theory modules. Approved assets are automatically published to the live Dual-Panel Theory workstation.
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-emerald-600" />
+                  AI-Synthesized Clinical Schematics &amp; Approvals
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Review and approve clinical visual models generated for course theory modules. Approved assets are automatically published to the live Dual-Panel Theory workstation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setVisuals((prev) => prev.map((v) => ({ ...v, status: "approved" })));
+                  showAlert("Approved and published all clinical schematics for this course.");
+                }}
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
+              >
+                Approve All Schematics
+              </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -1369,13 +1444,29 @@ export default function FacultyStudioPage() {
                       Review, edit URLs, approve, or hide YouTube resources across all 31 official topics and 3 sensor subtopics.
                     </p>
                   </div>
-                  <div className="flex gap-2 text-[11px] font-bold">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
                       Approved: {dlmdaVideos.filter((v) => v.reviewStatus === "approved").length}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
                       Pending/Unavailable: {dlmdaVideos.filter((v) => v.reviewStatus !== "approved").length}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDlmdaVideos((prev) =>
+                          prev.map((item) => ({
+                            ...item,
+                            reviewStatus: "approved",
+                            embeddable: Boolean(item.url),
+                          }))
+                        );
+                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      }}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Approve All
+                    </button>
                   </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
@@ -1488,6 +1579,18 @@ export default function FacultyStudioPage() {
                     <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">
                       Broken: {mtipVideos.filter((v) => v.reviewStatus === "broken").length}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMtipVideos((prev) =>
+                          prev.map((v) => ({ ...v, reviewStatus: "approved" }))
+                        );
+                        showAlert(`Approved all ${mtipVideos.length} MTIP video resources.`);
+                      }}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Approve All
+                    </button>
                   </div>
                 </div>
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
@@ -1583,6 +1686,121 @@ export default function FacultyStudioPage() {
                             </td>
                           </tr>
                         ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+            {activeSubjectId === "subj-ain" && (
+              <div className="pt-6 border-t border-slate-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      AI for Neurology Video Resource Governance ({ainVideos.length} Entries)
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Review, edit URLs, approve individually, or Approve All across all 48 AI for Neurology topics.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                      Approved: {ainVideos.filter((v) => v.reviewStatus === "approved").length}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                      Pending: {ainVideos.filter((v) => v.reviewStatus !== "approved").length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAinVideos((prev) =>
+                          prev.map((item) => ({
+                            ...item,
+                            reviewStatus: "approved",
+                            embeddable: Boolean(item.url),
+                          }))
+                        );
+                        showAlert(`Approved all ${ainVideos.length} AI for Neurology video resources.`);
+                      }}
+                      className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    >
+                      Approve All
+                    </button>
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+                  <table className="min-w-full text-left text-xs">
+                    <thead className="bg-slate-100 text-slate-700 font-bold">
+                      <tr>
+                        <th className="px-3 py-2">Topic</th>
+                        <th className="px-3 py-2">Title &amp; Channel</th>
+                        <th className="px-3 py-2">YouTube URL</th>
+                        <th className="px-3 py-2">Status</th>
+                        <th className="px-3 py-2">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {ainVideos.map((vid) => (
+                        <tr key={vid.id}>
+                          <td className="px-3 py-2 font-mono font-bold text-indigo-700">{vid.topicCode || vid.id}</td>
+                          <td className="px-3 py-2">
+                            <div className="font-semibold text-slate-900">{vid.title}</div>
+                            <div className="text-[11px] text-slate-500">{vid.channelName}</div>
+                          </td>
+                          <td className="px-3 py-2">
+                            <input
+                              type="url"
+                              value={vid.url || vid.externalUrl || ""}
+                              onChange={(e) =>
+                                setAinVideos((prev) =>
+                                  prev.map((item) =>
+                                    item.id === vid.id ? { ...item, url: e.target.value, externalUrl: e.target.value } : item
+                                  )
+                                )
+                              }
+                              className="w-48 px-2 py-1 rounded border border-slate-300 font-mono text-[11px]"
+                            />
+                          </td>
+                          <td className="px-3 py-2">
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                vid.reviewStatus === "approved"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {vid.reviewStatus || "pending_review"}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2 flex gap-1.5">
+                            <button
+                              onClick={() => {
+                                setAinVideos((prev) =>
+                                  prev.map((item) =>
+                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: Boolean(item.url) } : item
+                                  )
+                                );
+                                showAlert(`Approved AIN video ${vid.topicCode || vid.id}.`);
+                              }}
+                              className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
+                            >
+                              Approve
+                            </button>
+                            <button
+                              onClick={() => {
+                                setAinVideos((prev) =>
+                                  prev.map((item) =>
+                                    item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
+                                  )
+                                );
+                                showAlert(`Hidden AIN video ${vid.topicCode || vid.id}.`);
+                              }}
+                              className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
+                            >
+                              Hide
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
