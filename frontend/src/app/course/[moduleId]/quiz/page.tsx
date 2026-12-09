@@ -21,6 +21,7 @@ import { useProgress } from "@/context/ProgressContext";
 import { MODULE_QUIZ_REGISTRY, QuizQuestionItem } from "@/data/quizDatabase";
 import { ALL_MODULES } from "@/data/curriculumData";
 import { DL_MODULES, DL_QUIZ_REGISTRY } from "@/data/dlmdaData";
+import { AIN_MODULES, AIN_QUIZ_REGISTRY } from "@/data/ainData";
 import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPanel";
 import { getFinalTestQuestionsByModule } from "@/data/finalTestQuestions";
 
@@ -39,8 +40,12 @@ export default function ModuleQuizPage() {
   const params = useParams<{ moduleId: string }>();
   const moduleId = params?.moduleId || "mod-1";
   const { recordAssessmentScore, moduleScores } = useProgress();
-  const allCombinedModules = [...ALL_MODULES, ...DL_MODULES];
-  const combinedQuizRegistry: Record<string, QuizQuestionItem[]> = { ...MODULE_QUIZ_REGISTRY, ...DL_QUIZ_REGISTRY };
+  const allCombinedModules = [...ALL_MODULES, ...DL_MODULES, ...AIN_MODULES];
+  const combinedQuizRegistry: Record<string, QuizQuestionItem[]> = {
+    ...MODULE_QUIZ_REGISTRY,
+    ...DL_QUIZ_REGISTRY,
+    ...AIN_QUIZ_REGISTRY,
+  };
   const baseQuestions: QuizQuestionItem[] = combinedQuizRegistry[moduleId] || MODULE_QUIZ_REGISTRY["mod-1"];
   const [currentQuestions, setCurrentQuestions] = useState<QuizQuestionItem[]>(() =>
     shuffleQuestionOptions(baseQuestions)

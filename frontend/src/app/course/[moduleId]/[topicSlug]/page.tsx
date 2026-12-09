@@ -3,6 +3,7 @@ import DualPanelViewer from "@/components/topic/DualPanelViewerLoader";
 import type { TopicPayload } from "@/components/topic/DualPanelViewer";
 import { TOPICS_DATA_REGISTRY, ALL_MODULES } from "@/data/curriculumData";
 import { DL_TOPICS_BY_SLUG, DL_MODULES } from "@/data/dlmdaData";
+import { AIN_TOPICS_BY_SLUG, AIN_MODULES } from "@/data/ainData";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 
@@ -77,8 +78,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { moduleId, topicSlug } = await params;
   const resolvedKey = CODE_TO_SLUG_MAP[topicSlug] || topicSlug;
-  const registered = TOPICS_DATA_REGISTRY[resolvedKey] || TOPICS_DATA_REGISTRY[topicSlug];
-  const mod = ALL_MODULES.find((m) => m.id === moduleId) || ALL_MODULES[0];
+  const registered =
+    TOPICS_DATA_REGISTRY[resolvedKey] ||
+    TOPICS_DATA_REGISTRY[topicSlug] ||
+    DL_TOPICS_BY_SLUG[resolvedKey] ||
+    DL_TOPICS_BY_SLUG[topicSlug] ||
+    AIN_TOPICS_BY_SLUG[resolvedKey] ||
+    AIN_TOPICS_BY_SLUG[topicSlug];
+  const combinedModules = [...ALL_MODULES, ...DL_MODULES, ...AIN_MODULES];
+  const mod = combinedModules.find((m) => m.id === moduleId) || ALL_MODULES[0];
   const matchedTopic =
     mod.topics.find((t) => t.slug === resolvedKey || t.slug === topicSlug) || mod.topics[0];
 
@@ -105,9 +113,12 @@ export default async function TopicPage({
   // 1. Resolve canonical registry key from short code, alias, or direct slug
   const resolvedKey = CODE_TO_SLUG_MAP[topicSlug] || topicSlug;
 
-  // 2. Direct lookup in MTIP or DL topic registries
+  // 2. Direct lookup in MTIP, DL, or AIN topic registries
   if (DL_TOPICS_BY_SLUG[resolvedKey]) {
     return <DualPanelViewer topic={DL_TOPICS_BY_SLUG[resolvedKey]} />;
+  }
+  if (AIN_TOPICS_BY_SLUG[resolvedKey]) {
+    return <DualPanelViewer topic={AIN_TOPICS_BY_SLUG[resolvedKey]} />;
   }
   if (TOPICS_DATA_REGISTRY[resolvedKey]) {
     return <DualPanelViewer topic={TOPICS_DATA_REGISTRY[resolvedKey]} />;
