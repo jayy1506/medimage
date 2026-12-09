@@ -339,39 +339,50 @@ export default function UnifiedCurriculumDashboard() {
 
             {/* Active Course Card 3: AI for Neurology (CSME 15809.1) */}
             {authorizedSubjects.some((s) => s.id === "subj-ain") && (
-              <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-indigo-500/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-600 via-cyan-500 to-indigo-400" />
+              <div className="group relative rounded-3xl bg-white border border-slate-200/90 hover:border-adani-cyan/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta" />
+
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">
+                    <span className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-adani-cyan font-mono shadow-2xs">
                       CSME 15809.1
                     </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                      Active Course
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Active Course
                     </span>
                   </div>
+
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-adani-cyan transition-colors leading-snug">
                       AI for Neurology
                     </h3>
-                    <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                      Artificial Intelligence in Healthcare • Beginner to Advanced
+                    <p className="text-xs text-slate-500 mt-1">
+                      Artificial Intelligence in Healthcare • 45 Hours • Beginner to Advanced
                     </p>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                     AI, ML, and deep learning for stroke, Alzheimer&apos;s, Parkinson&apos;s, EEG seizure detection, MRI tumor segmentation, ethics, and clinical deployment.
                   </p>
-                  <div className="flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-600">
-                    <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">6 Modules</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">48 Topics</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">8 Labs &amp; Playgrounds</span>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500">
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      6 Modules
+                    </span>
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      48 Topics
+                    </span>
+                    <span className="bg-slate-100 px-2.5 py-1 rounded-md font-semibold text-slate-700">
+                      8 Virtual Labs
+                    </span>
                   </div>
                 </div>
+
                 <div className="pt-6 mt-4 border-t border-slate-200/80">
                   <Link
                     href="/course?subject=subj-ain"
                     onClick={() => setActiveSubjectId("subj-ain")}
-                    className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:opacity-95 shadow-md transition-all flex items-center justify-center gap-2 group-hover:shadow-lg transform active:scale-98"
+                    className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-adani-cyan via-adani-purple to-adani-magenta hover:opacity-95 shadow-md transition-all flex items-center justify-center gap-2 group-hover:shadow-lg transform active:scale-98"
                   >
                     <BookOpen className="w-4 h-4" />
                     <span>Enter Course Workstation</span>
