@@ -1,6 +1,8 @@
+import re
 import uuid
 from datetime import datetime
 from typing import List, Optional
+from urllib.parse import urlparse, parse_qs
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -17,6 +19,7 @@ from app.models.subject import (
     ExperimentSubmission,
     EQBQuestion,
     FacultyRemark,
+    LearningResource,
 )
 
 router = APIRouter(prefix="/subjects", tags=["Multi-Subject Architecture & RBAC"])
@@ -474,3 +477,332 @@ async def publish_eqb_question(
     q.reviewed_by = current_user.id
     await db.commit()
     return {"id": str(q.id), "status": q.status}
+
+
+# =========================================================================
+# MTIP & Multi-Subject YouTube Learning Resources (RBAC + URL Security)
+# =========================================================================
+
+_ALLOWED_YT_HOSTS = {
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "www.youtube-nocookie.com",
+}
+_YT_ID_REGEX = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def _sanitize_cell(val: str) -> str:
+    s = (val or "").strip()
+    if s.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + s
+    return s
+
+
+def _validate_youtube_url(url: str) -> str:
+    raw = (url or "").strip()
+    if "<" in raw or ">" in raw or "javascript:" in raw.lower():
+        raise HTTPException(status_code=400, detail="Unsafe characters or HTML payload rejected.")
+    parsed = urlparse(raw)
+    if parsed.scheme != "https" or parsed.hostname not in _ALLOWED_YT_HOSTS:
+        raise HTTPException(status_code=400, detail="Only HTTPS YouTube URLs (youtube.com / youtu.be) are permitted.")
+    return raw
+
+
+def _extract_youtube_id(url: str) -> Optional[str]:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host == "youtu.be":
+        seg = parsed.path.strip("/").split("/")[0]
+        return seg if _YT_ID_REGEX.match(seg) else None
+    qs = parse_qs(parsed.query)
+    if "v" in qs and _YT_ID_REGEX.match(qs["v"][0]):
+        return qs["v"][0]
+    parts = [p for p in parsed.path.split("/") if p]
+    if len(parts) >= 2 and parts[0] in {"embed", "shorts", "live", "v"} and _YT_ID_REGEX.match(parts[1]):
+        return parts[1]
+    return None
+
+
+class LearningResourceCreate(BaseModel):
+    module_id: str
+    topic_id: str
+    subtopic_id: Optional[str] = None
+    import_id: str
+    title: str = Field(..., min_length=2, max_length=255)
+    description: str = ""
+    resource_type: str = "youtube_video"
+    source_url: str
+    channel_name: Optional[str] = None
+    language: str = "English"
+    display_order: int = 1
+
+
+class LearningResourcePatch(BaseModel):
+    review_status: Optional[str] = None  # pending_review | approved | rejected
+    video_url: Optional[str] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
+    display_order: Optional[int] = None
+    is_active: Optional[bool] = None
+    is_embeddable: Optional[bool] = None
+
+
+class ImportResourceRow(BaseModel):
+    import_id: str
+    module_id: str
+    topic_id: str
+    subtopic_id: Optional[str] = None
+    title: str
+    description: str = ""
+    source_url: str
+    resource_type: str = "youtube_search"
+
+
+class LearningResourceImportRequest(BaseModel):
+    dry_run: bool = True
+    rows: List[ImportResourceRow]
+
+
+@router.get("/{subject_id}/video-resources")
+async def list_subject_video_resources(
+    subject_id: str,
+    topic_id: Optional[str] = Query(None),
+    module_id: Optional[str] = Query(None),
+    review_status: Optional[str] = Query(None),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    await _assert_subject_access(current_user, subject_id, db)
+    stmt = select(LearningResource).where(LearningResource.subject_id == subject_id)
+    if topic_id:
+        stmt = stmt.where(LearningResource.topic_id == topic_id)
+    if module_id:
+        stmt = stmt.where(LearningResource.module_id == module_id)
+    if current_user.role == "student":
+        stmt = stmt.where(LearningResource.review_status == "approved", LearningResource.is_active == True)
+    elif review_status:
+        stmt = stmt.where(LearningResource.review_status == review_status)
+    stmt = stmt.order_by(LearningResource.display_order.asc())
+    res = await db.execute(stmt)
+    items = res.scalars().all()
+    return {
+        "subject_id": subject_id,
+        "count": len(items),
+        "resources": [
+            {
+                "id": str(r.id),
+                "import_id": r.import_id,
+                "module_id": r.module_id,
+                "topic_id": r.topic_id,
+                "subtopic_id": r.subtopic_id,
+                "title": r.title,
+                "description": r.description,
+                "resource_type": r.resource_type,
+                "source_url": r.source_url,
+                "video_url": r.video_url,
+                "youtube_video_id": r.youtube_video_id,
+                "channel_name": r.channel_name,
+                "language": r.language,
+                "display_order": r.display_order,
+                "review_status": r.review_status,
+                "is_embeddable": r.is_embeddable,
+                "is_active": r.is_active,
+            }
+            for r in items
+        ],
+    }
+
+
+@router.post("/{subject_id}/video-resources")
+async def create_subject_video_resource(
+    subject_id: str,
+    payload: LearningResourceCreate,
+    current_user: User = Depends(require_role(["faculty", "admin"])),
+    db: AsyncSession = Depends(get_db),
+):
+    await _assert_subject_access(current_user, subject_id, db, require_faculty_or_admin=True)
+    safe_url = _validate_youtube_url(payload.source_url)
+    yt_id = _extract_youtube_id(safe_url)
+    r_type = "youtube_video" if yt_id else "youtube_search"
+    status_val = "approved" if (current_user.role == "admin" and yt_id) else "pending_review"
+
+    res = LearningResource(
+        subject_id=subject_id,
+        module_id=_sanitize_cell(payload.module_id),
+        topic_id=_sanitize_cell(payload.topic_id),
+        subtopic_id=_sanitize_cell(payload.subtopic_id) if payload.subtopic_id else None,
+        import_id=_sanitize_cell(payload.import_id),
+        title=_sanitize_cell(payload.title),
+        description=_sanitize_cell(payload.description),
+        provider="youtube",
+        resource_type=r_type,
+        source_url=safe_url,
+        video_url=safe_url if yt_id else None,
+        youtube_video_id=yt_id,
+        thumbnail_url=f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else None,
+        channel_name=_sanitize_cell(payload.channel_name) if payload.channel_name else None,
+        language=_sanitize_cell(payload.language),
+        display_order=payload.display_order,
+        review_status=status_val,
+        is_embeddable=bool(yt_id),
+        created_by=current_user.id,
+        verified_by=current_user.id if status_val == "approved" else None,
+        verified_at=datetime.utcnow() if status_val == "approved" else None,
+    )
+    db.add(res)
+    db.add(
+        AuditLog(
+            actor_id=current_user.id,
+            action="LEARNING_RESOURCE_CREATED",
+            target_type="LEARNING_RESOURCE",
+            target_id=res.import_id,
+            metadata_json={"subject_id": subject_id, "review_status": status_val},
+        )
+    )
+    await db.commit()
+    await db.refresh(res)
+    return {"id": str(res.id), "import_id": res.import_id, "review_status": res.review_status}
+
+
+@router.patch("/{subject_id}/video-resources/{resource_id}")
+async def update_subject_video_resource(
+    subject_id: str,
+    resource_id: uuid.UUID,
+    payload: LearningResourcePatch,
+    current_user: User = Depends(require_role(["faculty", "admin"])),
+    db: AsyncSession = Depends(get_db),
+):
+    await _assert_subject_access(current_user, subject_id, db, require_faculty_or_admin=True)
+    res = (
+        await db.execute(
+            select(LearningResource).where(LearningResource.id == resource_id, LearningResource.subject_id == subject_id)
+        )
+    ).scalar_one_or_none()
+    if not res:
+        raise HTTPException(status_code=404, detail="Learning resource not found.")
+
+    if payload.review_status:
+        if payload.review_status in ("approved", "rejected") and current_user.role != "admin":
+            raise HTTPException(status_code=403, detail="Only administrators can approve or reject video resources.")
+        res.review_status = payload.review_status
+        if payload.review_status == "approved":
+            res.verified_by = current_user.id
+            res.verified_at = datetime.utcnow()
+
+    if payload.video_url is not None:
+        safe_url = _validate_youtube_url(payload.video_url)
+        yt_id = _extract_youtube_id(safe_url)
+        res.video_url = safe_url if yt_id else None
+        res.youtube_video_id = yt_id
+        res.resource_type = "youtube_video" if yt_id else "youtube_search"
+        res.thumbnail_url = f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else None
+
+    if payload.title is not None:
+        res.title = _sanitize_cell(payload.title)
+    if payload.description is not None:
+        res.description = _sanitize_cell(payload.description)
+    if payload.display_order is not None:
+        res.display_order = payload.display_order
+    if payload.is_active is not None:
+        res.is_active = payload.is_active
+    if payload.is_embeddable is not None:
+        res.is_embeddable = payload.is_embeddable
+
+    db.add(
+        AuditLog(
+            actor_id=current_user.id,
+            action="LEARNING_RESOURCE_UPDATED",
+            target_type="LEARNING_RESOURCE",
+            target_id=str(res.id),
+            metadata_json={"subject_id": subject_id, "review_status": res.review_status},
+        )
+    )
+    await db.commit()
+    return {"id": str(res.id), "review_status": res.review_status, "youtube_video_id": res.youtube_video_id}
+
+
+@router.post("/{subject_id}/video-resources/import")
+async def import_subject_video_resources(
+    subject_id: str,
+    payload: LearningResourceImportRequest,
+    current_admin: User = Depends(require_role(["admin"])),
+    db: AsyncSession = Depends(get_db),
+):
+    await _assert_subject_access(current_admin, subject_id, db, require_faculty_or_admin=True)
+    seen_ids = set()
+    errors = []
+    valid_rows = []
+
+    for idx, row in enumerate(payload.rows, 1):
+        imp_id = _sanitize_cell(row.import_id)
+        if imp_id in seen_ids:
+            errors.append({"row": idx, "import_id": imp_id, "error": "Duplicate import_id in batch"})
+            continue
+        seen_ids.add(imp_id)
+        try:
+            safe_url = _validate_youtube_url(row.source_url)
+        except HTTPException as exc:
+            errors.append({"row": idx, "import_id": imp_id, "error": exc.detail})
+            continue
+        valid_rows.append((idx, imp_id, safe_url, row))
+
+    if payload.dry_run:
+        return {
+            "dry_run": True,
+            "total": len(payload.rows),
+            "valid_count": len(valid_rows),
+            "error_count": len(errors),
+            "errors": errors,
+        }
+
+    inserted = 0
+    skipped = 0
+    for idx, imp_id, safe_url, row in valid_rows:
+        existing = (
+            await db.execute(
+                select(LearningResource).where(
+                    LearningResource.subject_id == subject_id,
+                    LearningResource.import_id == imp_id,
+                )
+            )
+        ).scalar_one_or_none()
+        if existing:
+            skipped += 1
+            continue
+        yt_id = _extract_youtube_id(safe_url)
+        db.add(
+            LearningResource(
+                subject_id=subject_id,
+                module_id=_sanitize_cell(row.module_id),
+                topic_id=_sanitize_cell(row.topic_id),
+                subtopic_id=_sanitize_cell(row.subtopic_id) if row.subtopic_id else None,
+                import_id=imp_id,
+                title=_sanitize_cell(row.title),
+                description=_sanitize_cell(row.description),
+                provider="youtube",
+                resource_type="youtube_video" if yt_id else "youtube_search",
+                source_url=safe_url,
+                video_url=safe_url if yt_id else None,
+                youtube_video_id=yt_id,
+                display_order=idx,
+                review_status="pending_review",
+                is_embeddable=bool(yt_id),
+                created_by=current_admin.id,
+            )
+        )
+        inserted += 1
+
+    db.add(
+        AuditLog(
+            actor_id=current_admin.id,
+            action="LEARNING_RESOURCE_BULK_IMPORT",
+            target_type="SUBJECT",
+            target_id=subject_id,
+            metadata_json={"inserted": inserted, "skipped": skipped, "errors": len(errors)},
+        )
+    )
+    await db.commit()
+    return {"dry_run": False, "inserted": inserted, "skipped": skipped, "error_count": len(errors), "errors": errors}

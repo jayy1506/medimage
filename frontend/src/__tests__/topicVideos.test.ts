@@ -6,6 +6,13 @@ import {
 } from "../data/topicVideos";
 import { DLMDA_VIDEOS_REGISTRY } from "../data/dlmdaVideos";
 import { DL_MODULES } from "../data/dlmdaData";
+import {
+  MTIP_TOPIC_VIDEO_DISCOVERY,
+  MTIP_SUBTOPIC_RESOURCES,
+  getMtipDiscoveryForTopic,
+  getMtipSubtopicsForTopic,
+} from "../data/mtipVideoResources";
+import { ALL_MODULES } from "../data/curriculumData";
 
 describe("YouTube Video Lecture integration", () => {
   it("extracts video IDs from standard, shortened, Shorts, and embed URLs", () => {
@@ -67,5 +74,37 @@ describe("YouTube Video Lecture integration", () => {
     const totalEntries = Object.values(DLMDA_VIDEOS_REGISTRY).flat().length;
     expect(totalEntries).toBe(34);
     expect(getTopicVideos("dl-m6-t1-health-monitoring-sensors").length).toBe(4);
+  });
+
+  it("validates all 36 MTIP discovery topics and 128 subtopic resources (164 search URLs)", () => {
+    expect(MTIP_TOPIC_VIDEO_DISCOVERY.length).toBe(36);
+    expect(MTIP_SUBTOPIC_RESOURCES.length).toBe(128);
+
+    const allMtipSlugs = new Set(ALL_MODULES.flatMap((m) => m.topics.map((t) => t.slug)));
+    expect(allMtipSlugs.size).toBe(36);
+
+    const importIds = new Set<string>();
+    for (const item of MTIP_TOPIC_VIDEO_DISCOVERY) {
+      expect(allMtipSlugs.has(item.topicSlug)).toBe(true);
+      expect(item.youtubeSearchUrl.startsWith("https://www.youtube.com/results?search_query=")).toBe(true);
+      expect(item.reviewStatus).toBe("pending_review");
+      expect(item.resourceType).toBe("youtube_search");
+      expect(item.verifiedVideoUrl).toBeUndefined();
+      expect(importIds.has(item.importId)).toBe(false);
+      importIds.add(item.importId);
+
+      const fetched = getMtipDiscoveryForTopic(item.topicSlug);
+      expect(fetched?.importId).toBe(item.importId);
+      const subtopics = getMtipSubtopicsForTopic(item.topicSlug);
+      expect(subtopics.length).toBe(item.suggestedSubtopics.length);
+    }
+
+    for (const sub of MTIP_SUBTOPIC_RESOURCES) {
+      expect(sub.youtubeSearchUrl.startsWith("https://www.youtube.com/results?search_query=")).toBe(true);
+      expect(sub.reviewStatus).toBe("pending_review");
+      expect(importIds.has(sub.resourceId)).toBe(false);
+      importIds.add(sub.resourceId);
+    }
+    expect(importIds.size).toBe(164);
   });
 });

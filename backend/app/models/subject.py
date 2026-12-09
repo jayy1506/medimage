@@ -112,3 +112,38 @@ class FacultyRemark(Base):
     improvement_action = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
     updated_at = Column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class LearningResource(Base):
+    __tablename__ = "learning_resources"
+    __table_args__ = (
+        UniqueConstraint("subject_id", "import_id", name="uq_subject_resource_import_id"),
+        Index("ix_learning_res_subject_topic_status", "subject_id", "topic_id", "review_status"),
+    )
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    subject_id = Column(String(64), ForeignKey("subjects.id", ondelete="CASCADE"), nullable=False, index=True)
+    module_id = Column(String(64), nullable=False, index=True)
+    topic_id = Column(String(128), nullable=False, index=True)  # Canonical topic slug
+    subtopic_id = Column(String(128), nullable=True)
+    import_id = Column(String(64), nullable=False)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=False, default="")
+    provider = Column(String(64), nullable=False, default="youtube")
+    resource_type = Column(String(32), nullable=False, default="youtube_search")  # youtube_search | youtube_video
+    source_url = Column(Text, nullable=False)
+    video_url = Column(Text, nullable=True)
+    youtube_video_id = Column(String(16), nullable=True, index=True)
+    thumbnail_url = Column(Text, nullable=True)
+    channel_name = Column(String(255), nullable=True)
+    duration_seconds = Column(Integer, nullable=True)
+    language = Column(String(64), nullable=True, default="English")
+    display_order = Column(Integer, nullable=False, default=1)
+    review_status = Column(String(32), nullable=False, default="pending_review")  # pending_review | approved | rejected
+    is_embeddable = Column(Boolean, nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    verified_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    verified_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
+    updated_at = Column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow)

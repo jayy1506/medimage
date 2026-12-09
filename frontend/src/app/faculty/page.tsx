@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useSubject } from "@/context/SubjectContext";
 import { DL_MODULES } from "@/data/dlmdaData";
 import { DLMDA_VIDEOS_REGISTRY } from "@/data/dlmdaVideos";
+import { MTIP_TOPIC_VIDEO_DISCOVERY, type MtipTopicVideoDiscovery } from "@/data/mtipVideoResources";
 import type { TopicVideoItem } from "@/data/topicVideos";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
@@ -420,6 +421,10 @@ export default function FacultyStudioPage() {
   const [dlmdaVideos, setDlmdaVideos] = useState<TopicVideoItem[]>(() =>
     Object.values(DLMDA_VIDEOS_REGISTRY).flat()
   );
+  const [mtipVideos, setMtipVideos] = useState<MtipTopicVideoDiscovery[]>(() =>
+    MTIP_TOPIC_VIDEO_DISCOVERY.map((item) => ({ ...item }))
+  );
+  const [mtipVideoModuleFilter, setMtipVideoModuleFilter] = useState<string>("all");
   useEffect(() => {
     setVisuals(activeSubjectId === "subj-dlmda" ? INITIAL_DLMDA_VISUALS : INITIAL_VISUALS);
   }, [activeSubjectId]);
@@ -1440,6 +1445,137 @@ export default function FacultyStudioPage() {
                           </td>
                         </tr>
                       ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {activeSubjectId === "subj-mtip" && (
+              <div className="pt-6 border-t border-slate-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      MTIP Video Resource Discovery &amp; Recommendations ({mtipVideos.length} Topics)
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Recommend verified lecture URLs for MTIP topics or flag broken links for Admin review.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 text-[11px] font-bold">
+                    <select
+                      value={mtipVideoModuleFilter}
+                      onChange={(e) => setMtipVideoModuleFilter(e.target.value)}
+                      className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs"
+                    >
+                      <option value="all">All Modules</option>
+                      {[1, 2, 3, 4, 5, 6].map((m) => (
+                        <option key={m} value={String(m)}>
+                          Module {m}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                      Recommended: {mtipVideos.filter((v) => v.reviewStatus === "approved").length}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">
+                      Broken: {mtipVideos.filter((v) => v.reviewStatus === "broken").length}
+                    </span>
+                  </div>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+                  <table className="min-w-full text-left text-xs">
+                    <thead className="bg-slate-100 text-slate-700 font-bold">
+                      <tr>
+                        <th className="px-3 py-2">Import ID</th>
+                        <th className="px-3 py-2">Topic &amp; Subtopics</th>
+                        <th className="px-3 py-2">Recommended Video URL</th>
+                        <th className="px-3 py-2">Status</th>
+                        <th className="px-3 py-2">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {mtipVideos
+                        .filter(
+                          (item) =>
+                            mtipVideoModuleFilter === "all" ||
+                            String(item.moduleNumber) === mtipVideoModuleFilter
+                        )
+                        .map((item) => (
+                          <tr key={item.importId}>
+                            <td className="px-3 py-2 font-mono font-bold text-adani-navy">
+                              {item.importId}
+                            </td>
+                            <td className="px-3 py-2">
+                              <div className="font-semibold text-slate-900">{item.topicTitle}</div>
+                              <div className="text-[11px] text-slate-500">
+                                M{item.moduleNumber} • {item.suggestedSubtopics.length} subtopics
+                              </div>
+                            </td>
+                            <td className="px-3 py-2">
+                              <input
+                                type="url"
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                value={item.verifiedVideoUrl || ""}
+                                onChange={(e) =>
+                                  setMtipVideos((prev) =>
+                                    prev.map((v) =>
+                                      v.importId === item.importId
+                                        ? { ...v, verifiedVideoUrl: e.target.value }
+                                        : v
+                                    )
+                                  )
+                                }
+                                className="w-48 px-2 py-1 rounded border border-slate-300 font-mono text-[11px]"
+                              />
+                            </td>
+                            <td className="px-3 py-2">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                  item.reviewStatus === "approved"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : item.reviewStatus === "broken"
+                                    ? "bg-rose-100 text-rose-800"
+                                    : "bg-amber-100 text-amber-800"
+                                }`}
+                              >
+                                {item.reviewStatus.replace("_", " ")}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2 flex gap-1.5">
+                              <button
+                                onClick={() => {
+                                  setMtipVideos((prev) =>
+                                    prev.map((v) =>
+                                      v.importId === item.importId
+                                        ? { ...v, reviewStatus: "approved" }
+                                        : v
+                                    )
+                                  );
+                                  showAlert(`Recommended video for ${item.importId}.`);
+                                }}
+                                className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
+                              >
+                                Recommend
+                              </button>
+                              <button
+                                onClick={() => {
+                                  setMtipVideos((prev) =>
+                                    prev.map((v) =>
+                                      v.importId === item.importId
+                                        ? { ...v, reviewStatus: "broken" }
+                                        : v
+                                    )
+                                  );
+                                  showAlert(`Flagged ${item.importId} as broken for Admin review.`);
+                                }}
+                                className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
+                              >
+                                Report Broken
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
                     </tbody>
                   </table>
                 </div>

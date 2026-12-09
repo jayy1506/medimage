@@ -2,6 +2,8 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { withGeminiRetry } from "@/lib/lexi/gemini-pool";
 import { searchKnowledge } from "@/lib/lexi/knowledge-loader";
+import { getTopicVideos } from "@/data/topicVideos";
+import { MTIP_TOPIC_VIDEO_DISCOVERY } from "@/data/mtipVideoResources";
 
 export const runtime = "nodejs";
 
@@ -257,6 +259,20 @@ export async function POST(req: NextRequest) {
           .map((c, i) => `[S${i + 1}] ${c.file} (${c.section}): ${c.text.slice(0, MAX_RAG_CHUNK_CHARS)}`)
           .join("\n\n");
         contextSection = `\n\nCONTEXT:\n${contextText}`;
+      }
+
+      // Topic-scoped video resource retrieval (never sends entire video database)
+      if (!isDl && /(video|lecture|youtube|watch|radon|dicom|hounsfield|fourier|otsu|marching)/i.test(userQuery)) {
+        const qLower = userQuery.toLowerCase();
+        const matchTopic = MTIP_TOPIC_VIDEO_DISCOVERY.find((t) =>
+          qLower.includes(t.topicTitle.toLowerCase().split(" ")[0]) ||
+          t.suggestedSubtopics.some((s) => qLower.includes(s.toLowerCase()))
+        );
+        if (matchTopic) {
+          const verified = getTopicVideos(matchTopic.topicSlug);
+          const verifiedStr = verified.length > 0 ? `Verified video: ${verified[0].url}` : "No single verified video pinned yet.";
+          contextSection += `\n\nTOPIC VIDEO RESOURCE (${matchTopic.importId} — ${matchTopic.topicTitle}):\n- ${verifiedStr}\n- YouTube Search Discovery: ${matchTopic.youtubeSearchUrl}\nCite ONLY these stored links; never invent URLs or claim to have watched video contents.`;
+        }
       }
 
       const eqbGuidance = eqbCtx?.marks
