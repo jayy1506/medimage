@@ -1,8 +1,21 @@
+import { DLMDA_VIDEOS_REGISTRY } from "./dlmdaVideos";
+
 export interface TopicVideoItem {
   id: string;
   url: string;
   title?: string;
   description?: string;
+  subjectId?: string;
+  moduleId?: string;
+  topicCode?: string;
+  subtopicLabel?: string;
+  channelName?: string;
+  duration?: string;
+  language?: string;
+  externalUrl?: string;
+  embeddable?: boolean;
+  reviewStatus?: "approved" | "pending_review" | "unavailable";
+  lastVerified?: string;
 }
 
 const YOUTUBE_ID_REGEX = /^[a-zA-Z0-9_-]{11}$/;
@@ -165,5 +178,5 @@ export const TOPIC_VIDEOS_REGISTRY: Record<string, TopicVideoItem[]> = {
 };
 
 export function getTopicVideos(topicSlug: string): TopicVideoItem[] {
-  return TOPIC_VIDEOS_REGISTRY[topicSlug] || [];
+  return TOPIC_VIDEOS_REGISTRY[topicSlug] || DLMDA_VIDEOS_REGISTRY[topicSlug] || [];
 }

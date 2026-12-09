@@ -4,6 +4,8 @@ import {
   buildYouTubeEmbedUrl,
   getTopicVideos,
 } from "../data/topicVideos";
+import { DLMDA_VIDEOS_REGISTRY } from "../data/dlmdaVideos";
+import { DL_MODULES } from "../data/dlmdaData";
 
 describe("YouTube Video Lecture integration", () => {
   it("extracts video IDs from standard, shortened, Shorts, and embed URLs", () => {
@@ -44,5 +46,26 @@ describe("YouTube Video Lecture integration", () => {
     expect(getTopicVideos("m2-t3-filter-operations").map((v) => extractYouTubeVideoId(v.url))).toEqual(["yb2tPt0QVPY"]);
     expect(getTopicVideos("m2-t4-clinical-segmentation").map((v) => extractYouTubeVideoId(v.url))).toEqual(["NhdzGfB1q74"]);
     expect(getTopicVideos("m2-t5-spatial-transforms").map((v) => extractYouTubeVideoId(v.url))).toEqual(["3Zd4LJA9lJc"]);
+  });
+
+  it("maps all 34 DLMDA topic & sensor-subtopic video entries cleanly without embedding search links", () => {
+    const allDlSlugs = DL_MODULES.flatMap((m) => m.topics.map((t) => t.slug));
+    expect(allDlSlugs.length).toBe(31);
+    for (const slug of allDlSlugs) {
+      const vids = getTopicVideos(slug);
+      expect(vids.length).toBeGreaterThanOrEqual(1);
+      for (const v of vids) {
+        if (v.embeddable && v.url) {
+          expect(extractYouTubeVideoId(v.url)).not.toBeNull();
+        }
+        if (v.externalUrl && v.externalUrl.includes("results?search_query=")) {
+          expect(v.embeddable).toBe(false);
+          expect(v.reviewStatus).toBe("pending_review");
+        }
+      }
+    }
+    const totalEntries = Object.values(DLMDA_VIDEOS_REGISTRY).flat().length;
+    expect(totalEntries).toBe(34);
+    expect(getTopicVideos("dl-m6-t1-health-monitoring-sensors").length).toBe(4);
   });
 });

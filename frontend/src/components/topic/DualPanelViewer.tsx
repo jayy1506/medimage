@@ -300,6 +300,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                   title={vid.title || topic.title}
                   description={vid.description}
                   lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                  metadata={vid}
                 />
               ))}
             </div>
@@ -665,6 +666,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                       title={vid.title || topic.title}
                       description={vid.description}
                       lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                      metadata={vid}
                     />
                   ))}
                 </div>
