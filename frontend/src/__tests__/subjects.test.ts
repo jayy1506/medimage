@@ -10,8 +10,9 @@ import { DL_SIMULATIONS, DL_PRACTICALS, DL_PRACTICE_COUNTS, DL_TOPICS_BY_SLUG, D
 import { DLMDA_LAB_CATEGORIES, DLMDA_VIRTUAL_LABS, getLabsForTopic } from "../data/dlmdaLabsData";
 import { getPracticalSubjectsWithAccess, MTIP_ORIGINAL_PLAYGROUNDS_COUNT, MTIP_ORIGINAL_VIRTUAL_LABS_COUNT } from "../data/practicalHubRegistry";
 import { DLMDA_OFFICIAL_EQB, DLMDA_EQB_METADATA } from "../data/dlmdaEqbData";
-import { getFinalTestQuestionsByModule } from "../data/finalTestQuestions";
+import { getFinalTestQuestionsByModule, getFinalTestQuestionsByTopic } from "../data/finalTestQuestions";
 import { AIN_MODULES, AIN_TOPICS_BY_SLUG, AIN_QUIZ_REGISTRY } from "../data/ainData";
+import { AIN_OFFICIAL_EQB, AIN_EQB_METADATA } from "../data/ainEqbData";
 import { AIN_VIRTUAL_LABS, AIN_PLAYGROUNDS } from "../data/ainLabsData";
 import { getTopicVideos } from "../data/topicVideos";
 
@@ -144,7 +145,8 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
     for (const slug of allSlugs) {
       const topic = getTopicBySlugForSubject(slug, "subj-ain");
       expect(topic).not.toBeNull();
-      expect(topic?.sections.length).toBe(6);
+      expect(topic?.sections.length).toBe(5);
+      expect(topic?.sections.some((s) => s.section_type === "question_bank")).toBe(false);
       expect((topic?.quick_checks || []).length).toBe(10);
       expect(topic?.diagrams.length).toBeGreaterThanOrEqual(1);
       expect(topic?.visual_assets.length).toBeGreaterThanOrEqual(1);
@@ -166,5 +168,18 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
     expect(AIN_PLAYGROUNDS.length).toBe(8);
     expect(AIN_QUIZ_REGISTRY["ain-final"].length).toBe(12);
     expect(getQuizForModuleAndSubject("ain-mod-1", "subj-ain").length).toBe(16);
+
+    expect(AIN_OFFICIAL_EQB.length).toBe(264);
+    expect(AIN_EQB_METADATA.baq_count).toBe(100);
+    expect(AIN_EQB_METADATA.saq_count).toBe(100);
+    expect(AIN_EQB_METADATA.laq_count).toBe(64);
+    expect(getFinalTestQuestionsByModule("ain-mod-1").length).toBe(42);
+    expect(getFinalTestQuestionsByTopic("ain-mod-1", "ain-m1-t1-intro-history-evolution-ai").length).toBeGreaterThan(0);
+    for (const q of AIN_OFFICIAL_EQB) {
+      const ans = q.model_answer || "";
+      expect(ans.length).toBeGreaterThan(30);
+      expect(ans.toLowerCase()).not.toContain("refers to the structured principle or analytical step");
+      expect(ans.toLowerCase()).not.toContain("start by defining the topic");
+    }
   });
 });
