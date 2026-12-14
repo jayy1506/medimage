@@ -102,8 +102,9 @@ export default function AdminDashboardPage() {
 
   const API_BASE = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1");
   const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
-  const UPSTASH_URL = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_URL || "";
-  const UPSTASH_TOKEN = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_TOKEN || "";
+  // Security: Never expose Upstash Redis tokens in client-side bundles; use /api/v1 backend proxy.
+  const UPSTASH_URL = "";
+  const UPSTASH_TOKEN = "";
 
   // Full Database Synchronization (PostgreSQL, MongoDB & Upstash Redis)
   const handleSyncDatabase = async (

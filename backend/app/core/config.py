@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     # Sentry Monitoring
     SENTRY_DSN: str = ""
 
+    # Optional Application-Layer Network Packet Encryption (AES-256-GCM)
+    PACKET_ENCRYPTION_KEY: str = ""
+
     @property
     def cors_origins(self) -> List[str]:
         return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]

@@ -3,10 +3,12 @@ import json
 import httpx
 from typing import List, Dict, Any, Optional
 from datetime import datetime
-from fastapi import APIRouter, HTTPException, Query, Body
+from fastapi import APIRouter, HTTPException, Query, Body, Depends
 from pydantic import BaseModel
 
 from app.core.config import settings
+from app.api.deps import require_role
+from app.models.user import User
 
 router = APIRouter(prefix="/curriculum", tags=["Curriculum & Question Bank"])
 
@@ -81,7 +83,10 @@ class ResolveDecisionRequest(BaseModel):
 
 
 @router.post("/decisions/resolve")
-async def resolve_decision(payload: ResolveDecisionRequest):
+async def resolve_decision(
+    payload: ResolveDecisionRequest,
+    current_user: User = Depends(require_role(["admin", "faculty"])),
+):
     decisions = await redis_get("medimage:curriculum:decisions") or []
     found = False
     for d in decisions:
@@ -181,7 +186,10 @@ class ReassignQuestionRequest(BaseModel):
 
 
 @router.post("/questions/reassign")
-async def reassign_question(payload: ReassignQuestionRequest):
+async def reassign_question(
+    payload: ReassignQuestionRequest,
+    current_user: User = Depends(require_role(["admin", "faculty"])),
+):
     questions = await redis_get(f"medimage:curriculum:questions:m{payload.module_number}") or []
     if not questions:
         raise HTTPException(status_code=404, detail=f"Module {payload.module_number} questions not found.")
@@ -236,6 +244,8 @@ async def get_content_gaps():
 
 
 @router.get("/audit-logs")
-async def get_audit_logs():
+async def get_audit_logs(
+    current_user: User = Depends(require_role(["admin", "faculty"])),
+):
     audits = await redis_get("medimage:curriculum:audit_logs") or []
     return {"audit_logs": audits}

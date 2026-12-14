@@ -204,8 +204,8 @@ async def submit_quiz(
             is_correct = (item.selected_option == correct_opt)
             explanation = q.explanation
         else:
-            # Fallback check for generated mock question IDs
-            is_correct = (item.selected_option in ["A", "B"])
+            is_correct = False
+            explanation = "Question not found in verified question bank."
 
         if is_correct:
             correct_count += 1

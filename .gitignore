@@ -103,12 +103,20 @@ PROJECT_RULES.md
 content-source/
 *.docx
 *.xlsx
+*.xls
+*.csv
 *.pdf
+eQB_*.xlsx
+EQB_*.xlsx
+B.TECH_*.xlsx
+GyaanLab_*.xlsx
 
 # Temporary extraction dumps & build/audit artifacts
 scripts/*_extracted_raw.json
 *.tsbuildinfo
 .knowledge-cache.json
 audit-*.json
+audit_reports/
+frontend/next-env.d.ts
 backend/app/services/roster_backup.json
 *.log

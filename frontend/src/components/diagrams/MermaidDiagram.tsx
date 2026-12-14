@@ -57,7 +57,7 @@ export default function MermaidDiagram({
       startOnLoad: false,
       suppressErrorRendering: true,
       theme: "neutral",
-      securityLevel: "loose",
+      securityLevel: "strict",
       fontFamily: "Inter, sans-serif",
       themeVariables: {
         primaryColor: "#0077B6",

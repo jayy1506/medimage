@@ -4,24 +4,8 @@
  * Automatically fails over to direct Upstash REST API if localhost proxy is unavailable.
  */
 
-const UPSTASH_URL = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_URL || "";
-const UPSTASH_TOKEN = process.env.NEXT_PUBLIC_UPSTASH_REDIS_REST_TOKEN || "";
-
-async function fetchFromUpstash(key: string): Promise<any | null> {
-  try {
-    const res = await fetch(`${UPSTASH_URL}/get/${key}`, {
-      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
-      cache: "no-store"
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.result) {
-        return JSON.parse(data.result);
-      }
-    }
-  } catch (err) {
-    console.warn(`[CurriculumApi] Upstash direct fetch failed for ${key}:`, err);
-  }
+// Direct browser-to-Redis credentials removed; all curriculum reads route through /api/v1 backend.
+async function fetchFromUpstash(_key: string): Promise<any | null> {
   return null;
 }
 
