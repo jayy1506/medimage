@@ -10,6 +10,7 @@ from app.api.v1.faculty import router as faculty_router
 from app.api.v1.roster import router as roster_router
 from app.api.v1.curriculum import router as curriculum_router
 from app.api.v1.missions import router as missions_router
+from app.api.v1.subjects import router as subjects_router
 
 # Initialize Sentry Monitoring (Free Tier)
 if settings.SENTRY_DSN:
@@ -63,6 +64,12 @@ async def _keep_render_alive():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if settings.ENVIRONMENT.strip().lower() == "production" and (
+        os.getenv("FIREBASE_AUTH_EMULATOR_HOST") or settings.LEXI_MOCK_MODE
+    ):
+        raise RuntimeError(
+            "SECURITY BLOCK: FIREBASE_AUTH_EMULATOR_HOST and LEXI_MOCK_MODE cannot be enabled in production."
+        )
     task = asyncio.create_task(_keep_render_alive())
     yield
     task.cancel()
@@ -76,14 +83,35 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Security Headers Middleware
+import json
+from starlette.requests import Request
+from fastapi.responses import JSONResponse
+from app.core.packet_crypto import decrypt_packet
+
+# Security Headers & Transport/Packet Encryption Middleware
 @app.middleware("http")
-async def add_security_headers(request, call_next):
+async def add_security_headers(request: Request, call_next):
+    # Transparently unwrap AES-256-GCM encrypted request packets when X-Encrypted-Packet: AES-256-GCM is sent
+    if request.headers.get("x-encrypted-packet") == "AES-256-GCM":
+        if not settings.PACKET_ENCRYPTION_KEY:
+            return JSONResponse(status_code=400, content={"detail": "Encrypted packet mode not configured on server."})
+        try:
+            raw_body = await request.body()
+            envelope = json.loads(raw_body.decode("utf-8"))
+            decrypted = decrypt_packet(envelope, settings.PACKET_ENCRYPTION_KEY)
+            new_body = json.dumps(decrypted).encode("utf-8")
+            request._body = new_body
+        except Exception:
+            return JSONResponse(status_code=400, content={"detail": "Invalid or tampered encrypted network packet."})
+
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+    if request.url.path.startswith("/api/v1/"):
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 # CORS Middleware
@@ -93,7 +121,7 @@ app.add_middleware(
     allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$|^https://([a-z0-9-]+\.)?(workers\.dev|onrender\.com)$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"],
+    allow_headers=["Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With", "X-Encrypted-Packet"],
 )
 
 # Register API v1 Routers
@@ -106,6 +134,7 @@ app.include_router(faculty_router, prefix="/api/v1")
 app.include_router(roster_router, prefix="/api/v1")
 app.include_router(curriculum_router, prefix="/api/v1")
 app.include_router(missions_router, prefix="/api/v1")
+app.include_router(subjects_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["System"])

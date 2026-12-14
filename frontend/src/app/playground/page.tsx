@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { 
   Sliders, 
   Grid, 
@@ -28,7 +29,12 @@ import {
 } from "lucide-react";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
+import { useSubject } from "@/context/SubjectContext";
+import { useProgress } from "@/context/ProgressContext";
 import { useGamification, ALL_BADGES } from "@/context/GamificationContext";
+import { DLMDA_LAB_CATEGORIES } from "@/data/dlmdaLabsData";
+import { getPracticalSubjectsWithAccess } from "@/data/practicalHubRegistry";
+import { PracticalSubjectCard } from "@/components/playground/PracticalSubjectCard";
 
 interface PlaygroundItem {
   id: string;
@@ -218,11 +224,34 @@ const PLAYGROUNDS_CATALOG: PlaygroundItem[] = [
   }
 ];
 
-export default function PlaygroundCatalogPage() {
+function PlaygroundCatalogInner() {
+  const searchParams = useSearchParams();
+  const subjectParam = searchParams.get("subject");
+
+  const { authorizedSubjects, setActiveSubjectId } = useSubject();
+  const { completedTopics } = useProgress();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const { xp, streakDays, unlockedBadges, leaderboard, dailyChallengeCompleted, completeDailyChallenge } = useGamification();
+
+  useEffect(() => {
+    if (subjectParam && authorizedSubjects.some((s) => s.id === subjectParam)) {
+      setActiveSubjectId(subjectParam);
+    }
+  }, [subjectParam, authorizedSubjects, setActiveSubjectId]);
+
+  const practicalSubjects = getPracticalSubjectsWithAccess(authorizedSubjects);
+  const activeHubSubject = subjectParam
+    ? practicalSubjects.find((s) => s.subjectId === subjectParam && s.isAuthorized) || null
+    : null;
+
+  const dlmdaCompletedCount = completedTopics.filter(
+    (t) => t.startsWith("dl-lab-") || t.startsWith("dl-exp-")
+  ).length;
+  const mtipCompletedCount = completedTopics.filter(
+    (t) => !t.startsWith("dl-")
+  ).length;
 
   const filteredPlaygrounds = PLAYGROUNDS_CATALOG.filter((item) => {
     const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
@@ -285,7 +314,130 @@ export default function PlaygroundCatalogPage() {
       {/* Main Body */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 space-y-8">
         
-        {/* Hero Section */}
+        {!activeHubSubject ? (
+          <div className="space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-100 text-adani-navy text-xs font-bold uppercase tracking-wider">
+                <Gamepad2 className="w-3.5 h-3.5 text-adani-cyan" />
+                <span>GyaanLab Practical Ecosystem</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+                Practical Learning Hub
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600">
+                Choose your subject to explore virtual laboratories, interactive simulations and coding experiments.
+              </p>
+            </div>
+
+            {subjectParam && !activeHubSubject && (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-center font-semibold">
+                You do not have active access to the requested subject environment. Select an authorized subject below.
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {practicalSubjects.map((subj) => (
+                <PracticalSubjectCard
+                  key={subj.subjectId}
+                  config={subj}
+                  isAuthorized={subj.isAuthorized}
+                  completedCount={subj.subjectId === "subj-dlmda" ? dlmdaCompletedCount : Math.min(9, mtipCompletedCount)}
+                  totalTrackableCount={
+                    subj.subjectId === "subj-dlmda"
+                      ? subj.metrics.virtualLabsCount + subj.metrics.experimentsCount
+                      : PLAYGROUNDS_CATALOG.length
+                  }
+                  onEnter={(id) => setActiveSubjectId(id)}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+        <>
+        {/* Compact Subject Breadcrumb & Switcher Bar */}
+        <div className="bg-white border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div className="flex items-center gap-2 font-semibold text-slate-600">
+            <Link href="/playground" className="text-adani-cyan hover:underline font-bold flex items-center gap-1">
+              <ChevronLeft className="w-3.5 h-3.5" /> Practical Learning Hub
+            </Link>
+            <span>/</span>
+            <span className="font-bold text-adani-navy">{activeHubSubject.abbreviation}</span>
+            <span>/</span>
+            <span>{activeHubSubject.subjectId === "subj-dlmda" ? "Research Laboratories" : "Virtual Labs"}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            {practicalSubjects
+              .filter((s) => s.isAuthorized && s.subjectId !== activeHubSubject.subjectId)
+              .map((other) => (
+                <Link
+                  key={other.subjectId}
+                  href={other.enterRoute}
+                  onClick={() => setActiveSubjectId(other.subjectId)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-adani-navy font-bold transition-colors"
+                >
+                  Switch to {other.abbreviation}
+                </Link>
+              ))}
+            <Link
+              href="/dashboard"
+              className="px-3 py-1.5 rounded-lg bg-adani-navy text-white font-bold hover:bg-slate-800 transition-colors"
+            >
+              Dashboard
+            </Link>
+          </div>
+        </div>
+
+        {activeHubSubject.subjectId === "subj-dlmda" ? (
+          <div className="space-y-8">
+            {/* Exclusive DLMDA Medical AI Research & Virtual Laboratory Hub */}
+            <div className="bg-gradient-to-r from-adani-navy via-slate-900 to-adani-dark rounded-3xl p-8 text-white shadow-xl space-y-3">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-adani-cyan/20 text-adani-cyan text-xs font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>AIDS 12804.1 • Exclusive DLMDA Practical &amp; Virtual Lab Hub</span>
+              </div>
+              <h1 className="text-3xl font-black tracking-tight text-white">
+                Deep Learning in Medical Data Analytics — Research Laboratories
+              </h1>
+              <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Explore 29 interactive mathematical &amp; clinical AI Virtual Labs across 6 specialized categories plus 12 structured Playground coding experiments—isolated from MTIP.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link href="/playground/dl-labs" className="px-4 py-2 rounded-xl bg-adani-cyan hover:bg-sky-600 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  Open All 29 Virtual Labs <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/playground/dl-experiments" className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold inline-flex items-center gap-1.5">
+                  Open 12 Coding Experiments <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {DLMDA_LAB_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/playground/dl-labs?cat=${cat.id}`}
+                  className="bg-white rounded-2xl border border-slate-200 hover:border-adani-cyan p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-adani-navy">
+                        Module {cat.moduleNumber}
+                      </span>
+                      <span className="text-[10px] font-bold text-slate-500">{cat.labIds.length} Labs • {cat.difficulty}</span>
+                    </div>
+                    <h2 className="text-base font-extrabold text-slate-900">{cat.title}</h2>
+                    <p className="text-xs text-slate-600 leading-relaxed">{cat.shortDescription}</p>
+                  </div>
+                  <div className="text-xs font-bold text-adani-cyan flex items-center gap-1">
+                    Launch {cat.labIds[0]}–{cat.labIds[cat.labIds.length - 1]} <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : (
+        <>
+        {/* Hero Section (MTIP Preserved Unchanged) */}
         <div className="bg-gradient-to-r from-adani-navy via-slate-900 to-adani-dark rounded-3xl p-8 text-white shadow-xl space-y-4 relative overflow-hidden">
           <div className="relative z-10 space-y-3">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-adani-cyan/20 text-adani-cyan text-xs font-bold uppercase tracking-wider">
@@ -599,7 +751,20 @@ export default function PlaygroundCatalogPage() {
 
         </div>
 
+        </>
+        )}
+        </>
+        )}
+
       </main>
     </div>
+  );
+}
+
+export default function PlaygroundCatalogPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-xs text-slate-500">Loading Practical Learning Hub...</div>}>
+      <PlaygroundCatalogInner />
+    </Suspense>
   );
 }

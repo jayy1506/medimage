@@ -62,7 +62,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     const showLexiOnLanding = pathname === "/" && isAuthenticated;
     const isHalfModeDocked = showLexiOnLanding && isOpen && mode === "half";
     return (
-      <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+      <div className="min-h-screen flex flex-col w-full overflow-x-clip">
         <div
           className={`flex-1 flex flex-col w-full lexi-transition ${
             isHalfModeDocked ? "pr-0 sm:pr-[40vw] lg:pr-[50vw]" : ""
@@ -105,7 +105,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isHalfModeDocked = isOpen && mode === "half";
 
   return (
-    <div className="min-h-screen flex flex-col w-full overflow-x-hidden">
+    <div className="min-h-screen flex flex-col w-full overflow-x-clip">
       <div
         className={`flex-1 flex flex-col w-full lexi-transition ${
           isHalfModeDocked ? "pr-0 sm:pr-[40vw] lg:pr-[50vw]" : ""

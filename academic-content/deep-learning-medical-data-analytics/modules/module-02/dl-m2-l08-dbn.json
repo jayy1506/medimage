@@ -1,0 +1,515 @@
+{
+  "id": "dl-m2-l08",
+  "module_id": "dl-mod-2",
+  "module_number": 2,
+  "order_index": 8,
+  "slug": "dl-m2-l08-dbn",
+  "title": "Deep Belief Networks",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the core architecture and working of Deep Belief Networks.",
+    "Apply Deep Belief Networks appropriately to medical data analytics."
+  ],
+  "introduction": "Deep Belief Networks (DBNs) stack multiple RBMs trained greedily layer by layer in an unsupervised fashion, followed by supervised fine-tuning.",
+  "simple_explanation": "Historically, before ReLU and ResNets, DBNs solved deep training by teaching one layer at a time to reconstruct its inputs before attaching a final label classifier.",
+  "formal_definition": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning.",
+  "key_terminology": [
+    [
+      "Greedy Layer-wise Pretraining",
+      "Training each RBM sequentially using the previous layer's hidden activations."
+    ],
+    [
+      "Fine-Tuning",
+      "Supervised backpropagation across the pretrained stack."
+    ]
+  ],
+  "architecture": "Deep Belief Networks structured computation flow.",
+  "diagram": "deep-belief-network.svg",
+  "working_steps": [
+    "Prepare normalized medical input tensors formatted for Deep Belief Networks.",
+    "Execute forward transformation through parameterized layers.",
+    "Compute objective loss and update weights using gradient optimization.",
+    "Evaluate generalization and clinical interpretability on held-out patients."
+  ],
+  "formula": {
+    "latex": "P(\\mathbf{v}, \\mathbf{h}^{(1)}, \\mathbf{h}^{(2)}) = P(\\mathbf{v} \\mid \\mathbf{h}^{(1)}) P(\\mathbf{h}^{(1)}, \\mathbf{h}^{(2)})",
+    "symbols": "v: input, h^(k): k-th hidden layer"
+  },
+  "numerical": null,
+  "use_cases": [
+    "Historical EEG seizure feature pretraining with limited labeled epochs."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures structured patterns suited to Deep Belief Networks",
+    "Supports end-to-end differentiable optimization"
+  ],
+  "disadvantages": [
+    "Requires careful hyperparameter and regularization tuning"
+  ],
+  "limitations": [
+    "Sensitive to domain shift if trained on narrow single-center data"
+  ],
+  "common_mistakes": [
+    "Applying Deep Belief Networks without matching input preprocessing or patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+  "exam_points": [
+    "Architecture diagram of Deep Belief Networks",
+    "Key equations and healthcare use case"
+  ],
+  "revision_notes": [
+    "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning.",
+    "Primary use: Historical EEG seizure feature pretraining with limited labeled epochs."
+  ],
+  "summary": "Deep Belief Networks (DBNs) stack multiple RBMs trained greedily layer by layer in an unsupervised fashion, followed by supervised fine-tuning.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Deep Belief Networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deep Belief Networks (DBNs) stack multiple RBMs trained greedily layer by layer in an unsupervised fashion, followed by supervised fine-tuning."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Historically, before ReLU and ResNets, DBNs solved deep training by teaching one layer at a time to reconstruct its inputs before attaching a final label classifier."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "deep-belief-network.svg",
+      "title": "Deep Belief Networks \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Prepare normalized medical input tensors formatted for Deep Belief Networks.",
+        "Execute forward transformation through parameterized layers.",
+        "Compute objective loss and update weights using gradient optimization.",
+        "Evaluate generalization and clinical interpretability on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "P(\\mathbf{v}, \\mathbf{h}^{(1)}, \\mathbf{h}^{(2)}) = P(\\mathbf{v} \\mid \\mathbf{h}^{(1)}) P(\\mathbf{h}^{(1)}, \\mathbf{h}^{(2)})",
+      "symbols": "v: input, h^(k): k-th hidden layer"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Historical EEG seizure feature pretraining with limited labeled epochs."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Limitations: Sensitive to domain shift if trained on narrow single-center data"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning.",
+        "Primary use: Historical EEG seizure feature pretraining with limited labeled epochs."
+      ],
+      "summary": "Deep Belief Networks (DBNs) stack multiple RBMs trained greedily layer by layer in an unsupervised fashion, followed by supervised fine-tuning."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m2-l08-fc-1",
+      "lesson_id": "dl-m2-l08",
+      "front": "What is Deep Belief Networks?",
+      "back": "Historically, before ReLU and ResNets, DBNs solved deep training by teaching one layer at a time to reconstruct its inputs before attaching a final label classifier."
+    },
+    {
+      "id": "dl-m2-l08-fc-2",
+      "lesson_id": "dl-m2-l08",
+      "front": "Formal definition of Deep Belief Networks",
+      "back": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+    },
+    {
+      "id": "dl-m2-l08-fc-3",
+      "lesson_id": "dl-m2-l08",
+      "front": "Key terminology in Deep Belief Networks",
+      "back": "Greedy Layer-wise Pretraining: Training each RBM sequentially using the previous layer's hidden activations.; Fine-Tuning: Supervised backpropagation across the pretrained stack."
+    },
+    {
+      "id": "dl-m2-l08-fc-4",
+      "lesson_id": "dl-m2-l08",
+      "front": "Primary clinical use case of Deep Belief Networks",
+      "back": "Historical EEG seizure feature pretraining with limited labeled epochs."
+    },
+    {
+      "id": "dl-m2-l08-fc-5",
+      "lesson_id": "dl-m2-l08",
+      "front": "Key clinical safety rule for Deep Belief Networks",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m2-l08-mcq-01",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Deep Belief Networks.",
+      "question_text": "Which statement best defines Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Deep Belief Networks is formally defined as: A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning."
+    },
+    {
+      "id": "dl-m2-l08-mcq-02",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Deep Belief Networks.",
+      "question_text": "In the context of Deep Belief Networks, what does 'Greedy Layer-wise Pretraining' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Training each RBM sequentially using the previous layer's hidden activations."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Greedy Layer-wise Pretraining': Training each RBM sequentially using the previous layer's hidden activations.."
+    },
+    {
+      "id": "dl-m2-l08-mcq-03",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Apply Deep Belief Networks appropriately to medical data analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Historical EEG seizure feature pretraining with limited labeled epochs."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Historical EEG seizure feature pretraining with limited labeled epochs.."
+    },
+    {
+      "id": "dl-m2-l08-mcq-04",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Deep Belief Networks appropriately to medical data analytics.",
+      "question_text": "What is the first operational step in the working pipeline of Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Prepare normalized medical input tensors formatted for Deep Belief Networks."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Prepare normalized medical input tensors formatted for Deep Belief Networks.."
+    },
+    {
+      "id": "dl-m2-l08-mcq-05",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Deep Belief Networks appropriately to medical data analytics.",
+      "question_text": "Which outcome occurs at the final stage of Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate generalization and clinical interpretability on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate generalization and clinical interpretability on held-out patients.."
+    },
+    {
+      "id": "dl-m2-l08-mcq-06",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Deep Belief Networks.",
+      "question_text": "Which is a documented advantage of Deep Belief Networks in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures structured patterns suited to Deep Belief Networks"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures structured patterns suited to Deep Belief Networks."
+    },
+    {
+      "id": "dl-m2-l08-mcq-07",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Deep Belief Networks appropriately to medical data analytics.",
+      "question_text": "Which limitation must engineers account for when deploying Deep Belief Networks clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Sensitive to domain shift if trained on narrow single-center data"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Sensitive to domain shift if trained on narrow single-center data."
+    },
+    {
+      "id": "dl-m2-l08-mcq-08",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Apply Deep Belief Networks appropriately to medical data analytics.",
+      "question_text": "Which common misconception should be avoided in Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Applying Deep Belief Networks without matching input preprocessing or patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Applying Deep Belief Networks without matching input preprocessing or patient-level splits."
+    },
+    {
+      "id": "dl-m2-l08-mcq-09",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Explain the core architecture and working of Deep Belief Networks.",
+      "question_text": "Which clinical safety practice is mandatory when using Deep Belief Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l08-mcq-10",
+      "lesson_id": "dl-m2-l08",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Deep Belief Networks.",
+      "question_text": "In Deep Belief Networks, what is the role of 'Fine-Tuning'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Supervised backpropagation across the pretrained stack."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Fine-Tuning' means: Supervised backpropagation across the pretrained stack.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m2-l08-2m-1",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Deep Belief Networks in the context of medical data analytics and state one clinical use case.",
+        "answer": "A DBN is a probabilistic generative model formed by stacking RBMs with greedy layer-wise pretraining and optional discriminative fine-tuning. Clinical use case: Historical EEG seizure feature pretraining with limited labeled epochs."
+      },
+      {
+        "id": "dl-m2-l08-2m-2",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Deep Belief Networks in healthcare deployments.",
+        "answer": "Advantages: Captures structured patterns suited to Deep Belief Networks; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m2-l08-3m-1",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Deep Belief Networks with reference to its core architecture.",
+        "answer": "Prepare normalized medical input tensors formatted for Deep Belief Networks. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients."
+      },
+      {
+        "id": "dl-m2-l08-3m-2",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Deep Belief Networks.",
+        "answer": "Safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Common mistake: Applying Deep Belief Networks without matching input preprocessing or patient-level splits"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m2-l08-5m-1",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Deep Belief Networks, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (deep-belief-network.svg): Deep Belief Networks structured computation flow. Working: Prepare normalized medical input tensors formatted for Deep Belief Networks. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients. Applications: Historical EEG seizure feature pretraining with limited labeled epochs.."
+      },
+      {
+        "id": "dl-m2-l08-5m-2",
+        "lesson_id": "dl-m2-l08",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Deep Belief Networks. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Historical EEG seizure feature pretraining with limited labeled epochs.. Advantages: Captures structured patterns suited to Deep Belief Networks; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data. Clinical safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015",
+    "ref-selvaraju-gradcam-2017"
+  ],
+  "related_lessons": [
+    "dl-m2-l03",
+    "dl-m2-l12"
+  ]
+}

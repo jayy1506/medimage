@@ -1,0 +1,507 @@
+{
+  "id": "dl-m5-l04",
+  "module_id": "dl-mod-5",
+  "module_number": 5,
+  "order_index": 4,
+  "slug": "dl-m5-l04-categories-ehr",
+  "title": "Categories of EHR Data",
+  "difficulty": "Advanced",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain Categories of EHR Data in clinical informatics.",
+    "Apply Categories of EHR Data safely in EHR analytics."
+  ],
+  "introduction": "EHR records combine structured administrative/billing codes (ICD-10, CPT), semi-structured laboratory measurements and vitals, and unstructured clinical notes and imaging reports.",
+  "simple_explanation": "An EHR folder contains neat tables (blood pressure, sodium levels), standardized billing codes, and free-text doctor stories\u2014all needing different processing.",
+  "formal_definition": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives.",
+  "key_terminology": [
+    [
+      "Structured Codes",
+      "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
+    ],
+    [
+      "Unstructured Notes",
+      "Progress notes, discharge summaries, radiology impressions."
+    ]
+  ],
+  "architecture": "Categories of EHR Data clinical data pipeline.",
+  "diagram": "ehr-data-processing-architecture.svg",
+  "working_steps": [
+    "Ingest and de-identify structured and unstructured EHR records.",
+    "Handle irregular timestamps and informative missingness.",
+    "Encode clinical concepts into dense representations.",
+    "Evaluate predictive performance and privacy compliance."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures longitudinal clinical context across visits"
+  ],
+  "disadvantages": [
+    "Vulnerable to billing/coding differences across hospitals"
+  ],
+  "limitations": [
+    "Requires strict de-identification and temporal leakage prevention"
+  ],
+  "common_mistakes": [
+    "Leaking future billing codes into retrospective risk features"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Never expose un-anonymized PHI or train external models on raw patient identifiers.",
+  "exam_points": [
+    "Key concepts of Categories of EHR Data",
+    "EHR vs EMR",
+    "Informative missingness"
+  ],
+  "revision_notes": [
+    "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives.",
+    "Original syllabus 'HER' is preserved as typographical variant of EHR."
+  ],
+  "summary": "EHR records combine structured administrative/billing codes (ICD-10, CPT), semi-structured laboratory measurements and vitals, and unstructured clinical notes and imaging reports.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Categories of EHR Data"
+    },
+    {
+      "type": "paragraph",
+      "text": "EHR records combine structured administrative/billing codes (ICD-10, CPT), semi-structured laboratory measurements and vitals, and unstructured clinical notes and imaging reports."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "An EHR folder contains neat tables (blood pressure, sodium levels), standardized billing codes, and free-text doctor stories\u2014all needing different processing."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "ehr-data-processing-architecture.svg",
+      "title": "Categories of EHR Data \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Ingest and de-identify structured and unstructured EHR records.",
+        "Handle irregular timestamps and informative missingness.",
+        "Encode clinical concepts into dense representations.",
+        "Evaluate predictive performance and privacy compliance."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Never expose un-anonymized PHI or train external models on raw patient identifiers. Limitations: Requires strict de-identification and temporal leakage prevention"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives.",
+        "Original syllabus 'HER' is preserved as typographical variant of EHR."
+      ],
+      "summary": "EHR records combine structured administrative/billing codes (ICD-10, CPT), semi-structured laboratory measurements and vitals, and unstructured clinical notes and imaging reports."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m5-l04-fc-1",
+      "lesson_id": "dl-m5-l04",
+      "front": "What is Categories of EHR Data?",
+      "back": "An EHR folder contains neat tables (blood pressure, sodium levels), standardized billing codes, and free-text doctor stories\u2014all needing different processing."
+    },
+    {
+      "id": "dl-m5-l04-fc-2",
+      "lesson_id": "dl-m5-l04",
+      "front": "Formal definition of Categories of EHR Data",
+      "back": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+    },
+    {
+      "id": "dl-m5-l04-fc-3",
+      "lesson_id": "dl-m5-l04",
+      "front": "Key terminology in Categories of EHR Data",
+      "back": "Structured Codes: ICD-10 diagnoses, RxNorm drugs, LOINC lab codes.; Unstructured Notes: Progress notes, discharge summaries, radiology impressions."
+    },
+    {
+      "id": "dl-m5-l04-fc-4",
+      "lesson_id": "dl-m5-l04",
+      "front": "Primary clinical use case of Categories of EHR Data",
+      "back": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+    },
+    {
+      "id": "dl-m5-l04-fc-5",
+      "lesson_id": "dl-m5-l04",
+      "front": "Key clinical safety rule for Categories of EHR Data",
+      "back": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m5-l04-mcq-01",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "easy",
+      "learning_objective": "Explain Categories of EHR Data in clinical informatics.",
+      "question_text": "Which statement best defines Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Categories of EHR Data is formally defined as: EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives."
+    },
+    {
+      "id": "dl-m5-l04-mcq-02",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "easy",
+      "learning_objective": "Explain Categories of EHR Data in clinical informatics.",
+      "question_text": "In the context of Categories of EHR Data, what does 'Structured Codes' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "ICD-10 diagnoses, RxNorm drugs, LOINC lab codes."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Structured Codes': ICD-10 diagnoses, RxNorm drugs, LOINC lab codes.."
+    },
+    {
+      "id": "dl-m5-l04-mcq-03",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "easy",
+      "learning_objective": "Apply Categories of EHR Data safely in EHR analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Fusing ICD codes, lab trends, and discharge notes for readmission prediction.."
+    },
+    {
+      "id": "dl-m5-l04-mcq-04",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "medium",
+      "learning_objective": "Apply Categories of EHR Data safely in EHR analytics.",
+      "question_text": "What is the first operational step in the working pipeline of Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Ingest and de-identify structured and unstructured EHR records."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Ingest and de-identify structured and unstructured EHR records.."
+    },
+    {
+      "id": "dl-m5-l04-mcq-05",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "medium",
+      "learning_objective": "Apply Categories of EHR Data safely in EHR analytics.",
+      "question_text": "Which outcome occurs at the final stage of Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate predictive performance and privacy compliance."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate predictive performance and privacy compliance.."
+    },
+    {
+      "id": "dl-m5-l04-mcq-06",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "medium",
+      "learning_objective": "Explain Categories of EHR Data in clinical informatics.",
+      "question_text": "Which is a documented advantage of Categories of EHR Data in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures longitudinal clinical context across visits"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures longitudinal clinical context across visits."
+    },
+    {
+      "id": "dl-m5-l04-mcq-07",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "medium",
+      "learning_objective": "Apply Categories of EHR Data safely in EHR analytics.",
+      "question_text": "Which limitation must engineers account for when deploying Categories of EHR Data clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Requires strict de-identification and temporal leakage prevention"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Requires strict de-identification and temporal leakage prevention."
+    },
+    {
+      "id": "dl-m5-l04-mcq-08",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "hard",
+      "learning_objective": "Apply Categories of EHR Data safely in EHR analytics.",
+      "question_text": "Which common misconception should be avoided in Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Leaking future billing codes into retrospective risk features"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Leaking future billing codes into retrospective risk features."
+    },
+    {
+      "id": "dl-m5-l04-mcq-09",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "hard",
+      "learning_objective": "Explain Categories of EHR Data in clinical informatics.",
+      "question_text": "Which clinical safety practice is mandatory when using Categories of EHR Data?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never expose un-anonymized PHI or train external models on raw patient identifiers."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Never expose un-anonymized PHI or train external models on raw patient identifiers."
+    },
+    {
+      "id": "dl-m5-l04-mcq-10",
+      "lesson_id": "dl-m5-l04",
+      "module_id": "dl-mod-5",
+      "difficulty": "medium",
+      "learning_objective": "Explain Categories of EHR Data in clinical informatics.",
+      "question_text": "In Categories of EHR Data, what is the role of 'Unstructured Notes'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Progress notes, discharge summaries, radiology impressions."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Unstructured Notes' means: Progress notes, discharge summaries, radiology impressions.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m5-l04-2m-1",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Categories of EHR Data in the context of medical data analytics and state one clinical use case.",
+        "answer": "EHR data spans structured categorical codes, continuous temporal lab/vital series, and unstructured free-text clinical narratives. Clinical use case: Fusing ICD codes, lab trends, and discharge notes for readmission prediction."
+      },
+      {
+        "id": "dl-m5-l04-2m-2",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Categories of EHR Data in healthcare deployments.",
+        "answer": "Advantages: Captures longitudinal clinical context across visits. Limitations: Requires strict de-identification and temporal leakage prevention."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m5-l04-3m-1",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Categories of EHR Data with reference to its core architecture.",
+        "answer": "Ingest and de-identify structured and unstructured EHR records. Handle irregular timestamps and informative missingness. Encode clinical concepts into dense representations. Evaluate predictive performance and privacy compliance."
+      },
+      {
+        "id": "dl-m5-l04-3m-2",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Categories of EHR Data.",
+        "answer": "Safety: Never expose un-anonymized PHI or train external models on raw patient identifiers. Common mistake: Leaking future billing codes into retrospective risk features"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m5-l04-5m-1",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Categories of EHR Data, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (ehr-data-processing-architecture.svg): Categories of EHR Data clinical data pipeline. Working: Ingest and de-identify structured and unstructured EHR records. Handle irregular timestamps and informative missingness. Encode clinical concepts into dense representations. Evaluate predictive performance and privacy compliance. Applications: Fusing ICD codes, lab trends, and discharge notes for readmission prediction.."
+      },
+      {
+        "id": "dl-m5-l04-5m-2",
+        "lesson_id": "dl-m5-l04",
+        "module_id": "dl-mod-5",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Categories of EHR Data. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Fusing ICD codes, lab trends, and discharge notes for readmission prediction.. Advantages: Captures longitudinal clinical context across visits. Limitations: Requires strict de-identification and temporal leakage prevention. Clinical safety: Never expose un-anonymized PHI or train external models on raw patient identifiers."
+      }
+    ]
+  },
+  "references": [
+    "ref-shickel-ehr-2018",
+    "ref-choi-med2vec-2016",
+    "ref-who-ai-2021"
+  ],
+  "related_lessons": [
+    "dl-m5-l01",
+    "dl-m5-l08"
+  ]
+}

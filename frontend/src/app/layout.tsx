@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { SubjectProvider } from "@/context/SubjectContext";
 import { ProgressProvider } from "@/context/ProgressContext";
 import { GamificationProvider } from "@/context/GamificationContext";
 import { LexiChatProvider } from "@/context/LexiChatContext";
@@ -111,13 +112,15 @@ export default function RootLayout({
       <body className="min-h-screen antialiased flex flex-col">
         <GoogleAnalytics />
         <AuthProvider>
-          <ProgressProvider>
-            <GamificationProvider>
-              <LexiChatProvider>
-                <AppShell>{children}</AppShell>
-              </LexiChatProvider>
-            </GamificationProvider>
-          </ProgressProvider>
+          <SubjectProvider>
+            <ProgressProvider>
+              <GamificationProvider>
+                <LexiChatProvider>
+                  <AppShell>{children}</AppShell>
+                </LexiChatProvider>
+              </GamificationProvider>
+            </ProgressProvider>
+          </SubjectProvider>
         </AuthProvider>
       </body>
     </html>

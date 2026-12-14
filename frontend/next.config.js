@@ -1,4 +1,17 @@
 /** @type {import('next').NextConfig} */
+if (
+  process.env.NODE_ENV === "production" &&
+  (Boolean(process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST) ||
+    Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST) ||
+    process.env.NEXT_PUBLIC_DEV_AUTH_MODE === "true" ||
+    process.env.DEV_AUTH_MODE === "true" ||
+    process.env.LEXI_MOCK_MODE === "true")
+) {
+  throw new Error(
+    "SECURITY BLOCK: Production builds cannot run with Firebase Auth Emulator, DEV_AUTH_MODE, or LEXI_MOCK_MODE enabled."
+  );
+}
+
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: false,
@@ -27,7 +40,8 @@ const nextConfig = {
       {
         key: 'Content-Security-Policy',
         value:
-          "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https://res.cloudinary.com https://*.supabase.co; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
+          "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https://res.cloudinary.com https://*.supabase.co; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" +
+          (process.env.NODE_ENV === 'production' ? ' upgrade-insecure-requests;' : ''),
       },
     ];
     return [

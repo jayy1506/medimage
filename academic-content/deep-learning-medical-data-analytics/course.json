@@ -1,0 +1,87 @@
+{
+  "subject_id": "subj-dlmda",
+  "course_code": "AIDS 12804.1",
+  "title": "Deep Learning in Medical Data Analytics",
+  "short_name": "DL Medical Analytics",
+  "university": "Adani Institute of Higher Education and Research",
+  "program": "B.Tech AI, ML and Data Science",
+  "total_modules": 6,
+  "total_lessons": 31,
+  "teaching_hours": 45,
+  "total_simulations": 18,
+  "total_practicals": 12,
+  "official_eqb_published": true,
+  "official_eqb_empty_message": "Official EQB has not been published for this subject yet.",
+  "modules": [
+    {
+      "id": "dl-mod-1",
+      "module_number": 1,
+      "title": "Deep Learning in Healthcare Systems",
+      "teaching_hours": 7,
+      "co_tags": [
+        "CO1"
+      ],
+      "lesson_count": 5
+    },
+    {
+      "id": "dl-mod-2",
+      "module_number": 2,
+      "title": "Deep Learning Models",
+      "teaching_hours": 7,
+      "co_tags": [
+        "CO2"
+      ],
+      "lesson_count": 7
+    },
+    {
+      "id": "dl-mod-3",
+      "module_number": 3,
+      "title": "Deep Neural Network Architecture and Applications in Healthcare",
+      "teaching_hours": 7,
+      "co_tags": [
+        "CO3"
+      ],
+      "lesson_count": 3
+    },
+    {
+      "id": "dl-mod-4",
+      "module_number": 4,
+      "title": "Segmentation of MRI Images using Convolutional Neural Networks",
+      "teaching_hours": 8,
+      "co_tags": [
+        "CO4"
+      ],
+      "lesson_count": 5
+    },
+    {
+      "id": "dl-mod-5",
+      "module_number": 5,
+      "title": "Advancements in Deep Learning Techniques for Analyzing Electronic Medical Records",
+      "teaching_hours": 8,
+      "co_tags": [
+        "CO5"
+      ],
+      "lesson_count": 8
+    },
+    {
+      "id": "dl-mod-6",
+      "module_number": 6,
+      "title": "Intelligent Learning Analytics in the Healthcare Sector Using Machine Learning",
+      "teaching_hours": 8,
+      "co_tags": [
+        "CO6"
+      ],
+      "lesson_count": 3
+    }
+  ],
+  "official_eqb_total": 266,
+  "official_eqb_source": {
+    "source_filename": "B.TECH_SEM-VIII_AIDS_DLMDA.xlsx",
+    "sheet_name": "DLMDA-Sem-VIII AIDS",
+    "institution_header": "FACULTY OF ENGINEERING  AND TECHNOLOGY, DMIMS(DU), SAWANGI, WARDHA",
+    "source_course_code": "AIDS 12704.1",
+    "configured_course_code": "AIDS 12804.1",
+    "course_code_discrepancy_note": "Source Excel header and Subject column specify 'AIDS 12704.1', whereas configured GyaanLab subject code is 'AIDS 12804.1'. Original source code preserved for verification.",
+    "course_name": "Deep Learning in Medical Data Analytics"
+  }
+}

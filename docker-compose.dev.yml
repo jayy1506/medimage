@@ -1,0 +1,85 @@
+# =========================================================================
+# GyaanLab Local Development Databases (Isolated from Production)
+# Usage: docker compose -f docker-compose.dev.yml up -d
+# =========================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gyaanlab-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gyaanlab_dev
+      POSTGRES_PASSWORD: gyaanlab_dev_password
+      POSTGRES_DB: gyaanlab_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - gyaanlab_dev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gyaanlab_dev -d gyaanlab_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    container_name: gyaanlab-dev-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: gyaanlab_dev
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - gyaanlab_dev_mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: gyaanlab-dev-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - gyaanlab_dev_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Upstash-compatible HTTP REST proxy for local Redis
+  upstash-proxy:
+    image: hiett/serverless-redis-http:latest
+    container_name: gyaanlab-dev-upstash-proxy
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: dev_upstash_token
+      SRH_CONNECTION_STRING: redis://redis:6379
+    ports:
+      - "127.0.0.1:8079:80"
+
+  # Isolated Firebase Auth Emulator (compatible with production Firebase Auth + Admin SDK)
+  firebase-auth-emulator:
+    image: node:20-alpine
+    container_name: gyaanlab-dev-firebase-auth
+    restart: unless-stopped
+    working_dir: /app
+    command: sh -c "npx --yes firebase-tools@latest emulators:start --only auth --project gyaanlab-dev --config /app/firebase.dev.json"
+    ports:
+      - "127.0.0.1:9099:9099"
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./firebase.dev.json:/app/firebase.dev.json:ro
+
+volumes:
+  gyaanlab_dev_pgdata:
+  gyaanlab_dev_mongodata:
+  gyaanlab_dev_redisdata:

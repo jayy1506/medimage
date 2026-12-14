@@ -8,6 +8,9 @@ export interface FinalTestQuestion {
   marks: number;
   bloom_level: number;
   distribution: string;
+  model_answer?: string;
+  answer_source?: string;
+  serial_no?: number;
 }
 
 export const FINAL_TEST_QUESTIONS: FinalTestQuestion[] = [
@@ -2653,11 +2656,30 @@ export const FINAL_TEST_QUESTIONS: FinalTestQuestion[] = [
   }
 ];
 
+import { DLMDA_OFFICIAL_EQB } from "./dlmdaEqbData";
+import { AIN_OFFICIAL_EQB } from "./ainEqbData";
+
 export function getFinalTestQuestionsByModule(moduleId: string): FinalTestQuestion[] {
+  if (moduleId.startsWith("dl-mod-")) {
+    return DLMDA_OFFICIAL_EQB.filter((q) => q.moduleId === moduleId);
+  }
+  if (moduleId.startsWith("ain-mod-")) {
+    return AIN_OFFICIAL_EQB.filter((q) => q.moduleId === moduleId);
+  }
   return FINAL_TEST_QUESTIONS.filter((q) => q.moduleId === moduleId);
 }
 
 export function getFinalTestQuestionsByTopic(moduleId: string, topicSlug: string): FinalTestQuestion[] {
+  if (moduleId.startsWith("dl-mod-")) {
+    return DLMDA_OFFICIAL_EQB.filter(
+      (q) => q.moduleId === moduleId && q.topicSlug === topicSlug
+    );
+  }
+  if (moduleId.startsWith("ain-mod-")) {
+    return AIN_OFFICIAL_EQB.filter(
+      (q) => q.moduleId === moduleId && q.topicSlug === topicSlug
+    );
+  }
   return FINAL_TEST_QUESTIONS.filter(
     (q) => q.moduleId === moduleId && q.topicSlug === topicSlug
   );

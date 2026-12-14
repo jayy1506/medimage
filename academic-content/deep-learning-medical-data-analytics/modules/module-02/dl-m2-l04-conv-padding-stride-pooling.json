@@ -1,0 +1,543 @@
+{
+  "id": "dl-m2-l04",
+  "module_id": "dl-mod-2",
+  "module_number": 2,
+  "order_index": 4,
+  "slug": "dl-m2-l04-conv-padding-stride-pooling",
+  "title": "Convolution, Padding, Stride and Pooling",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+    "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics."
+  ],
+  "introduction": "Convolution dimensions depend directly on input size N, padding P, kernel size K, and stride S, while pooling reduces spatial resolution and parameter count.",
+  "simple_explanation": "Padding adds a protective border around the scan so corner pixels aren't shrunk away; stride controls how big a step the filter takes; pooling summarizes regions by keeping the strongest signal.",
+  "formal_definition": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1.",
+  "key_terminology": [
+    [
+      "Padding (P)",
+      "Zero-border added around input to preserve spatial dimensions ('same' padding)."
+    ],
+    [
+      "Stride (S)",
+      "Step size of the sliding window."
+    ],
+    [
+      "Max Pooling",
+      "Downsamples by selecting the maximum activation in each window."
+    ]
+  ],
+  "architecture": "Convolution, Padding, Stride and Pooling structured computation flow.",
+  "diagram": "convolution-operation.svg",
+  "working_steps": [
+    "Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling.",
+    "Execute forward transformation through parameterized layers.",
+    "Compute objective loss and update weights using gradient optimization.",
+    "Evaluate generalization and clinical interpretability on held-out patients."
+  ],
+  "formula": {
+    "latex": "O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1",
+    "symbols": "N: input size, P: padding, K: kernel, S: stride"
+  },
+  "numerical": {
+    "problem": "A 32x32 medical feature map passes through a 3x3 conv layer (P=1, S=1), followed by 2x2 max pooling (P=0, S=2) on a 28x28 map. Compute both output spatial sizes.",
+    "given": "Conv: N=32, P=1, K=3, S=1; Pool: N=28, P=0, K=2, S=2",
+    "formula": "O = floor((N + 2P - K)/S) + 1",
+    "steps": "Conv: (32 + 2*1 - 3)/1 + 1 = 32. Pool: (28 + 0 - 2)/2 + 1 = 14.",
+    "answer": "Conv output = 32x32; Pool output = 14x14",
+    "interpretation": "Padding P=1 with K=3, S=1 preserves spatial size (32x32), while 2x2 stride-2 pooling halves spatial dimensions (28->14).",
+    "common_mistakes": [
+      "Forgetting the +1 at the end of the formula",
+      "Multiplying padding by 1 instead of 2P"
+    ]
+  },
+  "use_cases": [
+    "Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures structured patterns suited to Convolution, Padding, Stride and Pooling",
+    "Supports end-to-end differentiable optimization"
+  ],
+  "disadvantages": [
+    "Requires careful hyperparameter and regularization tuning"
+  ],
+  "limitations": [
+    "Sensitive to domain shift if trained on narrow single-center data"
+  ],
+  "common_mistakes": [
+    "Applying Convolution, Padding, Stride and Pooling without matching input preprocessing or patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+  "exam_points": [
+    "Architecture diagram of Convolution, Padding, Stride and Pooling",
+    "Key equations and healthcare use case"
+  ],
+  "revision_notes": [
+    "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1.",
+    "Primary use: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+  ],
+  "summary": "Convolution dimensions depend directly on input size N, padding P, kernel size K, and stride S, while pooling reduces spatial resolution and parameter count.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Convolution, Padding, Stride and Pooling"
+    },
+    {
+      "type": "paragraph",
+      "text": "Convolution dimensions depend directly on input size N, padding P, kernel size K, and stride S, while pooling reduces spatial resolution and parameter count."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Padding adds a protective border around the scan so corner pixels aren't shrunk away; stride controls how big a step the filter takes; pooling summarizes regions by keeping the strongest signal."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "convolution-operation.svg",
+      "title": "Convolution, Padding, Stride and Pooling \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling.",
+        "Execute forward transformation through parameterized layers.",
+        "Compute objective loss and update weights using gradient optimization.",
+        "Evaluate generalization and clinical interpretability on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "O = \\left\\lfloor \\frac{N + 2P - K}{S} \\right\\rfloor + 1",
+      "symbols": "N: input size, P: padding, K: kernel, S: stride"
+    },
+    {
+      "type": "numerical",
+      "problem": "A 32x32 medical feature map passes through a 3x3 conv layer (P=1, S=1), followed by 2x2 max pooling (P=0, S=2) on a 28x28 map. Compute both output spatial sizes.",
+      "given": "Conv: N=32, P=1, K=3, S=1; Pool: N=28, P=0, K=2, S=2",
+      "formula": "O = floor((N + 2P - K)/S) + 1",
+      "steps": "Conv: (32 + 2*1 - 3)/1 + 1 = 32. Pool: (28 + 0 - 2)/2 + 1 = 14.",
+      "answer": "Conv output = 32x32; Pool output = 14x14",
+      "interpretation": "Padding P=1 with K=3, S=1 preserves spatial size (32x32), while 2x2 stride-2 pooling halves spatial dimensions (28->14).",
+      "common_mistakes": [
+        "Forgetting the +1 at the end of the formula",
+        "Multiplying padding by 1 instead of 2P"
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Limitations: Sensitive to domain shift if trained on narrow single-center data"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1.",
+        "Primary use: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+      ],
+      "summary": "Convolution dimensions depend directly on input size N, padding P, kernel size K, and stride S, while pooling reduces spatial resolution and parameter count."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m2-l04-fc-1",
+      "lesson_id": "dl-m2-l04",
+      "front": "What is Convolution, Padding, Stride and Pooling?",
+      "back": "Padding adds a protective border around the scan so corner pixels aren't shrunk away; stride controls how big a step the filter takes; pooling summarizes regions by keeping the strongest signal."
+    },
+    {
+      "id": "dl-m2-l04-fc-2",
+      "lesson_id": "dl-m2-l04",
+      "front": "Formal definition of Convolution, Padding, Stride and Pooling",
+      "back": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1."
+    },
+    {
+      "id": "dl-m2-l04-fc-3",
+      "lesson_id": "dl-m2-l04",
+      "front": "Key terminology in Convolution, Padding, Stride and Pooling",
+      "back": "Padding (P): Zero-border added around input to preserve spatial dimensions ('same' padding).; Stride (S): Step size of the sliding window.; Max Pooling: Downsamples by selecting the maximum activation in each window."
+    },
+    {
+      "id": "dl-m2-l04-fc-4",
+      "lesson_id": "dl-m2-l04",
+      "front": "Primary clinical use case of Convolution, Padding, Stride and Pooling",
+      "back": "Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+    },
+    {
+      "id": "dl-m2-l04-fc-5",
+      "lesson_id": "dl-m2-l04",
+      "front": "Key clinical safety rule for Convolution, Padding, Stride and Pooling",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m2-l04-mcq-01",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+      "question_text": "Which statement best defines Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Convolution, Padding, Stride and Pooling is formally defined as: 2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1."
+    },
+    {
+      "id": "dl-m2-l04-mcq-02",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+      "question_text": "In the context of Convolution, Padding, Stride and Pooling, what does 'Padding (P)' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Zero-border added around input to preserve spatial dimensions ('same' padding)."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Padding (P)': Zero-border added around input to preserve spatial dimensions ('same' padding).."
+    },
+    {
+      "id": "dl-m2-l04-mcq-03",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages.."
+    },
+    {
+      "id": "dl-m2-l04-mcq-04",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics.",
+      "question_text": "What is the first operational step in the working pipeline of Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling.."
+    },
+    {
+      "id": "dl-m2-l04-mcq-05",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics.",
+      "question_text": "Which outcome occurs at the final stage of Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate generalization and clinical interpretability on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate generalization and clinical interpretability on held-out patients.."
+    },
+    {
+      "id": "dl-m2-l04-mcq-06",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+      "question_text": "Which is a documented advantage of Convolution, Padding, Stride and Pooling in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures structured patterns suited to Convolution, Padding, Stride and Pooling"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures structured patterns suited to Convolution, Padding, Stride and Pooling."
+    },
+    {
+      "id": "dl-m2-l04-mcq-07",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics.",
+      "question_text": "Which limitation must engineers account for when deploying Convolution, Padding, Stride and Pooling clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Sensitive to domain shift if trained on narrow single-center data"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Sensitive to domain shift if trained on narrow single-center data."
+    },
+    {
+      "id": "dl-m2-l04-mcq-08",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Apply Convolution, Padding, Stride and Pooling appropriately to medical data analytics.",
+      "question_text": "Which common misconception should be avoided in Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Applying Convolution, Padding, Stride and Pooling without matching input preprocessing or patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Applying Convolution, Padding, Stride and Pooling without matching input preprocessing or patient-level splits."
+    },
+    {
+      "id": "dl-m2-l04-mcq-09",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+      "question_text": "Which clinical safety practice is mandatory when using Convolution, Padding, Stride and Pooling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l04-mcq-10",
+      "lesson_id": "dl-m2-l04",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Convolution, Padding, Stride and Pooling.",
+      "question_text": "In Convolution, Padding, Stride and Pooling, what is the role of 'Stride (S)'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Step size of the sliding window."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Stride (S)' means: Step size of the sliding window.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m2-l04-2m-1",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Convolution, Padding, Stride and Pooling in the context of medical data analytics and state one clinical use case.",
+        "answer": "2D spatial convolution and pooling transform an N x N input into an O x O feature map via O = floor((N + 2P - K)/S) + 1. Clinical use case: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages."
+      },
+      {
+        "id": "dl-m2-l04-2m-2",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Convolution, Padding, Stride and Pooling in healthcare deployments.",
+        "answer": "Advantages: Captures structured patterns suited to Convolution, Padding, Stride and Pooling; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m2-l04-3m-1",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Convolution, Padding, Stride and Pooling with reference to its core architecture.",
+        "answer": "Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients."
+      },
+      {
+        "id": "dl-m2-l04-3m-2",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "numerical",
+        "question": "A 32x32 medical feature map passes through a 3x3 conv layer (P=1, S=1), followed by 2x2 max pooling (P=0, S=2) on a 28x28 map. Compute both output spatial sizes.",
+        "answer": "Formula: O = floor((N + 2P - K)/S) + 1. Calculation: Conv: (32 + 2*1 - 3)/1 + 1 = 32. Pool: (28 + 0 - 2)/2 + 1 = 14. Final Answer: Conv output = 32x32; Pool output = 14x14."
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m2-l04-5m-1",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Convolution, Padding, Stride and Pooling, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (convolution-operation.svg): Convolution, Padding, Stride and Pooling structured computation flow. Working: Prepare normalized medical input tensors formatted for Convolution, Padding, Stride and Pooling. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients. Applications: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages.."
+      },
+      {
+        "id": "dl-m2-l04-5m-2",
+        "lesson_id": "dl-m2-l04",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Convolution, Padding, Stride and Pooling. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Downsampling high-resolution 512x512 CT feature maps cleanly across CNN stages.. Advantages: Captures structured patterns suited to Convolution, Padding, Stride and Pooling; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data. Clinical safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015",
+    "ref-selvaraju-gradcam-2017"
+  ],
+  "related_lessons": [
+    "dl-m2-l03",
+    "dl-m2-l12"
+  ]
+}

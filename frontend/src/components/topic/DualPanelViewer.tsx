@@ -31,6 +31,7 @@ import { SUBTOPIC_5_MCQS_REGISTRY } from "@/data/subtopicQuizDatabase";
 import YouTubeVideoPlayer from "@/components/topic/YouTubeVideoPlayer";
 import { getTopicVideos } from "@/data/topicVideos";
 import ClinicalScanViewer from "@/components/topic/ClinicalScanViewer";
+import { getLabsForTopic } from "@/data/dlmdaLabsData";
 
 export interface SectionData {
   id: string;
@@ -96,9 +97,10 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
   const isCompleted = isTopicCompleted(topic.slug);
   const [highlightedNode, setHighlightedNode] = useState<string | undefined>(undefined);
   const topicVideos = getTopicVideos(topic.slug);
+  const hasVideoTab = topicVideos.length > 0;
 
   const [visualTab, setVisualTab] = useState<"video" | "diagram" | "scan" | "interactive">(
-    topicVideos.length > 0 ? "video" : "diagram"
+    hasVideoTab ? "video" : "diagram"
   );
   const [mobileView, setMobileView] = useState<"theory" | "video" | "scan" | "diagram">("theory");
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
@@ -231,7 +233,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
               <span>Theory</span>
             </button>
             
-            {topicVideos.length > 0 && (
+            {hasVideoTab && (
               <button
                 onClick={() => setMobileView("video")}
                 className={`flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all ${
@@ -241,7 +243,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                 }`}
               >
                 <Film className="w-3.5 h-3.5 text-adani-pink" />
-                <span>Video Lecture</span>
+                <span>Video Lectures</span>
               </button>
             )}
 
@@ -276,11 +278,11 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
         </div>
 
         {/* Mobile Dedicated Video Lecture Viewport */}
-        {mobileView === "video" && topicVideos.length > 0 && (
+        {mobileView === "video" && hasVideoTab && (
           <div className="lg:hidden space-y-4 mb-8">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                Video Lecture
+                Video Lectures
               </span>
               <button
                 onClick={() => setMobileView("theory")}
@@ -299,6 +301,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                   title={vid.title || topic.title}
                   description={vid.description}
                   lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                  metadata={vid}
                 />
               ))}
             </div>
@@ -446,6 +449,32 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
               );
             })}
 
+            {/* Linked DLMDA Interactive Virtual Labs (renders only for DLMDA topics) */}
+            {(() => {
+              const linkedLabs = getLabsForTopic(topic.slug);
+              if (linkedLabs.length === 0) return null;
+              return (
+                <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-adani-navy">
+                    Interactive Virtual Laboratories for This Topic
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {linkedLabs.map((lab) => (
+                      <Link
+                        key={lab.id}
+                        href={`/playground/dl-labs?lab=${lab.id}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-xs font-bold text-adani-navy transition-colors shadow-2xs"
+                      >
+                        <span className="font-mono text-adani-cyan">{lab.id}</span>
+                        <span>{lab.title}</span>
+                        <ArrowRight className="w-3 h-3 text-adani-cyan" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Formative 5-Question Subtopic Mastery Quiz */}
             {(() => {
               const subtopicQuestions: QuickCheckQuestion[] = (
@@ -587,10 +616,10 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
           </div>
 
           {/* Right Panel: Sticky Visual Workstation (col-span-5) */}
-          <div className="hidden lg:block lg:col-span-5 sticky top-24 space-y-4">
+          <div className="hidden lg:block lg:col-span-5 sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto space-y-4">
             {/* Visual Tab Selector */}
             <div className="flex rounded-xl bg-slate-200/70 p-1 space-x-1 text-xs font-bold text-slate-600">
-              {topicVideos.length > 0 && (
+              {hasVideoTab && (
                 <button
                   onClick={() => setVisualTab("video")}
                   className={`flex-1 py-1.5 rounded-lg transition-all flex items-center justify-center gap-1.5 ${
@@ -600,7 +629,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                   }`}
                 >
                   <Film className="w-3.5 h-3.5 text-adani-pink" />
-                  <span>Video Lecture</span>
+                  <span>Video Lectures</span>
                 </button>
               )}
               <button
@@ -629,7 +658,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
 
             {/* Visual Workstation Area */}
             <div className="min-h-[460px]">
-              {visualTab === "video" && topicVideos.length > 0 ? (
+              {visualTab === "video" && hasVideoTab ? (
                 <div className="space-y-4">
                   {topicVideos.map((vid, idx) => (
                     <YouTubeVideoPlayer
@@ -638,6 +667,7 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
                       title={vid.title || topic.title}
                       description={vid.description}
                       lectureNumber={topicVideos.length > 1 ? idx + 1 : undefined}
+                      metadata={vid}
                     />
                   ))}
                 </div>

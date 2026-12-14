@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Play, AlertCircle, Video } from "lucide-react";
+import { Play, AlertCircle, Video, ExternalLink, Clock, CheckCircle2 } from "lucide-react";
 import {
   extractYouTubeVideoId,
   buildYouTubeEmbedUrl,
   getYouTubeThumbnailUrl,
+  type TopicVideoItem,
 } from "@/data/topicVideos";
 
 interface YouTubeVideoPlayerProps {
@@ -13,6 +14,7 @@ interface YouTubeVideoPlayerProps {
   title?: string;
   description?: string;
   lectureNumber?: number;
+  metadata?: Partial<TopicVideoItem>;
 }
 
 export default function YouTubeVideoPlayer({
@@ -20,6 +22,7 @@ export default function YouTubeVideoPlayer({
   title,
   description,
   lectureNumber,
+  metadata,
 }: YouTubeVideoPlayerProps) {
   const videoId = useMemo(() => extractYouTubeVideoId(url), [url]);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -27,19 +30,66 @@ export default function YouTubeVideoPlayer({
   const [thumbFailed, setThumbFailed] = useState(false);
   const [embedError, setEmbedError] = useState(false);
 
-  if (!videoId || embedError) {
+  const safeExternalUrl = useMemo(() => {
+    const raw = metadata?.externalUrl || url;
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw);
+      const host = parsed.hostname.replace(/^www\./, "").replace(/^m\./, "").toLowerCase();
+      if (host === "youtube.com" || host === "youtu.be" || host === "youtube-nocookie.com") {
+        return parsed.toString();
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }, [metadata?.externalUrl, url]);
+
+  const isEmbedBlocked = metadata?.embeddable === false || !videoId || embedError;
+
+  if (isEmbedBlocked) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 flex items-start gap-3">
         <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
           <AlertCircle className="w-5 h-5" />
         </div>
-        <div className="space-y-1">
-          <h4 className="text-xs sm:text-sm font-bold text-slate-900">
-            {title || "Video Lecture Unavailable"}
-          </h4>
+        <div className="space-y-2 flex-1 min-w-0">
+          {metadata?.subtopicLabel && (
+            <span className="inline-block px-2 py-0.5 rounded-full bg-white border border-amber-200 text-[10px] font-bold text-amber-900">
+              {metadata.subtopicLabel}
+            </span>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+              {title || "External Video Resource"}
+            </h4>
+            {metadata?.reviewStatus && (
+              <span className="px-2 py-0.5 rounded-full bg-white border border-amber-300 text-[10px] font-bold uppercase text-amber-800">
+                {metadata.reviewStatus.replace("_", " ")}
+              </span>
+            )}
+          </div>
+          {metadata?.channelName && (
+            <div className="text-[11px] font-semibold text-slate-600">
+              Channel: {metadata.channelName}
+              {metadata.language ? ` • ${metadata.language}` : ""}
+            </div>
+          )}
           <p className="text-xs text-slate-600 leading-relaxed">
-            This video is currently unavailable, invalid, or restricted from embedding. Please contact your course administrator if the issue persists.
+            {description ||
+              "This resource is either pending single-video selection by faculty or restricted from embedded playback."}
           </p>
+          {safeExternalUrl && (
+            <a
+              href={safeExternalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-adani-navy hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+            >
+              <span>Open in YouTube</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
     );
@@ -110,15 +160,47 @@ export default function YouTubeVideoPlayer({
       </div>
 
       {/* Caption / Metadata Footer */}
-      {(title || description) && (
-        <div className="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex flex-col gap-0.5">
+      {(title || description || metadata?.channelName || safeExternalUrl) && (
+        <div className="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex flex-col gap-1.5">
+          {metadata?.subtopicLabel && (
+            <span className="self-start px-2 py-0.5 rounded-full bg-sky-100 text-adani-navy text-[10px] font-bold">
+              {metadata.subtopicLabel}
+            </span>
+          )}
           {title && (
             <h4 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
               {title}
             </h4>
           )}
+          {(metadata?.channelName || metadata?.duration || metadata?.reviewStatus) && (
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-500">
+              {metadata.channelName && <span>{metadata.channelName}</span>}
+              {metadata.duration && (
+                <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" /> {metadata.duration}</span>
+              )}
+              {metadata.language && <span>• {metadata.language}</span>}
+              {metadata.reviewStatus === "approved" && (
+                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
+                  <CheckCircle2 className="w-3 h-3" /> Verified
+                </span>
+              )}
+            </div>
+          )}
           {description && (
             <p className="text-xs text-slate-600 leading-relaxed">{description}</p>
+          )}
+          {safeExternalUrl && (
+            <div className="pt-0.5">
+              <a
+                href={safeExternalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-adani-cyan hover:underline"
+              >
+                <span>Open in YouTube</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
           )}
         </div>
       )}

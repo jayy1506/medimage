@@ -1,0 +1,512 @@
+{
+  "id": "dl-m1-l07",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 7,
+  "slug": "dl-m1-l07-ml-in-healthcare",
+  "title": "Machine Learning in Healthcare",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+    "Discuss handling missing data and class imbalance in hospital cohorts."
+  ],
+  "introduction": "Classical Machine Learning\u2014including logistic regression, random forests, and gradient boosting\u2014remains the workhorse for structured clinical datasets such as lab panels, demographics, and ICU vitals.",
+  "simple_explanation": "If a hospital spreadsheet has 50 columns of blood tests and vitals, tree-based ML models quickly learn clear risk rules like 'if lactate > 2.0 AND blood pressure drops, flag sepsis risk'.",
+  "formal_definition": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering.",
+  "key_terminology": [
+    [
+      "Class Imbalance",
+      "Rare disease positives (e.g., 2% prevalence) vs majority negatives (98%)."
+    ],
+    [
+      "Imputation",
+      "Handling missing laboratory measurements without leaking future outcomes."
+    ],
+    [
+      "Phenotyping",
+      "Discovering clinically meaningful patient subgroups via clustering."
+    ]
+  ],
+  "architecture": "Structured EHR Cohort -> Imputation & Scaling -> Balanced Training -> Calibrated Risk Score.",
+  "diagram": "ehr-data-processing-architecture.svg",
+  "working_steps": [
+    "Define index time (prediction timestamp) to prevent future data leakage.",
+    "Impute missing vitals/labs using training-set statistics or missingness indicators.",
+    "Train regularized logistic regression or gradient-boosted trees with class weighting.",
+    "Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Early sepsis risk prediction",
+    "Diabetes complication risk stratification"
+  ],
+  "code": null,
+  "advantages": [
+    "Strong performance on tabular clinical data",
+    "Interpretable feature importance"
+  ],
+  "disadvantages": [
+    "Sensitive to coding shifts across hospitals"
+  ],
+  "limitations": [
+    "Cannot directly process raw pixel radiographs without separate feature extraction"
+  ],
+  "common_mistakes": [
+    "Reporting only accuracy on a 99%-negative screening cohort"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases.",
+  "exam_points": [
+    "Why accuracy fails on imbalanced medical datasets",
+    "Temporal vs random splits"
+  ],
+  "revision_notes": [
+    "Define index time carefully to avoid label leakage.",
+    "Use AUPRC for rare outcomes."
+  ],
+  "summary": "Classical ML excels on structured clinical tables when paired with leakage-free splits and imbalance-aware metrics.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Machine Learning in Healthcare"
+    },
+    {
+      "type": "paragraph",
+      "text": "Classical Machine Learning\u2014including logistic regression, random forests, and gradient boosting\u2014remains the workhorse for structured clinical datasets such as lab panels, demographics, and ICU vitals."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "If a hospital spreadsheet has 50 columns of blood tests and vitals, tree-based ML models quickly learn clear risk rules like 'if lactate > 2.0 AND blood pressure drops, flag sepsis risk'."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "ehr-data-processing-architecture.svg",
+      "title": "Machine Learning in Healthcare \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Define index time (prediction timestamp) to prevent future data leakage.",
+        "Impute missing vitals/labs using training-set statistics or missingness indicators.",
+        "Train regularized logistic regression or gradient-boosted trees with class weighting.",
+        "Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Early sepsis risk prediction",
+        "Diabetes complication risk stratification"
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases. Limitations: Cannot directly process raw pixel radiographs without separate feature extraction"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Define index time carefully to avoid label leakage.",
+        "Use AUPRC for rare outcomes."
+      ],
+      "summary": "Classical ML excels on structured clinical tables when paired with leakage-free splits and imbalance-aware metrics."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l07-fc-1",
+      "lesson_id": "dl-m1-l07",
+      "front": "What is Machine Learning in Healthcare?",
+      "back": "If a hospital spreadsheet has 50 columns of blood tests and vitals, tree-based ML models quickly learn clear risk rules like 'if lactate > 2.0 AND blood pressure drops, flag sepsis risk'."
+    },
+    {
+      "id": "dl-m1-l07-fc-2",
+      "lesson_id": "dl-m1-l07",
+      "front": "Formal definition of Machine Learning in Healthcare",
+      "back": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering."
+    },
+    {
+      "id": "dl-m1-l07-fc-3",
+      "lesson_id": "dl-m1-l07",
+      "front": "Key terminology in Machine Learning in Healthcare",
+      "back": "Class Imbalance: Rare disease positives (e.g., 2% prevalence) vs majority negatives (98%).; Imputation: Handling missing laboratory measurements without leaking future outcomes.; Phenotyping: Discovering clinically meaningful patient subgroups via clustering."
+    },
+    {
+      "id": "dl-m1-l07-fc-4",
+      "lesson_id": "dl-m1-l07",
+      "front": "Primary clinical use case of Machine Learning in Healthcare",
+      "back": "Early sepsis risk prediction"
+    },
+    {
+      "id": "dl-m1-l07-fc-5",
+      "lesson_id": "dl-m1-l07",
+      "front": "Key clinical safety rule for Machine Learning in Healthcare",
+      "back": "Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l07-mcq-01",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+      "question_text": "Which statement best defines Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Machine Learning in Healthcare is formally defined as: Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering."
+    },
+    {
+      "id": "dl-m1-l07-mcq-02",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+      "question_text": "In the context of Machine Learning in Healthcare, what does 'Class Imbalance' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Rare disease positives (e.g., 2% prevalence) vs majority negatives (98%)."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Class Imbalance': Rare disease positives (e.g., 2% prevalence) vs majority negatives (98%).."
+    },
+    {
+      "id": "dl-m1-l07-mcq-03",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Discuss handling missing data and class imbalance in hospital cohorts.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Early sepsis risk prediction"
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Early sepsis risk prediction."
+    },
+    {
+      "id": "dl-m1-l07-mcq-04",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Discuss handling missing data and class imbalance in hospital cohorts.",
+      "question_text": "What is the first operational step in the working pipeline of Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Define index time (prediction timestamp) to prevent future data leakage."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Define index time (prediction timestamp) to prevent future data leakage.."
+    },
+    {
+      "id": "dl-m1-l07-mcq-05",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Discuss handling missing data and class imbalance in hospital cohorts.",
+      "question_text": "Which outcome occurs at the final stage of Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits.."
+    },
+    {
+      "id": "dl-m1-l07-mcq-06",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+      "question_text": "Which is a documented advantage of Machine Learning in Healthcare in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Strong performance on tabular clinical data"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Strong performance on tabular clinical data."
+    },
+    {
+      "id": "dl-m1-l07-mcq-07",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Discuss handling missing data and class imbalance in hospital cohorts.",
+      "question_text": "Which limitation must engineers account for when deploying Machine Learning in Healthcare clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Cannot directly process raw pixel radiographs without separate feature extraction"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Cannot directly process raw pixel radiographs without separate feature extraction."
+    },
+    {
+      "id": "dl-m1-l07-mcq-08",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Discuss handling missing data and class imbalance in hospital cohorts.",
+      "question_text": "Which common misconception should be avoided in Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Reporting only accuracy on a 99%-negative screening cohort"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Reporting only accuracy on a 99%-negative screening cohort."
+    },
+    {
+      "id": "dl-m1-l07-mcq-09",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+      "question_text": "Which clinical safety practice is mandatory when using Machine Learning in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases."
+    },
+    {
+      "id": "dl-m1-l07-mcq-10",
+      "lesson_id": "dl-m1-l07",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain supervised and unsupervised ML applications in clinical risk stratification and phenotyping.",
+      "question_text": "In Machine Learning in Healthcare, what is the role of 'Imputation'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Handling missing laboratory measurements without leaking future outcomes."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Imputation' means: Handling missing laboratory measurements without leaking future outcomes.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l07-2m-1",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Machine Learning in Healthcare in the context of medical data analytics and state one clinical use case.",
+        "answer": "Healthcare ML applies statistical learning algorithms to structured clinical cohorts for risk stratification, prognosis, and patient clustering. Clinical use case: Early sepsis risk prediction"
+      },
+      {
+        "id": "dl-m1-l07-2m-2",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Machine Learning in Healthcare in healthcare deployments.",
+        "answer": "Advantages: Strong performance on tabular clinical data; Interpretable feature importance. Limitations: Cannot directly process raw pixel radiographs without separate feature extraction."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l07-3m-1",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Machine Learning in Healthcare with reference to its core architecture.",
+        "answer": "Define index time (prediction timestamp) to prevent future data leakage. Impute missing vitals/labs using training-set statistics or missingness indicators. Train regularized logistic regression or gradient-boosted trees with class weighting. Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits."
+      },
+      {
+        "id": "dl-m1-l07-3m-2",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Machine Learning in Healthcare.",
+        "answer": "Safety: Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases. Common mistake: Reporting only accuracy on a 99%-negative screening cohort"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l07-5m-1",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Machine Learning in Healthcare, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (ehr-data-processing-architecture.svg): Structured EHR Cohort -> Imputation & Scaling -> Balanced Training -> Calibrated Risk Score. Working: Define index time (prediction timestamp) to prevent future data leakage. Impute missing vitals/labs using training-set statistics or missingness indicators. Train regularized logistic regression or gradient-boosted trees with class weighting. Evaluate AUROC, AUPRC, and calibration slope on temporal or external splits. Applications: Early sepsis risk prediction; Diabetes complication risk stratification."
+      },
+      {
+        "id": "dl-m1-l07-5m-2",
+        "lesson_id": "dl-m1-l07",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Machine Learning in Healthcare. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Early sepsis risk prediction. Advantages: Strong performance on tabular clinical data; Interpretable feature importance. Limitations: Cannot directly process raw pixel radiographs without separate feature extraction. Clinical safety: Use Precision-Recall curves (AUPRC) alongside AUROC for imbalanced diseases."
+      }
+    ]
+  },
+  "references": [
+    "ref-shickel-ehr-2018",
+    "ref-who-ai-2021"
+  ],
+  "related_lessons": [
+    "dl-m1-l08",
+    "dl-m5-l05"
+  ]
+}

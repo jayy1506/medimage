@@ -24,14 +24,52 @@ export function RichContentRenderer({ content, className = "" }: RichContentRend
 
   // Split content into blocks by double newlines or table boundary
   const lines = content.split("\n");
-  const blocks: { type: "paragraph" | "table" | "list" | "equation"; raw: string[]; meta?: any }[] = [];
+  const blocks: { type: "paragraph" | "table" | "list" | "equation" | "code" | "heading"; raw: string[]; meta?: any }[] = [];
 
-  let currentBlockType: "paragraph" | "table" | "list" | "equation" | null = null;
+  let currentBlockType: "paragraph" | "table" | "list" | "equation" | "code" | "heading" | null = null;
   let currentLines: string[] = [];
+  let inCodeBlock = false;
+  let codeLang = "";
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
+
+    // Fenced code blocks (```python ... ```)
+    if (trimmed.startsWith("```")) {
+      if (!inCodeBlock) {
+        if (currentLines.length > 0 && currentBlockType) {
+          blocks.push({ type: currentBlockType, raw: [...currentLines] });
+          currentLines = [];
+        }
+        inCodeBlock = true;
+        codeLang = trimmed.slice(3).trim() || "code";
+        currentBlockType = "code";
+      } else {
+        blocks.push({ type: "code", raw: [...currentLines], meta: { lang: codeLang } });
+        currentLines = [];
+        currentBlockType = null;
+        inCodeBlock = false;
+        codeLang = "";
+      }
+      continue;
+    }
+
+    if (inCodeBlock) {
+      currentLines.push(line);
+      continue;
+    }
+
+    // Markdown headings (### or ####)
+    if (/^#{2,4}\s+/.test(trimmed)) {
+      if (currentLines.length > 0 && currentBlockType) {
+        blocks.push({ type: currentBlockType, raw: [...currentLines] });
+        currentLines = [];
+      }
+      blocks.push({ type: "heading", raw: [trimmed] });
+      currentBlockType = null;
+      continue;
+    }
 
     // Check if line is part of a markdown table
     if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
@@ -253,6 +291,46 @@ export function RichContentRenderer({ content, className = "" }: RichContentRend
             <div key={`eq-${bIdx}`} className="my-3">
               <EquationCard formula={block.raw[0]} />
             </div>
+          );
+        }
+
+        // 3b. Fenced Code Block
+        if (block.type === "code") {
+          const langLabel = block.meta?.lang || "python";
+          return (
+            <div
+              key={`code-${bIdx}`}
+              className="my-4 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-sm"
+            >
+              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 font-mono">
+                  {langLabel}
+                </span>
+                <span className="text-[10px] text-slate-400 font-mono">Executable Reference</span>
+              </div>
+              <pre className="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed text-slate-100 font-mono">
+                <code>{block.raw.join("\n")}</code>
+              </pre>
+            </div>
+          );
+        }
+
+        // 3c. Subheading Block (##, ###, ####)
+        if (block.type === "heading") {
+          const rawHeading = block.raw[0];
+          const text = rawHeading.replace(/^#{2,4}\s+/, "");
+          const isH4 = rawHeading.startsWith("####");
+          return isH4 ? (
+            <h4 key={`h4-${bIdx}`} className="text-sm font-bold text-adani-navy mt-5 mb-1.5">
+              {formatInline(text)}
+            </h4>
+          ) : (
+            <h3
+              key={`h3-${bIdx}`}
+              className="text-base font-extrabold text-adani-navy mt-6 mb-2 pb-1 border-b border-slate-200"
+            >
+              {formatInline(text)}
+            </h3>
           );
         }
 

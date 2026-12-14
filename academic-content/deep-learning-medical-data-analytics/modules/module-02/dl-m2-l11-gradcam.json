@@ -1,0 +1,515 @@
+{
+  "id": "dl-m2-l11",
+  "module_id": "dl-mod-2",
+  "module_number": 2,
+  "order_index": 11,
+  "slug": "dl-m2-l11-gradcam",
+  "title": "Grad-CAM and Medical Image Explainability",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+    "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics."
+  ],
+  "introduction": "Grad-CAM uses gradients of a target diagnosis flowing into the final convolutional layer to highlight coarse spatial regions supporting the prediction.",
+  "simple_explanation": "Instead of asking every single pixel for its opinion, Grad-CAM asks the last spatial feature maps\u2014where high-level anatomy lives\u2014which regions mattered most for 'Pneumonia'.",
+  "formal_definition": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k).",
+  "key_terminology": [
+    [
+      "Global Average Pooling of Gradients",
+      "Computes importance weight alpha_k^c for each feature map k."
+    ],
+    [
+      "ReLU Localization",
+      "Keeps only features with positive influence on target class c."
+    ]
+  ],
+  "architecture": "Grad-CAM and Medical Image Explainability structured computation flow.",
+  "diagram": "gradcam-workflow.svg",
+  "working_steps": [
+    "Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability.",
+    "Execute forward transformation through parameterized layers.",
+    "Compute objective loss and update weights using gradient optimization.",
+    "Evaluate generalization and clinical interpretability on held-out patients."
+  ],
+  "formula": {
+    "latex": "L^c_{\\text{Grad-CAM}} = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right), \\quad \\alpha_k^c = \\frac{1}{Z}\\sum_{i,j} \\frac{\\partial y^c}{\\partial A_{ij}^k}",
+    "symbols": "y^c: class logit, A^k: k-th conv map, alpha_k^c: importance weight"
+  },
+  "numerical": null,
+  "use_cases": [
+    "Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+  ],
+  "code": null,
+  "advantages": [
+    "Captures structured patterns suited to Grad-CAM and Medical Image Explainability",
+    "Supports end-to-end differentiable optimization"
+  ],
+  "disadvantages": [
+    "Requires careful hyperparameter and regularization tuning"
+  ],
+  "limitations": [
+    "Sensitive to domain shift if trained on narrow single-center data"
+  ],
+  "common_mistakes": [
+    "Applying Grad-CAM and Medical Image Explainability without matching input preprocessing or patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof.",
+  "exam_points": [
+    "Architecture diagram of Grad-CAM and Medical Image Explainability",
+    "Key equations and healthcare use case"
+  ],
+  "revision_notes": [
+    "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k).",
+    "Primary use: Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+  ],
+  "summary": "Grad-CAM uses gradients of a target diagnosis flowing into the final convolutional layer to highlight coarse spatial regions supporting the prediction.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Grad-CAM and Medical Image Explainability"
+    },
+    {
+      "type": "paragraph",
+      "text": "Grad-CAM uses gradients of a target diagnosis flowing into the final convolutional layer to highlight coarse spatial regions supporting the prediction."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Instead of asking every single pixel for its opinion, Grad-CAM asks the last spatial feature maps\u2014where high-level anatomy lives\u2014which regions mattered most for 'Pneumonia'."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k)."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "gradcam-workflow.svg",
+      "title": "Grad-CAM and Medical Image Explainability \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability.",
+        "Execute forward transformation through parameterized layers.",
+        "Compute objective loss and update weights using gradient optimization.",
+        "Evaluate generalization and clinical interpretability on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "L^c_{\\text{Grad-CAM}} = \\text{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right), \\quad \\alpha_k^c = \\frac{1}{Z}\\sum_{i,j} \\frac{\\partial y^c}{\\partial A_{ij}^k}",
+      "symbols": "y^c: class logit, A^k: k-th conv map, alpha_k^c: importance weight"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Limitations: Sensitive to domain shift if trained on narrow single-center data"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k).",
+        "Primary use: Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+      ],
+      "summary": "Grad-CAM uses gradients of a target diagnosis flowing into the final convolutional layer to highlight coarse spatial regions supporting the prediction."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m2-l11-fc-1",
+      "lesson_id": "dl-m2-l11",
+      "front": "What is Grad-CAM and Medical Image Explainability?",
+      "back": "Instead of asking every single pixel for its opinion, Grad-CAM asks the last spatial feature maps\u2014where high-level anatomy lives\u2014which regions mattered most for 'Pneumonia'."
+    },
+    {
+      "id": "dl-m2-l11-fc-2",
+      "lesson_id": "dl-m2-l11",
+      "front": "Formal definition of Grad-CAM and Medical Image Explainability",
+      "back": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k)."
+    },
+    {
+      "id": "dl-m2-l11-fc-3",
+      "lesson_id": "dl-m2-l11",
+      "front": "Key terminology in Grad-CAM and Medical Image Explainability",
+      "back": "Global Average Pooling of Gradients: Computes importance weight alpha_k^c for each feature map k.; ReLU Localization: Keeps only features with positive influence on target class c."
+    },
+    {
+      "id": "dl-m2-l11-fc-4",
+      "lesson_id": "dl-m2-l11",
+      "front": "Primary clinical use case of Grad-CAM and Medical Image Explainability",
+      "back": "Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+    },
+    {
+      "id": "dl-m2-l11-fc-5",
+      "lesson_id": "dl-m2-l11",
+      "front": "Key clinical safety rule for Grad-CAM and Medical Image Explainability",
+      "back": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m2-l11-mcq-01",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+      "question_text": "Which statement best defines Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k)."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Grad-CAM and Medical Image Explainability is formally defined as: Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k)."
+    },
+    {
+      "id": "dl-m2-l11-mcq-02",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+      "question_text": "In the context of Grad-CAM and Medical Image Explainability, what does 'Global Average Pooling of Gradients' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Computes importance weight alpha_k^c for each feature map k."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Global Average Pooling of Gradients': Computes importance weight alpha_k^c for each feature map k.."
+    },
+    {
+      "id": "dl-m2-l11-mcq-03",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "easy",
+      "learning_objective": "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Overlaying heatmaps on chest radiographs to verify lung lesion localization.."
+    },
+    {
+      "id": "dl-m2-l11-mcq-04",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics.",
+      "question_text": "What is the first operational step in the working pipeline of Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability.."
+    },
+    {
+      "id": "dl-m2-l11-mcq-05",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics.",
+      "question_text": "Which outcome occurs at the final stage of Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate generalization and clinical interpretability on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate generalization and clinical interpretability on held-out patients.."
+    },
+    {
+      "id": "dl-m2-l11-mcq-06",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+      "question_text": "Which is a documented advantage of Grad-CAM and Medical Image Explainability in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Captures structured patterns suited to Grad-CAM and Medical Image Explainability"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Captures structured patterns suited to Grad-CAM and Medical Image Explainability."
+    },
+    {
+      "id": "dl-m2-l11-mcq-07",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics.",
+      "question_text": "Which limitation must engineers account for when deploying Grad-CAM and Medical Image Explainability clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Sensitive to domain shift if trained on narrow single-center data"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Sensitive to domain shift if trained on narrow single-center data."
+    },
+    {
+      "id": "dl-m2-l11-mcq-08",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Apply Grad-CAM and Medical Image Explainability appropriately to medical data analytics.",
+      "question_text": "Which common misconception should be avoided in Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Applying Grad-CAM and Medical Image Explainability without matching input preprocessing or patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Applying Grad-CAM and Medical Image Explainability without matching input preprocessing or patient-level splits."
+    },
+    {
+      "id": "dl-m2-l11-mcq-09",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "hard",
+      "learning_objective": "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+      "question_text": "Which clinical safety practice is mandatory when using Grad-CAM and Medical Image Explainability?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+    },
+    {
+      "id": "dl-m2-l11-mcq-10",
+      "lesson_id": "dl-m2-l11",
+      "module_id": "dl-mod-2",
+      "difficulty": "medium",
+      "learning_objective": "Explain the core architecture and working of Grad-CAM and Medical Image Explainability.",
+      "question_text": "In Grad-CAM and Medical Image Explainability, what is the role of 'ReLU Localization'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Keeps only features with positive influence on target class c."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'ReLU Localization' means: Keeps only features with positive influence on target class c.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m2-l11-2m-1",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Grad-CAM and Medical Image Explainability in the context of medical data analytics and state one clinical use case.",
+        "answer": "Grad-CAM computes channel weights alpha_k^c = (1/Z) sum_{i,j} (dy^c / dA_{ij}^k) and forms heatmap L^c = ReLU(sum_k alpha_k^c A^k). Clinical use case: Overlaying heatmaps on chest radiographs to verify lung lesion localization."
+      },
+      {
+        "id": "dl-m2-l11-2m-2",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Grad-CAM and Medical Image Explainability in healthcare deployments.",
+        "answer": "Advantages: Captures structured patterns suited to Grad-CAM and Medical Image Explainability; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m2-l11-3m-1",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Grad-CAM and Medical Image Explainability with reference to its core architecture.",
+        "answer": "Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients."
+      },
+      {
+        "id": "dl-m2-l11-3m-2",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Grad-CAM and Medical Image Explainability.",
+        "answer": "Safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof. Common mistake: Applying Grad-CAM and Medical Image Explainability without matching input preprocessing or patient-level splits"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m2-l11-5m-1",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Grad-CAM and Medical Image Explainability, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (gradcam-workflow.svg): Grad-CAM and Medical Image Explainability structured computation flow. Working: Prepare normalized medical input tensors formatted for Grad-CAM and Medical Image Explainability. Execute forward transformation through parameterized layers. Compute objective loss and update weights using gradient optimization. Evaluate generalization and clinical interpretability on held-out patients. Applications: Overlaying heatmaps on chest radiographs to verify lung lesion localization.."
+      },
+      {
+        "id": "dl-m2-l11-5m-2",
+        "lesson_id": "dl-m2-l11",
+        "module_id": "dl-mod-2",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Grad-CAM and Medical Image Explainability. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Overlaying heatmaps on chest radiographs to verify lung lesion localization.. Advantages: Captures structured patterns suited to Grad-CAM and Medical Image Explainability; Supports end-to-end differentiable optimization. Limitations: Sensitive to domain shift if trained on narrow single-center data. Clinical safety: Validate outputs clinically and avoid treating synthetic or uncalibrated visualizations as diagnostic proof."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015",
+    "ref-selvaraju-gradcam-2017"
+  ],
+  "related_lessons": [
+    "dl-m2-l03",
+    "dl-m2-l12"
+  ]
+}

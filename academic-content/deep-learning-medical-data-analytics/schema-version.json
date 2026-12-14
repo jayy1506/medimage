@@ -1,0 +1,25 @@
+{
+  "schema_name": "gyaanlab-academic-course-v1",
+  "version": "1.0.0",
+  "compatible_subject_id": "subj-dlmda",
+  "compatible_course_code": "AIDS 12804.1",
+  "content_block_types": [
+    "heading",
+    "paragraph",
+    "definition",
+    "example",
+    "analogy",
+    "diagram",
+    "image",
+    "formula",
+    "code",
+    "table",
+    "step_by_step",
+    "clinical_case",
+    "warning",
+    "simulation",
+    "numerical",
+    "summary",
+    "quiz"
+  ]
+}

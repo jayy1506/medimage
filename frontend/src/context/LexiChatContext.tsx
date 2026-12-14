@@ -7,6 +7,7 @@ import {
   DisplayMode,
   chatStorage,
 } from "@/lib/lexi/storage";
+import { useSubject } from "@/context/SubjectContext";
 
 interface LexiChatContextType {
   isOpen: boolean;
@@ -20,7 +21,10 @@ interface LexiChatContextType {
   activeSessionId: string;
   isStreaming: boolean;
   statusText: string;
-  sendMessage: (content: string) => Promise<void>;
+  sendMessage: (
+    content: string,
+    overrides?: { subjectId?: string; subjectName?: string; eqbContext?: Record<string, unknown> }
+  ) => Promise<void>;
   stopStreaming: () => void;
   createNewSession: () => void;
   selectSession: (id: string) => void;
@@ -36,6 +40,7 @@ interface LexiChatContextType {
 const LexiChatContext = createContext<LexiChatContextType | undefined>(undefined);
 
 export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { activeSubjectId, activeSubject } = useSubject();
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setModeState] = useState<DisplayMode>("normal");
   const [previousMode, setPreviousMode] = useState<DisplayMode>("normal");
@@ -206,7 +211,10 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const sendMessage = useCallback(
-    async (content: string) => {
+    async (
+      content: string,
+      overrides?: { subjectId?: string; subjectName?: string; eqbContext?: Record<string, unknown> }
+    ) => {
       const trimmed = content.trim();
       if (!trimmed || isStreaming) return;
 
@@ -276,7 +284,12 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const resp = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: payloadMessages }),
+          body: JSON.stringify({
+            messages: payloadMessages,
+            subjectId: overrides?.subjectId || activeSubjectId,
+            subjectName: overrides?.subjectName || activeSubject?.name,
+            eqbContext: overrides?.eqbContext,
+          }),
           signal: abortController.signal,
         });
 

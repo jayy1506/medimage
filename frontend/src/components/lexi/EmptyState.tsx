@@ -62,8 +62,7 @@ export const EmptyState: React.FC = () => {
       </h1>
 
       <p className="text-xs sm:text-sm text-[var(--lexi-text-muted)] max-w-md mb-8 leading-relaxed">
-        I&apos;m Lexi, your academic AI guide for Medical Text &amp; Image Processing (AIDS 12605.1).
-        Ask me anything from the course curriculum, labs, or playgrounds.
+        I am Lexi, your personal chatbot.
       </p>
 
       {/* Suggested Prompt Cards */}

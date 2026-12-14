@@ -1,0 +1,535 @@
+{
+  "id": "dl-m1-l02",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 2,
+  "slug": "dl-m1-l02-intro-ml",
+  "title": "Introduction to Machine Learning",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+    "Explain feature engineering and generalization on unseen patient cohorts.",
+    "Write a basic Python scikit-learn pipeline on synthetic clinical features."
+  ],
+  "introduction": "Machine Learning (ML) shifts software from hand-coded rules to algorithms that learn statistical relationships directly from historical examples. Instead of writing thousands of brittle thresholds for blood pressure and glucose, ML fits parameters to patient cohorts.",
+  "simple_explanation": "Rather than memorizing a rigid recipe, ML studies hundreds of solved past cases to discover which combination of measurements predicts a condition, then tests itself on brand-new patients.",
+  "formal_definition": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E.",
+  "key_terminology": [
+    [
+      "Supervised Learning",
+      "Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant)."
+    ],
+    [
+      "Unsupervised Learning",
+      "Discovering latent clusters or structure without labels (e.g., patient phenotyping)."
+    ],
+    [
+      "Overfitting",
+      "Memorizing training noise such that validation performance on new patients drops."
+    ]
+  ],
+  "architecture": "Raw Data -> Feature Engineering -> Train/Val/Test Split (patient-level) -> Model Fitting -> Cross-Validation & Calibration.",
+  "diagram": "ai-ml-dl-hierarchy.svg",
+  "working_steps": [
+    "Collect and de-identify patient records with verified clinical labels.",
+    "Split data at the patient level into training, validation, and held-out test sets.",
+    "Extract domain-relevant features (e.g., age, BMI, lab ratios) and normalize scales.",
+    "Minimize a loss function on training data and evaluate generalization on held-out patients."
+  ],
+  "formula": {
+    "latex": "\\hat{y} = \\sigma(\\mathbf{w}^\\top \\mathbf{x} + b)",
+    "symbols": "w: feature weights, x: input feature vector, b: bias, sigma: logistic sigmoid"
+  },
+  "numerical": null,
+  "use_cases": [
+    "30-day hospital readmission prediction from structured EHR vitals and lab panels.",
+    "Sepsis early-warning risk scoring using gradient-boosted trees."
+  ],
+  "code": {
+    "language": "python",
+    "title": "Synthetic Clinical Logistic Regression",
+    "source": "import math\n\ndef predict_risk(age_norm: float, sbp_norm: float) -> float:\n    z = 1.2 * age_norm + 0.9 * sbp_norm - 0.4\n    return round(1.0 / (1.0 + math.exp(-z)), 4)\n\nprint('Predicted risk:', predict_risk(0.75, 0.60))\n",
+    "expected_output": "Predicted risk: 0.7388"
+  },
+  "advantages": [
+    "Works well on modest tabular clinical datasets",
+    "Often more interpretable via feature weights or SHAP"
+  ],
+  "disadvantages": [
+    "Requires manual domain feature engineering for images/text",
+    "Sensitive to missing values and label noise"
+  ],
+  "limitations": [
+    "Performance plateaus on high-dimensional unstructured images without representation learning"
+  ],
+  "common_mistakes": [
+    "Splitting multi-visit patient data randomly at row level instead of patient level, causing data leakage"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding.",
+  "exam_points": [
+    "Supervised vs Unsupervised vs Reinforcement Learning",
+    "Bias-variance tradeoff",
+    "Data leakage prevention"
+  ],
+  "revision_notes": [
+    "ML learns parameters from data rather than fixed rules.",
+    "Patient-level splitting is mandatory in healthcare ML."
+  ],
+  "summary": "Machine Learning fits predictive models to clinical data and requires strict patient-level validation to generalize safely.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Introduction to Machine Learning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Machine Learning (ML) shifts software from hand-coded rules to algorithms that learn statistical relationships directly from historical examples. Instead of writing thousands of brittle thresholds for blood pressure and glucose, ML fits parameters to patient cohorts."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Rather than memorizing a rigid recipe, ML studies hundreds of solved past cases to discover which combination of measurements predicts a condition, then tests itself on brand-new patients."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "ai-ml-dl-hierarchy.svg",
+      "title": "Introduction to Machine Learning \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Collect and de-identify patient records with verified clinical labels.",
+        "Split data at the patient level into training, validation, and held-out test sets.",
+        "Extract domain-relevant features (e.g., age, BMI, lab ratios) and normalize scales.",
+        "Minimize a loss function on training data and evaluate generalization on held-out patients."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "\\hat{y} = \\sigma(\\mathbf{w}^\\top \\mathbf{x} + b)",
+      "symbols": "w: feature weights, x: input feature vector, b: bias, sigma: logistic sigmoid"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "title": "Synthetic Clinical Logistic Regression",
+      "source": "import math\n\ndef predict_risk(age_norm: float, sbp_norm: float) -> float:\n    z = 1.2 * age_norm + 0.9 * sbp_norm - 0.4\n    return round(1.0 / (1.0 + math.exp(-z)), 4)\n\nprint('Predicted risk:', predict_risk(0.75, 0.60))\n",
+      "expected_output": "Predicted risk: 0.7388"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "30-day hospital readmission prediction from structured EHR vitals and lab panels.",
+        "Sepsis early-warning risk scoring using gradient-boosted trees."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding. Limitations: Performance plateaus on high-dimensional unstructured images without representation learning"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "ML learns parameters from data rather than fixed rules.",
+        "Patient-level splitting is mandatory in healthcare ML."
+      ],
+      "summary": "Machine Learning fits predictive models to clinical data and requires strict patient-level validation to generalize safely."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l02-fc-1",
+      "lesson_id": "dl-m1-l02",
+      "front": "What is Introduction to Machine Learning?",
+      "back": "Rather than memorizing a rigid recipe, ML studies hundreds of solved past cases to discover which combination of measurements predicts a condition, then tests itself on brand-new patients."
+    },
+    {
+      "id": "dl-m1-l02-fc-2",
+      "lesson_id": "dl-m1-l02",
+      "front": "Formal definition of Introduction to Machine Learning",
+      "back": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+    },
+    {
+      "id": "dl-m1-l02-fc-3",
+      "lesson_id": "dl-m1-l02",
+      "front": "Key terminology in Introduction to Machine Learning",
+      "back": "Supervised Learning: Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant).; Unsupervised Learning: Discovering latent clusters or structure without labels (e.g., patient phenotyping).; Overfitting: Memorizing training noise such that validation performance on new patients drops."
+    },
+    {
+      "id": "dl-m1-l02-fc-4",
+      "lesson_id": "dl-m1-l02",
+      "front": "Primary clinical use case of Introduction to Machine Learning",
+      "back": "30-day hospital readmission prediction from structured EHR vitals and lab panels."
+    },
+    {
+      "id": "dl-m1-l02-fc-5",
+      "lesson_id": "dl-m1-l02",
+      "front": "Key clinical safety rule for Introduction to Machine Learning",
+      "back": "Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l02-mcq-01",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+      "question_text": "Which statement best defines Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Introduction to Machine Learning is formally defined as: A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E."
+    },
+    {
+      "id": "dl-m1-l02-mcq-02",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+      "question_text": "In the context of Introduction to Machine Learning, what does 'Supervised Learning' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant)."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Supervised Learning': Learning a mapping f(x) -> y from labeled pairs (e.g., biopsy-confirmed benign vs malignant).."
+    },
+    {
+      "id": "dl-m1-l02-mcq-03",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain feature engineering and generalization on unseen patient cohorts.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "30-day hospital readmission prediction from structured EHR vitals and lab panels."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: 30-day hospital readmission prediction from structured EHR vitals and lab panels.."
+    },
+    {
+      "id": "dl-m1-l02-mcq-04",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain feature engineering and generalization on unseen patient cohorts.",
+      "question_text": "What is the first operational step in the working pipeline of Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Collect and de-identify patient records with verified clinical labels."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Collect and de-identify patient records with verified clinical labels.."
+    },
+    {
+      "id": "dl-m1-l02-mcq-05",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain feature engineering and generalization on unseen patient cohorts.",
+      "question_text": "Which outcome occurs at the final stage of Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Minimize a loss function on training data and evaluate generalization on held-out patients."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Minimize a loss function on training data and evaluate generalization on held-out patients.."
+    },
+    {
+      "id": "dl-m1-l02-mcq-06",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+      "question_text": "Which is a documented advantage of Introduction to Machine Learning in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Works well on modest tabular clinical datasets"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Works well on modest tabular clinical datasets."
+    },
+    {
+      "id": "dl-m1-l02-mcq-07",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain feature engineering and generalization on unseen patient cohorts.",
+      "question_text": "Which limitation must engineers account for when deploying Introduction to Machine Learning clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Performance plateaus on high-dimensional unstructured images without representation learning"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Performance plateaus on high-dimensional unstructured images without representation learning."
+    },
+    {
+      "id": "dl-m1-l02-mcq-08",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Explain feature engineering and generalization on unseen patient cohorts.",
+      "question_text": "Which common misconception should be avoided in Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Splitting multi-visit patient data randomly at row level instead of patient level, causing data leakage"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Splitting multi-visit patient data randomly at row level instead of patient level, causing data leakage."
+    },
+    {
+      "id": "dl-m1-l02-mcq-09",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+      "question_text": "Which clinical safety practice is mandatory when using Introduction to Machine Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding."
+    },
+    {
+      "id": "dl-m1-l02-mcq-10",
+      "lesson_id": "dl-m1-l02",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Contrast traditional explicit programming with supervised, unsupervised, and reinforcement learning.",
+      "question_text": "In Introduction to Machine Learning, what is the role of 'Unsupervised Learning'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Discovering latent clusters or structure without labels (e.g., patient phenotyping)."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Unsupervised Learning' means: Discovering latent clusters or structure without labels (e.g., patient phenotyping).."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l02-2m-1",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Introduction to Machine Learning in the context of medical data analytics and state one clinical use case.",
+        "answer": "A computer program learns from experience E with respect to task T and performance measure P if its performance at T, measured by P, improves with experience E. Clinical use case: 30-day hospital readmission prediction from structured EHR vitals and lab panels."
+      },
+      {
+        "id": "dl-m1-l02-2m-2",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Introduction to Machine Learning in healthcare deployments.",
+        "answer": "Advantages: Works well on modest tabular clinical datasets; Often more interpretable via feature weights or SHAP. Limitations: Performance plateaus on high-dimensional unstructured images without representation learning."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l02-3m-1",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Introduction to Machine Learning with reference to its core architecture.",
+        "answer": "Collect and de-identify patient records with verified clinical labels. Split data at the patient level into training, validation, and held-out test sets. Extract domain-relevant features (e.g., age, BMI, lab ratios) and normalize scales. Minimize a loss function on training data and evaluate generalization on held-out patients."
+      },
+      {
+        "id": "dl-m1-l02-3m-2",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Introduction to Machine Learning.",
+        "answer": "Safety: Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding. Common mistake: Splitting multi-visit patient data randomly at row level instead of patient level, causing data leakage"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l02-5m-1",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Introduction to Machine Learning, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (ai-ml-dl-hierarchy.svg): Raw Data -> Feature Engineering -> Train/Val/Test Split (patient-level) -> Model Fitting -> Cross-Validation & Calibration. Working: Collect and de-identify patient records with verified clinical labels. Split data at the patient level into training, validation, and held-out test sets. Extract domain-relevant features (e.g., age, BMI, lab ratios) and normalize scales. Minimize a loss function on training data and evaluate generalization on held-out patients. Applications: 30-day hospital readmission prediction from structured EHR vitals and lab panels.; Sepsis early-warning risk scoring using gradient-boosted trees.."
+      },
+      {
+        "id": "dl-m1-l02-5m-2",
+        "lesson_id": "dl-m1-l02",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Introduction to Machine Learning. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: 30-day hospital readmission prediction from structured EHR vitals and lab panels.. Advantages: Works well on modest tabular clinical datasets; Often more interpretable via feature weights or SHAP. Limitations: Performance plateaus on high-dimensional unstructured images without representation learning. Clinical safety: Always enforce patient-level train/test splits and calibrate predicted probabilities before clinical thresholding."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-who-ai-2021"
+  ],
+  "related_lessons": [
+    "dl-m1-l03",
+    "dl-m1-l04"
+  ]
+}

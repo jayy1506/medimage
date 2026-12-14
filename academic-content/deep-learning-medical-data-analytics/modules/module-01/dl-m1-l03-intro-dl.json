@@ -1,0 +1,514 @@
+{
+  "id": "dl-m1-l03",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 3,
+  "slug": "dl-m1-l03-intro-dl",
+  "title": "Introduction to Deep Learning",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain hierarchical representation learning across stacked neural layers.",
+    "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+    "Describe hardware and data requirements for training deep models."
+  ],
+  "introduction": "Deep Learning (DL) is a specialized branch of machine learning that stacks multiple parameterized nonlinear layers to learn hierarchical representations automatically from raw data\u2014removing the need to hand-craft edge or texture descriptors for medical scans.",
+  "simple_explanation": "In a chest X-ray, early layers learn simple edges and brightness changes; middle layers combine edges into rib curves or lung markings; deeper layers recognize complex consolidations or nodules.",
+  "formal_definition": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization.",
+  "key_terminology": [
+    [
+      "Representation Learning",
+      "Automatically discovering features useful for prediction directly from raw inputs."
+    ],
+    [
+      "End-to-End Training",
+      "Jointly optimizing feature extractors and classifier heads from a single loss."
+    ],
+    [
+      "GPU/TPU Acceleration",
+      "Parallel matrix hardware required for large tensor operations."
+    ]
+  ],
+  "architecture": "Raw Tensor Input -> Hierarchical Hidden Layers (Edges -> Parts -> Concepts) -> Task Output Head.",
+  "diagram": "deep-neural-network.svg",
+  "working_steps": [
+    "Feed raw pixels, waveforms, or token embeddings into the input layer.",
+    "Transform activations through stacked nonlinear layers extracting increasingly abstract features.",
+    "Compute task loss against ground truth (e.g., cross-entropy or Dice loss).",
+    "Propagate gradients backward to update all layer weights simultaneously."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Automated diabetic retinopathy screening from retinal fundus photographs.",
+    "Brain tumor segmentation from multimodal MRI volumes."
+  ],
+  "code": null,
+  "advantages": [
+    "Eliminates brittle manual feature engineering on images and text",
+    "Scales strongly with large annotated cohorts"
+  ],
+  "disadvantages": [
+    "High compute/memory cost",
+    "Reduced transparency without explainability tools"
+  ],
+  "limitations": [
+    "Vulnerable to domain shift across different hospital scanner vendors"
+  ],
+  "common_mistakes": [
+    "Using deep networks on tiny 100-row tabular datasets where regularized linear/tree models outperform"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology.",
+  "exam_points": [
+    "Hierarchical feature abstraction",
+    "Why DL took off (data + GPUs + algorithmic advances like ReLU/BatchNorm)"
+  ],
+  "revision_notes": [
+    "DL learns features + classifier jointly.",
+    "Excels on unstructured high-dimensional medical data."
+  ],
+  "summary": "Deep Learning learns multi-level representations from raw medical images, text, and signals through stacked neural layers.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Introduction to Deep Learning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deep Learning (DL) is a specialized branch of machine learning that stacks multiple parameterized nonlinear layers to learn hierarchical representations automatically from raw data\u2014removing the need to hand-craft edge or texture descriptors for medical scans."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "In a chest X-ray, early layers learn simple edges and brightness changes; middle layers combine edges into rib curves or lung markings; deeper layers recognize complex consolidations or nodules."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "deep-neural-network.svg",
+      "title": "Introduction to Deep Learning \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Feed raw pixels, waveforms, or token embeddings into the input layer.",
+        "Transform activations through stacked nonlinear layers extracting increasingly abstract features.",
+        "Compute task loss against ground truth (e.g., cross-entropy or Dice loss).",
+        "Propagate gradients backward to update all layer weights simultaneously."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Automated diabetic retinopathy screening from retinal fundus photographs.",
+        "Brain tumor segmentation from multimodal MRI volumes."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology. Limitations: Vulnerable to domain shift across different hospital scanner vendors"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "DL learns features + classifier jointly.",
+        "Excels on unstructured high-dimensional medical data."
+      ],
+      "summary": "Deep Learning learns multi-level representations from raw medical images, text, and signals through stacked neural layers."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l03-fc-1",
+      "lesson_id": "dl-m1-l03",
+      "front": "What is Introduction to Deep Learning?",
+      "back": "In a chest X-ray, early layers learn simple edges and brightness changes; middle layers combine edges into rib curves or lung markings; deeper layers recognize complex consolidations or nodules."
+    },
+    {
+      "id": "dl-m1-l03-fc-2",
+      "lesson_id": "dl-m1-l03",
+      "front": "Formal definition of Introduction to Deep Learning",
+      "back": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization."
+    },
+    {
+      "id": "dl-m1-l03-fc-3",
+      "lesson_id": "dl-m1-l03",
+      "front": "Key terminology in Introduction to Deep Learning",
+      "back": "Representation Learning: Automatically discovering features useful for prediction directly from raw inputs.; End-to-End Training: Jointly optimizing feature extractors and classifier heads from a single loss.; GPU/TPU Acceleration: Parallel matrix hardware required for large tensor operations."
+    },
+    {
+      "id": "dl-m1-l03-fc-4",
+      "lesson_id": "dl-m1-l03",
+      "front": "Primary clinical use case of Introduction to Deep Learning",
+      "back": "Automated diabetic retinopathy screening from retinal fundus photographs."
+    },
+    {
+      "id": "dl-m1-l03-fc-5",
+      "lesson_id": "dl-m1-l03",
+      "front": "Key clinical safety rule for Introduction to Deep Learning",
+      "back": "Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l03-mcq-01",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain hierarchical representation learning across stacked neural layers.",
+      "question_text": "Which statement best defines Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Introduction to Deep Learning is formally defined as: Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization."
+    },
+    {
+      "id": "dl-m1-l03-mcq-02",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain hierarchical representation learning across stacked neural layers.",
+      "question_text": "In the context of Introduction to Deep Learning, what does 'Representation Learning' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Automatically discovering features useful for prediction directly from raw inputs."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Representation Learning': Automatically discovering features useful for prediction directly from raw inputs.."
+    },
+    {
+      "id": "dl-m1-l03-mcq-03",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Automated diabetic retinopathy screening from retinal fundus photographs."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Automated diabetic retinopathy screening from retinal fundus photographs.."
+    },
+    {
+      "id": "dl-m1-l03-mcq-04",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+      "question_text": "What is the first operational step in the working pipeline of Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Feed raw pixels, waveforms, or token embeddings into the input layer."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Feed raw pixels, waveforms, or token embeddings into the input layer.."
+    },
+    {
+      "id": "dl-m1-l03-mcq-05",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+      "question_text": "Which outcome occurs at the final stage of Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Propagate gradients backward to update all layer weights simultaneously."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Propagate gradients backward to update all layer weights simultaneously.."
+    },
+    {
+      "id": "dl-m1-l03-mcq-06",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain hierarchical representation learning across stacked neural layers.",
+      "question_text": "Which is a documented advantage of Introduction to Deep Learning in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Eliminates brittle manual feature engineering on images and text"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Eliminates brittle manual feature engineering on images and text."
+    },
+    {
+      "id": "dl-m1-l03-mcq-07",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+      "question_text": "Which limitation must engineers account for when deploying Introduction to Deep Learning clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Vulnerable to domain shift across different hospital scanner vendors"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Vulnerable to domain shift across different hospital scanner vendors."
+    },
+    {
+      "id": "dl-m1-l03-mcq-08",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Identify why deep learning excels on unstructured medical images, waveforms, and text.",
+      "question_text": "Which common misconception should be avoided in Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Using deep networks on tiny 100-row tabular datasets where regularized linear/tree models outperform"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Using deep networks on tiny 100-row tabular datasets where regularized linear/tree models outperform."
+    },
+    {
+      "id": "dl-m1-l03-mcq-09",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Explain hierarchical representation learning across stacked neural layers.",
+      "question_text": "Which clinical safety practice is mandatory when using Introduction to Deep Learning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology."
+    },
+    {
+      "id": "dl-m1-l03-mcq-10",
+      "lesson_id": "dl-m1-l03",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain hierarchical representation learning across stacked neural layers.",
+      "question_text": "In Introduction to Deep Learning, what is the role of 'End-to-End Training'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Jointly optimizing feature extractors and classifier heads from a single loss."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'End-to-End Training' means: Jointly optimizing feature extractors and classifier heads from a single loss.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l03-2m-1",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Introduction to Deep Learning in the context of medical data analytics and state one clinical use case.",
+        "answer": "Deep Learning models compose multiple nonlinear transformations y = f_L(...f_2(f_1(x))) trained end-to-end via gradient-based optimization. Clinical use case: Automated diabetic retinopathy screening from retinal fundus photographs."
+      },
+      {
+        "id": "dl-m1-l03-2m-2",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Introduction to Deep Learning in healthcare deployments.",
+        "answer": "Advantages: Eliminates brittle manual feature engineering on images and text; Scales strongly with large annotated cohorts. Limitations: Vulnerable to domain shift across different hospital scanner vendors."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l03-3m-1",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Introduction to Deep Learning with reference to its core architecture.",
+        "answer": "Feed raw pixels, waveforms, or token embeddings into the input layer. Transform activations through stacked nonlinear layers extracting increasingly abstract features. Compute task loss against ground truth (e.g., cross-entropy or Dice loss). Propagate gradients backward to update all layer weights simultaneously."
+      },
+      {
+        "id": "dl-m1-l03-3m-2",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Introduction to Deep Learning.",
+        "answer": "Safety: Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology. Common mistake: Using deep networks on tiny 100-row tabular datasets where regularized linear/tree models outperform"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l03-5m-1",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Introduction to Deep Learning, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (deep-neural-network.svg): Raw Tensor Input -> Hierarchical Hidden Layers (Edges -> Parts -> Concepts) -> Task Output Head. Working: Feed raw pixels, waveforms, or token embeddings into the input layer. Transform activations through stacked nonlinear layers extracting increasingly abstract features. Compute task loss against ground truth (e.g., cross-entropy or Dice loss). Propagate gradients backward to update all layer weights simultaneously. Applications: Automated diabetic retinopathy screening from retinal fundus photographs.; Brain tumor segmentation from multimodal MRI volumes.."
+      },
+      {
+        "id": "dl-m1-l03-5m-2",
+        "lesson_id": "dl-m1-l03",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Introduction to Deep Learning. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Automated diabetic retinopathy screening from retinal fundus photographs.. Advantages: Eliminates brittle manual feature engineering on images and text; Scales strongly with large annotated cohorts. Limitations: Vulnerable to domain shift across different hospital scanner vendors. Clinical safety: Deep networks must be paired with uncertainty/calibration checks and explainability overlays (e.g., Grad-CAM) in radiology."
+      }
+    ]
+  },
+  "references": [
+    "ref-lecun-2015",
+    "ref-goodfellow-book"
+  ],
+  "related_lessons": [
+    "dl-m1-l04",
+    "dl-m2-l02"
+  ]
+}

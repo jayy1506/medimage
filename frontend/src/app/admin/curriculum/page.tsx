@@ -21,8 +21,14 @@ import {
   Check,
   Tag,
   Hash,
-  Database
+  Database,
+  Film
 } from "lucide-react";
+import {
+  MTIP_TOPIC_VIDEO_DISCOVERY,
+  MTIP_SUBTOPIC_RESOURCES,
+  type MtipVideoReviewStatus
+} from "@/data/mtipVideoResources";
 import { BrandLogo } from "@/components/BrandLogo";
 import { UserNav } from "@/components/UserNav";
 import { useAuth } from "@/context/AuthContext";
@@ -82,7 +88,15 @@ interface AuditLog {
 export default function AdminCurriculumPage() {
   const { user, profile } = useAuth();
   
-  const [activeTab, setActiveTab] = useState<"modules" | "questions" | "decisions" | "gaps" | "audit">("modules");
+  const [activeTab, setActiveTab] = useState<"modules" | "questions" | "decisions" | "gaps" | "audit" | "videos">("modules");
+  const [videoModuleFilter, setVideoModuleFilter] = useState<string>("all");
+  const [videoStatusFilter, setVideoStatusFilter] = useState<string>("all");
+  const [videoSearchQuery, setVideoSearchQuery] = useState("");
+  const [videoStatusOverrides, setVideoStatusOverrides] = useState<Record<string, MtipVideoReviewStatus>>({});
+  const [verifiedUrlOverrides, setVerifiedUrlOverrides] = useState<Record<string, string>>({});
+  const [editingVideoId, setEditingVideoId] = useState<string | null>(null);
+  const [editingVideoUrl, setEditingVideoUrl] = useState("");
+  const [videoUrlError, setVideoUrlError] = useState<string | null>(null);
   const [moduleData, setModuleData] = useState<any>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -331,6 +345,18 @@ export default function AdminCurriculumPage() {
           >
             <Database className="w-4 h-4" />
             <span>Audit Trail ({auditLogs.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("videos")}
+            className={`pb-3 px-2 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
+              activeTab === "videos"
+                ? "border-adani-cyan text-adani-cyan"
+                : "border-transparent text-slate-500 hover:text-slate-800"
+            }`}
+          >
+            <Film className="w-4 h-4" />
+            <span>Video Resources ({MTIP_TOPIC_VIDEO_DISCOVERY.length} / {MTIP_SUBTOPIC_RESOURCES.length})</span>
           </button>
         </div>
 
@@ -670,6 +696,250 @@ export default function AdminCurriculumPage() {
                   <span className="text-[10px] text-slate-400 block font-mono">Actor: {a.actor}</span>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 6: MTIP VIDEO RESOURCES */}
+        {activeTab === "videos" && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Main Topics</span>
+                <p className="text-xl font-bold text-adani-navy mt-1">{MTIP_TOPIC_VIDEO_DISCOVERY.length}</p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Subtopics</span>
+                <p className="text-xl font-bold text-adani-navy mt-1">{MTIP_SUBTOPIC_RESOURCES.length}</p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Total Discovery URLs</span>
+                <p className="text-xl font-bold text-adani-cyan mt-1">
+                  {MTIP_TOPIC_VIDEO_DISCOVERY.length + MTIP_SUBTOPIC_RESOURCES.length}
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-xl p-4">
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Dry-Run Validation</span>
+                <p className="text-sm font-bold text-emerald-600 mt-2 flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4" />
+                  164 URLs Validated
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-center">
+              <div className="relative flex-1 min-w-[200px]">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  value={videoSearchQuery}
+                  onChange={(e) => setVideoSearchQuery(e.target.value)}
+                  placeholder="Search MTIP topics, import IDs, or subtopics..."
+                  className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                />
+              </div>
+              <select
+                value={videoModuleFilter}
+                onChange={(e) => setVideoModuleFilter(e.target.value)}
+                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700"
+              >
+                <option value="all">All Modules (1-6)</option>
+                {[1, 2, 3, 4, 5, 6].map((m) => (
+                  <option key={m} value={String(m)}>
+                    Module {m}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={videoStatusFilter}
+                onChange={(e) => setVideoStatusFilter(e.target.value)}
+                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700"
+              >
+                <option value="all">All Review Statuses</option>
+                <option value="pending_review">Pending Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="broken">Broken</option>
+              </select>
+              <button
+                type="button"
+                onClick={() => {
+                  const next: Record<string, MtipVideoReviewStatus> = {};
+                  for (const item of MTIP_TOPIC_VIDEO_DISCOVERY) {
+                    next[item.importId] = "approved";
+                  }
+                  setVideoStatusOverrides((prev) => ({ ...prev, ...next }));
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+              >
+                Approve All ({MTIP_TOPIC_VIDEO_DISCOVERY.length})
+              </button>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs divide-y divide-slate-100">
+              {MTIP_TOPIC_VIDEO_DISCOVERY.filter((item) => {
+                const effectiveStatus = videoStatusOverrides[item.importId] || item.reviewStatus;
+                if (videoModuleFilter !== "all" && String(item.moduleNumber) !== videoModuleFilter) return false;
+                if (videoStatusFilter !== "all" && effectiveStatus !== videoStatusFilter) return false;
+                if (videoSearchQuery.trim()) {
+                  const q = videoSearchQuery.toLowerCase();
+                  return (
+                    item.importId.toLowerCase().includes(q) ||
+                    item.topicTitle.toLowerCase().includes(q) ||
+                    item.suggestedSubtopics.some((s) => s.toLowerCase().includes(q))
+                  );
+                }
+                return true;
+              }).map((item) => {
+                const effectiveStatus = videoStatusOverrides[item.importId] || item.reviewStatus;
+                const verifiedUrl = verifiedUrlOverrides[item.importId] ?? item.verifiedVideoUrl;
+                const subtopicsForItem = MTIP_SUBTOPIC_RESOURCES.filter(
+                  (sub) => sub.parentImportId === item.importId
+                );
+
+                return (
+                  <div key={item.importId} className="p-4 space-y-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-adani-navy bg-slate-100 px-2 py-0.5 rounded">
+                          {item.importId}
+                        </span>
+                        <span className="text-slate-500 font-semibold">
+                          M{item.moduleNumber} • {item.moduleTitle}
+                        </span>
+                        <span className="font-bold text-slate-900">{item.topicTitle}</span>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                          effectiveStatus === "approved"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : effectiveStatus === "rejected" || effectiveStatus === "broken"
+                            ? "bg-rose-50 text-rose-700 border border-rose-200"
+                            : "bg-amber-50 text-amber-700 border border-amber-200"
+                        }`}
+                      >
+                        {effectiveStatus.replace("_", " ")}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                      <span>Subtopics ({subtopicsForItem.length}):</span>
+                      <span className="text-slate-500">{item.suggestedSubtopics.join("; ")}</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <a
+                        href={item.youtubeSearchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-sky-50 border border-slate-200 text-adani-cyan font-semibold"
+                      >
+                        <span>YouTube Search</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      {verifiedUrl && (
+                        <a
+                          href={verifiedUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold"
+                        >
+                          <span>Verified Video</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "approved" }))
+                        }
+                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+                      >
+                        Approve
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "rejected" }))
+                        }
+                        className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold"
+                      >
+                        Reject
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingVideoId(item.importId);
+                          setEditingVideoUrl(verifiedUrl || "");
+                          setVideoUrlError(null);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold"
+                      >
+                        Edit Verified URL
+                      </button>
+                    </div>
+
+                    {editingVideoId === item.importId && (
+                      <div className="flex flex-wrap items-center gap-2 pt-2">
+                        <input
+                          type="url"
+                          value={editingVideoUrl}
+                          onChange={(e) => {
+                            setEditingVideoUrl(e.target.value);
+                            setVideoUrlError(null);
+                          }}
+                          placeholder="https://www.youtube.com/watch?v=..."
+                          className="flex-1 min-w-[240px] px-3 py-1.5 border border-slate-300 rounded-lg text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            try {
+                              const parsed = new URL(editingVideoUrl.trim());
+                              const host = parsed.hostname.toLowerCase();
+                              const isYt =
+                                parsed.protocol === "https:" &&
+                                (host === "youtube.com" ||
+                                  host === "www.youtube.com" ||
+                                  host === "youtu.be" ||
+                                  host === "www.youtube-nocookie.com" ||
+                                  host === "youtube-nocookie.com");
+                              if (!isYt) {
+                                setVideoUrlError("Only HTTPS YouTube URLs are permitted.");
+                                return;
+                              }
+                              setVerifiedUrlOverrides((prev) => ({
+                                ...prev,
+                                [item.importId]: parsed.toString(),
+                              }));
+                              setVideoStatusOverrides((prev) => ({
+                                ...prev,
+                                [item.importId]: "approved",
+                              }));
+                              setEditingVideoId(null);
+                            } catch {
+                              setVideoUrlError("Enter a valid HTTPS YouTube URL.");
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-adani-navy text-white font-semibold"
+                        >
+                          Save URL
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingVideoId(null)}
+                          className="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800"
+                        >
+                          Cancel
+                        </button>
+                        {videoUrlError && (
+                          <span className="text-rose-600 font-semibold w-full">{videoUrlError}</span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}

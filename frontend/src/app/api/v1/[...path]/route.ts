@@ -2,16 +2,34 @@ import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 
-const BACKEND_ORIGIN = (
+const RAW_BACKEND_ORIGIN = (
   process.env.BACKEND_ORIGIN || "https://gyaanlab.onrender.com"
 ).replace(/\/$/, "");
+
+if (
+  process.env.NODE_ENV === "production" &&
+  RAW_BACKEND_ORIGIN.startsWith("http://") &&
+  !RAW_BACKEND_ORIGIN.startsWith("http://127.0.0.1") &&
+  !RAW_BACKEND_ORIGIN.startsWith("http://localhost")
+) {
+  throw new Error("SECURITY BLOCK: External BACKEND_ORIGIN must use HTTPS/TLS in production.");
+}
+
+const BACKEND_ORIGIN = RAW_BACKEND_ORIGIN;
 
 async function proxyToBackend(
   req: NextRequest,
   context: { params: Promise<{ path: string[] }> | { path: string[] } }
 ) {
   const resolvedParams = await context.params;
-  const subPath = (resolvedParams?.path || []).join("/");
+  const segments = resolvedParams?.path || [];
+  if (segments.some((s) => s === ".." || s.includes("\\") || s.includes(".."))) {
+    return new Response(JSON.stringify({ error: "Invalid API path" }), {
+      status: 400,
+      headers: { "content-type": "application/json" },
+    });
+  }
+  const subPath = segments.join("/");
   const search = req.nextUrl.search || "";
   const targetUrl = `${BACKEND_ORIGIN}/api/v1/${subPath}${search}`;
 
@@ -48,11 +66,10 @@ async function proxyToBackend(
       statusText: upstreamRes.statusText,
       headers: responseHeaders,
     });
-  } catch (err: any) {
+  } catch {
     return new Response(
       JSON.stringify({
         error: "Backend service temporarily unavailable",
-        detail: err?.message || "Upstream fetch failed",
       }),
       {
         status: 502,

@@ -1,0 +1,523 @@
+{
+  "id": "dl-m1-l09",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 9,
+  "slug": "dl-m1-l09-nlp-in-healthcare",
+  "title": "Natural Language Processing in Healthcare",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain why unstructured clinical notes require specialized healthcare NLP.",
+    "Describe negation detection, abbreviation disambiguation, and clinical concept normalization."
+  ],
+  "introduction": "Over 70\u201380% of clinical narrative\u2014radiology impressions, discharge summaries, and nursing notes\u2014lives in unstructured text. Healthcare NLP extracts structured diagnoses, medications, and adverse events from this narrative.",
+  "simple_explanation": "A sentence like 'No evidence of pneumonia; rule out PE' contains medical terms ('pneumonia', 'PE'), but a naive keyword search fails because 'pneumonia' is negated and 'PE' could mean pulmonary embolism or pleural effusion.",
+  "formal_definition": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text.",
+  "key_terminology": [
+    [
+      "Negation Detection",
+      "Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'."
+    ],
+    [
+      "Clinical NER",
+      "Tagging spans of Problems, Treatments, Tests, and Dosages in text."
+    ],
+    [
+      "Ontology Mapping",
+      "Linking extracted text spans to standardized codes like ICD-10 or SNOMED-CT."
+    ]
+  ],
+  "architecture": "Raw Clinical Note -> Sentence/Token Splitting -> Bio/Clinical Language Model -> NER + Negation -> Structured Codes.",
+  "diagram": "nlp-clinical-extraction.svg",
+  "working_steps": [
+    "De-identify Protected Health Information (names, dates, MRNs) before downstream NLP.",
+    "Tokenize clinical text handling medical abbreviations and punctuation.",
+    "Classify entity spans (Disease, Drug, Lab) and assertion status (Present, Negated, Uncertain).",
+    "Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Automated ICD-10 billing coding from discharge summaries",
+    "Pharmacovigilance adverse drug reaction extraction"
+  ],
+  "code": {
+    "language": "python",
+    "title": "Rule-Assisted Clinical Negation Check",
+    "source": "def check_assertion(sentence: str, term: str) -> str:\n    s = sentence.lower()\n    idx = s.find(term.lower())\n    if idx == -1:\n        return 'ABSENT'\n    window = s[max(0, idx - 25):idx]\n    if any(neg in window for neg in ['no ', 'denies ', 'without ', 'negative for ']):\n        return 'NEGATED'\n    return 'PRESENT'\n\nprint(check_assertion('Chest X-ray shows no evidence of pneumonia.', 'pneumonia'))\n",
+    "expected_output": "NEGATED"
+  },
+  "advantages": [
+    "Unlocks vast unstructured narrative data",
+    "Accelerates clinical trial cohort screening"
+  ],
+  "disadvantages": [
+    "Domain jargon and hospital-specific templates reduce off-the-shelf NLP accuracy"
+  ],
+  "limitations": [
+    "Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning"
+  ],
+  "common_mistakes": [
+    "Using bag-of-words without negation handling on clinical notes"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy.",
+  "exam_points": [
+    "Challenges of clinical text (abbreviations, negation, temporality)",
+    "Clinical NER pipeline"
+  ],
+  "revision_notes": [
+    "Negation & uncertainty detection are essential in clinical NLP.",
+    "Map entities to SNOMED-CT/ICD-10."
+  ],
+  "summary": "Clinical NLP converts messy medical narratives into structured, assertion-aware concepts for decision support and research.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Natural Language Processing in Healthcare"
+    },
+    {
+      "type": "paragraph",
+      "text": "Over 70\u201380% of clinical narrative\u2014radiology impressions, discharge summaries, and nursing notes\u2014lives in unstructured text. Healthcare NLP extracts structured diagnoses, medications, and adverse events from this narrative."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "A sentence like 'No evidence of pneumonia; rule out PE' contains medical terms ('pneumonia', 'PE'), but a naive keyword search fails because 'pneumonia' is negated and 'PE' could mean pulmonary embolism or pleural effusion."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "nlp-clinical-extraction.svg",
+      "title": "Natural Language Processing in Healthcare \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "De-identify Protected Health Information (names, dates, MRNs) before downstream NLP.",
+        "Tokenize clinical text handling medical abbreviations and punctuation.",
+        "Classify entity spans (Disease, Drug, Lab) and assertion status (Present, Negated, Uncertain).",
+        "Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts."
+      ]
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "title": "Rule-Assisted Clinical Negation Check",
+      "source": "def check_assertion(sentence: str, term: str) -> str:\n    s = sentence.lower()\n    idx = s.find(term.lower())\n    if idx == -1:\n        return 'ABSENT'\n    window = s[max(0, idx - 25):idx]\n    if any(neg in window for neg in ['no ', 'denies ', 'without ', 'negative for ']):\n        return 'NEGATED'\n    return 'PRESENT'\n\nprint(check_assertion('Chest X-ray shows no evidence of pneumonia.', 'pneumonia'))\n",
+      "expected_output": "NEGATED"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Automated ICD-10 billing coding from discharge summaries",
+        "Pharmacovigilance adverse drug reaction extraction"
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy. Limitations: Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Negation & uncertainty detection are essential in clinical NLP.",
+        "Map entities to SNOMED-CT/ICD-10."
+      ],
+      "summary": "Clinical NLP converts messy medical narratives into structured, assertion-aware concepts for decision support and research."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l09-fc-1",
+      "lesson_id": "dl-m1-l09",
+      "front": "What is Natural Language Processing in Healthcare?",
+      "back": "A sentence like 'No evidence of pneumonia; rule out PE' contains medical terms ('pneumonia', 'PE'), but a naive keyword search fails because 'pneumonia' is negated and 'PE' could mean pulmonary embolism or pleural effusion."
+    },
+    {
+      "id": "dl-m1-l09-fc-2",
+      "lesson_id": "dl-m1-l09",
+      "front": "Formal definition of Natural Language Processing in Healthcare",
+      "back": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+    },
+    {
+      "id": "dl-m1-l09-fc-3",
+      "lesson_id": "dl-m1-l09",
+      "front": "Key terminology in Natural Language Processing in Healthcare",
+      "back": "Negation Detection: Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'.; Clinical NER: Tagging spans of Problems, Treatments, Tests, and Dosages in text.; Ontology Mapping: Linking extracted text spans to standardized codes like ICD-10 or SNOMED-CT."
+    },
+    {
+      "id": "dl-m1-l09-fc-4",
+      "lesson_id": "dl-m1-l09",
+      "front": "Primary clinical use case of Natural Language Processing in Healthcare",
+      "back": "Automated ICD-10 billing coding from discharge summaries"
+    },
+    {
+      "id": "dl-m1-l09-fc-5",
+      "lesson_id": "dl-m1-l09",
+      "front": "Key clinical safety rule for Natural Language Processing in Healthcare",
+      "back": "De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l09-mcq-01",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain why unstructured clinical notes require specialized healthcare NLP.",
+      "question_text": "Which statement best defines Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Natural Language Processing in Healthcare is formally defined as: Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text."
+    },
+    {
+      "id": "dl-m1-l09-mcq-02",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain why unstructured clinical notes require specialized healthcare NLP.",
+      "question_text": "In the context of Natural Language Processing in Healthcare, what does 'Negation Detection' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Negation Detection': Identifying absent conditions such as 'denies chest pain' or 'no acute fracture'.."
+    },
+    {
+      "id": "dl-m1-l09-mcq-03",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Describe negation detection, abbreviation disambiguation, and clinical concept normalization.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Automated ICD-10 billing coding from discharge summaries"
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Automated ICD-10 billing coding from discharge summaries."
+    },
+    {
+      "id": "dl-m1-l09-mcq-04",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Describe negation detection, abbreviation disambiguation, and clinical concept normalization.",
+      "question_text": "What is the first operational step in the working pipeline of Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "De-identify Protected Health Information (names, dates, MRNs) before downstream NLP."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: De-identify Protected Health Information (names, dates, MRNs) before downstream NLP.."
+    },
+    {
+      "id": "dl-m1-l09-mcq-05",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Describe negation detection, abbreviation disambiguation, and clinical concept normalization.",
+      "question_text": "Which outcome occurs at the final stage of Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts.."
+    },
+    {
+      "id": "dl-m1-l09-mcq-06",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain why unstructured clinical notes require specialized healthcare NLP.",
+      "question_text": "Which is a documented advantage of Natural Language Processing in Healthcare in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Unlocks vast unstructured narrative data"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Unlocks vast unstructured narrative data."
+    },
+    {
+      "id": "dl-m1-l09-mcq-07",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Describe negation detection, abbreviation disambiguation, and clinical concept normalization.",
+      "question_text": "Which limitation must engineers account for when deploying Natural Language Processing in Healthcare clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning."
+    },
+    {
+      "id": "dl-m1-l09-mcq-08",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Describe negation detection, abbreviation disambiguation, and clinical concept normalization.",
+      "question_text": "Which common misconception should be avoided in Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Using bag-of-words without negation handling on clinical notes"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Using bag-of-words without negation handling on clinical notes."
+    },
+    {
+      "id": "dl-m1-l09-mcq-09",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Explain why unstructured clinical notes require specialized healthcare NLP.",
+      "question_text": "Which clinical safety practice is mandatory when using Natural Language Processing in Healthcare?",
+      "options": [
+        {
+          "id": "A",
+          "text": "De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy."
+    },
+    {
+      "id": "dl-m1-l09-mcq-10",
+      "lesson_id": "dl-m1-l09",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain why unstructured clinical notes require specialized healthcare NLP.",
+      "question_text": "In Natural Language Processing in Healthcare, what is the role of 'Clinical NER'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Tagging spans of Problems, Treatments, Tests, and Dosages in text."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Clinical NER' means: Tagging spans of Problems, Treatments, Tests, and Dosages in text.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l09-2m-1",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Natural Language Processing in Healthcare in the context of medical data analytics and state one clinical use case.",
+        "answer": "Clinical NLP applies tokenization, named entity recognition, negation/uncertainty resolution, and ontology linking (SNOMED-CT, ICD-10, RxNorm) to medical text. Clinical use case: Automated ICD-10 billing coding from discharge summaries"
+      },
+      {
+        "id": "dl-m1-l09-2m-2",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Natural Language Processing in Healthcare in healthcare deployments.",
+        "answer": "Advantages: Unlocks vast unstructured narrative data; Accelerates clinical trial cohort screening. Limitations: Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l09-3m-1",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Natural Language Processing in Healthcare with reference to its core architecture.",
+        "answer": "De-identify Protected Health Information (names, dates, MRNs) before downstream NLP. Tokenize clinical text handling medical abbreviations and punctuation. Classify entity spans (Disease, Drug, Lab) and assertion status (Present, Negated, Uncertain). Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts."
+      },
+      {
+        "id": "dl-m1-l09-3m-2",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Natural Language Processing in Healthcare.",
+        "answer": "Safety: De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy. Common mistake: Using bag-of-words without negation handling on clinical notes"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l09-5m-1",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Natural Language Processing in Healthcare, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (nlp-clinical-extraction.svg): Raw Clinical Note -> Sentence/Token Splitting -> Bio/Clinical Language Model -> NER + Negation -> Structured Codes. Working: De-identify Protected Health Information (names, dates, MRNs) before downstream NLP. Tokenize clinical text handling medical abbreviations and punctuation. Classify entity spans (Disease, Drug, Lab) and assertion status (Present, Negated, Uncertain). Map normalized entities to ICD-10 / SNOMED-CT / RxNorm concepts. Applications: Automated ICD-10 billing coding from discharge summaries; Pharmacovigilance adverse drug reaction extraction."
+      },
+      {
+        "id": "dl-m1-l09-5m-2",
+        "lesson_id": "dl-m1-l09",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Natural Language Processing in Healthcare. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Automated ICD-10 billing coding from discharge summaries. Advantages: Unlocks vast unstructured narrative data; Accelerates clinical trial cohort screening. Limitations: Errors in negation or temporality ('history of' vs 'acute') alter clinical meaning. Clinical safety: De-identify notes per HIPAA/DPDP before external processing and verify negation accuracy."
+      }
+    ]
+  },
+  "references": [
+    "ref-shickel-ehr-2018"
+  ],
+  "related_lessons": [
+    "dl-m5-l07",
+    "dl-m1-l10"
+  ]
+}

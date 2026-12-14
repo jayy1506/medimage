@@ -8,6 +8,7 @@ import {
   getFinalTestQuestionsByModule,
 } from "@/data/finalTestQuestions";
 import { useLexiChat } from "@/context/LexiChatContext";
+import { useSubject } from "@/context/SubjectContext";
 
 interface FinalTestQuestionsPanelProps {
   moduleId: string;
@@ -27,7 +28,8 @@ export function FinalTestQuestionsPanel({
   topicSlug,
   showTopicFilter = false,
 }: FinalTestQuestionsPanelProps) {
-  const { openChat, sendMessage } = useLexiChat();
+  const { openChat, sendMessage, isStreaming } = useLexiChat();
+  const { setActiveSubjectId } = useSubject();
   const [marksFilter, setMarksFilter] = useState<number | "all">("all");
   const [selectedTopicSlug, setSelectedTopicSlug] = useState<string>("all");
 
@@ -61,9 +63,56 @@ export function FinalTestQuestionsPanel({
   if (baseQuestions.length === 0) return null;
 
   const handleAskLexi = (q: FinalTestQuestion) => {
+    if (isStreaming) return;
+    const isDl = q.moduleId.startsWith("dl-mod-");
+    const isAin = q.moduleId.startsWith("ain-mod-");
+    if (isDl) {
+      setActiveSubjectId("subj-dlmda");
+    } else if (isAin) {
+      setActiveSubjectId("subj-ain");
+    }
     openChat();
     sendMessage(
-      `Provide a clear, structured ${q.marks}-mark exam model answer for this Final Test Question (${q.topicTitle}):\n\n"${q.question_text}"`
+      isDl || isAin
+        ? `${q.question_text} (${q.marks} Marks)`
+        : `Provide a clear, structured ${q.marks}-mark exam model answer for this Final Test Question (${q.topicTitle}):\n\n"${q.question_text}"`,
+      isDl
+        ? {
+            subjectId: "subj-dlmda",
+            subjectName: "Deep Learning in Medical Data Analytics",
+            eqbContext: {
+              subjectId: "subj-dlmda",
+              subjectCode: "AIDS 12804.1",
+              subjectName: "Deep Learning in Medical Data Analytics",
+              moduleId: q.moduleId,
+              topicSlug: q.topicSlug,
+              topicTitle: q.topicTitle,
+              questionId: q.id,
+              marks: q.marks,
+              questionType: q.question_type,
+              requestSource: "EQB Model Answer",
+              responseMode: "Examination Answer",
+            },
+          }
+        : isAin
+        ? {
+            subjectId: "subj-ain",
+            subjectName: "AI for Neurology",
+            eqbContext: {
+              subjectId: "subj-ain",
+              subjectCode: "CSME 15809.1",
+              subjectName: "AI for Neurology",
+              moduleId: q.moduleId,
+              topicSlug: q.topicSlug,
+              topicTitle: q.topicTitle,
+              questionId: q.id,
+              marks: q.marks,
+              questionType: q.question_type,
+              requestSource: "EQB Model Answer",
+              responseMode: "Examination Answer",
+            },
+          }
+        : undefined
     );
   };
 
@@ -133,7 +182,7 @@ export function FinalTestQuestionsPanel({
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-mono font-bold text-slate-400">
-                  Q{idx + 1}.
+                  Q{q.serial_no || idx + 1}.
                 </span>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${

@@ -4,7 +4,13 @@
   "private": true,
   "description": "Medical Text and Image Processing (AIDS 12605.1) - Adani Institute of Higher Education and Research",
   "scripts": {
+    "setup:dev": "node scripts/setup-dev.js",
     "dev": "node dev.js",
+    "dev:create-user": "node scripts/create-dev-user.js",
+    "reset:dev": "node scripts/reset-dev.js",
+    "stop:dev": "node scripts/stop-dev.js",
+    "test": "node scripts/test-all.js",
+    "test:all": "node scripts/test-all.js",
     "build": "node build.js",
     "start": "node start-platform.js",
     "start:frontend": "npm --prefix frontend run start",

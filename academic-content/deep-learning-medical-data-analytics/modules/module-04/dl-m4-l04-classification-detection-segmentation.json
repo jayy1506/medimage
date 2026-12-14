@@ -1,0 +1,507 @@
+{
+  "id": "dl-m4-l04",
+  "module_id": "dl-mod-4",
+  "module_number": 4,
+  "order_index": 4,
+  "slug": "dl-m4-l04-classification-detection-segmentation",
+  "title": "Classification, Detection and Segmentation Comparison",
+  "difficulty": "Intermediate",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+    "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows."
+  ],
+  "introduction": "Classification outputs image-level labels, object detection outputs bounding boxes, and segmentation outputs pixel-level masks.",
+  "simple_explanation": "Classification says 'there is a tumor'; detection draws a box around it; segmentation traces its exact irregular border.",
+  "formal_definition": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation.",
+  "key_terminology": [
+    [
+      "Bounding Box",
+      "Axis-aligned [x, y, w, h] localization."
+    ],
+    [
+      "Pixel Mask",
+      "Dense binary or multi-class spatial contour."
+    ]
+  ],
+  "architecture": "Classification, Detection and Segmentation Comparison neuroimaging segmentation stage.",
+  "diagram": "mri-segmentation-architecture.svg",
+  "working_steps": [
+    "Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).",
+    "Apply foreground z-score normalization and paired augmentations.",
+    "Run DenseNet-encoder + segmentation-decoder forward/backward pass.",
+    "Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits."
+  ],
+  "formula": null,
+  "numerical": null,
+  "use_cases": [
+    "Choosing segmentation over classification when tumor volume tracking is required."
+  ],
+  "code": null,
+  "advantages": [
+    "Provides quantitative volumetric masks for clinical review"
+  ],
+  "disadvantages": [
+    "High GPU memory consumption for 3D volumetric patches"
+  ],
+  "limitations": [
+    "Segmentation alone does not determine histopathological tumor grade"
+  ],
+  "common_mistakes": [
+    "Using slice-level random splits instead of patient-level splits"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning.",
+  "exam_points": [
+    "Role of Classification, Detection and Segmentation Comparison",
+    "Why DenseNet needs a decoder for segmentation",
+    "Dice vs IoU"
+  ],
+  "revision_notes": [
+    "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation.",
+    "Segmentation measures shape/volume, not tumor grade by itself."
+  ],
+  "summary": "Classification outputs image-level labels, object detection outputs bounding boxes, and segmentation outputs pixel-level masks.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Classification, Detection and Segmentation Comparison"
+    },
+    {
+      "type": "paragraph",
+      "text": "Classification outputs image-level labels, object detection outputs bounding boxes, and segmentation outputs pixel-level masks."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Classification says 'there is a tumor'; detection draws a box around it; segmentation traces its exact irregular border."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "mri-segmentation-architecture.svg",
+      "title": "Classification, Detection and Segmentation Comparison \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).",
+        "Apply foreground z-score normalization and paired augmentations.",
+        "Run DenseNet-encoder + segmentation-decoder forward/backward pass.",
+        "Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits."
+      ]
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Choosing segmentation over classification when tumor volume tracking is required."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning. Limitations: Segmentation alone does not determine histopathological tumor grade"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation.",
+        "Segmentation measures shape/volume, not tumor grade by itself."
+      ],
+      "summary": "Classification outputs image-level labels, object detection outputs bounding boxes, and segmentation outputs pixel-level masks."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m4-l04-fc-1",
+      "lesson_id": "dl-m4-l04",
+      "front": "What is Classification, Detection and Segmentation Comparison?",
+      "back": "Classification says 'there is a tumor'; detection draws a box around it; segmentation traces its exact irregular border."
+    },
+    {
+      "id": "dl-m4-l04-fc-2",
+      "lesson_id": "dl-m4-l04",
+      "front": "Formal definition of Classification, Detection and Segmentation Comparison",
+      "back": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation."
+    },
+    {
+      "id": "dl-m4-l04-fc-3",
+      "lesson_id": "dl-m4-l04",
+      "front": "Key terminology in Classification, Detection and Segmentation Comparison",
+      "back": "Bounding Box: Axis-aligned [x, y, w, h] localization.; Pixel Mask: Dense binary or multi-class spatial contour."
+    },
+    {
+      "id": "dl-m4-l04-fc-4",
+      "lesson_id": "dl-m4-l04",
+      "front": "Primary clinical use case of Classification, Detection and Segmentation Comparison",
+      "back": "Choosing segmentation over classification when tumor volume tracking is required."
+    },
+    {
+      "id": "dl-m4-l04-fc-5",
+      "lesson_id": "dl-m4-l04",
+      "front": "Key clinical safety rule for Classification, Detection and Segmentation Comparison",
+      "back": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m4-l04-mcq-01",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "easy",
+      "learning_objective": "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+      "question_text": "Which statement best defines Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Classification, Detection and Segmentation Comparison is formally defined as: Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation."
+    },
+    {
+      "id": "dl-m4-l04-mcq-02",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "easy",
+      "learning_objective": "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+      "question_text": "In the context of Classification, Detection and Segmentation Comparison, what does 'Bounding Box' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Axis-aligned [x, y, w, h] localization."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Bounding Box': Axis-aligned [x, y, w, h] localization.."
+    },
+    {
+      "id": "dl-m4-l04-mcq-03",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "easy",
+      "learning_objective": "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Choosing segmentation over classification when tumor volume tracking is required."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Choosing segmentation over classification when tumor volume tracking is required.."
+    },
+    {
+      "id": "dl-m4-l04-mcq-04",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "medium",
+      "learning_objective": "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows.",
+      "question_text": "What is the first operational step in the working pipeline of Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR)."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR).."
+    },
+    {
+      "id": "dl-m4-l04-mcq-05",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "medium",
+      "learning_objective": "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows.",
+      "question_text": "Which outcome occurs at the final stage of Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits.."
+    },
+    {
+      "id": "dl-m4-l04-mcq-06",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "medium",
+      "learning_objective": "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+      "question_text": "Which is a documented advantage of Classification, Detection and Segmentation Comparison in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Provides quantitative volumetric masks for clinical review"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Provides quantitative volumetric masks for clinical review."
+    },
+    {
+      "id": "dl-m4-l04-mcq-07",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "medium",
+      "learning_objective": "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows.",
+      "question_text": "Which limitation must engineers account for when deploying Classification, Detection and Segmentation Comparison clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Segmentation alone does not determine histopathological tumor grade"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Segmentation alone does not determine histopathological tumor grade."
+    },
+    {
+      "id": "dl-m4-l04-mcq-08",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "hard",
+      "learning_objective": "Apply Classification, Detection and Segmentation Comparison safely in segmentation workflows.",
+      "question_text": "Which common misconception should be avoided in Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Using slice-level random splits instead of patient-level splits"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Using slice-level random splits instead of patient-level splits."
+    },
+    {
+      "id": "dl-m4-l04-mcq-09",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "hard",
+      "learning_objective": "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+      "question_text": "Which clinical safety practice is mandatory when using Classification, Detection and Segmentation Comparison?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+    },
+    {
+      "id": "dl-m4-l04-mcq-10",
+      "lesson_id": "dl-m4-l04",
+      "module_id": "dl-mod-4",
+      "difficulty": "medium",
+      "learning_objective": "Explain Classification, Detection and Segmentation Comparison in MRI deep learning.",
+      "question_text": "In Classification, Detection and Segmentation Comparison, what is the role of 'Pixel Mask'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Dense binary or multi-class spatial contour."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Pixel Mask' means: Dense binary or multi-class spatial contour.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m4-l04-2m-1",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Classification, Detection and Segmentation Comparison in the context of medical data analytics and state one clinical use case.",
+        "answer": "Vision tasks form a spatial granularity hierarchy: image-level classification -> box-level localization -> dense pixel-level segmentation. Clinical use case: Choosing segmentation over classification when tumor volume tracking is required."
+      },
+      {
+        "id": "dl-m4-l04-2m-2",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Classification, Detection and Segmentation Comparison in healthcare deployments.",
+        "answer": "Advantages: Provides quantitative volumetric masks for clinical review. Limitations: Segmentation alone does not determine histopathological tumor grade."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m4-l04-3m-1",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Classification, Detection and Segmentation Comparison with reference to its core architecture.",
+        "answer": "Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR). Apply foreground z-score normalization and paired augmentations. Run DenseNet-encoder + segmentation-decoder forward/backward pass. Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits."
+      },
+      {
+        "id": "dl-m4-l04-3m-2",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Classification, Detection and Segmentation Comparison.",
+        "answer": "Safety: Automated MRI contours require neuroradiologist verification before surgical/radiation planning. Common mistake: Using slice-level random splits instead of patient-level splits"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m4-l04-5m-1",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Classification, Detection and Segmentation Comparison, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (mri-segmentation-architecture.svg): Classification, Detection and Segmentation Comparison neuroimaging segmentation stage. Working: Load co-registered multimodal MRI volumes (T1, T1ce, T2, FLAIR). Apply foreground z-score normalization and paired augmentations. Run DenseNet-encoder + segmentation-decoder forward/backward pass. Evaluate spatial overlap via Dice coefficient and IoU on patient-level splits. Applications: Choosing segmentation over classification when tumor volume tracking is required.."
+      },
+      {
+        "id": "dl-m4-l04-5m-2",
+        "lesson_id": "dl-m4-l04",
+        "module_id": "dl-mod-4",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Classification, Detection and Segmentation Comparison. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Choosing segmentation over classification when tumor volume tracking is required.. Advantages: Provides quantitative volumetric masks for clinical review. Limitations: Segmentation alone does not determine histopathological tumor grade. Clinical safety: Automated MRI contours require neuroradiologist verification before surgical/radiation planning."
+      }
+    ]
+  },
+  "references": [
+    "ref-ronneberger-unet-2015",
+    "ref-huang-densenet-2017",
+    "ref-menze-brats-2015"
+  ],
+  "related_lessons": [
+    "dl-m4-l06",
+    "dl-m4-l11"
+  ]
+}

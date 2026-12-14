@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc" style="width:100%;height:auto;font-family:system-ui,sans-serif;color:#0f172a">
+  <title id="title">Artificial Neural Network (MLP)</title>
+  <desc id="desc">Input layer, hidden layer, and output layer fully connected.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="756" height="336" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+  <text x="380" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Artificial Neural Network (MLP)</text>
+  <rect x="30" y="115" width="209" height="110" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <text x="134" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Input Layer</text>
+  <text x="134" y="185" text-anchor="middle" font-size="11" fill="#334155">Clinical Features x</text>
+  <line x1="239" y1="170" x2="273" y2="170" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="275" y="115" width="209" height="110" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+  <text x="379" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hidden Layer</text>
+  <text x="379" y="185" text-anchor="middle" font-size="11" fill="#334155">Dense + Activation</text>
+  <line x1="484" y1="170" x2="518" y2="170" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="520" y="115" width="209" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="624" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Output Layer</text>
+  <text x="624" y="185" text-anchor="middle" font-size="11" fill="#334155">Risk Score y_hat</text>
+</svg>

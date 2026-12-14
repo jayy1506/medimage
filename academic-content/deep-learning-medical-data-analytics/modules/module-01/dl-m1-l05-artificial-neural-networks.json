@@ -1,0 +1,556 @@
+{
+  "id": "dl-m1-l05",
+  "module_id": "dl-mod-1",
+  "module_number": 1,
+  "order_index": 5,
+  "slug": "dl-m1-l05-artificial-neural-networks",
+  "title": "Artificial Neural Networks",
+  "difficulty": "Beginner",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain the perceptron and multilayer perceptron (MLP) computation.",
+    "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+    "Explain why nonlinear activations are essential for multi-layer networks."
+  ],
+  "introduction": "An Artificial Neural Network (ANN) composes interconnected artificial neurons inspired loosely by biological synapses. Each neuron computes an affine combination of its inputs followed by a nonlinear activation function.",
+  "simple_explanation": "Each neuron acts like a weighted voting committee: important clinical signs get larger weights, less relevant ones get smaller weights, and if the combined score crosses a threshold, the neuron fires strongly.",
+  "formal_definition": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function.",
+  "key_terminology": [
+    [
+      "Weights (w)",
+      "Learnable scalars scaling each input feature's influence."
+    ],
+    [
+      "Bias (b)",
+      "Learnable offset shifting the activation threshold."
+    ],
+    [
+      "Multilayer Perceptron (MLP)",
+      "Feedforward ANN with one or more hidden layers."
+    ]
+  ],
+  "architecture": "Input Vector x -> Linear Weighted Sum z = Wx + b -> Nonlinear Activation f(z) -> Output Layer.",
+  "diagram": "artificial-neuron.svg",
+  "working_steps": [
+    "Multiply each normalized input feature x_i by its weight w_i.",
+    "Sum the weighted products and add bias b to form logit z.",
+    "Apply a nonlinear activation function f(z) such as ReLU or Sigmoid.",
+    "Pass activations forward to subsequent layers to produce predictions."
+  ],
+  "formula": {
+    "latex": "z = \\sum_{i=1}^{n} w_i x_i + b, \\quad \\hat{y} = \\sigma(z) = \\frac{1}{1 + e^{-z}}",
+    "symbols": "x_i: inputs, w_i: weights, b: bias, sigma: sigmoid"
+  },
+  "numerical": {
+    "problem": "An artificial neuron receives clinical features x = [0.8, 0.4, 0.9] with weights w = [0.5, -0.3, 0.7] and bias b = 0.1. Compute z, ReLU(z), and Sigmoid(z).",
+    "given": "x = [0.8, 0.4, 0.9], w = [0.5, -0.3, 0.7], b = 0.1",
+    "formula": "z = w1*x1 + w2*x2 + w3*x3 + b; Sigmoid(z) = 1 / (1 + exp(-z))",
+    "steps": "z = (0.5*0.8) + (-0.3*0.4) + (0.7*0.9) + 0.1 = 0.40 - 0.12 + 0.63 + 0.10 = 1.01. ReLU(z) = 1.01. Sigmoid(z) = 0.733.",
+    "answer": "z = 1.01, ReLU(z) = 1.01, Sigmoid(z) = 0.733",
+    "interpretation": "Because z > 0, Sigmoid outputs > 0.5, indicating elevated positive class probability.",
+    "common_mistakes": [
+      "Forgetting to add the bias term b",
+      "Applying Sigmoid before adding bias"
+    ]
+  },
+  "use_cases": [
+    "Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+  ],
+  "code": {
+    "language": "python",
+    "title": "Single Artificial Neuron in Python",
+    "source": "import math\n\nx = [0.8, 0.4, 0.9]\nw = [0.5, -0.3, 0.7]\nb = 0.1\nz = sum(xi * wi for xi, wi in zip(x, w)) + b\nsig = 1.0 / (1.0 + math.exp(-z))\nprint(f'z={z:.4f}, sigmoid={sig:.4f}')\n",
+    "expected_output": "z=1.0100, sigmoid=0.7330"
+  },
+  "advantages": [
+    "Universal function approximators with sufficient hidden units",
+    "Differentiable end-to-end"
+  ],
+  "disadvantages": [
+    "Prone to overfitting on small datasets without regularization"
+  ],
+  "limitations": [
+    "Standard MLPs ignore spatial 2D pixel structure unlike CNNs"
+  ],
+  "common_mistakes": [
+    "Omitting nonlinear activations, collapsing a deep MLP into a single linear transformation"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Normalize all physiological inputs consistently between training and inference.",
+  "exam_points": [
+    "Universal approximation theorem intuition",
+    "Why nonlinearity is mandatory",
+    "Weighted sum numerical"
+  ],
+  "revision_notes": [
+    "z = w^T x + b.",
+    "Without nonlinearity, stacked layers collapse to one linear map."
+  ],
+  "summary": "ANNs stack weighted linear sums and nonlinear activations to approximate complex clinical decision boundaries.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Artificial Neural Networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "An Artificial Neural Network (ANN) composes interconnected artificial neurons inspired loosely by biological synapses. Each neuron computes an affine combination of its inputs followed by a nonlinear activation function."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Each neuron acts like a weighted voting committee: important clinical signs get larger weights, less relevant ones get smaller weights, and if the combined score crosses a threshold, the neuron fires strongly."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "artificial-neuron.svg",
+      "title": "Artificial Neural Networks \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Multiply each normalized input feature x_i by its weight w_i.",
+        "Sum the weighted products and add bias b to form logit z.",
+        "Apply a nonlinear activation function f(z) such as ReLU or Sigmoid.",
+        "Pass activations forward to subsequent layers to produce predictions."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "z = \\sum_{i=1}^{n} w_i x_i + b, \\quad \\hat{y} = \\sigma(z) = \\frac{1}{1 + e^{-z}}",
+      "symbols": "x_i: inputs, w_i: weights, b: bias, sigma: sigmoid"
+    },
+    {
+      "type": "numerical",
+      "problem": "An artificial neuron receives clinical features x = [0.8, 0.4, 0.9] with weights w = [0.5, -0.3, 0.7] and bias b = 0.1. Compute z, ReLU(z), and Sigmoid(z).",
+      "given": "x = [0.8, 0.4, 0.9], w = [0.5, -0.3, 0.7], b = 0.1",
+      "formula": "z = w1*x1 + w2*x2 + w3*x3 + b; Sigmoid(z) = 1 / (1 + exp(-z))",
+      "steps": "z = (0.5*0.8) + (-0.3*0.4) + (0.7*0.9) + 0.1 = 0.40 - 0.12 + 0.63 + 0.10 = 1.01. ReLU(z) = 1.01. Sigmoid(z) = 0.733.",
+      "answer": "z = 1.01, ReLU(z) = 1.01, Sigmoid(z) = 0.733",
+      "interpretation": "Because z > 0, Sigmoid outputs > 0.5, indicating elevated positive class probability.",
+      "common_mistakes": [
+        "Forgetting to add the bias term b",
+        "Applying Sigmoid before adding bias"
+      ]
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "title": "Single Artificial Neuron in Python",
+      "source": "import math\n\nx = [0.8, 0.4, 0.9]\nw = [0.5, -0.3, 0.7]\nb = 0.1\nz = sum(xi * wi for xi, wi in zip(x, w)) + b\nsig = 1.0 / (1.0 + math.exp(-z))\nprint(f'z={z:.4f}, sigmoid={sig:.4f}')\n",
+      "expected_output": "z=1.0100, sigmoid=0.7330"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Normalize all physiological inputs consistently between training and inference. Limitations: Standard MLPs ignore spatial 2D pixel structure unlike CNNs"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "z = w^T x + b.",
+        "Without nonlinearity, stacked layers collapse to one linear map."
+      ],
+      "summary": "ANNs stack weighted linear sums and nonlinear activations to approximate complex clinical decision boundaries."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m1-l05-fc-1",
+      "lesson_id": "dl-m1-l05",
+      "front": "What is Artificial Neural Networks?",
+      "back": "Each neuron acts like a weighted voting committee: important clinical signs get larger weights, less relevant ones get smaller weights, and if the combined score crosses a threshold, the neuron fires strongly."
+    },
+    {
+      "id": "dl-m1-l05-fc-2",
+      "lesson_id": "dl-m1-l05",
+      "front": "Formal definition of Artificial Neural Networks",
+      "back": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function."
+    },
+    {
+      "id": "dl-m1-l05-fc-3",
+      "lesson_id": "dl-m1-l05",
+      "front": "Key terminology in Artificial Neural Networks",
+      "back": "Weights (w): Learnable scalars scaling each input feature's influence.; Bias (b): Learnable offset shifting the activation threshold.; Multilayer Perceptron (MLP): Feedforward ANN with one or more hidden layers."
+    },
+    {
+      "id": "dl-m1-l05-fc-4",
+      "lesson_id": "dl-m1-l05",
+      "front": "Primary clinical use case of Artificial Neural Networks",
+      "back": "Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+    },
+    {
+      "id": "dl-m1-l05-fc-5",
+      "lesson_id": "dl-m1-l05",
+      "front": "Key clinical safety rule for Artificial Neural Networks",
+      "back": "Normalize all physiological inputs consistently between training and inference."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m1-l05-mcq-01",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain the perceptron and multilayer perceptron (MLP) computation.",
+      "question_text": "Which statement best defines Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Artificial Neural Networks is formally defined as: An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function."
+    },
+    {
+      "id": "dl-m1-l05-mcq-02",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Explain the perceptron and multilayer perceptron (MLP) computation.",
+      "question_text": "In the context of Artificial Neural Networks, what does 'Weights (w)' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Learnable scalars scaling each input feature's influence."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'Weights (w)': Learnable scalars scaling each input feature's influence.."
+    },
+    {
+      "id": "dl-m1-l05-mcq-03",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "easy",
+      "learning_objective": "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age.."
+    },
+    {
+      "id": "dl-m1-l05-mcq-04",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+      "question_text": "What is the first operational step in the working pipeline of Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Multiply each normalized input feature x_i by its weight w_i."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Multiply each normalized input feature x_i by its weight w_i.."
+    },
+    {
+      "id": "dl-m1-l05-mcq-05",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+      "question_text": "Which outcome occurs at the final stage of Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pass activations forward to subsequent layers to produce predictions."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Pass activations forward to subsequent layers to produce predictions.."
+    },
+    {
+      "id": "dl-m1-l05-mcq-06",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain the perceptron and multilayer perceptron (MLP) computation.",
+      "question_text": "Which is a documented advantage of Artificial Neural Networks in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Universal function approximators with sufficient hidden units"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Universal function approximators with sufficient hidden units."
+    },
+    {
+      "id": "dl-m1-l05-mcq-07",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+      "question_text": "Which limitation must engineers account for when deploying Artificial Neural Networks clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Standard MLPs ignore spatial 2D pixel structure unlike CNNs"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Standard MLPs ignore spatial 2D pixel structure unlike CNNs."
+    },
+    {
+      "id": "dl-m1-l05-mcq-08",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Compute weighted sum z = sum(w_i x_i) + b and activation output.",
+      "question_text": "Which common misconception should be avoided in Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Omitting nonlinear activations, collapsing a deep MLP into a single linear transformation"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Omitting nonlinear activations, collapsing a deep MLP into a single linear transformation."
+    },
+    {
+      "id": "dl-m1-l05-mcq-09",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "hard",
+      "learning_objective": "Explain the perceptron and multilayer perceptron (MLP) computation.",
+      "question_text": "Which clinical safety practice is mandatory when using Artificial Neural Networks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Normalize all physiological inputs consistently between training and inference."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Normalize all physiological inputs consistently between training and inference."
+    },
+    {
+      "id": "dl-m1-l05-mcq-10",
+      "lesson_id": "dl-m1-l05",
+      "module_id": "dl-mod-1",
+      "difficulty": "medium",
+      "learning_objective": "Explain the perceptron and multilayer perceptron (MLP) computation.",
+      "question_text": "In Artificial Neural Networks, what is the role of 'Bias (b)'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Learnable offset shifting the activation threshold."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Bias (b)' means: Learnable offset shifting the activation threshold.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m1-l05-2m-1",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Artificial Neural Networks in the context of medical data analytics and state one clinical use case.",
+        "answer": "An artificial neuron computes a = f(w^T x + b), where w is a learnable weight vector, b is a bias scalar, and f is a nonlinear activation function. Clinical use case: Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age."
+      },
+      {
+        "id": "dl-m1-l05-2m-2",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Artificial Neural Networks in healthcare deployments.",
+        "answer": "Advantages: Universal function approximators with sufficient hidden units; Differentiable end-to-end. Limitations: Standard MLPs ignore spatial 2D pixel structure unlike CNNs."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m1-l05-3m-1",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Artificial Neural Networks with reference to its core architecture.",
+        "answer": "Multiply each normalized input feature x_i by its weight w_i. Sum the weighted products and add bias b to form logit z. Apply a nonlinear activation function f(z) such as ReLU or Sigmoid. Pass activations forward to subsequent layers to produce predictions."
+      },
+      {
+        "id": "dl-m1-l05-3m-2",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 3,
+        "question_type": "numerical",
+        "question": "An artificial neuron receives clinical features x = [0.8, 0.4, 0.9] with weights w = [0.5, -0.3, 0.7] and bias b = 0.1. Compute z, ReLU(z), and Sigmoid(z).",
+        "answer": "Formula: z = w1*x1 + w2*x2 + w3*x3 + b; Sigmoid(z) = 1 / (1 + exp(-z)). Calculation: z = (0.5*0.8) + (-0.3*0.4) + (0.7*0.9) + 0.1 = 0.40 - 0.12 + 0.63 + 0.10 = 1.01. ReLU(z) = 1.01. Sigmoid(z) = 0.733. Final Answer: z = 1.01, ReLU(z) = 1.01, Sigmoid(z) = 0.733."
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m1-l05-5m-1",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Artificial Neural Networks, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (artificial-neuron.svg): Input Vector x -> Linear Weighted Sum z = Wx + b -> Nonlinear Activation f(z) -> Output Layer. Working: Multiply each normalized input feature x_i by its weight w_i. Sum the weighted products and add bias b to form logit z. Apply a nonlinear activation function f(z) such as ReLU or Sigmoid. Pass activations forward to subsequent layers to produce predictions. Applications: Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age.."
+      },
+      {
+        "id": "dl-m1-l05-5m-2",
+        "lesson_id": "dl-m1-l05",
+        "module_id": "dl-mod-1",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Artificial Neural Networks. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Predicting cardiac risk scores from normalized blood pressure, cholesterol, and age.. Advantages: Universal function approximators with sufficient hidden units; Differentiable end-to-end. Limitations: Standard MLPs ignore spatial 2D pixel structure unlike CNNs. Clinical safety: Normalize all physiological inputs consistently between training and inference."
+      }
+    ]
+  },
+  "references": [
+    "ref-goodfellow-book",
+    "ref-lecun-2015"
+  ],
+  "related_lessons": [
+    "dl-m2-l01",
+    "dl-m3-l02"
+  ]
+}

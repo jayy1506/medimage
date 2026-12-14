@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="auto" role="img" aria-label="Floyd-Steinberg Error Diffusion Pattern">
+  <rect width="800" height="360" rx="16" fill="#f8fafc"/>
+  <text x="400" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#0f172a">Floyd-Steinberg Error Diffusion &amp; Dithering Matrix</text>
+  <rect x="50" y="70" width="320" height="210" rx="12" fill="#4f46e5" fill-opacity="0.08" stroke="#4f46e5" stroke-width="2"/>
+  <text x="210" y="100" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#4338ca">Diffusion Kernel Weights</text>
+  <text x="210" y="145" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0f172a">[  -   ,  *   , 7/16 ]</text>
+  <text x="210" y="180" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0f172a">[ 3/16 , 5/16 , 1/16 ]</text>
+  <text x="210" y="235" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">Quantization error e = old - new</text>
+  <rect x="430" y="70" width="320" height="210" rx="12" fill="#0891b2" fill-opacity="0.08" stroke="#0891b2" stroke-width="2"/>
+  <text x="590" y="100" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0e7490">False Contouring Reduction</text>
+  <text x="590" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Breaks visible quantization bands</text>
+  <text x="590" y="185" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">into high-frequency spatial noise</text>
+  <text x="590" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#059669">Preserves perceived grayscale gradient</text>
+  <text x="400" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">GyaanLab MTIP (AIDS 12605.1) — Educational Schematic</text>
+</svg>

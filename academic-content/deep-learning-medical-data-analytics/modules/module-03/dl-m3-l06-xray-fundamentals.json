@@ -1,0 +1,514 @@
+{
+  "id": "dl-m3-l06",
+  "module_id": "dl-mod-3",
+  "module_number": 3,
+  "order_index": 6,
+  "slug": "dl-m3-l06-xray-fundamentals",
+  "title": "Medical X-Ray Image Fundamentals",
+  "difficulty": "Intermediate",
+  "estimated_minutes": 20,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+    "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows."
+  ],
+  "introduction": "Chest X-rays are 2D projection radiographs governed by differential photon attenuation across air, soft tissue, and bone.",
+  "simple_explanation": "Dense bone absorbs many X-rays and looks bright white; air-filled lungs let photons pass through and look dark.",
+  "formal_definition": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM).",
+  "key_terminology": [
+    [
+      "DICOM",
+      "Standard medical image format bundling pixel arrays with acquisition metadata."
+    ],
+    [
+      "PA vs AP View",
+      "Projection geometry affecting apparent heart size."
+    ]
+  ],
+  "architecture": "Medical X-Ray Image Fundamentals clinical deep learning pipeline.",
+  "diagram": "xray-disease-detection-pipeline.svg",
+  "working_steps": [
+    "Standardize input medical tensors and labels.",
+    "Run forward computation through activation and backbone layers.",
+    "Compute task loss and backpropagate gradients.",
+    "Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC)."
+  ],
+  "formula": {
+    "latex": "I = I_0 e^{-\\mu x}",
+    "symbols": "I_0: incident intensity, mu: attenuation coefficient, x: thickness"
+  },
+  "numerical": null,
+  "use_cases": [
+    "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+  ],
+  "code": null,
+  "advantages": [
+    "Improves convergence and diagnostic sensitivity when tuned properly"
+  ],
+  "disadvantages": [
+    "Requires careful regularization and learning-rate scheduling"
+  ],
+  "limitations": [
+    "Single-center evaluation overestimates real-world clinical generalization"
+  ],
+  "common_mistakes": [
+    "Relying on accuracy alone on imbalanced clinical datasets"
+  ],
+  "comparison_table": null,
+  "clinical_safety": "Never deploy uncalibrated clinical classifiers without external prospective validation.",
+  "exam_points": [
+    "Core principles of Medical X-Ray Image Fundamentals",
+    "Clinical evaluation metrics and trade-offs"
+  ],
+  "revision_notes": [
+    "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM).",
+    "Application: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+  ],
+  "summary": "Chest X-rays are 2D projection radiographs governed by differential photon attenuation across air, soft tissue, and bone.",
+  "content_blocks": [
+    {
+      "type": "heading",
+      "text": "Medical X-Ray Image Fundamentals"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chest X-rays are 2D projection radiographs governed by differential photon attenuation across air, soft tissue, and bone."
+    },
+    {
+      "type": "analogy",
+      "title": "Intuition & Everyday Analogy",
+      "text": "Dense bone absorbs many X-rays and looks bright white; air-filled lungs let photons pass through and look dark."
+    },
+    {
+      "type": "definition",
+      "title": "Formal Technical Definition",
+      "text": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+    },
+    {
+      "type": "diagram",
+      "diagram_file": "xray-disease-detection-pipeline.svg",
+      "title": "Medical X-Ray Image Fundamentals \u2014 Architecture Diagram"
+    },
+    {
+      "type": "step_by_step",
+      "title": "Step-by-Step Working Principle",
+      "steps": [
+        "Standardize input medical tensors and labels.",
+        "Run forward computation through activation and backbone layers.",
+        "Compute task loss and backpropagate gradients.",
+        "Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC)."
+      ]
+    },
+    {
+      "type": "formula",
+      "latex": "I = I_0 e^{-\\mu x}",
+      "symbols": "I_0: incident intensity, mu: attenuation coefficient, x: thickness"
+    },
+    {
+      "type": "clinical_case",
+      "title": "Real-World Healthcare Use Cases",
+      "cases": [
+        "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Clinical Safety & Limitations",
+      "text": "Never deploy uncalibrated clinical classifiers without external prospective validation. Limitations: Single-center evaluation overestimates real-world clinical generalization"
+    },
+    {
+      "type": "summary",
+      "title": "Revision Notes & Summary",
+      "points": [
+        "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM).",
+        "Application: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+      ],
+      "summary": "Chest X-rays are 2D projection radiographs governed by differential photon attenuation across air, soft tissue, and bone."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "dl-m3-l06-fc-1",
+      "lesson_id": "dl-m3-l06",
+      "front": "What is Medical X-Ray Image Fundamentals?",
+      "back": "Dense bone absorbs many X-rays and looks bright white; air-filled lungs let photons pass through and look dark."
+    },
+    {
+      "id": "dl-m3-l06-fc-2",
+      "lesson_id": "dl-m3-l06",
+      "front": "Formal definition of Medical X-Ray Image Fundamentals",
+      "back": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+    },
+    {
+      "id": "dl-m3-l06-fc-3",
+      "lesson_id": "dl-m3-l06",
+      "front": "Key terminology in Medical X-Ray Image Fundamentals",
+      "back": "DICOM: Standard medical image format bundling pixel arrays with acquisition metadata.; PA vs AP View: Projection geometry affecting apparent heart size."
+    },
+    {
+      "id": "dl-m3-l06-fc-4",
+      "lesson_id": "dl-m3-l06",
+      "front": "Primary clinical use case of Medical X-Ray Image Fundamentals",
+      "back": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+    },
+    {
+      "id": "dl-m3-l06-fc-5",
+      "lesson_id": "dl-m3-l06",
+      "front": "Key clinical safety rule for Medical X-Ray Image Fundamentals",
+      "back": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "dl-m3-l06-mcq-01",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "easy",
+      "learning_objective": "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+      "question_text": "Which statement best defines Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+        },
+        {
+          "id": "B",
+          "text": "A static manual rulebook that never updates from data"
+        },
+        {
+          "id": "C",
+          "text": "A hardware-only imaging tube inside a CT gantry"
+        },
+        {
+          "id": "D",
+          "text": "An unvalidated hospital billing spreadsheet"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Medical X-Ray Image Fundamentals is formally defined as: Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM)."
+    },
+    {
+      "id": "dl-m3-l06-mcq-02",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "easy",
+      "learning_objective": "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+      "question_text": "In the context of Medical X-Ray Image Fundamentals, what does 'DICOM' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A hospital DICOM PACS network port number"
+        },
+        {
+          "id": "B",
+          "text": "Standard medical image format bundling pixel arrays with acquisition metadata."
+        },
+        {
+          "id": "C",
+          "text": "A physical X-ray collimator blade"
+        },
+        {
+          "id": "D",
+          "text": "An encrypted patient insurance ID"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key concept 'DICOM': Standard medical image format bundling pixel arrays with acquisition metadata.."
+    },
+    {
+      "id": "dl-m3-l06-mcq-03",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "easy",
+      "learning_objective": "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows.",
+      "question_text": "Which of the following is a primary real-world healthcare application of Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replacing licensed radiologists without clinical oversight"
+        },
+        {
+          "id": "B",
+          "text": "Generating synthetic hospital electricity tariffs"
+        },
+        {
+          "id": "C",
+          "text": "Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+        },
+        {
+          "id": "D",
+          "text": "Bypassing HIPAA and DPDP patient consent rules"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A core clinical application is: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.."
+    },
+    {
+      "id": "dl-m3-l06-mcq-04",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "medium",
+      "learning_objective": "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows.",
+      "question_text": "What is the first operational step in the working pipeline of Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deploying unvalidated weights directly to ICU monitors"
+        },
+        {
+          "id": "B",
+          "text": "Discarding all ground-truth labels prior to evaluation"
+        },
+        {
+          "id": "C",
+          "text": "Encrypting test labels so metrics cannot be computed"
+        },
+        {
+          "id": "D",
+          "text": "Standardize input medical tensors and labels."
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Step 1 of the workflow is: Standardize input medical tensors and labels.."
+    },
+    {
+      "id": "dl-m3-l06-mcq-05",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "medium",
+      "learning_objective": "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows.",
+      "question_text": "Which outcome occurs at the final stage of Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC)."
+        },
+        {
+          "id": "B",
+          "text": "Manual film chemical development in a darkroom"
+        },
+        {
+          "id": "C",
+          "text": "Deleting input medical records immediately after ingestion"
+        },
+        {
+          "id": "D",
+          "text": "Converting RGB monitors into CRT oscilloscopes"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The final pipeline stage completes with: Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC).."
+    },
+    {
+      "id": "dl-m3-l06-mcq-06",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "medium",
+      "learning_objective": "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+      "question_text": "Which is a documented advantage of Medical X-Ray Image Fundamentals in medical data analytics?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Guarantees 100% accuracy across every unseen hospital scanner"
+        },
+        {
+          "id": "B",
+          "text": "Improves convergence and diagnostic sensitivity when tuned properly"
+        },
+        {
+          "id": "C",
+          "text": "Eliminates the need for external clinical validation trials"
+        },
+        {
+          "id": "D",
+          "text": "Works identically without data preprocessing or normalization"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Key advantage: Improves convergence and diagnostic sensitivity when tuned properly."
+    },
+    {
+      "id": "dl-m3-l06-mcq-07",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "medium",
+      "learning_objective": "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows.",
+      "question_text": "Which limitation must engineers account for when deploying Medical X-Ray Image Fundamentals clinically?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Infinite generalization across arbitrary patient demographics without tuning"
+        },
+        {
+          "id": "B",
+          "text": "Zero memory footprint regardless of 3D volume resolution"
+        },
+        {
+          "id": "C",
+          "text": "Single-center evaluation overestimates real-world clinical generalization"
+        },
+        {
+          "id": "D",
+          "text": "Complete immunity to dataset shift and class imbalance"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Critical limitation: Single-center evaluation overestimates real-world clinical generalization."
+    },
+    {
+      "id": "dl-m3-l06-mcq-08",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "hard",
+      "learning_objective": "Apply Medical X-Ray Image Fundamentals safely in medical imaging workflows.",
+      "question_text": "Which common misconception should be avoided in Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Evaluating models on held-out patient-level splits"
+        },
+        {
+          "id": "B",
+          "text": "Checking class balance before selecting evaluation metrics"
+        },
+        {
+          "id": "C",
+          "text": "Keeping clinical oversight in decision-support workflows"
+        },
+        {
+          "id": "D",
+          "text": "Assuming: Relying on accuracy alone on imbalanced clinical datasets"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Common mistake to avoid: Relying on accuracy alone on imbalanced clinical datasets."
+    },
+    {
+      "id": "dl-m3-l06-mcq-09",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "hard",
+      "learning_objective": "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+      "question_text": "Which clinical safety practice is mandatory when using Medical X-Ray Image Fundamentals?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never deploy uncalibrated clinical classifiers without external prospective validation."
+        },
+        {
+          "id": "B",
+          "text": "Auto-prescribing medication without clinician sign-off"
+        },
+        {
+          "id": "C",
+          "text": "Training directly on un-anonymized patient identifiers"
+        },
+        {
+          "id": "D",
+          "text": "Ignoring calibration and uncertainty estimates"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mandatory safety rule: Never deploy uncalibrated clinical classifiers without external prospective validation."
+    },
+    {
+      "id": "dl-m3-l06-mcq-10",
+      "lesson_id": "dl-m3-l06",
+      "module_id": "dl-mod-3",
+      "difficulty": "medium",
+      "learning_objective": "Explain Medical X-Ray Image Fundamentals in deep learning healthcare pipelines.",
+      "question_text": "In Medical X-Ray Image Fundamentals, what is the role of 'PA vs AP View'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Increasing ionizing radiation dose during MRI scans"
+        },
+        {
+          "id": "B",
+          "text": "Projection geometry affecting apparent heart size."
+        },
+        {
+          "id": "C",
+          "text": "Disabling gradient updates during model optimization"
+        },
+        {
+          "id": "D",
+          "text": "Storing raw passwords inside client-side browser storage"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'PA vs AP View' means: Projection geometry affecting apparent heart size.."
+    }
+  ],
+  "practice_subjective": {
+    "two_mark": [
+      {
+        "id": "dl-m3-l06-2m-1",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "Define Medical X-Ray Image Fundamentals in the context of medical data analytics and state one clinical use case.",
+        "answer": "Digital radiographs record transmitted photon intensity I = I_0 exp(-integral mu ds) stored as grayscale pixel matrices (often 12\u201316 bit DICOM). Clinical use case: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion."
+      },
+      {
+        "id": "dl-m3-l06-2m-2",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 2,
+        "question_type": "theory",
+        "question": "List two key advantages and two limitations of Medical X-Ray Image Fundamentals in healthcare deployments.",
+        "answer": "Advantages: Improves convergence and diagnostic sensitivity when tuned properly. Limitations: Single-center evaluation overestimates real-world clinical generalization."
+      }
+    ],
+    "three_mark": [
+      {
+        "id": "dl-m3-l06-3m-1",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 3,
+        "question_type": "architecture",
+        "question": "Explain the step-by-step working principle of Medical X-Ray Image Fundamentals with reference to its core architecture.",
+        "answer": "Standardize input medical tensors and labels. Run forward computation through activation and backbone layers. Compute task loss and backpropagate gradients. Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC)."
+      },
+      {
+        "id": "dl-m3-l06-3m-2",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 3,
+        "question_type": "clinical_case",
+        "question": "Explain the clinical safety considerations and common pitfalls when applying Medical X-Ray Image Fundamentals.",
+        "answer": "Safety: Never deploy uncalibrated clinical classifiers without external prospective validation. Common mistake: Relying on accuracy alone on imbalanced clinical datasets"
+      }
+    ],
+    "five_mark": [
+      {
+        "id": "dl-m3-l06-5m-1",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 5,
+        "question_type": "diagram_based",
+        "question": "With a neat labelled block diagram, explain Medical X-Ray Image Fundamentals, its mathematical/algorithmic formulation, and healthcare applications.",
+        "answer": "Diagram (xray-disease-detection-pipeline.svg): Medical X-Ray Image Fundamentals clinical deep learning pipeline. Working: Standardize input medical tensors and labels. Run forward computation through activation and backbone layers. Compute task loss and backpropagate gradients. Evaluate clinically meaningful metrics (Sensitivity, Specificity, AUROC). Applications: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.."
+      },
+      {
+        "id": "dl-m3-l06-5m-2",
+        "lesson_id": "dl-m3-l06",
+        "module_id": "dl-mod-3",
+        "marks": 5,
+        "question_type": "case_based",
+        "question": "Analyze a real-world clinical scenario applying Medical X-Ray Image Fundamentals. Discuss workflow steps, evaluation metrics, limitations, and clinical safety.",
+        "answer": "Case context: Chest X-ray screening for pneumonia, cardiomegaly, and pleural effusion.. Advantages: Improves convergence and diagnostic sensitivity when tuned properly. Limitations: Single-center evaluation overestimates real-world clinical generalization. Clinical safety: Never deploy uncalibrated clinical classifiers without external prospective validation."
+      }
+    ]
+  },
+  "references": [
+    "ref-he-resnet-2016",
+    "ref-huang-densenet-2017",
+    "ref-rajpurkar-chexnet-2017"
+  ],
+  "related_lessons": [
+    "dl-m3-l05",
+    "dl-m3-l10"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "count": 18,
+  "items": [
+    {
+      "id": "dl-sim-01",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-1",
+      "title": "Artificial Neuron Simulator",
+      "learning_objective": "Compute weighted sum z = sum(w_i*x_i) + b and compare ReLU/Sigmoid outputs.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Artificial Neuron Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Artificial Neuron Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-02",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-1",
+      "title": "Neural Network Prediction Simulator",
+      "learning_objective": "Adjust 2-layer MLP weights on synthetic cardiovascular features to observe risk probability.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Neural Network Prediction Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Neural Network Prediction Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-03",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-1",
+      "title": "Healthcare NLP Text Classification Simulator",
+      "learning_objective": "Test clinical sentence assertion (Present vs Negated) and keyword extraction.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Healthcare NLP Text Classification Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Healthcare NLP Text Classification Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-04",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-2",
+      "title": "CNN Convolution & Filter Simulator",
+      "learning_objective": "Apply edge/blur/sharpen 3x3 kernels with adjustable padding & stride and compute output size.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in CNN Convolution & Filter Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of CNN Convolution & Filter Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-05",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-2",
+      "title": "Pooling Operation Simulator",
+      "learning_objective": "Compare 2x2 Max Pooling vs Average Pooling on synthetic activation grids.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Pooling Operation Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Pooling Operation Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-06",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-2",
+      "title": "GAN Generator-Discriminator Visualization",
+      "learning_objective": "Inspect synthetic vs real distribution overlap across training epochs.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in GAN Generator-Discriminator Visualization, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of GAN Generator-Discriminator Visualization when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-07",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-3",
+      "title": "Activation Function Playground",
+      "learning_objective": "Plot and evaluate ReLU, LeakyReLU, Sigmoid, Tanh, and Softmax across logits.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Activation Function Playground, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Activation Function Playground when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-08",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-3",
+      "title": "Forward & Backpropagation Simulator",
+      "learning_objective": "Step through forward loss, chain-rule gradients, and learning-rate updates.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Forward & Backpropagation Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Forward & Backpropagation Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-09",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-3",
+      "title": "Medical Classification Confusion Matrix Simulator",
+      "learning_objective": "Adjust TP, TN, FP, FN to compute Accuracy, Precision, Sensitivity, Specificity, and F1.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Medical Classification Confusion Matrix Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Medical Classification Confusion Matrix Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-10",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-4",
+      "title": "MRI Segmentation Mask Simulator",
+      "learning_objective": "Overlay synthetic tumor probability masks and adjust binarization threshold.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in MRI Segmentation Mask Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of MRI Segmentation Mask Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-11",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-4",
+      "title": "Dice and IoU Calculator",
+      "learning_objective": "Modify TP/FP/FN mask pixels and inspect Dice vs Jaccard IoU overlap.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Dice and IoU Calculator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Dice and IoU Calculator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-12",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-4",
+      "title": "DenseNet Feature Propagation Visualization",
+      "learning_objective": "Inspect channel concatenation growth across dense block layers and decoder skip links.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in DenseNet Feature Propagation Visualization, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of DenseNet Feature Propagation Visualization when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-13",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-5",
+      "title": "EHR Data Representation Playground",
+      "learning_objective": "Compare sparse one-hot medical codes vs dense Med2Vec-style patient embeddings.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in EHR Data Representation Playground, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of EHR Data Representation Playground when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-14",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-5",
+      "title": "Clinical Named Entity Recognition Simulator",
+      "learning_objective": "Highlight Problem, Drug, Dose, and Negation spans in synthetic clinical notes.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Clinical Named Entity Recognition Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Clinical Named Entity Recognition Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-15",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-5",
+      "title": "Synthetic Patient Risk Prediction Simulator",
+      "learning_objective": "Adjust age, BP, lactate, and creatinine (synthetic demo) to view calibrated risk.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Synthetic Patient Risk Prediction Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Synthetic Patient Risk Prediction Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-16",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-6",
+      "title": "Temperature Sensor Simulator",
+      "learning_objective": "Simulate NTC thermistor resistance-to-Celsius conversion and fever threshold alerting.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Temperature Sensor Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Temperature Sensor Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-17",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-6",
+      "title": "Oxygen Saturation & Weight Monitoring Simulator",
+      "learning_objective": "Simulate SpO2/fluid-weight trends and detect hypoxia or rapid weight gain.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Oxygen Saturation & Weight Monitoring Simulator, observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Oxygen Saturation & Weight Monitoring Simulator when the primary threshold or weight increases?"
+    },
+    {
+      "id": "dl-sim-18",
+      "subject_id": "subj-dlmda",
+      "module_id": "dl-mod-6",
+      "title": "Real-Time Patient Monitoring Dashboard (Synthetic)",
+      "learning_objective": "Observe streaming multi-vital synthetic waveforms with early-warning alerts.",
+      "synthetic_disclaimer": "Educational simulation using synthetic parameters; not for clinical diagnosis.",
+      "default_params": {
+        "threshold": 0.5,
+        "learning_rate": 0.05
+      },
+      "guided_activity": "Adjust parameters in Real-Time Patient Monitoring Dashboard (Synthetic), observe recalculated outputs, then reset to baseline.",
+      "assessment_question": "What happens to the output of Real-Time Patient Monitoring Dashboard (Synthetic) when the primary threshold or weight increases?"
+    }
+  ]
+}

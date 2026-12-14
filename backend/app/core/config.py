@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
+    LEXI_MOCK_MODE: bool = False
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002"
 
     # Hosted PostgreSQL Database
@@ -33,6 +34,9 @@ class Settings(BaseSettings):
 
     # Sentry Monitoring
     SENTRY_DSN: str = ""
+
+    # Optional Application-Layer Network Packet Encryption (AES-256-GCM)
+    PACKET_ENCRYPTION_KEY: str = ""
 
     @property
     def cors_origins(self) -> List[str]:
