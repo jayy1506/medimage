@@ -1,30 +1,8 @@
 import re
-import secrets
-import string
 from typing import Tuple
 
 
 DEFAULT_DISALLOWED_PASSWORDS = {"feat@123", "password", "12345678", "qwerty123", "admin123"}
-
-
-def generate_unique_temp_password(length: int = 12) -> str:
-    """
-    Generates a cryptographically random temporary password satisfying
-    institutional complexity rules (uppercase, lowercase, digit, symbol).
-    """
-    upper = "ABCDEFGHJKLMNPQRSTUVWXYZ"
-    lower = "abcdefghijkmnopqrstuvwxyz"
-    digits = "23456789"
-    symbols = "@#$%!&*"
-    pool = upper + lower + digits + symbols
-    chars = [
-        secrets.choice(upper),
-        secrets.choice(lower),
-        secrets.choice(digits),
-        secrets.choice(symbols),
-    ] + [secrets.choice(pool) for _ in range(max(4, length - 4))]
-    secrets.SystemRandom().shuffle(chars)
-    return "".join(chars)
 
 
 def validate_password_policy(password: str, require_not_default: bool = True) -> Tuple[bool, str]:

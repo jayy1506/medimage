@@ -432,9 +432,10 @@ def test_forgot_password_autofill_and_bulk_preview_e2e(isolated_env):
         json={},
     )
     assert auto_reset.status_code == 200
-    issued_temp = auto_reset.json()["temporary_password"]
-    assert len(issued_temp) >= 12
-    assert issued_temp != "Feat@123"
+    assert "temporary_password" not in auto_reset.json()
+    # Configured initial temporary password (Feat@123) now authenticates in Firebase
+    stud2_temp_tok = fb.login_token("stud2@gyaanlab.edu", "Feat@123")
+    assert stud2_temp_tok
 
     # Student's old session token is immediately revoked
     revoked_check = client.post("/api/v1/auth/session", headers={"Authorization": f"Bearer {stud2_old_tok}"})

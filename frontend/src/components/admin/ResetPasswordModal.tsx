@@ -21,8 +21,7 @@ export function ResetPasswordModal({
   const [customPassword, setCustomPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [issuedTemp, setIssuedTemp] = useState<{ password: string; expiresAt: string } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [issuedResult, setIssuedResult] = useState<{ message: string; expiresAt: string } | null>(null);
 
   if (!target) return null;
 
@@ -44,8 +43,8 @@ export function ResetPasswordModal({
         setError(data.detail || `Password reset failed (HTTP ${res.status})`);
         return;
       }
-      setIssuedTemp({
-        password: data.temporary_password,
+      setIssuedResult({
+        message: data.message || "Password reset to configured initial temporary password.",
         expiresAt: data.temporary_password_expires_at,
       });
       onSuccess(data);
@@ -81,28 +80,13 @@ export function ResetPasswordModal({
           </div>
         )}
 
-        {issuedTemp ? (
+        {issuedResult ? (
           <div className="space-y-3">
             <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl space-y-2 text-xs text-amber-900">
-              <p className="font-bold">One-Time Temporary Password Issued (Not Stored in DB):</p>
-              <div className="flex items-center justify-between bg-white border border-amber-300 rounded-lg px-3 py-2 font-mono text-sm font-bold">
-                <span>{issuedTemp.password}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(issuedTemp.password);
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 2000);
-                  }}
-                  className="text-adani-navy hover:text-adani-cyan inline-flex items-center gap-1 text-xs font-sans cursor-pointer"
-                >
-                  {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
+              <p className="font-bold">{issuedResult.message}</p>
               <p className="text-[11px] text-amber-800">
-                Existing sessions revoked. User must change this password on next login (expires{" "}
-                {new Date(issuedTemp.expiresAt).toLocaleString()}).
+                Existing sessions revoked. User must change password on next login (expires{" "}
+                {new Date(issuedResult.expiresAt).toLocaleString()}).
               </p>
             </div>
             <button
@@ -117,13 +101,13 @@ export function ResetPasswordModal({
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                Temporary Password (leave blank to auto-generate unique 12-char password)
+                Temporary Password (leave blank to use configured initial password)
               </label>
               <input
-                type="text"
+                type="password"
                 value={customPassword}
                 onChange={(e) => setCustomPassword(e.target.value)}
-                placeholder="Auto-generate unique secure password"
+                placeholder="Leave blank to reset to configured initial temporary password"
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-adani-cyan"
               />
             </div>

@@ -1382,21 +1382,6 @@ export default function AdminDashboardPage() {
                   <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                   {inviteSuccess}
                 </div>
-                {inviteIssuedTemp && (
-                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1.5">
-                    <p className="font-bold">One-Time Temporary Password (Copy Now — Not Stored):</p>
-                    <div className="font-mono font-bold bg-white border border-amber-300 rounded-lg px-3 py-2 flex items-center justify-between">
-                      <span>{inviteIssuedTemp}</span>
-                      <button
-                        type="button"
-                        onClick={() => navigator.clipboard.writeText(inviteIssuedTemp)}
-                        className="text-adani-navy text-[11px] font-sans font-bold cursor-pointer"
-                      >
-                        Copy
-                      </button>
-                    </div>
-                  </div>
-                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -1566,11 +1551,11 @@ export default function AdminDashboardPage() {
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                       Temporary Password (optional)
                     </label>
-                    <span className="text-[10px] text-adani-cyan font-semibold">Auto-generates unique if blank</span>
+                    <span className="text-[10px] text-adani-cyan font-semibold">Uses configured initial password if blank</span>
                   </div>
                   <input
-                    type="text"
-                    placeholder="Leave blank to auto-generate unique 12-char password"
+                    type="password"
+                    placeholder="Leave blank to use configured initial password"
                     value={invitePassword}
                     onChange={(e) => setInvitePassword(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
