@@ -97,9 +97,10 @@ class InMemoryFirebaseStore:
 class InMemoryDBSession:
     """Stateful fake AsyncSession backing User and AuditLog objects across requests."""
 
-    def __init__(self, users_store, audits_store, fail_on_commit: bool = False):
+    def __init__(self, users_store, audits_store, reset_reqs_store=None, fail_on_commit: bool = False):
         self.users_store = users_store
         self.audits_store = audits_store
+        self.reset_reqs_store = reset_reqs_store if reset_reqs_store is not None else []
         self.pending = []
         self.deleted = []
         self.fail_on_commit = fail_on_commit
@@ -107,18 +108,24 @@ class InMemoryDBSession:
     def add(self, obj):
         self.pending.append(obj)
 
+    async def flush(self):
+        return None
+
     async def delete(self, obj):
         self.deleted.append(obj)
 
     async def commit(self):
         if self.fail_on_commit:
             raise RuntimeError("Simulated PostgreSQL commit failure")
-        from app.models.user import User, AuditLog
+        from app.models.user import User, AuditLog, PasswordResetRequest
         for obj in self.pending:
             if isinstance(obj, User):
                 self.users_store[obj.email.lower()] = obj
             elif isinstance(obj, AuditLog):
                 self.audits_store.append(obj)
+            elif isinstance(obj, PasswordResetRequest):
+                if obj not in self.reset_reqs_store:
+                    self.reset_reqs_store.append(obj)
         for obj in self.deleted:
             if isinstance(obj, User):
                 self.users_store.pop(obj.email.lower(), None)
@@ -135,15 +142,31 @@ class InMemoryDBSession:
     async def execute(self, stmt):
         sql_str = str(stmt)
         params = stmt.compile().params
-        users = list(self.users_store.values())
-        matched = users
-        for k, v in params.items():
-            if "firebase_uid" in k:
-                matched = [u for u in matched if u.firebase_uid == v]
-            elif "email" in k:
-                matched = [u for u in matched if u.email.lower() == str(v).lower()]
-            elif "id" in k:
-                matched = [u for u in matched if str(u.id) == str(v)]
+        if "FROM password_reset_requests" in sql_str:
+            matched = list(self.reset_reqs_store)
+            for k, v in params.items():
+                if "email" in k:
+                    matched = [r for r in matched if r.email.lower() == str(v).lower()]
+                elif "status" in k:
+                    matched = [r for r in matched if r.status == v]
+                elif "id" in k:
+                    matched = [r for r in matched if str(r.id) == str(v)]
+        elif "FROM subjects" in sql_str or "FROM subject_enrolments" in sql_str or "FROM faculty_subject_assignments" in sql_str:
+            matched = []
+        else:
+            users = list(self.users_store.values())
+            matched = users
+            for k, v in params.items():
+                if "firebase_uid" in k:
+                    matched = [u for u in matched if u.firebase_uid == v]
+                elif "email" in k:
+                    matched = [u for u in matched if u.email.lower() == str(v).lower()]
+                elif "enrollment_number" in k:
+                    matched = [u for u in matched if getattr(u, "enrollment_number", None) == v]
+                elif "faculty_id" in k:
+                    matched = [u for u in matched if getattr(u, "faculty_id", None) == v]
+                elif "id" in k:
+                    matched = [u for u in matched if str(u.id) == str(v)]
 
         class _ScalarRes:
             def __init__(self, items):
@@ -164,6 +187,7 @@ def isolated_env():
     fb = InMemoryFirebaseStore()
     users_db = {}
     audits_db = []
+    reset_reqs_db = []
 
     admin_fb = fb.seed_user("fb-admin-1", "admin@gyaanlab.edu", "AdminPass@1", "admin")
     users_db["admin@gyaanlab.edu"] = User(
@@ -181,7 +205,7 @@ def isolated_env():
     state = {"fail_commit": False}
 
     async def override_get_db():
-        yield InMemoryDBSession(users_db, audits_db, fail_on_commit=state["fail_commit"])
+        yield InMemoryDBSession(users_db, audits_db, reset_reqs_db, fail_on_commit=state["fail_commit"])
 
     app.dependency_overrides[get_db] = override_get_db
 
@@ -324,7 +348,15 @@ def test_full_admin_create_first_login_change_and_reset_e2e(isolated_env):
     reset_sess = client.post("/api/v1/auth/session", headers={"Authorization": f"Bearer {reset_tok}"})
     assert reset_sess.status_code == 200
     assert reset_sess.json()["user"]["force_password_change"] is True
-    assert reset_sess.json()["user"]["status"] == "pending_first_login"
+    assert reset_sess.json()["user"]["status"] == "pending_password_change"
+
+    # Reusing temporary password during mandatory password change is rejected
+    reuse_res = client.post(
+        "/api/v1/auth/change-password",
+        headers={"Authorization": f"Bearer {reset_tok}"},
+        json={"current_password": "ResetTemp@99", "new_password": "ResetTemp@99", "confirm_password": "ResetTemp@99"},
+    )
+    assert reuse_res.status_code == 400
 
     # 20: Unauthorized student cannot reset another user's password
     unauth_reset = client.post(
@@ -349,3 +381,78 @@ def test_full_admin_create_first_login_change_and_reset_e2e(isolated_env):
     assert fail_res.status_code == 500
     assert fb.get_by_email("rollback@gyaanlab.edu") is None
     assert "rollback@gyaanlab.edu" not in users_db
+
+
+def test_forgot_password_autofill_and_bulk_preview_e2e(isolated_env):
+    client, fb, users_db, audits_db, state = isolated_env
+    admin_tok = fb.login_token("admin@gyaanlab.edu", "AdminPass@1")
+    admin_hdr = {"Authorization": f"Bearer {admin_tok}"}
+
+    # Intelligent autofill strips numeric suffixes & interprets dots/underscores/hyphens
+    s1 = client.post("/api/v1/admin/roster/suggest-profile", headers=admin_hdr, json={"email": "aarav.sharma24@dmiher.edu.in"})
+    assert s1.status_code == 200
+    assert s1.json()["suggested_full_name"] == "Aarav Sharma"
+    assert s1.json()["initials"] == "AS"
+
+    s2 = client.post("/api/v1/admin/roster/suggest-profile", headers=admin_hdr, json={"email": "priya_patel-99@gyaanlab.edu"})
+    assert s2.status_code == 200
+    assert s2.json()["suggested_full_name"] == "Priya Patel"
+
+    # Seed a student to test forgot-password + unique auto-reset without revoking the admin's own session
+    from app.models.user import User
+    s2_fb = fb.seed_user("fb-stud-2", "stud2@gyaanlab.edu", "OldPass@2", "student")
+    users_db["stud2@gyaanlab.edu"] = User(
+        id=uuid.uuid4(),
+        firebase_uid=s2_fb.uid,
+        email="stud2@gyaanlab.edu",
+        full_name="Student Two",
+        role="student",
+        status="active",
+        force_password_change=False,
+        auth_sync_status="synced",
+        created_at=datetime.now(timezone.utc),
+    )
+    stud2_old_tok = fb.login_token("stud2@gyaanlab.edu", "OldPass@2")
+
+    # Forgot password returns generic message for both existing and unknown emails (no enumeration)
+    fp1 = client.post("/api/v1/auth/forgot-password", json={"email": "stud2@gyaanlab.edu"})
+    fp2 = client.post("/api/v1/auth/forgot-password", json={"email": "unknown.person@gyaanlab.edu"})
+    assert fp1.status_code == 200 and fp2.status_code == 200
+    assert fp1.json()["message"] == fp2.json()["message"]
+
+    # Admin sees pending reset request and can issue a unique auto-generated temp password
+    reqs = client.get("/api/v1/admin/roster/reset-requests", headers=admin_hdr).json()["requests"]
+    assert len(reqs) == 1
+    assert reqs[0]["email"] == "stud2@gyaanlab.edu"
+    assert reqs[0]["status"] == "pending"
+
+    auto_reset = client.post(
+        f"/api/v1/admin/roster/{users_db['stud2@gyaanlab.edu'].id}/reset-password",
+        headers=admin_hdr,
+        json={},
+    )
+    assert auto_reset.status_code == 200
+    issued_temp = auto_reset.json()["temporary_password"]
+    assert len(issued_temp) >= 12
+    assert issued_temp != "Feat@123"
+
+    # Student's old session token is immediately revoked
+    revoked_check = client.post("/api/v1/auth/session", headers={"Authorization": f"Bearer {stud2_old_tok}"})
+    assert revoked_check.status_code == 401
+
+    # Pending reset request is now marked resolved
+    reqs_after = client.get("/api/v1/admin/roster/reset-requests", headers=admin_hdr).json()["requests"]
+    assert reqs_after[0]["status"] == "resolved"
+
+    # CSV bulk preview auto-suggests missing names and flags duplicates
+    csv_bytes = b"email,full_name,role\nnew.student07@gyaanlab.edu,,student\nadmin@gyaanlab.edu,Dup Admin,admin\n"
+    prev = client.post(
+        "/api/v1/admin/roster/bulk-preview",
+        headers=admin_hdr,
+        files={"file": ("cohort.csv", csv_bytes, "text/csv")},
+    )
+    assert prev.status_code == 200
+    rows = prev.json()["rows"]
+    assert rows[0]["full_name"] == "New Student"
+    assert rows[0]["valid"] is True
+    assert rows[1]["valid"] is False

@@ -7,6 +7,10 @@ import { RouteGuard } from "@/components/auth/RouteGuard";
 import { INITIAL_ROSTER_USERS, ManagedUser, mergeRosterLists } from "@/data/initialRoster";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ResetRequestsPanel, ResetRequestItem } from "@/components/admin/ResetRequestsPanel";
+import { ResetPasswordModal } from "@/components/admin/ResetPasswordModal";
+import { EditUserModal, SubjectOption } from "@/components/admin/EditUserModal";
+import { SmartBulkImportModal } from "@/components/admin/SmartBulkImportModal";
 import {
   Users,
   Shield,
@@ -72,18 +76,45 @@ export default function AdminDashboardPage() {
     details?: string;
   } | null>(null);
 
-  // Filters & search
+  // Filters, search, sorting & pagination
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<"all" | "student" | "faculty" | "admin">("all");
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "disabled" | "pending_first_login">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "disabled" | "pending_first_login" | "pending_password_change">("all");
+  const [departmentFilter, setDepartmentFilter] = useState("all");
+  const [batchFilter, setBatchFilter] = useState("all");
+  const [courseFilter, setCourseFilter] = useState("all");
+  const [sortBy, setSortBy] = useState<"full_name" | "role" | "status" | "created_at">("full_name");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 15;
+
+  // Subjects, reset requests, bulk selection & modals
+  const [subjectsList, setSubjectsList] = useState<SubjectOption[]>([]);
+  const [resetRequests, setResetRequests] = useState<ResetRequestItem[]>([]);
+  const [resetTarget, setResetTarget] = useState<{ id: string; email: string; full_name?: string } | null>(null);
+  const [editTarget, setEditTarget] = useState<ManagedUser | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkCourseId, setBulkCourseId] = useState("");
 
   // Modals & form state
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [showBulkModal, setShowBulkModal] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteName, setInviteName] = useState("");
+  const [inviteUsername, setInviteUsername] = useState("");
+  const [inviteInitials, setInviteInitials] = useState("");
+  const [nameManuallyEdited, setNameManuallyEdited] = useState(false);
   const [inviteRole, setInviteRole] = useState<"student" | "faculty" | "admin">("student");
-  const [invitePassword, setInvitePassword] = useState("Feat@123");
+  const [invitePassword, setInvitePassword] = useState("");
+  const [inviteEnrollment, setInviteEnrollment] = useState("");
+  const [inviteFacultyId, setInviteFacultyId] = useState("");
+  const [inviteDepartment, setInviteDepartment] = useState("");
+  const [inviteYear, setInviteYear] = useState("");
+  const [inviteSemester, setInviteSemester] = useState("");
+  const [inviteBatch, setInviteBatch] = useState("");
+  const [inviteDesignation, setInviteDesignation] = useState("");
+  const [inviteSubjects, setInviteSubjects] = useState<string[]>([]);
+  const [inviteIssuedTemp, setInviteIssuedTemp] = useState<string | null>(null);
   const [inviteSuccess, setInviteSuccess] = useState<string | null>(null);
   const [inviteAgeConsent, setInviteAgeConsent] = useState(false);
   const [csvContent, setCsvContent] = useState("");
@@ -155,43 +186,49 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleResetPassword = async (userId: string, email: string) => {
-    const chosenTemp = prompt(
-      `Enter a temporary password for ${email} (min 8 chars, upper, lower, number):`,
-      "Temp@2026"
-    );
-    if (!chosenTemp) return;
-    setResettingId(userId);
-    try {
-      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}/reset-password`, {
-        method: "POST",
-        headers: authHeaders(true),
-        body: JSON.stringify({ new_password: chosenTemp })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        alert(data.detail || `Password reset failed (HTTP ${res.status}).`);
-        return;
-      }
-      if (Array.isArray(data.users)) {
-        setUsersList(data.users);
-      }
-      if (Array.isArray(data.audit_logs)) {
-        setAuditLogs(data.audit_logs);
-      }
-      setSyncNotification({
-        message: data.message || `Password reset for ${email}. User must change password on next login.`,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-      });
-      alert(data.message || `Password reset for ${email}. User must change password on next login.`);
-    } catch (e: any) {
-      alert(e?.message || "Failed to reset password.");
-    } finally {
-      setResettingId(null);
-    }
+  const handleResetPassword = (userId: string, email: string, fullName?: string) => {
+    setResetTarget({ id: userId, email, full_name: fullName });
   };
 
-  // Fetch authoritative users & audit logs from backend on mount
+  const handleRejectResetRequest = async (requestId: string, email: string) => {
+    if (!confirm(`Reject password reset request for ${email}?`)) return;
+    try {
+      const res = await fetch(`${API_BASE}/admin/roster/reset-requests/${encodeURIComponent(requestId)}/reject`, {
+        method: "POST",
+        headers: authHeaders(false),
+      });
+      if (res.ok) {
+        setResetRequests((prev) => prev.map((r) => (r.id === requestId ? { ...r, status: "rejected" } : r)));
+      }
+    } catch {}
+  };
+
+  // Intelligent autofill when typing email in Invite Modal (never overwrites manual edits)
+  useEffect(() => {
+    if (!showInviteModal || !token) return;
+    const norm = inviteEmail.trim().toLowerCase();
+    if (!norm || !norm.includes("@") || !norm.split("@")[1]?.includes(".")) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`${API_BASE}/admin/roster/suggest-profile`, {
+          method: "POST",
+          headers: authHeaders(true),
+          body: JSON.stringify({ email: norm }),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!nameManuallyEdited && data.suggested_full_name) {
+          setInviteName(data.suggested_full_name);
+        }
+        if (data.suggested_username) setInviteUsername(data.suggested_username);
+        if (data.initials) setInviteInitials(data.initials);
+      } catch {}
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [inviteEmail, showInviteModal, token, nameManuallyEdited]);
+
+  // Fetch authoritative users, subjects, reset requests & audit logs from backend on mount
   useEffect(() => {
     setMounted(true);
     if ((role !== "admin" && profile?.role !== "admin") || !token) return;
@@ -206,22 +243,26 @@ export default function AdminDashboardPage() {
 
     const loadAuthoritativeRoster = async () => {
       try {
-        const res = await fetch(`${API_BASE}/admin/roster`, {
-          headers: authHeaders(false),
-        });
+        const [res, reqRes] = await Promise.all([
+          fetch(`${API_BASE}/admin/roster?limit=500`, { headers: authHeaders(false) }),
+          fetch(`${API_BASE}/admin/roster/reset-requests`, { headers: authHeaders(false) }),
+        ]);
         if (res.ok) {
           const data = await res.json();
           if (data.users && Array.isArray(data.users)) {
             const cleanUsers = data.users.filter((u: ManagedUser) => !DUMMY_EMAILS.has(u.email.toLowerCase()));
             setUsersList(cleanUsers);
           }
-          if (data.audit_logs) {
-            setAuditLogs(data.audit_logs);
-          }
+          if (Array.isArray(data.subjects)) setSubjectsList(data.subjects);
+          if (data.audit_logs) setAuditLogs(data.audit_logs);
           setIsRedisSynced(true);
           setLastDbSyncTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
         } else {
           setIsRedisSynced(false);
+        }
+        if (reqRes.ok) {
+          const rData = await reqRes.json();
+          if (Array.isArray(rData.requests)) setResetRequests(rData.requests);
         }
       } catch (err) {
         console.warn("[ROSTER] Backend connection error:", err);
@@ -299,7 +340,7 @@ export default function AdminDashboardPage() {
     }
 
     const tempPwd = invitePassword.trim();
-    if (tempPwd.length < 8 || !/[A-Z]/.test(tempPwd) || !/[a-z]/.test(tempPwd) || !/\d/.test(tempPwd)) {
+    if (tempPwd && (tempPwd.length < 8 || !/[A-Z]/.test(tempPwd) || !/[a-z]/.test(tempPwd) || !/\d/.test(tempPwd))) {
       alert("Temporary password must be at least 8 characters and include uppercase, lowercase, and a number.");
       return;
     }
@@ -307,8 +348,17 @@ export default function AdminDashboardPage() {
     const payload = {
       email: inviteEmail.trim().toLowerCase(),
       full_name: inviteName.trim(),
+      username: inviteUsername.trim() || undefined,
       role: inviteRole,
-      temporary_password: tempPwd,
+      temporary_password: tempPwd || undefined,
+      enrollment_number: inviteRole === "student" ? inviteEnrollment.trim() || undefined : undefined,
+      faculty_id: inviteRole === "faculty" ? inviteFacultyId.trim() || undefined : undefined,
+      department: inviteDepartment.trim() || undefined,
+      academic_year: inviteRole === "student" ? inviteYear.trim() || undefined : undefined,
+      semester: inviteRole === "student" ? inviteSemester.trim() || undefined : undefined,
+      batch: inviteRole === "student" ? inviteBatch.trim() || undefined : undefined,
+      designation: inviteRole === "faculty" ? inviteDesignation.trim() || undefined : undefined,
+      assigned_subject_ids: inviteSubjects,
       actor_email: user?.email || ""
     };
 
@@ -329,13 +379,21 @@ export default function AdminDashboardPage() {
       if (Array.isArray(data.audit_logs)) {
         setAuditLogs(data.audit_logs);
       }
+      setInviteIssuedTemp(data.temporary_password || null);
       setInviteSuccess(data.message || `User ${payload.email} created in Firebase Authentication and database.`);
       setInviteEmail("");
       setInviteName("");
-      setTimeout(() => {
-        setShowInviteModal(false);
-        setInviteSuccess(null);
-      }, 1800);
+      setInviteUsername("");
+      setNameManuallyEdited(false);
+      setInvitePassword("");
+      setInviteEnrollment("");
+      setInviteFacultyId("");
+      setInviteDepartment("");
+      setInviteYear("");
+      setInviteSemester("");
+      setInviteBatch("");
+      setInviteDesignation("");
+      setInviteSubjects([]);
     } catch (err: any) {
       alert(err?.message || "Failed to create user. Please check backend connectivity.");
     }
@@ -528,28 +586,73 @@ export default function AdminDashboardPage() {
   };
 
   const copySetupLink = (email: string, id: string) => {
-    const link = `http://localhost:3000/login?setup=${encodeURIComponent(email)}&invite=true`;
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const link = `${origin}/login?setup=${encodeURIComponent(email)}&invite=true`;
     navigator.clipboard.writeText(link);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const handleBulkAction = async (action: "activate" | "disable" | "assign_courses") => {
+    if (selectedIds.length === 0) return;
+    if (action === "assign_courses" && !bulkCourseId) {
+      alert("Select a course first.");
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/admin/roster/bulk-action`, {
+        method: "POST",
+        headers: authHeaders(true),
+        body: JSON.stringify({
+          user_ids: selectedIds,
+          action,
+          subject_ids: action === "assign_courses" ? [bulkCourseId] : [],
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Bulk action failed (HTTP ${res.status}).`);
+        return;
+      }
+      if (Array.isArray(data.users)) setUsersList(data.users);
+      if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+      setSelectedIds([]);
+    } catch (err: any) {
+      alert(err?.message || "Bulk action failed.");
+    }
+  };
+
+  const uniqueDepartments = Array.from(new Set(usersList.map((u) => u.department).filter(Boolean) as string[]));
+  const uniqueBatches = Array.from(new Set(usersList.map((u) => u.batch).filter(Boolean) as string[]));
+
   // Filtered Users
   const filteredUsers = usersList.filter((u) => {
+    const q = searchQuery.toLowerCase().trim();
     const matchesSearch =
-      u.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.full_name.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      u.email.toLowerCase().includes(q) ||
+      u.full_name.toLowerCase().includes(q) ||
+      (u.username || "").toLowerCase().includes(q) ||
+      (u.enrollment_number || "").toLowerCase().includes(q) ||
+      (u.faculty_id || "").toLowerCase().includes(q);
     const matchesRole = roleFilter === "all" || u.role === roleFilter;
     const matchesStatus = statusFilter === "all" || u.status === statusFilter;
-    return matchesSearch && matchesRole && matchesStatus;
+    const matchesDept = departmentFilter === "all" || (u.department || "") === departmentFilter;
+    const matchesBatch = batchFilter === "all" || (u.batch || "") === batchFilter;
+    const matchesCourse = courseFilter === "all" || (u.assigned_subject_ids || []).includes(courseFilter);
+    return matchesSearch && matchesRole && matchesStatus && matchesDept && matchesBatch && matchesCourse;
   });
 
-  // Strict Alphabetical Sorting ($A -> Z$) by Full Name (case-insensitive, fallback to email)
   const sortedUsers = [...filteredUsers].sort((a, b) => {
-    const nameA = (a.full_name || a.email || "").toLowerCase().trim();
-    const nameB = (b.full_name || b.email || "").toLowerCase().trim();
-    return nameA.localeCompare(nameB, undefined, { sensitivity: "base" });
+    const valA = String((a as any)[sortBy] || a.email || "").toLowerCase().trim();
+    const valB = String((b as any)[sortBy] || b.email || "").toLowerCase().trim();
+    const cmp = valA.localeCompare(valB, undefined, { sensitivity: "base" });
+    return sortDir === "asc" ? cmp : -cmp;
   });
+
+  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const pagedUsers = sortedUsers.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   const totalStudents = usersList.filter((u) => u.role === "student").length;
   const totalFaculty = usersList.filter((u) => u.role === "faculty").length;
@@ -826,6 +929,59 @@ export default function AdminDashboardPage() {
         {/* TAB 1: USERS DIRECTORY */}
         {activeTab === "users" && (
           <div className="space-y-4">
+            <ResetRequestsPanel
+              requests={resetRequests}
+              onApproveReset={(reqEmail) => {
+                const match = usersList.find((u) => u.email.toLowerCase() === reqEmail.toLowerCase());
+                if (match) setResetTarget({ id: match.id, email: match.email, full_name: match.full_name });
+              }}
+              onRejectRequest={handleRejectResetRequest}
+            />
+
+            {selectedIds.length > 0 && (
+              <div className="bg-adani-navy text-white px-4 py-2.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="font-bold">{selectedIds.length} user(s) selected</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleBulkAction("activate")}
+                    className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold cursor-pointer"
+                  >
+                    Activate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleBulkAction("disable")}
+                    className="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 font-bold cursor-pointer"
+                  >
+                    Disable
+                  </button>
+                  {subjectsList.length > 0 && (
+                    <>
+                      <select
+                        value={bulkCourseId}
+                        onChange={(e) => setBulkCourseId(e.target.value)}
+                        className="px-2 py-1 rounded-lg bg-white text-slate-900 font-semibold"
+                      >
+                        <option value="">Assign course...</option>
+                        {subjectsList.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.short_name} ({s.course_code})
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleBulkAction("assign_courses")}
+                        className="px-3 py-1 rounded-lg bg-adani-cyan text-white font-bold cursor-pointer"
+                      >
+                        Apply Course
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
             {/* Search and Filters Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-slate-200 p-3 rounded-xl shadow-sm">
               <div className="relative w-full sm:w-80">
@@ -839,10 +995,10 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <select
                   value={roleFilter}
-                  onChange={(e) => setRoleFilter(e.target.value as any)}
+                  onChange={(e) => { setRoleFilter(e.target.value as any); setCurrentPage(1); }}
                   className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-adani-cyan"
                 >
                   <option value="all">All Roles</option>
@@ -853,12 +1009,48 @@ export default function AdminDashboardPage() {
 
                 <select
                   value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value as any)}
+                  onChange={(e) => { setStatusFilter(e.target.value as any); setCurrentPage(1); }}
                   className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-adani-cyan"
                 >
-                  <option value="all">All Users</option>
-                  <option value="active">Active (Enabled)</option>
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="pending_first_login">Pending 1st Login</option>
+                  <option value="pending_password_change">Pending Reset Change</option>
+                  <option value="disabled">Disabled</option>
                 </select>
+
+                {uniqueDepartments.length > 0 && (
+                  <select
+                    value={departmentFilter}
+                    onChange={(e) => { setDepartmentFilter(e.target.value); setCurrentPage(1); }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold"
+                  >
+                    <option value="all">All Depts</option>
+                    {uniqueDepartments.map((d) => <option key={d} value={d}>{d}</option>)}
+                  </select>
+                )}
+
+                {uniqueBatches.length > 0 && (
+                  <select
+                    value={batchFilter}
+                    onChange={(e) => { setBatchFilter(e.target.value); setCurrentPage(1); }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold"
+                  >
+                    <option value="all">All Batches</option>
+                    {uniqueBatches.map((b) => <option key={b} value={b}>{b}</option>)}
+                  </select>
+                )}
+
+                {subjectsList.length > 0 && (
+                  <select
+                    value={courseFilter}
+                    onChange={(e) => { setCourseFilter(e.target.value); setCurrentPage(1); }}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold"
+                  >
+                    <option value="all">All Courses</option>
+                    {subjectsList.map((s) => <option key={s.id} value={s.id}>{s.short_name}</option>)}
+                  </select>
+                )}
               </div>
             </div>
 
@@ -868,23 +1060,62 @@ export default function AdminDashboardPage() {
                 <table className="w-full text-left text-xs text-slate-700">
                   <thead className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
                     <tr>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">User</th>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Assigned Role</th>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Status &amp; Sync</th>
+                      <th className="px-3 py-3.5 w-8">
+                        <input
+                          type="checkbox"
+                          checked={pagedUsers.length > 0 && pagedUsers.every((u) => selectedIds.includes(u.id))}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedIds(Array.from(new Set([...selectedIds, ...pagedUsers.map((u) => u.id)])));
+                            } else {
+                              const pageSet = new Set(pagedUsers.map((u) => u.id));
+                              setSelectedIds(selectedIds.filter((id) => !pageSet.has(id)));
+                            }
+                          }}
+                        />
+                      </th>
+                      <th
+                        className="px-5 py-3.5 text-left whitespace-nowrap cursor-pointer hover:text-slate-800"
+                        onClick={() => { setSortBy("full_name"); setSortDir(sortBy === "full_name" && sortDir === "asc" ? "desc" : "asc"); }}
+                      >
+                        User {sortBy === "full_name" ? (sortDir === "asc" ? "↑" : "↓") : ""}
+                      </th>
+                      <th
+                        className="px-5 py-3.5 text-left whitespace-nowrap cursor-pointer hover:text-slate-800"
+                        onClick={() => { setSortBy("role"); setSortDir(sortBy === "role" && sortDir === "asc" ? "desc" : "asc"); }}
+                      >
+                        Assigned Role
+                      </th>
+                      <th
+                        className="px-5 py-3.5 text-left whitespace-nowrap cursor-pointer hover:text-slate-800"
+                        onClick={() => { setSortBy("status"); setSortDir(sortBy === "status" && sortDir === "asc" ? "desc" : "asc"); }}
+                      >
+                        Status &amp; Sync
+                      </th>
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">Password Status &amp; Audit</th>
                       <th className="px-5 py-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {sortedUsers.length === 0 ? (
+                    {pagedUsers.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="px-5 py-8 text-center text-slate-400 italic">
+                        <td colSpan={6} className="px-5 py-8 text-center text-slate-400 italic">
                           No users found matching your search criteria.
                         </td>
                       </tr>
                     ) : (
-                      sortedUsers.map((u) => (
+                      pagedUsers.map((u) => (
                         <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
+                          <td className="px-3 py-3.5 align-middle">
+                            <input
+                              type="checkbox"
+                              checked={selectedIds.includes(u.id)}
+                              onChange={(e) => {
+                                if (e.target.checked) setSelectedIds([...selectedIds, u.id]);
+                                else setSelectedIds(selectedIds.filter((id) => id !== u.id));
+                              }}
+                            />
+                          </td>
                           <td className="px-5 py-3.5 align-middle whitespace-nowrap">
                             <div className="flex flex-col gap-1">
                               <span className="font-bold text-slate-900 block leading-snug">{u.full_name}</span>
@@ -964,10 +1195,10 @@ export default function AdminDashboardPage() {
 
                               {u.email !== "jthakre62@gmail.com" && u.email !== "aryagawate5@gmail.com" && (
                                 <button
-                                  onClick={() => handleResetPassword(u.id, u.email)}
+                                  onClick={() => handleResetPassword(u.id, u.email, u.full_name)}
                                   disabled={resettingId === u.id}
                                   className="px-2.5 py-1 text-[10px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer"
-                                  title="Reset temporary password in Firebase Auth"
+                                  title="Issue new temporary password in Firebase Auth"
                                 >
                                   <RotateCcw className="w-3 h-3" />
                                   {resettingId === u.id ? "..." : "Reset"}
@@ -976,7 +1207,14 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="px-5 py-3.5 align-middle text-right whitespace-nowrap">
-                            <div className="flex items-center justify-end">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setEditTarget(u)}
+                                className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer"
+                              >
+                                Edit
+                              </button>
                               {u.email === "jthakre62@gmail.com" || u.email === "aryagawate5@gmail.com" ? (
                                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 whitespace-nowrap inline-flex items-center">
                                   Protected Admin
@@ -999,6 +1237,31 @@ export default function AdminDashboardPage() {
                   </tbody>
                 </table>
               </div>
+              {totalPages > 1 && (
+                <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                  <span>
+                    Page <strong>{safePage}</strong> of <strong>{totalPages}</strong> ({sortedUsers.length} users)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      className="px-3 py-1 rounded-lg border border-slate-200 bg-white font-bold disabled:opacity-40 cursor-pointer"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      className="px-3 py-1 rounded-lg border border-slate-200 bg-white font-bold disabled:opacity-40 cursor-pointer"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1114,26 +1377,40 @@ export default function AdminDashboardPage() {
             </div>
 
             {inviteSuccess ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                {inviteSuccess}
+              <div className="space-y-3">
+                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-semibold flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                  {inviteSuccess}
+                </div>
+                {inviteIssuedTemp && (
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1.5">
+                    <p className="font-bold">One-Time Temporary Password (Copy Now — Not Stored):</p>
+                    <div className="font-mono font-bold bg-white border border-amber-300 rounded-lg px-3 py-2 flex items-center justify-between">
+                      <span>{inviteIssuedTemp}</span>
+                      <button
+                        type="button"
+                        onClick={() => navigator.clipboard.writeText(inviteIssuedTemp)}
+                        className="text-adani-navy text-[11px] font-sans font-bold cursor-pointer"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowInviteModal(false);
+                    setInviteSuccess(null);
+                    setInviteIssuedTemp(null);
+                  }}
+                  className="w-full py-2 rounded-xl bg-adani-navy text-white text-xs font-bold cursor-pointer"
+                >
+                  Done
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleInviteUser} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Priyansh Shah"
-                    value={inviteName}
-                    onChange={(e) => setInviteName(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
-                  />
-                </div>
-
+              <form onSubmit={handleInviteUser} className="space-y-3 max-h-[75vh] overflow-y-auto pr-1">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Institutional Email
@@ -1141,11 +1418,42 @@ export default function AdminDashboardPage() {
                   <input
                     type="email"
                     required
-                    placeholder="student@adani.edu.in"
+                    placeholder="aarav.sharma@dmiher.edu.in"
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Full Name {inviteInitials ? `(${inviteInitials})` : ""}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Auto-suggested from email"
+                      value={inviteName}
+                      onChange={(e) => {
+                        setNameManuallyEdited(true);
+                        setInviteName(e.target.value);
+                      }}
+                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Username
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Auto-generated"
+                      value={inviteUsername}
+                      onChange={(e) => setInviteUsername(e.target.value)}
+                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -1157,28 +1465,116 @@ export default function AdminDashboardPage() {
                     onChange={(e) => setInviteRole(e.target.value as any)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan font-semibold"
                   >
-                    <option value="student">Student Candidate (AIDS 12605.1)</option>
+                    <option value="student">Student Candidate</option>
                     <option value="faculty">Faculty Instructor</option>
                     <option value="admin">Administrator</option>
                   </select>
                 </div>
 
+                {inviteRole === "student" && (
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <input
+                      type="text"
+                      placeholder="Enrollment Number"
+                      value={inviteEnrollment}
+                      onChange={(e) => setInviteEnrollment(e.target.value)}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Department (e.g. AI & DS)"
+                      value={inviteDepartment}
+                      onChange={(e) => setInviteDepartment(e.target.value)}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Academic Year (e.g. 2026-27)"
+                      value={inviteYear}
+                      onChange={(e) => setInviteYear(e.target.value)}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Semester / Batch"
+                      value={inviteBatch || inviteSemester}
+                      onChange={(e) => { setInviteBatch(e.target.value); setInviteSemester(e.target.value); }}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"
+                    />
+                  </div>
+                )}
+
+                {inviteRole === "faculty" && (
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <input
+                      type="text"
+                      placeholder="Faculty ID"
+                      value={inviteFacultyId}
+                      onChange={(e) => setInviteFacultyId(e.target.value)}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Department"
+                      value={inviteDepartment}
+                      onChange={(e) => setInviteDepartment(e.target.value)}
+                      className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Designation (e.g. Assoc. Prof)"
+                      value={inviteDesignation}
+                      onChange={(e) => setInviteDesignation(e.target.value)}
+                      className="col-span-2 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"
+                    />
+                  </div>
+                )}
+
+                {inviteRole !== "admin" && subjectsList.length > 0 && (
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                      Assign Courses / Subjects
+                    </label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {subjectsList.map((s) => {
+                        const checked = inviteSubjects.includes(s.id);
+                        return (
+                          <button
+                            type="button"
+                            key={s.id}
+                            onClick={() =>
+                              setInviteSubjects((prev) =>
+                                prev.includes(s.id) ? prev.filter((id) => id !== s.id) : [...prev, s.id]
+                              )
+                            }
+                            className={`px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                              checked
+                                ? "bg-adani-navy text-white border-adani-navy"
+                                : "bg-slate-50 text-slate-600 border-slate-200"
+                            }`}
+                          >
+                            {s.short_name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      Initial Temporary Password
+                      Temporary Password (optional)
                     </label>
-                    <span className="text-[10px] text-adani-cyan font-semibold">User must change on 1st login</span>
+                    <span className="text-[10px] text-adani-cyan font-semibold">Auto-generates unique if blank</span>
                   </div>
                   <input
                     type="text"
+                    placeholder="Leave blank to auto-generate unique 12-char password"
                     value={invitePassword}
                     onChange={(e) => setInvitePassword(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
                   />
-                  <p className="text-[10px] text-slate-500 mt-1">
-                    Standard institutional default is <strong className="font-mono text-slate-800">Feat@123</strong>. Password remains visible to admin in console.
-                  </p>
                 </div>
 
                 {inviteRole === "student" && (
@@ -1219,107 +1615,51 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* BULK CSV IMPORT MODAL */}
-      {showBulkModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 max-w-lg w-full shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-                Bulk CSV Roster Import
-              </h3>
-              <button
-                onClick={() => setShowBulkModal(false)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-bold"
-              >
-                ✕
-              </button>
-            </div>
+      {/* SMART CSV/XLSX BULK IMPORT MODAL */}
+      <SmartBulkImportModal
+        isOpen={showBulkModal}
+        apiBase={API_BASE}
+        token={token}
+        onClose={() => setShowBulkModal(false)}
+        onCompleted={(data) => {
+          if (Array.isArray(data.users)) setUsersList(data.users);
+          if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+        }}
+      />
 
-            {inviteSuccess ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                {inviteSuccess}
-              </div>
-            ) : (
-              <form onSubmit={handleBulkUpload} className="space-y-4">
-                <p className="text-xs text-slate-600">
-                  Import students and faculty directly from your laptop. Upload a <code className="text-adani-purple font-bold">.csv</code> file or paste records. Existing database duplicates are automatically detected and skipped.
-                </p>
+      {/* RESET PASSWORD MODAL */}
+      <ResetPasswordModal
+        target={resetTarget}
+        authHeaders={authHeaders}
+        apiBase={API_BASE}
+        onClose={() => setResetTarget(null)}
+        onSuccess={(data) => {
+          if (Array.isArray(data.users)) setUsersList(data.users);
+          if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+          if (resetTarget) {
+            setResetRequests((prev) =>
+              prev.map((r) =>
+                r.email.toLowerCase() === resetTarget.email.toLowerCase() && r.status === "pending"
+                  ? { ...r, status: "resolved" }
+                  : r
+              )
+            );
+          }
+        }}
+      />
 
-                {/* Laptop CSV File Picker & Drop Zone */}
-                <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 hover:border-adani-cyan rounded-2xl bg-slate-50/80 hover:bg-cyan-50/30 transition-all cursor-pointer group select-none">
-                  <input
-                    type="file"
-                    accept=".csv,text/csv"
-                    onChange={handleFileSelect}
-                    className="hidden"
-                  />
-                  <UploadCloud className="w-7 h-7 text-slate-400 group-hover:text-adani-cyan mb-1.5 transition-colors" />
-                  <span className="text-xs font-bold text-slate-800 group-hover:text-adani-cyan">
-                    {uploadedFileName ? `File Loaded: ${uploadedFileName}` : "Browse CSV file from computer"}
-                  </span>
-                  <span className="text-[11px] text-slate-400 mt-0.5">
-                    Supports columns: (name, email, role) or (email, name)
-                  </span>
-                </label>
-
-                {/* File Parsing Analysis Badge */}
-                {uploadedFileName && (
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-100 rounded-xl text-xs">
-                    <span className="font-semibold text-slate-700">Roster Analysis:</span>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[11px]">
-                        +{newCount} New Active Users
-                      </span>
-                      {duplicateCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[11px]">
-                          {duplicateCount} Duplicates Skipped
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-                    <span>Or paste/edit CSV records manually:</span>
-                  </div>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder={"Aarav Shah, aarav.s@adani.edu.in, student\nDiya Patel, diya.p@adani.edu.in, student"}
-                    value={csvContent}
-                    onChange={(e) => setCsvContent(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-adani-cyan"
-                  />
-                </div>
-
-                <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowBulkModal(false);
-                      setUploadedFileName(null);
-                      setDuplicateCount(0);
-                      setNewCount(0);
-                    }}
-                    className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-colors shadow-sm cursor-pointer"
-                  >
-                    Store Directly in Database
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+      {/* EDIT USER PROFILE MODAL */}
+      <EditUserModal
+        user={editTarget}
+        subjects={subjectsList}
+        apiBase={API_BASE}
+        authHeaders={authHeaders}
+        onClose={() => setEditTarget(null)}
+        onSaved={(data) => {
+          if (Array.isArray(data.users)) setUsersList(data.users);
+          if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+        }}
+      />
     </div>
     </RouteGuard>
   );
