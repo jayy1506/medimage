@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     FIREBASE_SERVICE_ACCOUNT_B64: str = ""
     FIREBASE_PROJECT_ID: str = ""
     FIREBASE_API_KEY: str = ""
+    FIREBASE_AUTH_DOMAIN: str = ""
+    FIREBASE_STORAGE_BUCKET: str = ""
+    FIREBASE_MESSAGING_SENDER_ID: str = ""
+    FIREBASE_APP_ID: str = ""
+    FIREBASE_MEASUREMENT_ID: str = ""
 
     # Upstash Redis
     UPSTASH_REDIS_REST_URL: str = ""

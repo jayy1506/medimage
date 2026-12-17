@@ -23,6 +23,54 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 _LOOKUP_RATE_LIMIT: Dict[str, List[float]] = defaultdict(list)
 
 
+@router.get("/firebase-config")
+async def get_public_firebase_config():
+    """
+    Returns ONLY public Firebase Web SDK configuration from runtime environment variables.
+    Never exposes service account credentials, private keys, or dummy fallback keys.
+    """
+    import os
+    from app.core.config import settings
+
+    api_key = (settings.FIREBASE_API_KEY or os.getenv("NEXT_PUBLIC_FIREBASE_API_KEY") or "").strip()
+    project_id = (settings.FIREBASE_PROJECT_ID or os.getenv("NEXT_PUBLIC_FIREBASE_PROJECT_ID") or "").strip()
+    if not api_key or not project_id or "Dummy" in api_key:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Firebase Web configuration is not configured on the server.",
+        )
+
+    auth_domain = (
+        settings.FIREBASE_AUTH_DOMAIN
+        or os.getenv("NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN")
+        or f"{project_id}.firebaseapp.com"
+    ).strip()
+    storage_bucket = (
+        settings.FIREBASE_STORAGE_BUCKET
+        or os.getenv("NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET")
+        or f"{project_id}.firebasestorage.app"
+    ).strip()
+    messaging_sender_id = (
+        settings.FIREBASE_MESSAGING_SENDER_ID
+        or os.getenv("NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID")
+        or ""
+    ).strip()
+    app_id = (settings.FIREBASE_APP_ID or os.getenv("NEXT_PUBLIC_FIREBASE_APP_ID") or "").strip()
+    measurement_id = (
+        settings.FIREBASE_MEASUREMENT_ID or os.getenv("NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID") or ""
+    ).strip()
+
+    return {
+        "apiKey": api_key,
+        "authDomain": auth_domain,
+        "projectId": project_id,
+        "storageBucket": storage_bucket,
+        "messagingSenderId": messaging_sender_id,
+        "appId": app_id,
+        "measurementId": measurement_id,
+    }
+
+
 @router.get("/lookup-name")
 async def lookup_display_name(
     email: str,

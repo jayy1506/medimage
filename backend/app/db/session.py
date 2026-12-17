@@ -24,16 +24,29 @@ def get_async_database_url_and_args(raw_url: str):
         url = "postgresql+asyncpg://" + url[len("postgresql://"):]
 
     connect_args = {}
+    import ssl as _ssl
+
+    def _no_verify_ssl_ctx():
+        ctx = _ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = _ssl.CERT_NONE
+        return ctx
+
     if "sslmode=" in url:
         parsed = urlparse(url)
         query = parse_qs(parsed.query)
         sslmode_val = query.pop("sslmode", [""])[0]
         new_query = urlencode(query, doseq=True)
         url = urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, parsed.fragment))
-        if sslmode_val in ("require", "verify-ca", "verify-full", "prefer"):
+        if sslmode_val in ("verify-ca", "verify-full"):
             connect_args["ssl"] = True
+        elif sslmode_val in ("require", "prefer"):
+            connect_args["ssl"] = _no_verify_ssl_ctx()
     elif "supabase" in url or "neon.tech" in url or "render.com" in url or "pooler" in url:
-        connect_args["ssl"] = True
+        connect_args["ssl"] = _no_verify_ssl_ctx()
+
+    if ":6543/" in url:
+        connect_args["statement_cache_size"] = 0
 
     return url, connect_args
 

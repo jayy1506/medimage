@@ -64,12 +64,19 @@ async def _keep_render_alive():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if settings.ENVIRONMENT.strip().lower() == "production" and (
-        os.getenv("FIREBASE_AUTH_EMULATOR_HOST") or settings.LEXI_MOCK_MODE
-    ):
-        raise RuntimeError(
-            "SECURITY BLOCK: FIREBASE_AUTH_EMULATOR_HOST and LEXI_MOCK_MODE cannot be enabled in production."
-        )
+    if settings.ENVIRONMENT.strip().lower() == "production":
+        if os.getenv("FIREBASE_AUTH_EMULATOR_HOST") or settings.LEXI_MOCK_MODE:
+            raise RuntimeError(
+                "SECURITY BLOCK: FIREBASE_AUTH_EMULATOR_HOST and LEXI_MOCK_MODE cannot be enabled in production."
+            )
+        from app.core.firebase_admin import get_firebase_app, has_firebase_admin_credentials
+        if not settings.FIREBASE_API_KEY or not settings.FIREBASE_PROJECT_ID:
+            raise RuntimeError("STARTUP BLOCK: FIREBASE_API_KEY and FIREBASE_PROJECT_ID are required in production.")
+        if not has_firebase_admin_credentials():
+            raise RuntimeError("STARTUP BLOCK: FIREBASE_SERVICE_ACCOUNT_B64 is required in production.")
+        if not settings.DATABASE_URL or "localhost" in settings.DATABASE_URL or "127.0.0.1" in settings.DATABASE_URL:
+            raise RuntimeError("STARTUP BLOCK: Hosted PostgreSQL DATABASE_URL is required in production.")
+        get_firebase_app()
     task = asyncio.create_task(_keep_render_alive())
     yield
     task.cancel()

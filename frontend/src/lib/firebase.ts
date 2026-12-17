@@ -1,77 +1,85 @@
-import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getAuth, Auth, setPersistence, browserSessionPersistence, connectAuthEmulator } from "firebase/auth";
+import { initializeApp, getApps, getApp, FirebaseApp, FirebaseOptions } from "firebase/app";
+import {
+  getAuth,
+  Auth,
+  setPersistence,
+  browserSessionPersistence,
+  connectAuthEmulator,
+} from "firebase/auth";
 
-// Safe build-time dummy fallback to ensure Next.js static page prerendering succeeds
-// in CI / Docker / Render environments where runtime secrets are not yet injected.
-const BUILD_FALLBACK_API_KEY = "AIzaSyDummyKeyForStaticPrerenderingBuild123";
-const BUILD_FALLBACK_PROJECT_ID = "medimage-build";
+let _app: FirebaseApp | null = null;
+let _auth: Auth | null = null;
+let _initPromise: Promise<Auth> | null = null;
 
-const resolvedApiKey =
-  process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
-  process.env.FIREBASE_API_KEY ||
-  BUILD_FALLBACK_API_KEY;
-
-const resolvedProjectId =
-  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-  process.env.FIREBASE_PROJECT_ID ||
-  BUILD_FALLBACK_PROJECT_ID;
-
-const firebaseConfig = {
-  apiKey: resolvedApiKey,
-  authDomain:
-    process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ||
-    process.env.FIREBASE_AUTH_DOMAIN ||
-    `${resolvedProjectId}.firebaseapp.com`,
-  projectId: resolvedProjectId,
-  storageBucket:
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
-    process.env.FIREBASE_STORAGE_BUCKET ||
-    `${resolvedProjectId}.firebasestorage.app`,
-  messagingSenderId:
-    process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ||
-    process.env.FIREBASE_MESSAGING_SENDER_ID ||
-    "1234567890",
-  appId:
-    process.env.NEXT_PUBLIC_FIREBASE_APP_ID ||
-    process.env.FIREBASE_APP_ID ||
-    "1:1234567890:web:abcdef123456",
-  measurementId:
-    process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID ||
-    process.env.FIREBASE_MEASUREMENT_ID ||
-    ""
-};
-
-if (typeof window !== "undefined" && resolvedApiKey === BUILD_FALLBACK_API_KEY) {
-  console.info("[Auth] Initializing in institutional roster authentication mode.");
+function buildEnvConfig(): FirebaseOptions | null {
+  const apiKey = (process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "").trim();
+  const projectId = (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "").trim();
+  if (!apiKey || !projectId || apiKey.includes("Dummy")) {
+    return null;
+  }
+  return {
+    apiKey,
+    authDomain:
+      (process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "").trim() ||
+      `${projectId}.firebaseapp.com`,
+    projectId,
+    storageBucket:
+      (process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "").trim() ||
+      `${projectId}.firebasestorage.app`,
+    messagingSenderId: (process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "").trim() || undefined,
+    appId: (process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "").trim() || undefined,
+    measurementId: (process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "").trim() || undefined,
+  };
 }
 
-let app: FirebaseApp;
-let auth: Auth;
-
-try {
-  app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-  auth = getAuth(app);
+function initWithOptions(config: FirebaseOptions): Auth {
+  if (_auth) return _auth;
+  _app = getApps().length > 0 ? getApp() : initializeApp(config);
+  _auth = getAuth(_app);
   if (
     typeof window !== "undefined" &&
     process.env.NODE_ENV === "development" &&
     process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST
   ) {
     const emulatorHost = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST.replace(/^https?:\/\//, "");
-    connectAuthEmulator(auth, `http://${emulatorHost}`, { disableWarnings: true });
+    connectAuthEmulator(_auth, `http://${emulatorHost}`, { disableWarnings: true });
   }
   if (typeof window !== "undefined") {
-    setPersistence(auth, browserSessionPersistence).catch(() => {});
+    setPersistence(_auth, browserSessionPersistence).catch(() => {});
   }
-} catch (error) {
-  console.warn("[Firebase] Warning during Auth initialization, falling back to safe placeholder app:", error);
-  const fallbackConfig = {
-    apiKey: BUILD_FALLBACK_API_KEY,
-    authDomain: `${BUILD_FALLBACK_PROJECT_ID}.firebaseapp.com`,
-    projectId: BUILD_FALLBACK_PROJECT_ID,
-    appId: "1:1234567890:web:fallback",
-  };
-  app = getApps().length > 0 ? getApp() : initializeApp(fallbackConfig, "prerender-fallback-app");
-  auth = getAuth(app);
+  return _auth;
 }
 
-export { app, auth };
+export async function ensureFirebaseAuth(): Promise<Auth> {
+  if (_auth) return _auth;
+  if (_initPromise) return _initPromise;
+
+  _initPromise = (async () => {
+    const envConfig = buildEnvConfig();
+    if (envConfig) {
+      return initWithOptions(envConfig);
+    }
+
+    if (typeof window === "undefined") {
+      throw new Error("Firebase client Auth cannot be initialized during SSR without public env config.");
+    }
+
+    const res = await fetch("/api/v1/auth/firebase-config", { cache: "no-store" });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Failed to load Firebase configuration (HTTP ${res.status})`);
+    }
+    const runtimeConfig = (await res.json()) as FirebaseOptions;
+    if (!runtimeConfig?.apiKey || !runtimeConfig?.projectId) {
+      throw new Error("Incomplete public Firebase Web configuration returned by server.");
+    }
+    return initWithOptions(runtimeConfig);
+  })().catch((err) => {
+    _initPromise = null;
+    throw err;
+  });
+
+  return _initPromise;
+}
+
+export { _app as app, _auth as auth };

@@ -23,23 +23,35 @@ def get_firebase_app() -> firebase_admin.App:
     b64_creds = settings.FIREBASE_SERVICE_ACCOUNT_B64
     creds_path = os.environ.get("FIREBASE_SERVICE_ACCOUNT_PATH", "serviceAccountKey.json")
 
+    expected_project = (settings.FIREBASE_PROJECT_ID or "medimage-ca668").strip()
+
     if b64_creds:
         try:
             cred_dict = json.loads(base64.b64decode(b64_creds).decode("utf-8"))
-            cred = credentials.Certificate(cred_dict)
-            _firebase_app = firebase_admin.initialize_app(cred)
-            return _firebase_app
         except Exception as e:
-            print(f"[FIREBASE_ADMIN] Warning: Failed to parse b64 credentials: {e}")
+            raise RuntimeError(f"[FIREBASE_ADMIN] Failed to parse FIREBASE_SERVICE_ACCOUNT_B64: {e}") from e
+        sa_project = (cred_dict.get("project_id") or "").strip()
+        if expected_project and sa_project != expected_project:
+            raise RuntimeError(
+                f"[FIREBASE_ADMIN] Service account project_id '{sa_project}' does not match expected '{expected_project}'."
+            )
+        cred = credentials.Certificate(cred_dict)
+        _firebase_app = firebase_admin.initialize_app(cred)
+        return _firebase_app
 
     if os.path.exists(creds_path):
         cred = credentials.Certificate(creds_path)
         _firebase_app = firebase_admin.initialize_app(cred)
         return _firebase_app
 
-    # Fallback to default app credentials or mock mode in test environment
+    if settings.ENVIRONMENT.strip().lower() == "production" and not os.environ.get("FIREBASE_AUTH_EMULATOR_HOST"):
+        raise RuntimeError(
+            "[FIREBASE_ADMIN] FIREBASE_SERVICE_ACCOUNT_B64 or serviceAccountKey.json is required in production."
+        )
+
+    # Fallback to projectId-only initialization in local non-privileged dev/test mode
     try:
-        _firebase_app = firebase_admin.initialize_app(options={"projectId": settings.FIREBASE_PROJECT_ID})
+        _firebase_app = firebase_admin.initialize_app(options={"projectId": expected_project})
     except Exception as e:
         print(f"[FIREBASE_ADMIN] Notice: Initialized in mock/dev mode ({e})")
 
