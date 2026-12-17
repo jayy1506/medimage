@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     # Optional Application-Layer Network Packet Encryption (AES-256-GCM)
     PACKET_ENCRYPTION_KEY: str = ""
 
+    # Configured Initial Temporary Password (server-side only; never stored in DB or frontend)
+    INITIAL_TEMPORARY_PASSWORD: str = "Feat@123"
+
     @property
     def cors_origins(self) -> List[str]:
         return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]

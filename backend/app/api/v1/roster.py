@@ -28,7 +28,8 @@ from app.core.firebase_admin import (
     update_firebase_user_password,
     verify_firebase_token,
 )
-from app.core.password_policy import generate_unique_temp_password, validate_password_policy
+from app.core.config import settings
+from app.core.password_policy import validate_password_policy
 from app.db.session import get_db
 from app.models.subject import FacultySubjectAssignment, Subject, SubjectEnrolment
 from app.models.user import AuditLog, PasswordResetRequest, User
@@ -492,7 +493,7 @@ async def _provision_single_user(
     if role not in ("student", "faculty", "admin"):
         raise ValueError("Role must be student, faculty, or admin.")
 
-    chosen_pwd = (temp_password or "").strip() or generate_unique_temp_password(12)
+    chosen_pwd = (temp_password or "").strip() or settings.INITIAL_TEMPORARY_PASSWORD
     ok_pwd, pwd_err = validate_password_policy(chosen_pwd, require_not_default=False)
     if not ok_pwd:
         raise ValueError(pwd_err)
@@ -646,7 +647,6 @@ async def add_roster_user(
     return {
         "status": "success",
         "message": f"Successfully created {payload.role} {email_clean}. Must change password on first login.",
-        "temporary_password": issued_pwd,
         "setup_link": setup_link,
         "user": serialized,
         "users": users,
@@ -862,7 +862,6 @@ async def bulk_add_roster_users(
                 "row_index": idx,
                 "email": email_clean,
                 "firebase_uid": new_user.firebase_uid,
-                "temporary_password": issued_pwd,
             })
         except FileExistsError:
             skipped_emails.append(email_clean)
@@ -948,8 +947,8 @@ async def reset_password(
 ):
     _enforce_admin_rate_limit(f"reset:{current_admin.firebase_uid}", limit=30)
     raw_temp = (payload.new_password or "").strip() if payload else ""
-    temp_password = raw_temp or generate_unique_temp_password(12)
-    ok_pwd, pwd_err = validate_password_policy(temp_password, require_not_default=True)
+    temp_password = raw_temp or settings.INITIAL_TEMPORARY_PASSWORD
+    ok_pwd, pwd_err = validate_password_policy(temp_password, require_not_default=False)
     if not ok_pwd:
         raise HTTPException(status_code=400, detail=pwd_err)
 
@@ -1036,8 +1035,7 @@ async def reset_password(
     audit_logs = await roster_redis_service.get_audit_logs()
     return {
         "status": "success",
-        "message": f"Temporary password issued for {target.email}. User must change password on next login.",
-        "temporary_password": temp_password,
+        "message": f"Password reset for {target.email} to configured initial temporary password. Existing sessions revoked; user must change password on next login.",
         "temporary_password_expires_at": expires_at.isoformat(),
         "setup_link": setup_link,
         "users": users,
