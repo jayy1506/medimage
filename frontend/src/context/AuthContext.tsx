@@ -14,7 +14,7 @@ import {
 import { ensureFirebaseAuth } from "@/lib/firebase";
 
 export type UserRole = "student" | "faculty" | "admin";
-export type UserStatus = "active" | "disabled" | "pending_first_login";
+export type UserStatus = "active" | "disabled" | "pending_first_login" | "pending_password_change";
 
 export interface UserProfile {
   id: string;
@@ -40,8 +40,8 @@ interface AuthContextType {
   token: string | null;
   signIn: (email: string, pass: string, username?: string) => Promise<UserProfile | null>;
   signOut: () => Promise<void>;
-  resetPassword: (email: string) => Promise<void>;
-  updateUserPassword: (email: string, newPass: string, confirmPass?: string) => Promise<boolean>;
+  resetPassword: (email: string) => Promise<string>;
+  updateUserPassword: (email: string, newPass: string, confirmPass?: string, currentPass?: string) => Promise<boolean>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -53,7 +53,7 @@ const AuthContext = createContext<AuthContextType>({
   token: null,
   signIn: async () => null,
   signOut: async () => {},
-  resetPassword: async () => {},
+  resetPassword: async () => "",
   updateUserPassword: async () => false,
   refreshProfile: async () => {},
 });
@@ -194,9 +194,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const updateUserPassword = async (
     _email: string,
     newPass: string,
-    confirmPass?: string
+    confirmPass?: string,
+    currentPass?: string
   ): Promise<boolean> => {
-    const activeToken = user ? await getIdToken(user, true) : token;
+    const fbAuth = await ensureFirebaseAuth();
+    const activeToken = fbAuth.currentUser ? await getIdToken(fbAuth.currentUser, true) : token;
     if (!activeToken) {
       throw new Error("No active authentication session. Please sign in again.");
     }
@@ -208,6 +210,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        current_password: currentPass || undefined,
         new_password: newPass,
         confirm_password: confirmPass ?? newPass,
       }),
@@ -253,9 +256,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const resetPassword = async (email: string) => {
-    const fbAuth = await ensureFirebaseAuth();
-    await sendPasswordResetEmail(fbAuth, email.trim().toLowerCase());
+  const resetPassword = async (email: string): Promise<string> => {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.detail || `Password reset request failed (HTTP ${res.status})`);
+    }
+    return data.message || "If an active account exists for this email, a password reset request has been submitted to your administrator.";
   };
 
   const refreshProfile = async () => {

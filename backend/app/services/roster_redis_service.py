@@ -484,7 +484,7 @@ class RosterRedisService:
             if "force_password_change" not in u:
                 u["force_password_change"] = False
                 has_changes = True
-            if u.get("status") not in ("active", "disabled", "pending_first_login"):
+            if u.get("status") not in ("active", "disabled", "pending_first_login", "pending_password_change"):
                 u["status"] = "active"
                 has_changes = True
 
@@ -1024,7 +1024,7 @@ class RosterRedisService:
                 u.pop("temporary_password", None)
                 u["firebase_uid"] = firebase_uid
                 u["force_password_change"] = True
-                u["status"] = "pending_first_login"
+                u["status"] = "pending_password_change"
                 u["password_reset_at"] = reset_at
                 u["password_reset_by"] = reset_by
                 u["auth_sync_status"] = "synced"

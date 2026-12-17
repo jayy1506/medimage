@@ -64,15 +64,29 @@ async def bootstrap_target_schema(target_url: str) -> None:
         await conn.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp";'))
         await conn.run_sync(Base.metadata.create_all)
 
-        # Ensure auth-sync tracking columns exist on users
+        # Ensure auth-sync & role-based profile columns exist on users
         await conn.execute(text("""
             ALTER TABLE users
+              ADD COLUMN IF NOT EXISTS username VARCHAR(120),
+              ADD COLUMN IF NOT EXISTS enrollment_number VARCHAR(64),
+              ADD COLUMN IF NOT EXISTS faculty_id VARCHAR(64),
+              ADD COLUMN IF NOT EXISTS department VARCHAR(120),
+              ADD COLUMN IF NOT EXISTS academic_year VARCHAR(32),
+              ADD COLUMN IF NOT EXISTS semester VARCHAR(32),
+              ADD COLUMN IF NOT EXISTS batch VARCHAR(64),
+              ADD COLUMN IF NOT EXISTS designation VARCHAR(120),
+              ADD COLUMN IF NOT EXISTS permissions_json JSONB NOT NULL DEFAULT '[]'::jsonb,
               ADD COLUMN IF NOT EXISTS password_changed_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS password_reset_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS password_reset_by VARCHAR(255),
+              ADD COLUMN IF NOT EXISTS temporary_password_expires_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS auth_sync_status VARCHAR(50) NOT NULL DEFAULT 'synced';
         """))
+        await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_username_lower ON users (LOWER(username)) WHERE username IS NOT NULL;"))
+        await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_enrollment_number ON users (UPPER(enrollment_number)) WHERE enrollment_number IS NOT NULL;"))
+        await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_faculty_id ON users (UPPER(faculty_id)) WHERE faculty_id IS NOT NULL;"))
+        await conn.execute(text("CREATE INDEX IF NOT EXISTS ix_users_department_batch ON users (department, batch);"))
 
         # Ensure pgvector RAG table & index exist
         await conn.execute(text("""

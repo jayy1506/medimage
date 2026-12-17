@@ -15,12 +15,14 @@ from app.core.firebase_admin import (
 )
 from app.core.password_policy import validate_password_policy
 from app.db.session import get_db
-from app.models.user import AuditLog, User
+from app.models.user import AuditLog, PasswordResetRequest, User
 from app.services.roster_redis_service import roster_redis_service
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 _LOOKUP_RATE_LIMIT: Dict[str, List[float]] = defaultdict(list)
+_FORGOT_PW_IP_LIMIT: Dict[str, List[float]] = defaultdict(list)
+_FORGOT_PW_EMAIL_LIMIT: Dict[str, List[float]] = defaultdict(list)
 
 
 @router.get("/firebase-config")
@@ -127,8 +129,84 @@ class SessionResponse(BaseModel):
 
 
 class ChangePasswordPayload(BaseModel):
+    current_password: Optional[str] = None
     new_password: str
     confirm_password: Optional[str] = None
+
+
+class ForgotPasswordPayload(BaseModel):
+    email: EmailStr
+
+
+@router.post("/forgot-password")
+async def request_password_reset(
+    payload: ForgotPasswordPayload,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Rate-limited Forgot Password request endpoint.
+    Records a pending PasswordResetRequest for admin visibility without leaking account existence.
+    """
+    client_ip = request.client.host if request.client else "unknown"
+    clean_email = payload.email.strip().lower()
+    now_ts = time.time()
+
+    ip_hits = [t for t in _FORGOT_PW_IP_LIMIT[client_ip] if now_ts - t < 900.0]
+    if len(ip_hits) >= 10:
+        raise HTTPException(status_code=429, detail="Too many password reset requests. Please try again later.")
+    ip_hits.append(now_ts)
+    _FORGOT_PW_IP_LIMIT[client_ip] = ip_hits
+
+    em_hits = [t for t in _FORGOT_PW_EMAIL_LIMIT[clean_email] if now_ts - t < 900.0]
+    if len(em_hits) >= 5:
+        raise HTTPException(status_code=429, detail="Too many password reset requests for this email. Please wait.")
+    em_hits.append(now_ts)
+    _FORGOT_PW_EMAIL_LIMIT[clean_email] = em_hits
+
+    try:
+        res = await db.execute(select(User).where(User.email == clean_email))
+        target_user = res.scalar_one_or_none()
+        if target_user and target_user.status != "disabled":
+            existing_req_res = await db.execute(
+                select(PasswordResetRequest).where(
+                    PasswordResetRequest.email == clean_email,
+                    PasswordResetRequest.status == "pending",
+                )
+            )
+            existing_req = existing_req_res.scalar_one_or_none()
+            now_dt = datetime.now(timezone.utc)
+            if existing_req:
+                existing_req.requested_at = now_dt
+                existing_req.requested_ip = client_ip
+            else:
+                db.add(
+                    PasswordResetRequest(
+                        email=clean_email,
+                        user_id=target_user.id,
+                        status="pending",
+                        requested_ip=client_ip,
+                        requested_at=now_dt,
+                    )
+                )
+            db.add(
+                AuditLog(
+                    actor_id=target_user.id,
+                    action="FORGOT_PASSWORD_REQUEST",
+                    target_type="USER",
+                    target_id=str(target_user.id),
+                    ip_address=client_ip,
+                    metadata={"email": clean_email},
+                )
+            )
+            await db.commit()
+    except Exception:
+        await db.rollback()
+
+    return {
+        "status": "accepted",
+        "message": "If an active account exists for this email, a password reset request has been submitted to your administrator.",
+    }
 
 
 def _iso(dt: Optional[datetime]) -> Optional[str]:
@@ -192,6 +270,18 @@ async def change_password_self(
     if payload.confirm_password is not None and payload.new_password != payload.confirm_password:
         raise HTTPException(status_code=400, detail="New password and confirm password do not match.")
 
+    if payload.current_password and payload.current_password == payload.new_password:
+        raise HTTPException(status_code=400, detail="New password must be different from your temporary password.")
+
+    exp = getattr(current_user, "temporary_password_expires_at", None)
+    if exp is not None:
+        exp_utc = exp if exp.tzinfo else exp.replace(tzinfo=timezone.utc)
+        if exp_utc < datetime.now(timezone.utc):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Temporary password has expired. Please request a new reset from your administrator.",
+            )
+
     ok, policy_err = validate_password_policy(payload.new_password, require_not_default=True)
     if not ok:
         raise HTTPException(status_code=400, detail=policy_err)
@@ -231,6 +321,7 @@ async def change_password_self(
     current_user.force_password_change = False
     current_user.status = "active"
     current_user.password_changed_at = now
+    current_user.temporary_password_expires_at = None
     current_user.auth_sync_status = "synced"
 
     db.add(

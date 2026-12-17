@@ -161,6 +161,10 @@ export default function LoginPage() {
       setErrorMessage("Password must be at least 8 characters and include uppercase, lowercase, and a number.");
       return;
     }
+    if (password && newPassword === password) {
+      setErrorMessage("Your new password cannot be the same as your temporary password.");
+      return;
+    }
     if (newPassword.trim().toLowerCase() === "feat@123") {
       setErrorMessage("Please choose a personal password different from the default Feat@123.");
       return;
@@ -172,7 +176,7 @@ export default function LoginPage() {
 
     setIsUpdatingPassword(true);
     try {
-      await updateUserPassword(pendingFirstLoginUser.email, newPassword, confirmNewPassword);
+      await updateUserPassword(pendingFirstLoginUser.email, newPassword, confirmNewPassword, password);
       // Re-authenticate with the new password so Firebase issues a fresh non-revoked session
       const freshProf = await signIn(pendingFirstLoginUser.email, newPassword);
       const targetRole = freshProf?.role || pendingFirstLoginUser.role;
