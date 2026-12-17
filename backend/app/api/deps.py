@@ -1,3 +1,4 @@
+import time
 from typing import List, Callable
 from fastapi import Depends, HTTPException, status, Header
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,18 +7,17 @@ from app.db.session import get_db
 from app.core.firebase_admin import verify_firebase_token
 from app.models.user import User
 
+_PG_UNAVAILABLE_UNTIL: float = 0.0
 
-async def get_current_user(
+
+async def get_current_user_allow_pending_password(
     authorization: str = Header(..., description="Firebase Bearer ID Token"),
     db: AsyncSession = Depends(get_db)
 ) -> User:
     """
-    Validates Firebase Bearer token and asserts user exists and is active
-    in the hosted PostgreSQL `users` table.
-    Enforces Invite-Only access control:
-    - Invalid/expired token -> 401 Unauthorized
-    - Valid token but user not in DB -> 403 Forbidden
-    - User disabled -> 403 Forbidden
+    Validates Firebase Bearer token and asserts user exists and is not disabled
+    in the hosted PostgreSQL `users` table. Allows users with force_password_change=True
+    so they can reach /auth/session and /auth/change-password.
     """
     if not authorization.startswith("Bearer "):
         raise HTTPException(
@@ -29,6 +29,7 @@ async def get_current_user(
     token = authorization.split("Bearer ")[1].strip()
     decoded_token = verify_firebase_token(token)
     firebase_uid = decoded_token.get("uid")
+    token_email = (decoded_token.get("email") or "").strip().lower()
 
     if not firebase_uid:
         raise HTTPException(
@@ -37,10 +38,56 @@ async def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # Query hosted PostgreSQL database
-    query = select(User).where(User.firebase_uid == firebase_uid)
-    result = await db.execute(query)
-    user = result.scalar_one_or_none()
+    global _PG_UNAVAILABLE_UNTIL
+    user = None
+    pg_ok = time.time() >= _PG_UNAVAILABLE_UNTIL
+    if pg_ok:
+        try:
+            # Query hosted PostgreSQL database by firebase_uid first
+            query = select(User).where(User.firebase_uid == firebase_uid)
+            result = await db.execute(query)
+            user = result.scalar_one_or_none()
+
+            if not user and token_email:
+                # Fallback lookup by verified email in case UID was reconciled
+                email_res = await db.execute(select(User).where(User.email == token_email))
+                user = email_res.scalar_one_or_none()
+                if user and user.firebase_uid != firebase_uid:
+                    user.firebase_uid = firebase_uid
+                    await db.commit()
+        except Exception as db_err:
+            _PG_UNAVAILABLE_UNTIL = time.time() + 60.0
+            print(f"[AUTH] PostgreSQL unavailable ({db_err}); checking hosted roster cache.")
+            pg_ok = False
+
+    if not pg_ok:
+        # Fallback to hosted Redis/MongoDB roster only if PostgreSQL is unreachable
+        from app.services.roster_redis_service import roster_redis_service
+        import uuid as _uuid
+        roster = await roster_redis_service.get_roster()
+        match = next(
+            (
+                u for u in roster
+                if (u.get("firebase_uid") == firebase_uid or u.get("id") == firebase_uid)
+                or (token_email and (u.get("email") or "").strip().lower() == token_email)
+            ),
+            None,
+        )
+        if match:
+            try:
+                parsed_id = _uuid.UUID(str(match.get("id")))
+            except Exception:
+                parsed_id = _uuid.uuid5(_uuid.NAMESPACE_DNS, token_email or firebase_uid)
+            user = User(
+                id=parsed_id,
+                firebase_uid=firebase_uid,
+                email=(match.get("email") or token_email).strip().lower(),
+                full_name=match.get("full_name") or token_email.split("@")[0],
+                role=match.get("role") or "student",
+                status=match.get("status") or "active",
+                force_password_change=bool(match.get("force_password_change", False)),
+                auth_sync_status=match.get("auth_sync_status") or "synced",
+            )
 
     if not user:
         raise HTTPException(
@@ -54,6 +101,21 @@ async def get_current_user(
             detail="Your user account has been deactivated. Contact your department administrator."
         )
 
+    return user
+
+
+async def get_current_user(
+    user: User = Depends(get_current_user_allow_pending_password),
+) -> User:
+    """
+    Enforces Invite-Only access control AND mandatory first-login password change
+    on all protected platform endpoints.
+    """
+    if getattr(user, "force_password_change", False):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Password change required before accessing platform resources."
+        )
     return user
 
 
