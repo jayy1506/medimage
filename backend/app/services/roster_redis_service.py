@@ -182,7 +182,7 @@ class RosterRedisService:
                         json.dump(data, bf)
                 except Exception:
                     pass
-            async with httpx.AsyncClient(timeout=2.5) as client:
+            async with httpx.AsyncClient(timeout=8.0) as client:
                 res = await client.post(
                     f"{self.redis_url}/set/{key}",
                     headers={"Authorization": f"Bearer {self.redis_token}"},

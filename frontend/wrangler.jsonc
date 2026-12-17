@@ -28,7 +28,8 @@
     "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "811202044674",
     "NEXT_PUBLIC_FIREBASE_APP_ID": "1:811202044674:web:19da522dba77e1f581981b",
     "NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID": "G-GMRJ28L5DZ",
-    "NEXT_PUBLIC_SUPABASE_STORAGE_URL": "https://kvczdcztgohgrdeswpvn.supabase.co/storage/v1/object/public/visual-assets",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://igepyqqpydtarzzovzrq.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_STORAGE_URL": "https://igepyqqpydtarzzovzrq.supabase.co/storage/v1/object/public/visual-assets",
     "PROJECT_NAME": "Medical Text and Image Processing (MedImage / GyaanLab)",
     "ASSISTANT_NAME": "Lexi"
   }

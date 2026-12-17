@@ -11,7 +11,7 @@ import {
   setPersistence,
   browserSessionPersistence,
 } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { ensureFirebaseAuth } from "@/lib/firebase";
 
 export type UserRole = "student" | "faculty" | "admin";
 export type UserStatus = "active" | "disabled" | "pending_first_login";
@@ -108,45 +108,59 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      setUser(firebaseUser);
-      if (firebaseUser) {
-        try {
-          const idToken = await getIdToken(firebaseUser);
-          setToken(idToken);
-          const { profile: backendProf } = await fetchBackendProfile(idToken);
-          if (!backendProf) {
+    let unsubscribe: (() => void) | undefined;
+    let active = true;
+
+    ensureFirebaseAuth()
+      .then((fbAuth) => {
+        if (!active) return;
+        unsubscribe = onAuthStateChanged(fbAuth, async (firebaseUser) => {
+          setUser(firebaseUser);
+          if (firebaseUser) {
+            try {
+              const idToken = await getIdToken(firebaseUser);
+              setToken(idToken);
+              const { profile: backendProf } = await fetchBackendProfile(idToken);
+              if (!backendProf) {
+                setProfile(null);
+                setRole(null);
+                setToken(null);
+              }
+            } catch {
+              setProfile(null);
+              setRole(null);
+              setToken(null);
+            }
+          } else {
             setProfile(null);
             setRole(null);
             setToken(null);
           }
-        } catch {
-          setProfile(null);
-          setRole(null);
-          setToken(null);
-        }
-      } else {
-        setProfile(null);
-        setRole(null);
-        setToken(null);
-      }
-      setIsLoading(false);
-    });
+          setIsLoading(false);
+        });
+      })
+      .catch(() => {
+        if (active) setIsLoading(false);
+      });
 
-    return () => unsubscribe();
+    return () => {
+      active = false;
+      if (unsubscribe) unsubscribe();
+    };
   }, [API_BASE]);
 
   const signIn = async (email: string, pass: string, _username?: string): Promise<UserProfile | null> => {
     setIsLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
     try {
-      await setPersistence(auth, browserSessionPersistence).catch(() => {});
-      const cred = await signInWithEmailAndPassword(auth, normalizedEmail, pass);
+      const fbAuth = await ensureFirebaseAuth();
+      await setPersistence(fbAuth, browserSessionPersistence).catch(() => {});
+      const cred = await signInWithEmailAndPassword(fbAuth, normalizedEmail, pass);
       const idToken = await getIdToken(cred.user, true);
 
       const { profile: userProf, errorDetail } = await fetchBackendProfile(idToken);
       if (!userProf) {
-        await fbSignOut(auth).catch(() => {});
+        await fbSignOut(fbAuth).catch(() => {});
         setUser(null);
         setToken(null);
         setProfile(null);
@@ -219,7 +233,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     try {
-      await fbSignOut(auth);
+      const fbAuth = await ensureFirebaseAuth();
+      await fbSignOut(fbAuth);
     } catch {}
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("gyaanlab_username");
@@ -239,7 +254,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email.trim().toLowerCase());
+    const fbAuth = await ensureFirebaseAuth();
+    await sendPasswordResetEmail(fbAuth, email.trim().toLowerCase());
   };
 
   const refreshProfile = async () => {
