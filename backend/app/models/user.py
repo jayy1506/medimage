@@ -16,6 +16,11 @@ class User(Base):
     role = Column(String(50), nullable=False, default="student", index=True)
     status = Column(String(50), nullable=False, default="pending_first_login", index=True)
     force_password_change = Column(Boolean, nullable=False, default=True)
+    password_changed_at = Column(DateTime(timezone=True), nullable=True)
+    password_reset_at = Column(DateTime(timezone=True), nullable=True)
+    password_reset_by = Column(String(255), nullable=True)
+    last_login_at = Column(DateTime(timezone=True), nullable=True)
+    auth_sync_status = Column(String(50), nullable=False, default="synced")
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 

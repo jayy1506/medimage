@@ -10,19 +10,20 @@ import { BrandLogo } from "@/components/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { signIn, resetPassword, signOut, updateUserPassword } = useAuth();
+  const { signIn, resetPassword, signOut, updateUserPassword, profile } = useAuth();
 
-  // Visiting /login clears any prior tab auth session so re-authentication is required
+  // Visiting /login clears any prior tab legacy storage keys
   useEffect(() => {
     if (typeof window !== "undefined") {
       sessionStorage.removeItem("gyaanlab_admin_session");
       sessionStorage.removeItem("gyaanlab_auth_session");
       localStorage.removeItem("gyaanlab_admin_session");
       localStorage.removeItem("gyaanlab_auth_session");
+      localStorage.removeItem("medimage_permanent_roster_cache_v3");
     }
   }, []);
 
-  const [username, setUsername] = useState(() => (typeof window !== "undefined" ? sessionStorage.getItem("gyaanlab_username") || "" : ""));
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -32,70 +33,29 @@ export default function LoginPage() {
   const [resetSent, setResetSent] = useState(false);
   const [isAutoFilled, setIsAutoFilled] = useState(false);
 
-  // Auto-fetch username when email is entered
   const lookupUsername = async (inputEmail: string) => {
-    let norm = inputEmail.trim().toLowerCase();
-    if (norm === "admin" || norm === "administrator") {
-      setUsername("Jay Thakre");
-      setIsAutoFilled(true);
-      return;
-    }
+    const norm = inputEmail.trim().toLowerCase();
     if (!norm || !norm.includes("@")) return;
 
-    // 1. Instant local storage lookup
-    if (typeof window !== "undefined") {
-      const cached = localStorage.getItem(`gyaanlab_username_${norm}`);
-      if (cached && cached.trim()) {
-        setUsername(cached.trim());
-        setIsAutoFilled(true);
-        return;
-      }
-    }
-
-    // 2. Instant admin-cached & built-in cohort roster lookup (< 1ms)
-    let localRoster = INITIAL_ROSTER_USERS;
-    if (typeof window !== "undefined") {
-      try {
-        const cachedRoster = localStorage.getItem("medimage_permanent_roster_cache_v3");
-        if (cachedRoster) {
-          const parsed = JSON.parse(cachedRoster);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            localRoster = [...parsed, ...INITIAL_ROSTER_USERS];
-          }
-        }
-      } catch {}
-    }
-    const rosterMatch = localRoster.find(
-      (u) => u.email && u.email.toLowerCase() === norm
-    );
-    if (rosterMatch) {
-      const name = rosterMatch.username || rosterMatch.full_name;
-      if (name && name.trim()) {
-        setUsername(name.trim());
-        setIsAutoFilled(true);
-      }
-    }
-
-    // 3. Lookup in database via roster API (fast timeout, overrides if updated in DB)
-    const apiBase = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
+    const apiBase =
+      typeof window !== "undefined"
+        ? "/api/v1"
+        : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2000);
+    const timer = setTimeout(() => controller.abort("Name lookup timed out."), 10000);
     try {
-      const res = await fetch(`${apiBase}/admin/roster/lookup-username?email=${encodeURIComponent(norm)}`, {
-        signal: controller.signal
+      const res = await fetch(`${apiBase}/auth/lookup-name?email=${encodeURIComponent(norm)}`, {
+        signal: controller.signal,
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.username && data.username.trim()) {
-          setUsername(data.username.trim());
+        if (data.full_name && String(data.full_name).trim()) {
+          setUsername(String(data.full_name).trim());
           setIsAutoFilled(true);
-          if (typeof window !== "undefined") {
-            localStorage.setItem(`gyaanlab_username_${norm}`, data.username.trim());
-          }
         }
       }
-    } catch (e) {
-      // Non-blocking username lookup
+    } catch {
+      // Non-blocking autofill lookup
     } finally {
       clearTimeout(timer);
     }
@@ -118,6 +78,13 @@ export default function LoginPage() {
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+
+  // If redirected by RouteGuard with force_password_change=true, show mandatory password change gate
+  useEffect(() => {
+    if (profile?.force_password_change) {
+      setPendingFirstLoginUser(profile);
+    }
+  }, [profile]);
 
   // First-time email activation state
   const [showCheckEmail, setShowCheckEmail] = useState(false);
@@ -150,30 +117,7 @@ export default function LoginPage() {
       } else {
         const userProf = await signIn(email, password, trimmedUsername);
 
-        // Store username locally and in database
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("gyaanlab_username", trimmedUsername);
-          localStorage.setItem(`gyaanlab_username_${norm}`, trimmedUsername);
-        }
-
-        // Persist username to backend database asynchronously
-        try {
-          const API_BASE = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1");
-          fetch(`${API_BASE}/admin/roster/update-username`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: norm, username: trimmedUsername })
-          }).catch(() => {});
-        } catch (e) {}
-
-        // Root Super-Admin routes directly without password change prompt
-        if (norm === "jthakre62@gmail.com" || norm === "jthakr62@gmail.com") {
-          setIsLoading(false);
-          router.push("/admin");
-          return;
-        }
-
-        // If user logged in for the first time with default password or has force_password_change flag
+        // If user has mandatory password change flag, enforce password change before portal entry
         if (userProf?.force_password_change) {
           setPendingFirstLoginUser(userProf);
           setNewPassword("");
@@ -213,8 +157,8 @@ export default function LoginPage() {
     if (!pendingFirstLoginUser) return;
     setErrorMessage("");
 
-    if (newPassword.length < 6) {
-      setErrorMessage("Your new password must be at least 6 characters long.");
+    if (newPassword.length < 8 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+      setErrorMessage("Password must be at least 8 characters and include uppercase, lowercase, and a number.");
       return;
     }
     if (newPassword.trim().toLowerCase() === "feat@123") {
@@ -228,11 +172,13 @@ export default function LoginPage() {
 
     setIsUpdatingPassword(true);
     try {
-      await updateUserPassword(pendingFirstLoginUser.email, newPassword);
-      // Grant immediate first-time access to their portal after changing password
-      if (pendingFirstLoginUser.role === "admin") {
+      await updateUserPassword(pendingFirstLoginUser.email, newPassword, confirmNewPassword);
+      // Re-authenticate with the new password so Firebase issues a fresh non-revoked session
+      const freshProf = await signIn(pendingFirstLoginUser.email, newPassword);
+      const targetRole = freshProf?.role || pendingFirstLoginUser.role;
+      if (targetRole === "admin") {
         router.push("/admin");
-      } else if (pendingFirstLoginUser.role === "faculty") {
+      } else if (targetRole === "faculty") {
         router.push("/faculty");
       } else {
         router.push("/dashboard");

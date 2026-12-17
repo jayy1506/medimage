@@ -49,12 +49,12 @@ def get_firebase_app() -> firebase_admin.App:
 def verify_firebase_token(token: str) -> Dict[str, Any]:
     """
     Verifies a Firebase ID token.
-    Returns decoded token dictionary with uid and custom claims.
-    Raises HTTPException(401) on invalid or expired token.
+    Uses check_revoked=True when Admin credentials/emulator are available,
+    and falls back to public-cert JWT verification when running without a service account.
     """
     get_firebase_app()
     try:
-        decoded = fb_auth.verify_id_token(token, check_revoked=True)
+        decoded = fb_auth.verify_id_token(token, check_revoked=has_firebase_admin_credentials())
         return decoded
     except fb_auth.RevokedIdTokenError:
         raise HTTPException(
@@ -80,3 +80,66 @@ def set_user_role_claim(uid: str, role: str) -> None:
     """Sets custom claim `role` on Firebase user."""
     get_firebase_app()
     fb_auth.set_custom_user_claims(uid, {"role": role})
+
+
+def has_firebase_admin_credentials() -> bool:
+    """Returns True if Firebase Admin SDK has service account credentials or Emulator configured."""
+    if os.environ.get("FIREBASE_AUTH_EMULATOR_HOST"):
+        return True
+    if settings.FIREBASE_SERVICE_ACCOUNT_B64:
+        return True
+    creds_path = os.environ.get("FIREBASE_SERVICE_ACCOUNT_PATH", "serviceAccountKey.json")
+    return os.path.exists(creds_path)
+
+
+def create_firebase_user(email: str, password: str, display_name: str, role: str) -> fb_auth.UserRecord:
+    """Creates a Firebase Auth user with email/password and sets the role custom claim."""
+    get_firebase_app()
+    fb_user = fb_auth.create_user(
+        email=email,
+        password=password,
+        display_name=display_name,
+        email_verified=False,
+        disabled=False,
+    )
+    fb_auth.set_custom_user_claims(fb_user.uid, {"role": role})
+    return fb_user
+
+
+def update_firebase_user_password(uid: str, new_password: str) -> None:
+    """Updates a user's password in Firebase Auth and revokes existing refresh tokens."""
+    get_firebase_app()
+    fb_auth.update_user(uid, password=new_password)
+    fb_auth.revoke_refresh_tokens(uid)
+
+
+def revoke_firebase_refresh_tokens(uid: str) -> None:
+    """Revokes all refresh tokens for a Firebase user."""
+    get_firebase_app()
+    fb_auth.revoke_refresh_tokens(uid)
+
+
+def delete_firebase_user(uid: str) -> None:
+    """Deletes a Firebase Auth user (used for compensating rollback on DB failure)."""
+    get_firebase_app()
+    fb_auth.delete_user(uid)
+
+
+def get_firebase_user_by_email(email: str) -> Optional[fb_auth.UserRecord]:
+    """Looks up a Firebase user by email, returning None if not found."""
+    get_firebase_app()
+    try:
+        return fb_auth.get_user_by_email(email)
+    except fb_auth.UserNotFoundError:
+        return None
+
+
+def list_all_firebase_users() -> list:
+    """Iterates all Firebase Auth users via Admin SDK."""
+    get_firebase_app()
+    users = []
+    page = fb_auth.list_users()
+    while page:
+        users.extend(page.users)
+        page = page.get_next_page() if page.has_next_page else None
+    return users

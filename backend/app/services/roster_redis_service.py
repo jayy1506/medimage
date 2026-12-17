@@ -111,6 +111,16 @@ class RosterRedisService:
         self.audit_key = "medimage:roster:audit_logs"
         self.curriculum_key = "medimage:curriculum:modules"
         self._in_memory_roster: List[Dict[str, Any]] = []
+        self._mongo_unavailable_until: float = 0.0
+        self._redis_unavailable_until: float = 0.0
+        self._roster_cache_until: float = 0.0
+
+    def _sanitize_user(self, u: Dict[str, Any]) -> Dict[str, Any]:
+        """Never persist or expose plaintext passwords in cache, DB, or API responses."""
+        cleaned = dict(u)
+        cleaned.pop("temporary_password", None)
+        cleaned.pop("password", None)
+        return cleaned
 
     def _merge_rosters(self, primary: List[Dict[str, Any]], secondary: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """
@@ -121,30 +131,28 @@ class RosterRedisService:
         user_map: Dict[str, Dict[str, Any]] = {}
         for u in secondary:
             if isinstance(u, dict) and u.get("email"):
-                user_map[u["email"].lower()] = dict(u)
+                user_map[u["email"].lower()] = self._sanitize_user(u)
         for u in primary:
             if isinstance(u, dict) and u.get("email"):
                 em = u["email"].lower()
+                clean_u = self._sanitize_user(u)
                 if em in user_map:
-                    # Update fields while preserving any custom password
                     merged = dict(user_map[em])
-                    merged.update(u)
+                    merged.update(clean_u)
                     user_map[em] = merged
                 else:
-                    user_map[em] = dict(u)
+                    user_map[em] = clean_u
         return list(user_map.values())
 
     async def _redis_get_safe(self, key: str) -> tuple[bool, Optional[Any], bool]:
         """
         Returns (success: bool, data: Optional[Any], key_exists: bool).
-        - success=True, key_exists=True: Redis returned valid key data.
-        - success=True, key_exists=False: Redis confirmed the key does not exist (result is null).
-        - success=False: Network failure, timeout, or HTTP error. DO NOT assume key is empty!
         """
-        if not self.redis_url or not self.redis_token:
+        import time
+        if not self.redis_url or not self.redis_token or time.time() < self._redis_unavailable_until:
             return (False, None, False)
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
+            async with httpx.AsyncClient(timeout=2.0) as client:
                 res = await client.get(
                     f"{self.redis_url}/get/{key}",
                     headers={"Authorization": f"Bearer {self.redis_token}"}
@@ -159,6 +167,7 @@ class RosterRedisService:
                     print(f"[REDIS] HTTP {res.status_code} while reading {key}")
                     return (False, None, False)
         except Exception as e:
+            self._redis_unavailable_until = time.time() + 30.0
             print(f"[REDIS] Transient read issue for {key}: {e}")
             return (False, None, False)
 
@@ -242,7 +251,12 @@ class RosterRedisService:
             return None, None
         try:
             import pymongo
-            client = pymongo.MongoClient(mongo_uri, serverSelectionTimeoutMS=3000)
+            client = pymongo.MongoClient(
+                mongo_uri,
+                serverSelectionTimeoutMS=1000,
+                connectTimeoutMS=1000,
+                socketTimeoutMS=1000,
+            )
             db_name = "medimage"
             path_part = mongo_uri.split("?")[0].split("://")[-1]
             if "/" in path_part:
@@ -259,6 +273,9 @@ class RosterRedisService:
         """
         Loads all persisted users from MongoDB 'users' collection.
         """
+        import time
+        if time.time() < self._mongo_unavailable_until:
+            return []
         client, users_col = self._get_mongo_collection()
         if users_col is None:
             return []
@@ -266,6 +283,7 @@ class RosterRedisService:
             docs = list(users_col.find({}, {"_id": 0}))
             return [d for d in docs if isinstance(d, dict) and d.get("email")]
         except Exception as e:
+            self._mongo_unavailable_until = time.time() + 60.0
             print(f"[MONGODB] Read notice: {e}")
             return []
         finally:
@@ -318,15 +336,20 @@ class RosterRedisService:
                         {"email": email},
                         {"$set": {
                             "id": u.get("id"),
+                            "firebase_uid": u.get("firebase_uid") or u.get("id"),
                             "email": email,
                             "full_name": u.get("full_name"),
                             "role": u.get("role", "student"),
-                            "status": u.get("status", "active"),
-                            "temporary_password": u.get("temporary_password"),
-                            "force_password_change": u.get("force_password_change", False),
+                            "status": u.get("status", "pending_first_login"),
+                            "force_password_change": bool(u.get("force_password_change", True)),
+                            "password_changed_at": u.get("password_changed_at"),
+                            "password_reset_at": u.get("password_reset_at"),
+                            "password_reset_by": u.get("password_reset_by"),
+                            "last_login_at": u.get("last_login_at"),
+                            "auth_sync_status": u.get("auth_sync_status", "synced"),
                             "created_at": u.get("created_at") or now_iso,
                             "synced_at": now_iso
-                        }},
+                        }, "$unset": {"temporary_password": "", "password": ""}},
                         upsert=True
                     )
                 )
@@ -411,9 +434,15 @@ class RosterRedisService:
         return set()
 
     async def get_roster(self) -> List[Dict[str, Any]]:
-        deleted_emails = await self._get_deleted_emails()
-        success, redis_data, key_exists = await self._redis_get_safe(self.roster_key)
-        mongo_data = await self._mongo_get_roster()
+        import asyncio, time
+        if self._in_memory_roster and time.time() < self._roster_cache_until:
+            return self._in_memory_roster
+
+        deleted_emails, (success, redis_data, key_exists), mongo_data = await asyncio.gather(
+            self._get_deleted_emails(),
+            self._redis_get_safe(self.roster_key),
+            self._mongo_get_roster(),
+        )
 
         redis_list = redis_data if (success and key_exists and isinstance(redis_data, list)) else []
 
@@ -448,17 +477,20 @@ class RosterRedisService:
 
         has_changes = False
         for u in merged:
-            if "temporary_password" not in u or u.get("temporary_password") is None:
-                u["temporary_password"] = "Jay1523" if "jthakre" in u.get("email", "") else "Feat@123"
+            if "temporary_password" in u or "password" in u:
+                u.pop("temporary_password", None)
+                u.pop("password", None)
                 has_changes = True
             if "force_password_change" not in u:
                 u["force_password_change"] = False
                 has_changes = True
-            if u.get("status") != "active" and u.get("status") != "disabled":
+            if u.get("status") not in ("active", "disabled", "pending_first_login"):
                 u["status"] = "active"
                 has_changes = True
 
+        import time
         self._in_memory_roster = merged
+        self._roster_cache_until = time.time() + 30.0
 
         # Auto-heal Redis & MongoDB if either was missing records
         if success and (has_changes or len(merged) > len(redis_list)):
@@ -961,6 +993,47 @@ class RosterRedisService:
         self._in_memory_roster = roster
         await self._redis_set(self.roster_key, roster)
         return True
+
+    async def mark_password_changed(self, email: str, firebase_uid: str, changed_at: str) -> None:
+        """Updates Redis/MongoDB cache after authoritative Firebase+PG password change (no plaintext stored)."""
+        roster = await self.get_roster()
+        clean_email = email.strip().lower()
+        updated = False
+        for u in roster:
+            if (u.get("email") or "").strip().lower() == clean_email:
+                u.pop("temporary_password", None)
+                u["firebase_uid"] = firebase_uid
+                u["force_password_change"] = False
+                u["status"] = "active"
+                u["password_changed_at"] = changed_at
+                u["auth_sync_status"] = "synced"
+                updated = True
+                break
+        if updated:
+            self._in_memory_roster = roster
+            await self._redis_set(self.roster_key, roster)
+            await self._sync_to_mongodb(roster)
+
+    async def mark_password_reset(self, email: str, firebase_uid: str, reset_at: str, reset_by: str) -> None:
+        """Updates Redis/MongoDB cache after authoritative Firebase+PG admin password reset (no plaintext stored)."""
+        roster = await self.get_roster()
+        clean_email = email.strip().lower()
+        updated = False
+        for u in roster:
+            if (u.get("email") or "").strip().lower() == clean_email:
+                u.pop("temporary_password", None)
+                u["firebase_uid"] = firebase_uid
+                u["force_password_change"] = True
+                u["status"] = "pending_first_login"
+                u["password_reset_at"] = reset_at
+                u["password_reset_by"] = reset_by
+                u["auth_sync_status"] = "synced"
+                updated = True
+                break
+        if updated:
+            self._in_memory_roster = roster
+            await self._redis_set(self.roster_key, roster)
+            await self._sync_to_mongodb(roster)
 
 roster_redis_service = RosterRedisService()
 

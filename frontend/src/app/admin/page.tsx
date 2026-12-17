@@ -52,14 +52,13 @@ interface AuditEntry {
   details: string;
 }
 
-const ROSTER_STORAGE_KEY = "medimage_permanent_roster_cache_v3";
 const DEFAULT_USERS: ManagedUser[] = INITIAL_ROSTER_USERS;
 export default function AdminDashboardPage() {
-  const { user, profile, role, signOut } = useAuth();
+  const { user, profile, role, token, signOut } = useAuth();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<"users" | "audit" | "system">("users");
 
-  // Roster & Audit state backed by Upstash Redis & Hosted Database
+  // Roster & Audit state backed by authoritative backend DB
   const [usersList, setUsersList] = useState<ManagedUser[]>(DEFAULT_USERS);
   const [auditLogs, setAuditLogs] = useState<AuditEntry[]>([]);
   const [isRedisSynced, setIsRedisSynced] = useState<boolean>(true);
@@ -94,17 +93,17 @@ export default function AdminDashboardPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [emailSentId, setEmailSentId] = useState<string | null>(null);
 
-  // Password visibility & reset state
-  const [revealedPasswords, setRevealedPasswords] = useState<Record<string, boolean>>({});
-  const [copiedPasswordId, setCopiedPasswordId] = useState<string | null>(null);
+  // Reset & role change state (passwords are never retrieved or displayed)
   const [resettingId, setResettingId] = useState<string | null>(null);
   const [changingRoleId, setChangingRoleId] = useState<string | null>(null);
 
   const API_BASE = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1");
-  const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
-  // Security: Never expose Upstash Redis tokens in client-side bundles; use /api/v1 backend proxy.
-  const UPSTASH_URL = "";
-  const UPSTASH_TOKEN = "";
+  const authHeaders = (withJson = true): Record<string, string> => {
+    const h: Record<string, string> = {};
+    if (withJson) h["Content-Type"] = "application/json";
+    if (token) h["Authorization"] = `Bearer ${token}`;
+    return h;
+  };
 
   // Full Database Synchronization (PostgreSQL, MongoDB & Upstash Redis)
   const handleSyncDatabase = async (
@@ -119,13 +118,12 @@ export default function AdminDashboardPage() {
     const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
     try {
-      // 1. Backend sync endpoint (merges safely and syncs MongoDB, PostgreSQL, Redis and audit log)
       const res = await fetch(`${API_BASE}/admin/roster/sync-database`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(true),
         body: JSON.stringify({
           users: listToSync,
-          actor_email: user?.email || "jthakre62@gmail.com"
+          actor_email: user?.email || ""
         })
       });
 
@@ -141,156 +139,62 @@ export default function AdminDashboardPage() {
         }
       }
     } catch (e) {
-      console.warn("Backend database sync notice, persisting directly:", e);
-    }
-
-    // 2. Direct Upstash Redis sync fallback (only if backend wasn't reached, and always merge first so we never shrink roster)
-    if (!backendSynced && UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        const getRes = await fetch(`${UPSTASH_URL}/get/medimage:roster:users`, {
-          headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
-        });
-        if (getRes.ok) {
-          const gJson = await getRes.json();
-          if (gJson.result) {
-            const existing = JSON.parse(gJson.result);
-            if (Array.isArray(existing)) {
-              finalSyncedList = mergeRosterLists(listToSync, existing);
-            }
-          }
-        }
-        await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${UPSTASH_TOKEN}`,
-            "Content-Type": "text/plain"
-          },
-          body: JSON.stringify(finalSyncedList)
-        });
-        setUsersList(finalSyncedList);
-      } catch (err) {
-        console.warn("Direct Upstash sync notice:", err);
-      }
-    }
-
-    // 3. Update localStorage
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(finalSyncedList));
-        localStorage.setItem("medimage_last_db_sync", nowStr);
-      } catch (e) {}
+      console.warn("Backend database sync notice:", e);
     }
 
     setLastDbSyncTime(nowStr);
     setIsSyncingDatabase(false);
 
-    // 4. Update sync notification banner shown after all updates
-    const msg = customMessage || `All ${finalSyncedList.length} users successfully synchronized to Database (MongoDB, PostgreSQL & Upstash Redis)`;
-    setSyncNotification({
-      message: msg,
-      time: nowStr,
-      details: `${finalSyncedList.length} records verified and synced.`
-    });
-  };
-
-  const togglePasswordVisibility = (userId: string) => {
-    setRevealedPasswords((prev) => ({
-      ...prev,
-      [userId]: !prev[userId]
-    }));
-  };
-
-  const copyPassword = (password: string, userId: string) => {
-    navigator.clipboard.writeText(password);
-    setCopiedPasswordId(userId);
-    setTimeout(() => setCopiedPasswordId(null), 2000);
-  };
-
-  const handleSendSetupEmail = async (email: string, id: string) => {
-    setEmailSentId(id);
-    try {
-      if (FIREBASE_API_KEY) {
-        await fetch(
-          `https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${FIREBASE_API_KEY}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ requestType: "PASSWORD_RESET", email: email })
-          }
-        );
-      }
-    } catch (e) {
-      console.warn("Failed to dispatch Firebase reset email", e);
+    if (backendSynced) {
+      const msg = customMessage || `All ${finalSyncedList.length} users successfully synchronized to Database.`;
+      setSyncNotification({
+        message: msg,
+        time: nowStr,
+        details: `${finalSyncedList.length} records verified and synced.`
+      });
     }
-    setTimeout(() => setEmailSentId(null), 2500);
   };
 
   const handleResetPassword = async (userId: string, email: string) => {
-    if (!confirm(`Reset password for ${email} back to standard initial password Feat@123 and dispatch setup email?`)) return;
+    const chosenTemp = prompt(
+      `Enter a temporary password for ${email} (min 8 chars, upper, lower, number):`,
+      "Temp@2026"
+    );
+    if (!chosenTemp) return;
     setResettingId(userId);
     try {
-      // Trigger Firebase email
-      if (FIREBASE_API_KEY) {
-        fetch(
-          `https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${FIREBASE_API_KEY}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ requestType: "PASSWORD_RESET", email: email })
-          }
-        ).catch(() => { });
-      }
-
-      const res = await fetch(`${API_BASE}/admin/roster/${userId}/reset-password`, {
+      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}/reset-password`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ new_password: "Feat@123" })
+        headers: authHeaders(true),
+        body: JSON.stringify({ new_password: chosenTemp })
       });
-      const updated = usersList.map((u) =>
-        u.id === userId ? { ...u, temporary_password: "Feat@123", force_password_change: true, status: "pending_first_login" as any } : u
-      );
-      setUsersList(updated);
-      handleSyncDatabase(false, `Password reset to Feat@123 for ${email}. Synced to Database.`, updated);
-
-      if (res.ok) {
-        alert(`Password for ${email} has been reset to Feat@123 and a password change email was sent.`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Password reset failed (HTTP ${res.status}).`);
+        return;
       }
-    } catch (e) {
-      const updated = usersList.map((u) =>
-        u.id === userId ? { ...u, temporary_password: "Feat@123", force_password_change: true, status: "pending_first_login" as any } : u
-      );
-      setUsersList(updated);
-      handleSyncDatabase(false, `Password reset to Feat@123 for ${email}. Synced to Database.`, updated);
+      if (Array.isArray(data.users)) {
+        setUsersList(data.users);
+      }
+      if (Array.isArray(data.audit_logs)) {
+        setAuditLogs(data.audit_logs);
+      }
+      setSyncNotification({
+        message: data.message || `Password reset for ${email}. User must change password on next login.`,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+      });
+      alert(data.message || `Password reset for ${email}. User must change password on next login.`);
+    } catch (e: any) {
+      alert(e?.message || "Failed to reset password.");
     } finally {
       setResettingId(null);
     }
   };
 
-  // Fetch users & audit from Upstash Redis on mount
+  // Fetch authoritative users & audit logs from backend on mount
   useEffect(() => {
     setMounted(true);
-    if (role !== "admin" && profile?.role !== "admin") return;
-
-    // 1. Instant load from permanent local cache
-    let initialCached: ManagedUser[] = DEFAULT_USERS;
-    if (typeof window !== "undefined") {
-      try {
-        const savedSync = localStorage.getItem("medimage_last_db_sync");
-        if (savedSync) {
-          setLastDbSyncTime(savedSync);
-        } else {
-          setLastDbSyncTime("Real-time (Active)");
-        }
-        const cachedStr = localStorage.getItem(ROSTER_STORAGE_KEY);
-        if (cachedStr) {
-          const parsed = JSON.parse(cachedStr);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            initialCached = mergeRosterLists(parsed, DEFAULT_USERS);
-            setUsersList(initialCached);
-          }
-        }
-      } catch (e) { }
-    }
+    if ((role !== "admin" && profile?.role !== "admin") || !token) return;
 
     const DUMMY_EMAILS = new Set([
       "prof.radiology@adani.edu.in",
@@ -300,100 +204,61 @@ export default function AdminDashboardPage() {
       "kabir.m@adani.edu.in"
     ]);
 
-    // 2. Fetch latest from backend & cloud Redis and merge permanently
-    const loadRedisRoster = async () => {
+    const loadAuthoritativeRoster = async () => {
       try {
-        const api = typeof window !== "undefined" ? "/api/v1" : (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1");
-        const res = await fetch(`${api}/admin/roster`);
+        const res = await fetch(`${API_BASE}/admin/roster`, {
+          headers: authHeaders(false),
+        });
         if (res.ok) {
           const data = await res.json();
           if (data.users && Array.isArray(data.users)) {
             const cleanUsers = data.users.filter((u: ManagedUser) => !DUMMY_EMAILS.has(u.email.toLowerCase()));
-            const merged = mergeRosterLists(cleanUsers, initialCached);
-            setUsersList(merged);
-            if (typeof window !== "undefined") {
-              try {
-                localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(merged));
-              } catch (e) { }
-            }
+            setUsersList(cleanUsers);
           }
           if (data.audit_logs) {
             setAuditLogs(data.audit_logs);
           }
           setIsRedisSynced(true);
-          return;
+          setLastDbSyncTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+        } else {
+          setIsRedisSynced(false);
         }
       } catch (err) {
-        console.warn("[ROSTER] Backend connection error, trying direct Upstash REST fallback:", err);
-      }
-
-      // Direct Upstash Redis REST fallback
-      if (UPSTASH_URL && UPSTASH_TOKEN) {
-        try {
-          const upstashRes = await fetch(`${UPSTASH_URL}/get/medimage:roster:users`, {
-            headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
-          });
-          if (upstashRes.ok) {
-            const uJson = await upstashRes.json();
-            if (uJson.result) {
-              const parsed = JSON.parse(uJson.result);
-              if (Array.isArray(parsed)) {
-                const cleanUsers = parsed.filter((u: ManagedUser) => !DUMMY_EMAILS.has(u.email.toLowerCase()));
-                const merged = mergeRosterLists(cleanUsers, initialCached);
-                setUsersList(merged);
-                if (typeof window !== "undefined") {
-                  try {
-                    localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(merged));
-                  } catch (e) { }
-                }
-                setIsRedisSynced(true);
-              }
-            }
-          }
-        } catch (e) {
-          console.warn("[ROSTER] Upstash direct fetch error:", e);
-        }
+        console.warn("[ROSTER] Backend connection error:", err);
+        setIsRedisSynced(false);
       }
     };
 
-    loadRedisRoster();
-  }, [API_BASE, role, profile?.role]);
+    loadAuthoritativeRoster();
+  }, [API_BASE, role, profile?.role, token]);
 
   if (!mounted) return null;
 
-  // Toggle user status in Redis & Database
+  // Toggle user status in DB & Firebase Auth
   const handleToggleStatus = async (userId: string) => {
     const targetUser = usersList.find((u) => u.id === userId);
     if (!targetUser) return;
-    const nextStatus = targetUser.status === "active" ? "disabled" : "active";
-
-    // Optimistic UI update
-    const updated = usersList.map((u) => (u.id === userId ? { ...u, status: nextStatus as any } : u));
-    setUsersList(updated);
+    const nextStatus = targetUser.status === "disabled" ? "active" : "disabled";
 
     try {
-      const res = await fetch(`${API_BASE}/admin/roster/${userId}/status`, {
+      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}/status`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: nextStatus, actor_email: user?.email || "jthakre62@gmail.com" })
+        headers: authHeaders(true),
+        body: JSON.stringify({ status: nextStatus, actor_email: user?.email || "" })
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.audit_logs) setAuditLogs(data.audit_logs);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Failed to update status (HTTP ${res.status}).`);
+        return;
       }
-    } catch (e) {
-      console.warn("Saved to local cache while Redis endpoint re-syncs");
+      if (Array.isArray(data.users)) setUsersList(data.users);
+      if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+    } catch (e: any) {
+      alert(e?.message || "Failed to update user status.");
     }
-
-    // Sequential database sync & localStorage update (prevents race with PATCH)
-    await handleSyncDatabase(
-      false,
-      `Status changed to ${nextStatus.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
-      updated
-    );
   };
 
-  // Change user institutional role in Redis & sync to Database
+  // Change user institutional role in DB & Firebase custom claims
   const handleChangeRole = async (userId: string, newRole: "student" | "faculty" | "admin") => {
     const targetUser = usersList.find((u) => u.id === userId);
     if (!targetUser) return;
@@ -403,36 +268,27 @@ export default function AdminDashboardPage() {
     }
 
     setChangingRoleId(userId);
-
-    // Optimistic UI update
-    const updated = usersList.map((u) => (u.id === userId ? { ...u, role: newRole } : u));
-    setUsersList(updated);
-
     try {
-      const res = await fetch(`${API_BASE}/admin/roster/${userId}/role`, {
+      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}/role`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: newRole, actor_email: user?.email || "jthakre62@gmail.com" })
+        headers: authHeaders(true),
+        body: JSON.stringify({ role: newRole, actor_email: user?.email || "" })
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.audit_logs) setAuditLogs(data.audit_logs);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Failed to update role (HTTP ${res.status}).`);
+        return;
       }
-    } catch (e) {
-      console.warn("Backend role update issue, using direct Upstash fallback:", e);
+      if (Array.isArray(data.users)) setUsersList(data.users);
+      if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+    } catch (e: any) {
+      alert(e?.message || "Failed to update user role.");
+    } finally {
+      setChangingRoleId(null);
     }
-
-    // Sequential database sync & localStorage update (prevents race with PATCH)
-    await handleSyncDatabase(
-      false,
-      `Institutional role updated to ${newRole.toUpperCase()} for ${targetUser.full_name || targetUser.email}. Synced to Database.`,
-      updated
-    );
-
-    setChangingRoleId(null);
   };
 
-  // Add single user in Redis
+  // Add single user in Firebase Auth & DB (only show success after backend confirms both)
   const handleInviteUser = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inviteEmail || !inviteName) return;
@@ -442,168 +298,67 @@ export default function AdminDashboardPage() {
       return;
     }
 
+    const tempPwd = invitePassword.trim();
+    if (tempPwd.length < 8 || !/[A-Z]/.test(tempPwd) || !/[a-z]/.test(tempPwd) || !/\d/.test(tempPwd)) {
+      alert("Temporary password must be at least 8 characters and include uppercase, lowercase, and a number.");
+      return;
+    }
+
     const payload = {
-      email: inviteEmail.trim(),
+      email: inviteEmail.trim().toLowerCase(),
       full_name: inviteName.trim(),
       role: inviteRole,
-      temporary_password: invitePassword.trim() || "Feat@123",
-      actor_email: user?.email || "jthakre62@gmail.com"
+      temporary_password: tempPwd,
+      actor_email: user?.email || ""
     };
-
-    // Optimistic local update with active status for direct access
-    const tempUser: ManagedUser = {
-      id: `u-${Date.now()}`,
-      email: payload.email,
-      full_name: payload.full_name,
-      role: payload.role as any,
-      status: "active",
-      created_at: new Date().toISOString(),
-      temporary_password: payload.temporary_password,
-      force_password_change: payload.role !== "admin"
-    };
-    const updated = [tempUser, ...usersList.filter((u) => u.email.toLowerCase() !== payload.email.toLowerCase())];
-    setUsersList(updated);
-
-    // Immediate database sync & status feedback
-    handleSyncDatabase(
-      false,
-      `User ${payload.email} added with active access. All ${updated.length} users synchronized to Database.`,
-      updated
-    );
-
-    // Save to permanent browser storage
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(updated));
-      } catch (e) { }
-    }
 
     try {
       const res = await fetch(`${API_BASE}/admin/roster`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(true),
         body: JSON.stringify(payload)
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.users && Array.isArray(data.users)) {
-          const merged = mergeRosterLists(data.users, updated);
-          setUsersList(merged);
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(merged));
-            } catch (e) { }
-          }
-        }
-        if (data.audit_logs) setAuditLogs(data.audit_logs);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `User creation failed (HTTP ${res.status}).`);
+        return;
       }
-    } catch (err) {
-      console.warn("Cached locally, syncing with Redis directly in background");
-    }
-
-    // Direct Upstash sync fallback
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${UPSTASH_TOKEN}`,
-            "Content-Type": "text/plain"
-          },
-          body: JSON.stringify(updated)
-        });
-      } catch (err) {
-        console.warn("Direct Upstash sync notice:", err);
+      if (Array.isArray(data.users)) {
+        setUsersList(data.users);
       }
+      if (Array.isArray(data.audit_logs)) {
+        setAuditLogs(data.audit_logs);
+      }
+      setInviteSuccess(data.message || `User ${payload.email} created in Firebase Authentication and database.`);
+      setInviteEmail("");
+      setInviteName("");
+      setTimeout(() => {
+        setShowInviteModal(false);
+        setInviteSuccess(null);
+      }, 1800);
+    } catch (err: any) {
+      alert(err?.message || "Failed to create user. Please check backend connectivity.");
     }
-
-    setInviteSuccess(`User ${inviteEmail} provisioned with direct active access and saved to database.`);
-    setInviteEmail("");
-    setInviteName("");
-    setTimeout(() => {
-      setShowInviteModal(false);
-      setInviteSuccess(null);
-    }, 1800);
   };
 
-  // Delete user from Redis
+  // Delete user from DB & Firebase Auth
   const handleDeleteUser = async (userId: string, email: string) => {
     if (!confirm(`Are you sure you want to remove ${email} from the course roster?`)) return;
 
-    const updated = usersList.filter((u) => u.id !== userId && u.email.toLowerCase() !== email.toLowerCase());
-    setUsersList(updated);
-
-    // Immediate database sync & status feedback
-    handleSyncDatabase(
-      false,
-      `User ${email} removed from roster. All ${updated.length} remaining users synchronized to Database.`,
-      updated
-    );
-
-    // Direct Firebase Auth Deletion Safeguard
-    if (FIREBASE_API_KEY) {
-      try {
-        const fbKey = FIREBASE_API_KEY;
-        const targetUser = usersList.find((u) => u.id === userId || u.email.toLowerCase() === email.toLowerCase());
-        const candidates = [targetUser?.temporary_password, "Feat@123", "Jay1523", "Cheeku1523", "JAY!@#$"];
-        for (const pwd of candidates) {
-          if (!pwd) continue;
-          const signRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${fbKey}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email, password: pwd, returnSecureToken: true })
-          });
-          if (signRes.ok) {
-            const sData = await signRes.json();
-            if (sData.idToken) {
-              await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${fbKey}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ idToken: sData.idToken })
-              });
-              break;
-            }
-          }
-        }
-      } catch (fbErr) {
-        console.warn("Direct Firebase Auth delete notice:", fbErr);
-      }
-    }
-
     try {
-      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}?actor_email=${encodeURIComponent(user?.email || "jthakre62@gmail.com")}`, {
-        method: "DELETE"
+      const res = await fetch(`${API_BASE}/admin/roster/${encodeURIComponent(userId)}`, {
+        method: "DELETE",
+        headers: authHeaders(false),
       });
-      if (res.ok) {
-        const data = await res.json();
-        const finalUsers = data.users || updated;
-        setUsersList(finalUsers);
-        if (typeof window !== "undefined") {
-          try {
-            localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(finalUsers));
-          } catch (e) { }
-        }
-        if (data.audit_logs) setAuditLogs(data.audit_logs);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Failed to delete user (HTTP ${res.status}).`);
         return;
       }
-    } catch (e) {
-      console.warn("Backend delete issue, using Upstash direct fallback:", e);
-    }
-
-    // Direct Upstash sync fallback
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${UPSTASH_TOKEN}`,
-            "Content-Type": "text/plain"
-          },
-          body: JSON.stringify(updated)
-        });
-      } catch (err) {
-        console.warn("Failed direct Upstash delete", err);
-      }
+      if (Array.isArray(data.users)) setUsersList(data.users);
+      if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+    } catch (e: any) {
+      alert(e?.message || "Failed to delete user.");
     }
   };
 
@@ -717,10 +472,9 @@ export default function AdminDashboardPage() {
           email,
           full_name: fullName,
           role,
-          status: "active", // Direct active access, no enablement required!
+          status: "pending_first_login",
           created_at: new Date().toISOString(),
-          temporary_password: "Feat@123",
-          force_password_change: role !== "admin"
+          force_password_change: true
         });
       }
     }
@@ -734,57 +488,30 @@ export default function AdminDashboardPage() {
       return;
     }
 
-    // Merge new users with existing roster (union by email)
-    const updatedRoster = mergeRosterLists(newUsersToAdd, usersList);
-    setUsersList(updatedRoster);
-
-    // Immediate database sync & status feedback
-    handleSyncDatabase(
-      false,
-      `Bulk imported ${newUsersToAdd.length} active users (${duplicatesSkipped} duplicates skipped). All ${updatedRoster.length} users synced to Database.`,
-      updatedRoster
-    );
-
-    // Save to permanent browser storage immediately
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(updatedRoster));
-      } catch (e) { }
-    }
-
-    // Send to backend batch endpoint
     try {
-      await fetch(`${API_BASE}/admin/roster/bulk`, {
+      const res = await fetch(`${API_BASE}/admin/roster/bulk`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders(true),
         body: JSON.stringify({
           users: newUsersToAdd.map((u) => ({
             email: u.email,
             full_name: u.full_name,
             role: u.role,
-            temporary_password: u.temporary_password
+            temporary_password: invitePassword.trim() || "Feat@2026"
           })),
-          actor_email: user?.email || "jthakre62@gmail.com"
+          actor_email: user?.email || ""
         })
       });
-    } catch (e) {
-      console.warn("Backend bulk API deferred, syncing to cloud Redis directly");
-    }
-
-    // Direct Upstash Cloud Redis sync fallback
-    if (UPSTASH_URL && UPSTASH_TOKEN) {
-      try {
-        await fetch(`${UPSTASH_URL}/set/medimage:roster:users`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${UPSTASH_TOKEN}`,
-            "Content-Type": "text/plain"
-          },
-          body: JSON.stringify(updatedRoster)
-        });
-      } catch (err) {
-        console.warn("Direct Upstash bulk sync error:", err);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.detail || `Bulk upload failed (HTTP ${res.status}).`);
+        return;
       }
+      if (Array.isArray(data.users)) setUsersList(data.users);
+      if (Array.isArray(data.audit_logs)) setAuditLogs(data.audit_logs);
+    } catch (e: any) {
+      alert(e?.message || "Bulk upload failed.");
+      return;
     }
 
     setInviteSuccess(
@@ -1143,8 +870,8 @@ export default function AdminDashboardPage() {
                     <tr>
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">User</th>
                       <th className="px-5 py-3.5 text-left whitespace-nowrap">Assigned Role</th>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Status</th>
-                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Password / Credential</th>
+                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Status &amp; Sync</th>
+                      <th className="px-5 py-3.5 text-left whitespace-nowrap">Password Status &amp; Audit</th>
                       <th className="px-5 py-3.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
@@ -1159,8 +886,15 @@ export default function AdminDashboardPage() {
                       sortedUsers.map((u) => (
                         <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
                           <td className="px-5 py-3.5 align-middle whitespace-nowrap">
-                            <span className="font-bold text-slate-900 block leading-snug">{u.full_name}</span>
-                            <span className="text-[11px] text-slate-500 font-mono block mt-0.5">{u.email}</span>
+                            <div className="flex flex-col gap-1">
+                              <span className="font-bold text-slate-900 block leading-snug">{u.full_name}</span>
+                              <span className="text-[11px] text-slate-500 font-mono block">{u.email}</span>
+                              {u.firebase_uid && (
+                                <span className="text-[10px] text-slate-400 font-mono block" title="Firebase UID">
+                                  UID: {u.firebase_uid.slice(0, 14)}...
+                                </span>
+                              )}
+                            </div>
                           </td>
                           <td className="px-5 py-3.5 align-middle whitespace-nowrap">
                             <div className="flex items-center">
@@ -1189,55 +923,43 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="px-5 py-3.5 align-middle whitespace-nowrap">
-                            <div className="flex items-center">
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 shadow-2xs whitespace-nowrap">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                Active (Enabled)
-                              </span>
+                            <div className="flex flex-col gap-1">
+                              {u.status === "disabled" ? (
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-full border border-red-200 w-fit">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                                  Disabled
+                                </span>
+                              ) : u.force_password_change || u.status === "pending_first_login" ? (
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 w-fit">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                  {u.password_reset_at ? "Password change required" : "Pending first login"}
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 w-fit">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                  Active
+                                </span>
+                              )}
+                              {u.auth_sync_status === "sync_failed" && (
+                                <span className="text-[10px] font-bold text-red-600">Synchronization failed</span>
+                              )}
                             </div>
                           </td>
                           <td className="px-5 py-3.5 align-middle whitespace-nowrap">
                             <div className="flex items-center gap-2">
-                              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono">
-                                <span className="font-semibold text-slate-800 tracking-wider">
-                                  {revealedPasswords[u.id]
-                                    ? (u.temporary_password || (u.email === "jthakre62@gmail.com" ? "Jay@1523" : u.email === "aryagawate5@gmail.com" ? "Arya@2006" : "Feat@123"))
-                                    : "••••••••••••"}
+                              <div className="flex flex-col text-[10px] text-slate-600">
+                                <span className={`font-bold ${u.force_password_change ? "text-amber-700" : "text-emerald-700"}`}>
+                                  {u.force_password_change ? "Password change required" : "Password changed"}
                                 </span>
-                                {u.role !== "admin" && u.temporary_password && u.temporary_password !== "Feat@123" && u.force_password_change === false && (
-                                  <span className="text-[9px] font-sans font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200" title="User has updated their password">
-                                    Updated
-                                  </span>
+                                {u.password_changed_at && (
+                                  <span>Changed: {new Date(u.password_changed_at).toLocaleDateString()}</span>
                                 )}
-                                <button
-                                  type="button"
-                                  onClick={() => togglePasswordVisibility(u.id)}
-                                  className="text-slate-400 hover:text-slate-700 transition-colors p-0.5 cursor-pointer"
-                                  title={revealedPasswords[u.id] ? "Hide Password" : "Show Password"}
-                                >
-                                  {revealedPasswords[u.id] ? (
-                                    <EyeOff className="w-3.5 h-3.5 text-slate-600" />
-                                  ) : (
-                                    <Eye className="w-3.5 h-3.5" />
-                                  )}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    copyPassword(
-                                      u.temporary_password || (u.email === "jthakre62@gmail.com" ? "Jay@1523" : u.email === "aryagawate5@gmail.com" ? "Arya@2006" : "Feat@123"),
-                                      u.id
-                                    )
-                                  }
-                                  className="text-slate-400 hover:text-adani-cyan transition-colors p-0.5 cursor-pointer"
-                                  title="Copy Password"
-                                >
-                                  {copiedPasswordId === u.id ? (
-                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                  ) : (
-                                    <Copy className="w-3.5 h-3.5" />
-                                  )}
-                                </button>
+                                {u.password_reset_at && (
+                                  <span>Reset: {new Date(u.password_reset_at).toLocaleDateString()}</span>
+                                )}
+                                {u.last_login_at && (
+                                  <span>Last login: {new Date(u.last_login_at).toLocaleDateString()}</span>
+                                )}
                               </div>
 
                               {u.email !== "jthakre62@gmail.com" && u.email !== "aryagawate5@gmail.com" && (
@@ -1245,7 +967,7 @@ export default function AdminDashboardPage() {
                                   onClick={() => handleResetPassword(u.id, u.email)}
                                   disabled={resettingId === u.id}
                                   className="px-2.5 py-1 text-[10px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors inline-flex items-center gap-1 cursor-pointer"
-                                  title="Reset password to initial Feat@123"
+                                  title="Reset temporary password in Firebase Auth"
                                 >
                                   <RotateCcw className="w-3 h-3" />
                                   {resettingId === u.id ? "..." : "Reset"}

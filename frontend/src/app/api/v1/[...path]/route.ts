@@ -2,8 +2,13 @@ import { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 
+const DEFAULT_BACKEND_ORIGIN =
+  process.env.NODE_ENV === "production"
+    ? "https://gyaanlab.onrender.com"
+    : "http://127.0.0.1:8000";
+
 const RAW_BACKEND_ORIGIN = (
-  process.env.BACKEND_ORIGIN || "https://gyaanlab.onrender.com"
+  process.env.BACKEND_ORIGIN || DEFAULT_BACKEND_ORIGIN
 ).replace(/\/$/, "");
 
 if (

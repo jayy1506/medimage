@@ -14,10 +14,11 @@ export function RouteGuard({ allowedRoles, children }: RouteGuardProps) {
   const { user, profile, role, isLoading } = useAuth();
   const router = useRouter();
 
-  const isAuthenticated = Boolean(profile || user);
+  const isAuthenticated = Boolean(profile && user);
+  const mustChangePassword = Boolean(profile?.force_password_change);
   const resolvedRole: UserRole | null = role || profile?.role || null;
   const isAuthorized = Boolean(
-    isAuthenticated && resolvedRole && allowedRoles.includes(resolvedRole)
+    isAuthenticated && !mustChangePassword && resolvedRole && allowedRoles.includes(resolvedRole)
   );
 
   useEffect(() => {
@@ -26,6 +27,13 @@ export function RouteGuard({ allowedRoles, children }: RouteGuardProps) {
       router.replace("/login");
       if (typeof window !== "undefined" && window.location.pathname !== "/login") {
         window.location.replace("/login");
+      }
+      return;
+    }
+    if (mustChangePassword) {
+      router.replace("/login?change_password=1");
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        window.location.replace("/login?change_password=1");
       }
       return;
     }
@@ -41,7 +49,7 @@ export function RouteGuard({ allowedRoles, children }: RouteGuardProps) {
         window.location.replace(target);
       }
     }
-  }, [isLoading, isAuthenticated, isAuthorized, resolvedRole, router]);
+  }, [isLoading, isAuthenticated, mustChangePassword, isAuthorized, resolvedRole, router]);
 
   if (isLoading) {
     return (
