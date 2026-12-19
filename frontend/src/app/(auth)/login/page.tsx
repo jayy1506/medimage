@@ -32,6 +32,117 @@ export default function LoginPage() {
   const [isResetMode, setIsResetMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [isAutoFilled, setIsAutoFilled] = useState(false);
+  const [lockUntilMs, setLockUntilMs] = useState<number>(0);
+  const [lockRemainingSeconds, setLockRemainingSeconds] = useState<number>(0);
+
+  const LOCK_STORAGE_KEY = "gyaanlab_login_lock_v1";
+
+  const formatCountdown = (totalSeconds: number) => {
+    const safe = Math.max(0, Math.floor(totalSeconds));
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  };
+
+  const applyServerLock = (retryAfterSeconds: number, targetEmail?: string) => {
+    const sec = Math.max(1, Math.ceil(retryAfterSeconds));
+    const until = Date.now() + sec * 1000;
+    setLockUntilMs(until);
+    setLockRemainingSeconds(sec);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({ until, email: (targetEmail || "").trim().toLowerCase() }));
+      } catch {}
+    }
+  };
+
+  const clearClientLock = () => {
+    setLockUntilMs(0);
+    setLockRemainingSeconds(0);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem(LOCK_STORAGE_KEY);
+      } catch {}
+    }
+  };
+
+  const syncBackendLockStatus = async (targetEmail?: string) => {
+    const apiBase =
+      typeof window !== "undefined"
+        ? "/api/v1"
+        : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+    try {
+      const q = targetEmail ? `?email=${encodeURIComponent(targetEmail.trim().toLowerCase())}` : "";
+      const res = await fetch(`${apiBase}/auth/login-status${q}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.locked && Number(data.retry_after_seconds) > 0) {
+          applyServerLock(Number(data.retry_after_seconds), targetEmail);
+        } else {
+          clearClientLock();
+        }
+      }
+    } catch {
+      // Keep existing local countdown display if offline; backend remains authoritative
+    }
+  };
+
+  // Restore lock countdown on mount & synchronize across browser tabs
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const rem = Math.ceil((Number(parsed?.until || 0) - Date.now()) / 1000);
+        if (rem > 0) {
+          setLockUntilMs(Number(parsed.until));
+          setLockRemainingSeconds(rem);
+        } else {
+          localStorage.removeItem(LOCK_STORAGE_KEY);
+        }
+      }
+    } catch {}
+    syncBackendLockStatus(email);
+
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key !== LOCK_STORAGE_KEY) return;
+      if (!ev.newValue) {
+        setLockUntilMs(0);
+        setLockRemainingSeconds(0);
+        return;
+      }
+      try {
+        const parsed = JSON.parse(ev.newValue);
+        const rem = Math.ceil((Number(parsed?.until || 0) - Date.now()) / 1000);
+        if (rem > 0) {
+          setLockUntilMs(Number(parsed.until));
+          setLockRemainingSeconds(rem);
+        }
+      } catch {}
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // Tick real-time MM:SS countdown while locked and verify unlock with backend
+  useEffect(() => {
+    if (!lockUntilMs) return;
+    const timer = setInterval(() => {
+      const rem = Math.ceil((lockUntilMs - Date.now()) / 1000);
+      if (rem <= 0) {
+        clearInterval(timer);
+        clearClientLock();
+        setErrorMessage((prev) =>
+          prev.includes("Too many unsuccessful login attempts") ? "" : prev
+        );
+        syncBackendLockStatus(email);
+      } else {
+        setLockRemainingSeconds(rem);
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [lockUntilMs, email]);
 
   const lookupUsername = async (inputEmail: string) => {
     const norm = inputEmail.trim().toLowerCase();
@@ -115,7 +226,12 @@ export default function LoginPage() {
         await resetPassword(email);
         setResetSent(true);
       } else {
+        if (lockRemainingSeconds > 0) {
+          setIsLoading(false);
+          return;
+        }
         const userProf = await signIn(email, password, trimmedUsername);
+        clearClientLock();
 
         // If user has mandatory password change flag, enforce password change before portal entry
         if (userProf?.force_password_change) {
@@ -138,14 +254,18 @@ export default function LoginPage() {
         }
       }
     } catch (err: any) {
-      if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+      if (err?.code === "LOGIN_TEMPORARILY_LOCKED") {
+        const sec = Number(err.retryAfterSeconds || 300);
+        applyServerLock(sec, email);
+        setErrorMessage("");
+      } else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
         setErrorMessage("Invalid email or password.");
       } else if (err.code === "auth/user-disabled") {
         setErrorMessage("Your account has been disabled. Please contact your administrator.");
       } else if (err.code === "auth/user-not-found") {
-        setErrorMessage("No account exists for this email. Contact your course administrator for an invite.");
+        setErrorMessage("Invalid email or password.");
       } else if (err.code === "auth/too-many-requests") {
-        setErrorMessage("Access temporarily locked due to multiple failed attempts. Please reset your password or try again later.");
+        setErrorMessage("Too many requests detected by authentication provider. Please wait a moment before trying again.");
       } else {
         setErrorMessage(err.message || "Unable to sign in. Please try again.");
       }
@@ -234,11 +354,22 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {errorMessage && (
+          {!isResetMode && lockRemainingSeconds > 0 ? (
+            <div
+              role="alert"
+              className="mb-4 p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold flex items-start gap-2.5"
+            >
+              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+              <span>
+                Too many unsuccessful login attempts. For your security, login is temporarily unavailable. Please try again in{" "}
+                <span className="font-mono font-bold tabular-nums">{formatCountdown(lockRemainingSeconds)}</span>.
+              </span>
+            </div>
+          ) : errorMessage ? (
             <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
               {errorMessage}
             </div>
-          )}
+          ) : null}
 
           {pendingFirstLoginUser ? (
             <form onSubmit={handleFirstLoginPasswordChange} className="space-y-4 animate-in fade-in zoom-in-95 duration-200">
@@ -516,11 +647,13 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                disabled={isLoading}
-                className="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-adani-navy hover:bg-adani-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adani-cyan transition-colors disabled:opacity-50"
+                disabled={isLoading || (!isResetMode && lockRemainingSeconds > 0)}
+                className="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-adani-navy hover:bg-adani-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adani-cyan transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   "Authenticating..."
+                ) : !isResetMode && lockRemainingSeconds > 0 ? (
+                  `Temporarily Locked (${formatCountdown(lockRemainingSeconds)})`
                 ) : isResetMode ? (
                   "Send Password Setup Link"
                 ) : (

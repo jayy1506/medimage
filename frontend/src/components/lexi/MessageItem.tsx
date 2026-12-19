@@ -108,6 +108,14 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message }) => {
 
       {/* Response Content & Actions */}
       <div className="flex-1 min-w-0 space-y-2">
+        {message.resolvedCourseName && !message.isCallout && (
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--lexi-primary-light)] text-[var(--lexi-primary)] border border-[var(--lexi-border)]/60">
+            <span>{message.resolvedCourseName}</span>
+            {message.resolvedCourseCode && (
+              <span className="opacity-75 font-mono text-[10px]">• {message.resolvedCourseCode}</span>
+            )}
+          </div>
+        )}
         {message.isCallout ? (
           /* Claude-Style Editorial Soft Note */
           <div className="p-3.5 rounded-xl border border-[var(--lexi-border)] bg-[var(--lexi-surface-2)]/60 text-[var(--lexi-text)] text-xs sm:text-sm flex items-start gap-2.5 shadow-xs leading-relaxed">

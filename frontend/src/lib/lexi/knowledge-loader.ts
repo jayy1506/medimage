@@ -1,14 +1,15 @@
-import fs from "fs";
-import path from "path";
-import crypto from "crypto";
-import { embedQuery } from "./gemini-pool";
+import {
+  GENERATED_KNOWLEDGE_CHUNKS,
+  KNOWLEDGE_INDEX_HASH,
+  type StaticKnowledgeChunk,
+} from "./generated-knowledge-index";
 
 export interface KnowledgeChunk {
   id: string;
   file: string;
   section: string;
   text: string;
-  embedding: number[];
+  terms: Record<string, number>;
 }
 
 export interface SearchResult {
@@ -18,189 +19,72 @@ export interface SearchResult {
   similarity: number;
 }
 
-interface CacheFile {
-  hash: string;
-  chunks: KnowledgeChunk[];
+export interface KnowledgeSearchOptions {
+  allowedFiles?: string[];
+  excludeFiles?: string[];
 }
 
-let memoryChunks: KnowledgeChunk[] | null = null;
+function tokenize(text: string): string[] {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0900-\u097f]+/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length >= 2);
+}
 
-function getKnowledgeDir(): string {
-  const candidateDirs = [
-    path.join(process.cwd(), "frontend", "knowledge"),
-    path.join(process.cwd(), "knowledge"),
-    path.join(process.cwd(), "..", "knowledge"),
-  ];
+function termCosineSimilarity(queryTerms: Record<string, number>, docTerms: Record<string, number>): number {
+  let dot = 0;
+  let qNorm = 0;
+  let dNorm = 0;
 
-  for (const dir of candidateDirs) {
-    if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
-      return dir;
+  for (const [term, weight] of Object.entries(queryTerms)) {
+    qNorm += weight * weight;
+    if (docTerms[term]) {
+      dot += weight * docTerms[term];
     }
   }
-
-  return path.join(process.cwd(), "knowledge");
-}
-
-function getCachePath(): string {
-  return path.join(process.cwd(), ".knowledge-cache.json");
-}
-
-function computeKnowledgeHash(dir: string): string {
-  if (!fs.existsSync(dir)) return "";
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
-  const hash = crypto.createHash("sha256");
-  for (const f of files) {
-    const content = fs.readFileSync(path.join(dir, f), "utf8");
-    hash.update(f + ":" + content);
-  }
-  return hash.digest("hex");
-}
-
-function chunkMarkdown(file: string, content: string): Omit<KnowledgeChunk, "id" | "embedding">[] {
-  const lines = content.split("\n");
-  const chunks: Omit<KnowledgeChunk, "id" | "embedding">[] = [];
-
-  let currentSection = "General";
-  let buffer: string[] = [];
-
-  const flushBuffer = () => {
-    const text = buffer.join("\n").trim();
-    if (text.length > 0) {
-      // Chunk into ~400 characters with ~50 overlap
-      const chunkSize = 400;
-      const overlap = 50;
-      let start = 0;
-      while (start < text.length) {
-        const slice = text.slice(start, start + chunkSize).trim();
-        if (slice.length > 20) {
-          chunks.push({
-            file,
-            section: currentSection,
-            text: slice,
-          });
-        }
-        start += chunkSize - overlap;
-      }
-    }
-    buffer = [];
-  };
-
-  for (const line of lines) {
-    const headerMatch = line.match(/^#{1,4}\s+(.*)/);
-    if (headerMatch) {
-      flushBuffer();
-      currentSection = headerMatch[1].trim();
-    } else {
-      buffer.push(line);
-    }
+  for (const weight of Object.values(docTerms)) {
+    dNorm += weight * weight;
   }
 
-  flushBuffer();
-  return chunks;
+  if (qNorm === 0 || dNorm === 0) return 0;
+  return dot / (Math.sqrt(qNorm) * Math.sqrt(dNorm));
+}
+
+export function getKnowledgeIndexHash(): string {
+  return KNOWLEDGE_INDEX_HASH;
 }
 
 export async function getKnowledgeChunks(): Promise<KnowledgeChunk[]> {
-  if (memoryChunks && memoryChunks.length > 0) {
-    return memoryChunks;
-  }
-
-  const knowledgeDir = getKnowledgeDir();
-  const cachePath = getCachePath();
-  const currentHash = computeKnowledgeHash(knowledgeDir);
-
-  // Check cache file
-  if (fs.existsSync(cachePath)) {
-    try {
-      const cachedData: CacheFile = JSON.parse(fs.readFileSync(cachePath, "utf8"));
-      if (cachedData.hash === currentHash && Array.isArray(cachedData.chunks) && cachedData.chunks.length > 0) {
-        memoryChunks = cachedData.chunks;
-        return memoryChunks;
-      }
-    } catch {
-      // ignore corrupted cache
-    }
-  }
-
-  // Build chunks from markdown files
-  if (!fs.existsSync(knowledgeDir)) {
-    return [];
-  }
-
-  const files = fs.readdirSync(knowledgeDir).filter((f) => f.endsWith(".md")).sort();
-  const rawChunks: Omit<KnowledgeChunk, "id" | "embedding">[] = [];
-
-  for (const f of files) {
-    const content = fs.readFileSync(path.join(knowledgeDir, f), "utf8");
-    rawChunks.push(...chunkMarkdown(f, content));
-  }
-
-  // Embed chunks sequentially to respect rate limits
-  const embeddedChunks: KnowledgeChunk[] = [];
-  for (let i = 0; i < rawChunks.length; i++) {
-    const raw = rawChunks[i];
-    const textToEmbed = `${raw.file} - ${raw.section}: ${raw.text}`;
-    try {
-      const embedding = await embedQuery(textToEmbed);
-      embeddedChunks.push({
-        id: `chunk-${i}`,
-        file: raw.file,
-        section: raw.section,
-        text: raw.text,
-        embedding,
-      });
-      // Small pause between embeddings
-      if (i % 5 === 0) {
-        await new Promise((r) => setTimeout(r, 100));
-      }
-    } catch (e) {
-      console.error(`Failed to embed chunk ${i} (${raw.file}):`, e);
-    }
-  }
-
-  // Save to cache
-  try {
-    const cacheData: CacheFile = {
-      hash: currentHash,
-      chunks: embeddedChunks,
-    };
-    fs.writeFileSync(cachePath, JSON.stringify(cacheData), "utf8");
-  } catch (err) {
-    console.error("Failed to write knowledge cache file:", err);
-  }
-
-  memoryChunks = embeddedChunks;
-  return memoryChunks;
-}
-
-function cosineSimilarity(a: number[], b: number[]): number {
-  if (a.length !== b.length || a.length === 0) return 0;
-  let dotProduct = 0;
-  let normA = 0;
-  let normB = 0;
-
-  for (let i = 0; i < a.length; i++) {
-    dotProduct += a[i] * b[i];
-    normA += a[i] * a[i];
-    normB += b[i] * b[i];
-  }
-
-  if (normA === 0 || normB === 0) return 0;
-  return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
+  return GENERATED_KNOWLEDGE_CHUNKS as StaticKnowledgeChunk[];
 }
 
 export async function searchKnowledge(
   query: string,
   topK = 5,
-  minSimilarity = 0.55
+  minSimilarity = 0.18,
+  options?: KnowledgeSearchOptions
 ): Promise<SearchResult[]> {
   const chunks = await getKnowledgeChunks();
   if (chunks.length === 0) return [];
 
-  const queryEmbedding = await embedQuery(query);
-  const scored: SearchResult[] = [];
+  const tokens = tokenize(query);
+  if (tokens.length === 0) return [];
 
+  const queryTerms: Record<string, number> = {};
+  for (const tok of tokens) {
+    queryTerms[tok] = (queryTerms[tok] || 0) + 1;
+  }
+
+  const allowedSet = options?.allowedFiles ? new Set(options.allowedFiles) : null;
+  const excludedSet = options?.excludeFiles ? new Set(options.excludeFiles) : null;
+
+  const scored: SearchResult[] = [];
   for (const chunk of chunks) {
-    const sim = cosineSimilarity(queryEmbedding, chunk.embedding);
+    if (allowedSet && !allowedSet.has(chunk.file)) continue;
+    if (excludedSet && excludedSet.has(chunk.file)) continue;
+
+    const sim = termCosineSimilarity(queryTerms, chunk.terms);
     if (sim >= minSimilarity) {
       scored.push({
         file: chunk.file,

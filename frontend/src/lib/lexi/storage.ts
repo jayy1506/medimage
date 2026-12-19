@@ -3,6 +3,9 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   sources?: { file: string; section: string }[];
+  resolvedCourseId?: string | null;
+  resolvedCourseName?: string | null;
+  resolvedCourseCode?: string | null;
   isCallout?: boolean; // off-topic or not-found
   timestamp: number;
 }
@@ -11,6 +14,7 @@ export interface ChatSession {
   id: string;
   title: string;
   messages: ChatMessage[];
+  courseScope?: string; // "auto" or explicit subjectId
   pinned?: boolean;
   createdAt: number;
   updatedAt: number;

@@ -35,6 +35,7 @@ class TutorChatResponse(BaseModel):
 class TutorGeneralAskRequest(BaseModel):
     prompt: str
     subject_id: Optional[str] = "subj-mtip"
+    subject_name: Optional[str] = None
     topic_id: Optional[str] = None
     topic_title: Optional[str] = None
     active_diagram_node: Optional[str] = None
@@ -69,13 +70,17 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
     if not prompt:
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
 
-    is_dl = (payload.subject_id or "").strip().lower() == "subj-dlmda"
-    title = payload.topic_title or (
+    subj_norm = (payload.subject_id or "").strip().lower()
+    is_dl = subj_norm == "subj-dlmda"
+    is_ain = subj_norm in ("subj-ain", "ai-for-neurology", "ain")
+    title = payload.topic_title or payload.subject_name or (
         "Deep Learning in Medical Data Analytics (AIDS 12804.1)"
         if is_dl
+        else "AI for Neurology (CSME 15809.1)"
+        if is_ain
         else "Medical Text & Image Processing (AIDS 12605.1)"
     )
-    topic_id = payload.topic_id or ("dlmda-general-tutor" if is_dl else "general-tutor")
+    topic_id = payload.topic_id or ("dlmda-general-tutor" if is_dl else "ain-general-tutor" if is_ain else "general-tutor")
     contexts = (
         [
             "Official B.Tech Course Syllabus: AIDS 12804.1 Deep Learning in Medical Data Analytics.",
@@ -86,6 +91,12 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
             "Module 6 (Smart Healthcare Sensors: Temp, Weight, SpO2, IIoT Monitoring).",
         ]
         if is_dl
+        else [
+            "Official Course Syllabus: CSME 15809.1 AI for Neurology.",
+            "Covers AI/ML/DL fundamentals in neurology, stroke/Alzheimer's/Parkinson's/epilepsy/MS, "
+            "EEG seizure detection, brain MRI tumor segmentation, clinical NLP, HIPAA/DPDP privacy, and AI ethics.",
+        ]
+        if is_ain
         else [
             "Official B.Tech Course Syllabus: AIDS 12605.1 Medical Text and Image Processing.",
             "Covers Module 1 (Physics/Modalities: X-ray, CT, MRI, Ultrasound, PET/SPECT), "
@@ -102,7 +113,9 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
         topic_id=topic_id,
         section_contexts=contexts,
         prompt=prompt,
-        active_diagram_node=payload.active_diagram_node
+        active_diagram_node=payload.active_diagram_node,
+        subject_id=payload.subject_id,
+        subject_name=payload.subject_name,
     )
 
     citations = [
@@ -116,7 +129,7 @@ async def ask_tutor_general(payload: TutorGeneralAskRequest):
 
     return TutorGeneralAskResponse(
         response=result.get("response", "Could not synthesize response."),
-        is_relevant=True,
+        is_relevant=bool(result.get("is_relevant", True)),
         citations=citations,
         highlight_diagram_node=result.get("highlight_diagram_node")
     )

@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     # Configured Initial Temporary Password (server-side only; never stored in DB or frontend)
     INITIAL_TEMPORARY_PASSWORD: str = "Feat@123"
 
+    # Five-Minute Automatic Login Unblocking (Redis-backed rate limiter)
+    LOGIN_MAX_FAILED_ATTEMPTS: int = 5
+    LOGIN_OBSERVATION_WINDOW_SECONDS: int = 300
+    LOGIN_LOCK_DURATION_SECONDS: int = 300
+    LOGIN_AUTO_UNLOCK_ENABLED: bool = True
+
     @property
     def cors_origins(self) -> List[str]:
         return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]

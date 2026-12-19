@@ -3,6 +3,7 @@ import time
 from collections import defaultdict
 from typing import Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Header, Request, status
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -16,6 +17,7 @@ from app.core.firebase_admin import (
 from app.core.password_policy import validate_password_policy
 from app.db.session import get_db
 from app.models.user import AuditLog, PasswordResetRequest, User
+from app.services.login_rate_limiter import login_rate_limiter
 from app.services.roster_redis_service import roster_redis_service
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -213,15 +215,76 @@ def _iso(dt: Optional[datetime]) -> Optional[str]:
     return dt.isoformat() if dt else None
 
 
+def _client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for")
+    if xff:
+        return xff.split(",")[0].strip() or "unknown"
+    return request.client.host if request.client else "unknown"
+
+
+class LoginAttemptRequest(BaseModel):
+    email: Optional[str] = None
+    outcome: str = "failed"
+
+
+@router.get("/login-status")
+async def get_login_status(request: Request, email: Optional[str] = None):
+    status_obj = await login_rate_limiter.check_status(email, _client_ip(request))
+    return {
+        "locked": status_obj.locked,
+        "retry_after_seconds": status_obj.retry_after_seconds,
+        "error_code": status_obj.error_code,
+        "attempts_remaining": status_obj.attempts_remaining,
+    }
+
+
+@router.post("/login-attempt")
+async def record_login_attempt(payload: LoginAttemptRequest, request: Request):
+    ip = _client_ip(request)
+    if payload.outcome == "check":
+        status_obj = await login_rate_limiter.check_status(payload.email, ip)
+    else:
+        status_obj = await login_rate_limiter.record_failure(payload.email, ip)
+
+    if status_obj.locked:
+        return JSONResponse(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            headers={"Retry-After": str(status_obj.retry_after_seconds)},
+            content={
+                "detail": "Too many unsuccessful login attempts. For your security, login is temporarily unavailable.",
+                "error_code": "LOGIN_TEMPORARILY_LOCKED",
+                "retry_after_seconds": status_obj.retry_after_seconds,
+            },
+        )
+    return {
+        "locked": False,
+        "retry_after_seconds": 0,
+        "error_code": None,
+        "attempts_remaining": status_obj.attempts_remaining,
+    }
+
+
 @router.post("/session", response_model=SessionResponse)
 async def validate_session(
+    request: Request,
     current_user: User = Depends(get_current_user_allow_pending_password),
     db: AsyncSession = Depends(get_db),
 ):
     """
-    Validates Firebase Bearer token, records last_login_at, and returns
-    the authoritative user profile synced from the hosted PostgreSQL database.
+    Validates Firebase Bearer token, enforces active login rate-limit lockouts,
+    clears failure counters on success, records last_login_at, and returns
+    the authoritative user profile synced from PostgreSQL.
     """
+    ip = _client_ip(request)
+    lock_status = await login_rate_limiter.check_status(current_user.email, ip)
+    if lock_status.locked:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many unsuccessful login attempts. For your security, login is temporarily unavailable.",
+            headers={"Retry-After": str(lock_status.retry_after_seconds)},
+        )
+
+    await login_rate_limiter.clear_failures(current_user.email, ip)
     from app.api import deps as _deps
     now = datetime.now(timezone.utc)
     current_user.last_login_at = now
