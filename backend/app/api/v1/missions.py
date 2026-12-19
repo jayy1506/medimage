@@ -8,6 +8,8 @@ from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel, Field
 from typing import Dict, Any, List, Optional
 import math
+from app.api.deps import get_current_user
+from app.models.user import User
 
 router = APIRouter(prefix="/missions", tags=["Clinical Missions & Challenges"])
 
@@ -79,7 +81,7 @@ class MissionSubmitResponse(BaseModel):
 
 
 @router.get("", summary="Get versioned clinical mission definitions")
-async def get_missions_catalog():
+async def get_missions_catalog(current_user: User = Depends(get_current_user)):
     """Returns the catalog of versioned diagnostic missions."""
     return [
         {
@@ -96,7 +98,8 @@ async def get_missions_catalog():
 
 @router.post("/submit", response_model=MissionSubmitResponse, summary="Server-side score verification")
 async def verify_mission_attempt(
-    attempt: MissionSubmitRequest
+    attempt: MissionSubmitRequest,
+    current_user: User = Depends(get_current_user),
 ):
     """
     Computes server-side clinical contrast score to prevent client manipulation.
@@ -161,7 +164,7 @@ async def verify_mission_attempt(
 
 
 @router.get("/leaderboard", summary="Get anonymized institutional class leaderboard")
-async def get_mission_leaderboard():
+async def get_mission_leaderboard(current_user: User = Depends(get_current_user)):
     """
     Returns anonymized student aliases conforming to institutional privacy standards.
     """

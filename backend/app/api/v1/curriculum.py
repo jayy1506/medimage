@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Query, Body, Depends
 from pydantic import BaseModel
 
 from app.core.config import settings
-from app.api.deps import require_role
+from app.api.deps import get_current_user, require_role
 from app.models.user import User
 
 router = APIRouter(prefix="/curriculum", tags=["Curriculum & Question Bank"])
@@ -59,19 +59,19 @@ async def record_audit_log(actor: str, action: str, details: str):
 
 
 @router.get("/sources")
-async def get_sources():
+async def get_sources(current_user: User = Depends(require_role(["admin", "faculty"]))):
     sources = await redis_get("medimage:curriculum:sources") or []
     return {"sources": sources}
 
 
 @router.get("/course-outcomes")
-async def get_course_outcomes():
+async def get_course_outcomes(current_user: User = Depends(get_current_user)):
     outcomes = await redis_get("medimage:curriculum:course_outcomes") or []
     return {"course_outcomes": outcomes}
 
 
 @router.get("/decisions")
-async def get_decisions():
+async def get_decisions(current_user: User = Depends(require_role(["admin", "faculty"]))):
     decisions = await redis_get("medimage:curriculum:decisions") or []
     return {"decisions": decisions}
 
@@ -110,13 +110,13 @@ async def resolve_decision(
 
 
 @router.get("/overlap-groups")
-async def get_overlap_groups():
+async def get_overlap_groups(current_user: User = Depends(require_role(["admin", "faculty"]))):
     groups = await redis_get("medimage:curriculum:overlap_groups") or []
     return {"overlap_groups": groups}
 
 
 @router.get("/modules")
-async def get_modules_summary():
+async def get_modules_summary(current_user: User = Depends(get_current_user)):
     """Returns summary of all loaded modules."""
     modules = []
     for mod_num in range(1, 7):
@@ -131,7 +131,7 @@ async def get_modules_summary():
 
 
 @router.get("/modules/{mod_num}")
-async def get_module_details(mod_num: int):
+async def get_module_details(mod_num: int, current_user: User = Depends(get_current_user)):
     mod = await redis_get(f"medimage:curriculum:module:{mod_num}")
     if not mod:
         raise HTTPException(status_code=404, detail=f"Module {mod_num} has not been loaded into the database yet.")
@@ -151,7 +151,8 @@ async def get_module_questions(
     qtype: Optional[str] = None,
     marks: Optional[int] = None,
     bloom: Optional[int] = None,
-    dist: Optional[str] = None
+    dist: Optional[str] = None,
+    current_user: User = Depends(get_current_user),
 ):
     questions = await redis_get(f"medimage:curriculum:questions:m{mod_num}") or []
     if not questions:
@@ -232,7 +233,7 @@ async def reassign_question(
 
 
 @router.get("/gaps")
-async def get_content_gaps():
+async def get_content_gaps(current_user: User = Depends(require_role(["admin", "faculty"]))):
     """Returns topics across loaded modules that have status 'needs_source' or coverage 'none'."""
     gaps = []
     for mod_num in range(1, 7):

@@ -220,7 +220,10 @@ def _derive_roll_no(email: str, idx: int) -> str:
 
 
 @router.get("/students-progress", summary="Get all real registered students with live course progress")
-async def get_students_progress(subject_id: Optional[str] = None):
+async def get_students_progress(
+    subject_id: Optional[str] = None,
+    current_user: User = Depends(require_role(["faculty", "admin"])),
+):
     from app.services.roster_redis_service import roster_redis_service
 
     roster = await roster_redis_service.get_roster()

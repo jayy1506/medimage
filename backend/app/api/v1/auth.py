@@ -241,10 +241,10 @@ async def get_login_status(request: Request, email: Optional[str] = None):
 @router.post("/login-attempt")
 async def record_login_attempt(payload: LoginAttemptRequest, request: Request):
     ip = _client_ip(request)
-    if payload.outcome == "check":
-        status_obj = await login_rate_limiter.check_status(payload.email, ip)
-    else:
+    if payload.outcome == "failed":
         status_obj = await login_rate_limiter.record_failure(payload.email, ip)
+    else:
+        status_obj = await login_rate_limiter.check_status(payload.email, ip)
 
     if status_obj.locked:
         return JSONResponse(

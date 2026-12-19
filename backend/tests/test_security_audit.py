@@ -160,3 +160,55 @@ async def test_encrypted_packet_middleware_and_transport_headers():
     finally:
         settings.PACKET_ENCRYPTION_KEY = orig_key
 
+
+@pytest.mark.asyncio
+async def test_student_progress_idor_and_faculty_progress_auth(monkeypatch):
+    from app.api.deps import get_current_user
+    from app.models.user import User
+
+    student_a = User(
+        id=uuid.uuid4(),
+        firebase_uid="uid-student-a",
+        email="studenta@gyaanlab.edu",
+        full_name="Student A",
+        role="student",
+        status="active",
+    )
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Unauthenticated requests must be rejected with 401
+        assert (await client.get("/api/v1/course/user-progress?email=studentb@gyaanlab.edu")).status_code == 401
+        assert (
+            await client.post(
+                "/api/v1/course/user-progress",
+                json={"email": "studentb@gyaanlab.edu", "topic_slug": "t1", "is_completed": True},
+            )
+        ).status_code == 401
+        assert (
+            await client.post(
+                "/api/v1/course/user-progress/reset",
+                json={"email": "studentb@gyaanlab.edu"},
+            )
+        ).status_code == 401
+        assert (await client.get("/api/v1/faculty/students-progress")).status_code == 401
+
+        # Authenticated Student A cannot read/modify/reset Student B's progress or view faculty progress
+        app.dependency_overrides[get_current_user] = lambda: student_a
+        try:
+            assert (await client.get("/api/v1/course/user-progress?email=studentb@gyaanlab.edu")).status_code == 403
+            assert (
+                await client.post(
+                    "/api/v1/course/user-progress",
+                    json={"email": "studentb@gyaanlab.edu", "topic_slug": "t1", "is_completed": True},
+                )
+            ).status_code == 403
+            assert (
+                await client.post(
+                    "/api/v1/course/user-progress/reset",
+                    json={"email": "studentb@gyaanlab.edu"},
+                )
+            ).status_code == 403
+            assert (await client.get("/api/v1/faculty/students-progress")).status_code == 403
+        finally:
+            app.dependency_overrides.clear()
+

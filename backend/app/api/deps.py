@@ -1,5 +1,5 @@
 import time
-from typing import List, Callable
+from typing import List, Callable, Optional
 from fastapi import Depends, HTTPException, status, Header
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -11,7 +11,7 @@ _PG_UNAVAILABLE_UNTIL: float = 0.0
 
 
 async def get_current_user_allow_pending_password(
-    authorization: str = Header(..., description="Firebase Bearer ID Token"),
+    authorization: Optional[str] = Header(None, description="Firebase Bearer ID Token"),
     db: AsyncSession = Depends(get_db)
 ) -> User:
     """
@@ -19,7 +19,7 @@ async def get_current_user_allow_pending_password(
     in the hosted PostgreSQL `users` table. Allows users with force_password_change=True
     so they can reach /auth/session and /auth/change-password.
     """
-    if not authorization.startswith("Bearer "):
+    if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authorization header must start with 'Bearer '",
@@ -43,18 +43,10 @@ async def get_current_user_allow_pending_password(
     pg_ok = time.time() >= _PG_UNAVAILABLE_UNTIL
     if pg_ok:
         try:
-            # Query hosted PostgreSQL database by firebase_uid first
+            # Require exact Firebase UID match in hosted PostgreSQL (never overwrite UID via email fallback)
             query = select(User).where(User.firebase_uid == firebase_uid)
             result = await db.execute(query)
             user = result.scalar_one_or_none()
-
-            if not user and token_email:
-                # Fallback lookup by verified email in case UID was reconciled
-                email_res = await db.execute(select(User).where(User.email == token_email))
-                user = email_res.scalar_one_or_none()
-                if user and user.firebase_uid != firebase_uid:
-                    user.firebase_uid = firebase_uid
-                    await db.commit()
         except Exception as db_err:
             _PG_UNAVAILABLE_UNTIL = time.time() + 60.0
             print(f"[AUTH] PostgreSQL unavailable ({db_err}); checking hosted roster cache.")
@@ -95,7 +87,18 @@ async def get_current_user_allow_pending_password(
             detail="Account not authorized in platform database. This course is strictly invite-only."
         )
 
-    if user.status == "disabled":
+    user_status = (user.status or "").strip().lower()
+    if user_status == "pending_activation":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your account is pending administrator approval. You will be able to sign in once your account is activated."
+        )
+    if user_status == "rejected":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your account registration was not approved. Please contact your administrator."
+        )
+    if user_status == "disabled":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Your account has been disabled. Please contact your administrator."

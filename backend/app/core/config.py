@@ -48,6 +48,7 @@ class Settings(BaseSettings):
 
     # Five-Minute Automatic Login Unblocking (Redis-backed rate limiter)
     LOGIN_MAX_FAILED_ATTEMPTS: int = 5
+    LOGIN_IP_MAX_FAILED_ATTEMPTS: int = 30
     LOGIN_OBSERVATION_WINDOW_SECONDS: int = 300
     LOGIN_LOCK_DURATION_SECONDS: int = 300
     LOGIN_AUTO_UNLOCK_ENABLED: bool = True

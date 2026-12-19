@@ -24,12 +24,15 @@ import { FinalTestQuestionsPanel } from "@/components/topic/FinalTestQuestionsPa
 import { UserNav } from "@/components/UserNav";
 import PlaygroundNavModal from "@/components/playground/PlaygroundNavModal";
 import { useProgress } from "@/context/ProgressContext";
+import { useAuth } from "@/context/AuthContext";
+import { useSubject } from "@/context/SubjectContext";
+import { fetchSubjectVideoResources } from "@/lib/videoResourcesApi";
 import { RichContentRenderer } from "@/components/ui/RichContentRenderer";
 import { EquationCard } from "@/components/ui/MathView";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SUBTOPIC_5_MCQS_REGISTRY } from "@/data/subtopicQuizDatabase";
 import YouTubeVideoPlayer from "@/components/topic/YouTubeVideoPlayer";
-import { getTopicVideos } from "@/data/topicVideos";
+import { getTopicVideos, type TopicVideoItem } from "@/data/topicVideos";
 import ClinicalScanViewer from "@/components/topic/ClinicalScanViewer";
 import { getLabsForTopic } from "@/data/dlmdaLabsData";
 
@@ -91,12 +94,80 @@ interface DualPanelViewerProps {
 
 export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
   const { isTopicCompleted, toggleTopicCompletion } = useProgress();
+  const { token, role } = useAuth();
+  const { activeSubjectId } = useSubject();
+  const resolvedSubjectId =
+    topic.id?.startsWith("dl-") || topic.module?.id?.startsWith("dl-")
+      ? "subj-dlmda"
+      : topic.id?.startsWith("ain-") || topic.module?.id?.startsWith("ain-")
+      ? "subj-ain"
+      : activeSubjectId || "subj-mtip";
+
   const [activeSectionId, setActiveSectionId] = useState<string>(
     topic.sections[0]?.id || ""
   );
   const isCompleted = isTopicCompleted(topic.slug);
   const [highlightedNode, setHighlightedNode] = useState<string | undefined>(undefined);
-  const topicVideos = getTopicVideos(topic.slug);
+  const staticVideos = getTopicVideos(topic.slug);
+  const [dbVideos, setDbVideos] = useState<TopicVideoItem[] | null>(null);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    const staticIds = new Set(staticVideos.map((sv) => sv.id));
+    fetchSubjectVideoResources(resolvedSubjectId, token)
+      .then((rows) => {
+        if (!active || !rows.length) return;
+        const matchingRows = rows.filter(
+          (r) => r.topic_id === topic.slug || r.topic_id === topic.id || staticIds.has(r.import_id)
+        );
+        if (!matchingRows.length) return;
+
+        const staticById = new Map(staticVideos.map((sv) => [sv.id, sv]));
+        const approved = matchingRows
+          .filter((r) => r.review_status === "approved" && (r.video_url || r.source_url))
+          .map<TopicVideoItem>((r) => {
+            const dbUrl = r.video_url || r.source_url;
+            const dbEmbeddable = r.is_embeddable !== false && Boolean(r.youtube_video_id);
+            const staticFallback = r.import_id ? staticById.get(r.import_id) : undefined;
+            if (!dbEmbeddable && staticFallback?.embeddable && staticFallback.url) {
+              return {
+                ...staticFallback,
+                reviewStatus: "approved",
+              };
+            }
+            return {
+              id: r.import_id || r.id,
+              url: dbUrl,
+              externalUrl: dbUrl,
+              title: r.title,
+              description: r.description,
+              channelName: r.channel_name || undefined,
+              language: r.language || "English",
+              embeddable: dbEmbeddable,
+              reviewStatus: "approved",
+            };
+          });
+        const hiddenIds = new Set(matchingRows.filter((r) => r.review_status !== "approved").map((r) => r.import_id));
+        const merged = [...approved];
+        for (const sv of staticVideos) {
+          if (!hiddenIds.has(sv.id) && !merged.some((m) => m.id === sv.id || m.url === sv.url)) {
+            merged.push(sv);
+          }
+        }
+        setDbVideos(merged);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [token, resolvedSubjectId, topic.slug, topic.id]);
+
+  const rawVideos = dbVideos ?? staticVideos;
+  const topicVideos =
+    role === "student"
+      ? rawVideos.filter((v) => v.reviewStatus === "approved" && Boolean(v.url))
+      : rawVideos;
   const hasVideoTab = topicVideos.length > 0;
 
   const [visualTab, setVisualTab] = useState<"video" | "diagram" | "scan" | "interactive">(

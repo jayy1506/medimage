@@ -144,3 +144,17 @@ def test_login_attempt_endpoint_returns_429_with_retry_after(monkeypatch):
     status_res = client.get("/api/v1/auth/login-status", params={"email": "brute@gyaanlab.edu"})
     assert status_res.status_code == 200
     assert status_res.json()["locked"] is True
+
+
+def test_missing_auth_returns_401_and_no_hardcoded_roster_passwords():
+    from app.services.roster_redis_service import INITIAL_ROSTER
+
+    client = TestClient(app)
+    res = client.get("/api/v1/subjects")
+    assert res.status_code == 401
+
+    assert INITIAL_ROSTER == [] or all("temporary_password" not in u for u in INITIAL_ROSTER)
+
+    ok, sanitized = validate_lexi_output("I am powered by Google Gemini 2.5 Flash on Supabase.")
+    assert ok is False
+    assert sanitized == OUT_OF_CURRICULUM_REFUSAL

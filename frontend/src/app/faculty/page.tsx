@@ -10,6 +10,11 @@ import { DLMDA_VIDEOS_REGISTRY } from "@/data/dlmdaVideos";
 import { AIN_VIDEOS_REGISTRY } from "@/data/ainVideos";
 import { MTIP_TOPIC_VIDEO_DISCOVERY, type MtipTopicVideoDiscovery } from "@/data/mtipVideoResources";
 import { setTopicVideoOverride, extractYouTubeVideoId, type TopicVideoItem } from "@/data/topicVideos";
+import {
+  fetchSubjectVideoResources,
+  persistBulkVideoReview,
+  persistVideoReview,
+} from "@/lib/videoResourcesApi";
 import { RouteGuard } from "@/components/auth/RouteGuard";
 import { UserNav } from "@/components/UserNav";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -457,6 +462,66 @@ export default function FacultyStudioPage() {
     MTIP_TOPIC_VIDEO_DISCOVERY.map((item) => ({ ...item }))
   );
   const [mtipVideoModuleFilter, setMtipVideoModuleFilter] = useState<string>("all");
+
+  useEffect(() => {
+    if (!token) return;
+    fetchSubjectVideoResources("subj-dlmda", token).then((rows) => {
+      if (!rows.length) return;
+      const byId = new Map(rows.map((r) => [r.import_id, r]));
+      setDlmdaVideos((prev) =>
+        prev.map((v) => {
+          const hit = byId.get(v.id);
+          if (!hit) return v;
+          const dbHasVideo = Boolean(hit.youtube_video_id);
+          if (!dbHasVideo && v.embeddable && v.url) {
+            return {
+              ...v,
+              reviewStatus: hit.review_status === "rejected" ? "unavailable" : hit.review_status,
+            };
+          }
+          return {
+            ...v,
+            url: hit.video_url || hit.source_url || v.url,
+            externalUrl: hit.video_url || hit.source_url || v.externalUrl,
+            reviewStatus: hit.review_status === "rejected" ? "unavailable" : hit.review_status,
+            embeddable: hit.review_status === "approved" && Boolean(hit.youtube_video_id),
+          };
+        })
+      );
+    }).catch(() => {});
+    fetchSubjectVideoResources("subj-ain", token).then((rows) => {
+      if (!rows.length) return;
+      const byId = new Map(rows.map((r) => [r.import_id, r]));
+      setAinVideos((prev) =>
+        prev.map((v) => {
+          const hit = byId.get(v.id);
+          if (!hit) return v;
+          return {
+            ...v,
+            url: hit.video_url || hit.source_url || v.url,
+            externalUrl: hit.video_url || hit.source_url || v.externalUrl,
+            reviewStatus: hit.review_status === "rejected" ? "unavailable" : hit.review_status,
+            embeddable: hit.review_status === "approved" && Boolean(hit.youtube_video_id),
+          };
+        })
+      );
+    }).catch(() => {});
+    fetchSubjectVideoResources("subj-mtip", token).then((rows) => {
+      if (!rows.length) return;
+      const byId = new Map(rows.map((r) => [r.import_id, r]));
+      setMtipVideos((prev) =>
+        prev.map((v) => {
+          const hit = byId.get(v.importId);
+          if (!hit) return v;
+          return {
+            ...v,
+            verifiedVideoUrl: hit.video_url || hit.source_url || v.verifiedVideoUrl,
+            reviewStatus: hit.review_status === "rejected" ? "broken" : hit.review_status,
+          };
+        })
+      );
+    }).catch(() => {});
+  }, [token]);
   useEffect(() => {
     setVisuals(
       activeSubjectId === "subj-dlmda"
@@ -1023,15 +1088,34 @@ export default function FacultyStudioPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
-                        setDlmdaVideos((prev) =>
-                          prev.map((item) => ({
-                            ...item,
-                            reviewStatus: "approved",
-                            embeddable: Boolean(item.url),
-                          }))
-                        );
-                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      onClick={async () => {
+                        if (!token) return;
+                        try {
+                          await persistBulkVideoReview(
+                            "subj-dlmda",
+                            dlmdaVideos.map((item) => ({
+                              import_id: item.id,
+                              module_id: item.moduleId || "M1",
+                              topic_id: item.topicCode || item.id,
+                              title: item.title || item.id,
+                              source_url: item.url || item.externalUrl || "https://www.youtube.com",
+                              channel_name: item.channelName,
+                              language: item.language || "English",
+                              review_status: "approved",
+                            })),
+                            token
+                          );
+                          setDlmdaVideos((prev) =>
+                            prev.map((item) => ({
+                              ...item,
+                              reviewStatus: "approved",
+                              embeddable: Boolean(item.url),
+                            }))
+                          );
+                          showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources in database.`);
+                        } catch (err: any) {
+                          showAlert(err?.message || "Failed to approve DLMDA videos.");
+                        }
                       }}
                       className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
                     >
@@ -1085,26 +1169,64 @@ export default function FacultyStudioPage() {
                           </td>
                           <td className="px-3 py-2 flex gap-1.5">
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
-                                  )
-                                );
-                                showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "approved",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
+                                    )
+                                  );
+                                  showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to approve video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
                             >
                               Approve
                             </button>
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
-                                  )
-                                );
-                                showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "rejected",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
+                                    )
+                                  );
+                                  showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to hide video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
                             >
@@ -1255,15 +1377,34 @@ export default function FacultyStudioPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
-                        setDlmdaVideos((prev) =>
-                          prev.map((item) => ({
-                            ...item,
-                            reviewStatus: "approved",
-                            embeddable: Boolean(item.url),
-                          }))
-                        );
-                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      onClick={async () => {
+                        if (!token) return;
+                        try {
+                          await persistBulkVideoReview(
+                            "subj-dlmda",
+                            dlmdaVideos.map((item) => ({
+                              import_id: item.id,
+                              module_id: item.moduleId || "M1",
+                              topic_id: item.topicCode || item.id,
+                              title: item.title || item.id,
+                              source_url: item.url || item.externalUrl || "https://www.youtube.com",
+                              channel_name: item.channelName,
+                              language: item.language || "English",
+                              review_status: "approved",
+                            })),
+                            token
+                          );
+                          setDlmdaVideos((prev) =>
+                            prev.map((item) => ({
+                              ...item,
+                              reviewStatus: "approved",
+                              embeddable: Boolean(item.url),
+                            }))
+                          );
+                          showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources in database.`);
+                        } catch (err: any) {
+                          showAlert(err?.message || "Failed to approve DLMDA videos.");
+                        }
                       }}
                       className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
                     >
@@ -1317,26 +1458,64 @@ export default function FacultyStudioPage() {
                           </td>
                           <td className="px-3 py-2 flex gap-1.5">
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
-                                  )
-                                );
-                                showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "approved",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
+                                    )
+                                  );
+                                  showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to approve video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
                             >
                               Approve
                             </button>
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
-                                  )
-                                );
-                                showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "rejected",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
+                                    )
+                                  );
+                                  showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to hide video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
                             >
@@ -1453,15 +1632,34 @@ export default function FacultyStudioPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
-                        setDlmdaVideos((prev) =>
-                          prev.map((item) => ({
-                            ...item,
-                            reviewStatus: "approved",
-                            embeddable: Boolean(item.url),
-                          }))
-                        );
-                        showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources.`);
+                      onClick={async () => {
+                        if (!token) return;
+                        try {
+                          await persistBulkVideoReview(
+                            "subj-dlmda",
+                            dlmdaVideos.map((item) => ({
+                              import_id: item.id,
+                              module_id: item.moduleId || "M1",
+                              topic_id: item.topicCode || item.id,
+                              title: item.title || item.id,
+                              source_url: item.url || item.externalUrl || "https://www.youtube.com",
+                              channel_name: item.channelName,
+                              language: item.language || "English",
+                              review_status: "approved",
+                            })),
+                            token
+                          );
+                          setDlmdaVideos((prev) =>
+                            prev.map((item) => ({
+                              ...item,
+                              reviewStatus: "approved",
+                              embeddable: Boolean(item.url),
+                            }))
+                          );
+                          showAlert(`Approved all ${dlmdaVideos.length} DLMDA video resources in database.`);
+                        } catch (err: any) {
+                          showAlert(err?.message || "Failed to approve DLMDA videos.");
+                        }
                       }}
                       className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
                     >
@@ -1515,26 +1713,64 @@ export default function FacultyStudioPage() {
                           </td>
                           <td className="px-3 py-2 flex gap-1.5">
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
-                                  )
-                                );
-                                showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "approved",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: true } : item
+                                    )
+                                  );
+                                  showAlert(`Approved video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to approve video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
                             >
                               Approve
                             </button>
                             <button
-                              onClick={() => {
-                                setDlmdaVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
-                                  )
-                                );
-                                showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-dlmda",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "rejected",
+                                    },
+                                    token
+                                  );
+                                  setDlmdaVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
+                                    )
+                                  );
+                                  showAlert(`Hidden video resource ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to hide video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
                             >
@@ -1654,34 +1890,68 @@ export default function FacultyStudioPage() {
                             </td>
                             <td className="px-3 py-2 flex gap-1.5">
                               <button
-                                onClick={() => {
-                                  setMtipVideos((prev) =>
-                                    prev.map((v) =>
-                                      v.importId === item.importId
-                                        ? { ...v, reviewStatus: "approved" }
-                                        : v
-                                    )
-                                  );
-                                  showAlert(`Recommended video for ${item.importId}.`);
+                                onClick={async () => {
+                                  if (!token) return;
+                                  try {
+                                    await persistVideoReview(
+                                      "subj-mtip",
+                                      {
+                                        import_id: item.importId,
+                                        module_id: `M0${item.moduleNumber}`,
+                                        topic_id: item.topicSlug,
+                                        title: item.topicTitle,
+                                        source_url: item.verifiedVideoUrl || item.youtubeSearchUrl,
+                                        review_status: "approved",
+                                      },
+                                      token
+                                    );
+                                    setMtipVideos((prev) =>
+                                      prev.map((v) =>
+                                        v.importId === item.importId
+                                          ? { ...v, reviewStatus: "approved" }
+                                          : v
+                                      )
+                                    );
+                                    showAlert(`Approved video for ${item.importId}.`);
+                                  } catch (err: any) {
+                                    showAlert(err?.message || "Failed to approve MTIP video.");
+                                  }
                                 }}
                                 className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
                               >
-                                Recommend
+                                Approve
                               </button>
                               <button
-                                onClick={() => {
-                                  setMtipVideos((prev) =>
-                                    prev.map((v) =>
-                                      v.importId === item.importId
-                                        ? { ...v, reviewStatus: "broken" }
-                                        : v
-                                    )
-                                  );
-                                  showAlert(`Flagged ${item.importId} as broken for Admin review.`);
+                                onClick={async () => {
+                                  if (!token) return;
+                                  try {
+                                    await persistVideoReview(
+                                      "subj-mtip",
+                                      {
+                                        import_id: item.importId,
+                                        module_id: `M0${item.moduleNumber}`,
+                                        topic_id: item.topicSlug,
+                                        title: item.topicTitle,
+                                        source_url: item.verifiedVideoUrl || item.youtubeSearchUrl,
+                                        review_status: "rejected",
+                                      },
+                                      token
+                                    );
+                                    setMtipVideos((prev) =>
+                                      prev.map((v) =>
+                                        v.importId === item.importId
+                                          ? { ...v, reviewStatus: "broken" }
+                                          : v
+                                      )
+                                    );
+                                    showAlert(`Rejected ${item.importId}.`);
+                                  } catch (err: any) {
+                                    showAlert(err?.message || "Failed to reject MTIP video.");
+                                  }
                                 }}
                                 className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
                               >
-                                Report Broken
+                                Reject
                               </button>
                             </td>
                           </tr>
@@ -1783,37 +2053,75 @@ export default function FacultyStudioPage() {
                           </td>
                           <td className="px-3 py-2 flex gap-1.5">
                             <button
-                              onClick={() => {
-                                const canEmbed = Boolean(extractYouTubeVideoId(vid.url || ""));
-                                setTopicVideoOverride(vid.id, {
-                                  url: vid.url || "",
-                                  externalUrl: vid.externalUrl || vid.url || "",
-                                  reviewStatus: "approved",
-                                  embeddable: canEmbed,
-                                });
-                                setAinVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: canEmbed } : item
-                                  )
-                                );
-                                showAlert(`Approved AIN video ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  const canEmbed = Boolean(extractYouTubeVideoId(vid.url || ""));
+                                  await persistVideoReview(
+                                    "subj-ain",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "approved",
+                                    },
+                                    token
+                                  );
+                                  setTopicVideoOverride(vid.id, {
+                                    url: vid.url || "",
+                                    externalUrl: vid.externalUrl || vid.url || "",
+                                    reviewStatus: "approved",
+                                    embeddable: canEmbed,
+                                  });
+                                  setAinVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "approved", embeddable: canEmbed } : item
+                                    )
+                                  );
+                                  showAlert(`Approved AIN video ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to approve AIN video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold"
                             >
                               Approve
                             </button>
                             <button
-                              onClick={() => {
-                                setTopicVideoOverride(vid.id, {
-                                  reviewStatus: "unavailable",
-                                  embeddable: false,
-                                });
-                                setAinVideos((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
-                                  )
-                                );
-                                showAlert(`Hidden AIN video ${vid.topicCode || vid.id}.`);
+                              onClick={async () => {
+                                if (!token) return;
+                                try {
+                                  await persistVideoReview(
+                                    "subj-ain",
+                                    {
+                                      import_id: vid.id,
+                                      module_id: vid.moduleId || "M1",
+                                      topic_id: vid.topicCode || vid.id,
+                                      title: vid.title || vid.id,
+                                      source_url: vid.url || vid.externalUrl || "https://www.youtube.com",
+                                      channel_name: vid.channelName,
+                                      language: vid.language || "English",
+                                      review_status: "rejected",
+                                    },
+                                    token
+                                  );
+                                  setTopicVideoOverride(vid.id, {
+                                    reviewStatus: "unavailable",
+                                    embeddable: false,
+                                  });
+                                  setAinVideos((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, reviewStatus: "unavailable", embeddable: false } : item
+                                    )
+                                  );
+                                  showAlert(`Hidden AIN video ${vid.topicCode || vid.id}.`);
+                                } catch (err: any) {
+                                  showAlert(err?.message || "Failed to hide AIN video.");
+                                }
                               }}
                               className="px-2 py-1 rounded bg-rose-100 text-rose-800 text-[10px] font-bold"
                             >

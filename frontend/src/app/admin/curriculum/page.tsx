@@ -25,6 +25,11 @@ import {
   Film
 } from "lucide-react";
 import {
+  fetchSubjectVideoResources,
+  persistBulkVideoReview,
+  persistVideoReview,
+} from "@/lib/videoResourcesApi";
+import {
   MTIP_TOPIC_VIDEO_DISCOVERY,
   MTIP_SUBTOPIC_RESOURCES,
   type MtipVideoReviewStatus
@@ -86,7 +91,7 @@ interface AuditLog {
 }
 
 export default function AdminCurriculumPage() {
-  const { user, profile } = useAuth();
+  const { user, profile, token } = useAuth();
   
   const [activeTab, setActiveTab] = useState<"modules" | "questions" | "decisions" | "gaps" | "audit" | "videos">("modules");
   const [videoModuleFilter, setVideoModuleFilter] = useState<string>("all");
@@ -97,6 +102,25 @@ export default function AdminCurriculumPage() {
   const [editingVideoId, setEditingVideoId] = useState<string | null>(null);
   const [editingVideoUrl, setEditingVideoUrl] = useState("");
   const [videoUrlError, setVideoUrlError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!token) return;
+    fetchSubjectVideoResources("subj-mtip", token)
+      .then((rows) => {
+        if (!rows.length) return;
+        const statusMap: Record<string, MtipVideoReviewStatus> = {};
+        const urlMap: Record<string, string> = {};
+        for (const r of rows) {
+          statusMap[r.import_id] = r.review_status;
+          if (r.video_url || r.source_url) {
+            urlMap[r.import_id] = r.video_url || r.source_url;
+          }
+        }
+        setVideoStatusOverrides((prev) => ({ ...prev, ...statusMap }));
+        setVerifiedUrlOverrides((prev) => ({ ...prev, ...urlMap }));
+      })
+      .catch(() => {});
+  }, [token]);
   const [moduleData, setModuleData] = useState<any>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -763,12 +787,30 @@ export default function AdminCurriculumPage() {
               </select>
               <button
                 type="button"
-                onClick={() => {
-                  const next: Record<string, MtipVideoReviewStatus> = {};
-                  for (const item of MTIP_TOPIC_VIDEO_DISCOVERY) {
-                    next[item.importId] = "approved";
+                onClick={async () => {
+                  if (!token) return;
+                  try {
+                    await persistBulkVideoReview(
+                      "subj-mtip",
+                      MTIP_TOPIC_VIDEO_DISCOVERY.map((item) => ({
+                        import_id: item.importId,
+                        module_id: `M0${item.moduleNumber}`,
+                        topic_id: item.topicSlug,
+                        title: item.topicTitle,
+                        description: item.suggestedSubtopics.join("; "),
+                        source_url: verifiedUrlOverrides[item.importId] ?? item.verifiedVideoUrl ?? item.youtubeSearchUrl,
+                        review_status: "approved",
+                      })),
+                      token
+                    );
+                    const next: Record<string, MtipVideoReviewStatus> = {};
+                    for (const item of MTIP_TOPIC_VIDEO_DISCOVERY) {
+                      next[item.importId] = "approved";
+                    }
+                    setVideoStatusOverrides((prev) => ({ ...prev, ...next }));
+                  } catch (err: any) {
+                    setVideoUrlError(err?.message || "Failed to approve videos.");
                   }
-                  setVideoStatusOverrides((prev) => ({ ...prev, ...next }));
                 }}
                 className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
               >
@@ -850,18 +892,54 @@ export default function AdminCurriculumPage() {
                       )}
                       <button
                         type="button"
-                        onClick={() =>
-                          setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "approved" }))
-                        }
+                        onClick={async () => {
+                          if (!token) return;
+                          try {
+                            await persistVideoReview(
+                              "subj-mtip",
+                              {
+                                import_id: item.importId,
+                                module_id: `M0${item.moduleNumber}`,
+                                topic_id: item.topicSlug,
+                                title: item.topicTitle,
+                                description: item.suggestedSubtopics.join("; "),
+                                source_url: verifiedUrl || item.youtubeSearchUrl,
+                                review_status: "approved",
+                              },
+                              token
+                            );
+                            setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "approved" }));
+                          } catch (err: any) {
+                            setVideoUrlError(err?.message || "Failed to approve video.");
+                          }
+                        }}
                         className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
                       >
                         Approve
                       </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "rejected" }))
-                        }
+                        onClick={async () => {
+                          if (!token) return;
+                          try {
+                            await persistVideoReview(
+                              "subj-mtip",
+                              {
+                                import_id: item.importId,
+                                module_id: `M0${item.moduleNumber}`,
+                                topic_id: item.topicSlug,
+                                title: item.topicTitle,
+                                description: item.suggestedSubtopics.join("; "),
+                                source_url: verifiedUrl || item.youtubeSearchUrl,
+                                review_status: "rejected",
+                              },
+                              token
+                            );
+                            setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "rejected" }));
+                          } catch (err: any) {
+                            setVideoUrlError(err?.message || "Failed to reject video.");
+                          }
+                        }}
                         className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold"
                       >
                         Reject
@@ -908,15 +986,28 @@ export default function AdminCurriculumPage() {
                                 setVideoUrlError("Only HTTPS YouTube URLs are permitted.");
                                 return;
                               }
-                              setVerifiedUrlOverrides((prev) => ({
-                                ...prev,
-                                [item.importId]: parsed.toString(),
-                              }));
-                              setVideoStatusOverrides((prev) => ({
-                                ...prev,
-                                [item.importId]: "approved",
-                              }));
-                              setEditingVideoId(null);
+                              const cleanUrl = parsed.toString();
+                              if (token) {
+                                persistVideoReview(
+                                  "subj-mtip",
+                                  {
+                                    import_id: item.importId,
+                                    module_id: `M0${item.moduleNumber}`,
+                                    topic_id: item.topicSlug,
+                                    title: item.topicTitle,
+                                    description: item.suggestedSubtopics.join("; "),
+                                    source_url: cleanUrl,
+                                    review_status: "approved",
+                                  },
+                                  token
+                                )
+                                  .then(() => {
+                                    setVerifiedUrlOverrides((prev) => ({ ...prev, [item.importId]: cleanUrl }));
+                                    setVideoStatusOverrides((prev) => ({ ...prev, [item.importId]: "approved" }));
+                                    setEditingVideoId(null);
+                                  })
+                                  .catch((err: any) => setVideoUrlError(err?.message || "Failed to save URL."));
+                              }
                             } catch {
                               setVideoUrlError("Enter a valid HTTPS YouTube URL.");
                             }

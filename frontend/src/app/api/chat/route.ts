@@ -464,28 +464,43 @@ Use Markdown headings/bullets, LaTeX ($...$ / $$...$$) for math, and \`\`\`merma
           let lastModelErr: any = null;
           for (const modelName of candidateModels) {
             try {
-              const responseStream = await client.models.generateContentStream({
-                model: modelName,
-                contents: [
-                  ...recentHistory,
-                  {
-                    role: "user",
-                    parts: [{ text: userQuery }],
-                  },
-                ],
-                config: {
-                  systemInstruction,
-                  temperature: 0.4,
-                  maxOutputTokens: 1024,
-                },
-              });
+              fullResponseText = "";
+              const modelAbort = new AbortController();
+              const timer = setTimeout(() => modelAbort.abort(new Error(`Gemini timeout (${modelName})`)), 15000);
+              const onClientAbort = () => modelAbort.abort(req.signal.reason);
+              req.signal.addEventListener("abort", onClientAbort, { once: true });
 
-              for await (const chunk of responseStream) {
-                if (req.signal.aborted) break;
-                const token = chunk.text;
-                if (token) {
-                  fullResponseText += token;
+              try {
+                const responseStream = await client.models.generateContentStream({
+                  model: modelName,
+                  contents: [
+                    ...recentHistory,
+                    {
+                      role: "user",
+                      parts: [{ text: userQuery }],
+                    },
+                  ],
+                  config: {
+                    systemInstruction,
+                    temperature: 0.4,
+                    maxOutputTokens: 1024,
+                    abortSignal: modelAbort.signal,
+                  },
+                });
+
+                for await (const chunk of responseStream) {
+                  if (req.signal.aborted || modelAbort.signal.aborted) break;
+                  const token = chunk.text;
+                  if (token) {
+                    fullResponseText += token;
+                  }
                 }
+                if (modelAbort.signal.aborted && !req.signal.aborted) {
+                  throw modelAbort.signal.reason || new Error(`Gemini timeout (${modelName})`);
+                }
+              } finally {
+                clearTimeout(timer);
+                req.signal.removeEventListener("abort", onClientAbort);
               }
               const outCheck = validateLexiOutput(fullResponseText);
               if (!outCheck.safe) {
