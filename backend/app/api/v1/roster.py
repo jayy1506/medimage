@@ -185,7 +185,6 @@ def _serialize_db_user(u: User, assigned_subjects: Optional[List[str]] = None) -
         "password_changed_at": _iso(getattr(u, "password_changed_at", None)),
         "password_reset_at": _iso(getattr(u, "password_reset_at", None)),
         "password_reset_by": getattr(u, "password_reset_by", None),
-        "temporary_password_expires_at": _iso(getattr(u, "temporary_password_expires_at", None)),
         "last_login_at": _iso(getattr(u, "last_login_at", None)),
         "auth_sync_status": getattr(u, "auth_sync_status", "synced"),
         "created_at": _iso(getattr(u, "created_at", None)),
@@ -546,7 +545,6 @@ async def _provision_single_user(
         designation=_clean_opt(designation),
         permissions_json=list(permissions or []),
         force_password_change=True,
-        temporary_password_expires_at=now + timedelta(hours=24),
         auth_sync_status="synced",
         created_at=now,
         updated_at=now,
@@ -980,12 +978,10 @@ async def reset_password(
             setup_link = None
 
     now = datetime.now(timezone.utc)
-    expires_at = now + timedelta(hours=24)
     target.force_password_change = True
     target.status = "pending_password_change"
     target.password_reset_at = now
     target.password_reset_by = current_admin.firebase_uid
-    target.temporary_password_expires_at = expires_at
     target.auth_sync_status = "synced"
 
     pending_reqs = await db.execute(
@@ -1036,7 +1032,6 @@ async def reset_password(
     return {
         "status": "success",
         "message": f"Password reset for {target.email} to configured initial temporary password. Existing sessions revoked; user must change password on next login.",
-        "temporary_password_expires_at": expires_at.isoformat(),
         "setup_link": setup_link,
         "users": users,
         "audit_logs": audit_logs,
@@ -1096,7 +1091,6 @@ async def change_password(
     target.force_password_change = False
     target.status = "active"
     target.password_changed_at = now
-    target.temporary_password_expires_at = None
     target.auth_sync_status = "synced"
     db.add(
         AuditLog(

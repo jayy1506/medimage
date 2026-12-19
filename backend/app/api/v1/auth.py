@@ -273,15 +273,6 @@ async def change_password_self(
     if payload.current_password and payload.current_password == payload.new_password:
         raise HTTPException(status_code=400, detail="New password must be different from your temporary password.")
 
-    exp = getattr(current_user, "temporary_password_expires_at", None)
-    if exp is not None:
-        exp_utc = exp if exp.tzinfo else exp.replace(tzinfo=timezone.utc)
-        if exp_utc < datetime.now(timezone.utc):
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Temporary password has expired. Please request a new reset from your administrator.",
-            )
-
     ok, policy_err = validate_password_policy(payload.new_password, require_not_default=True)
     if not ok:
         raise HTTPException(status_code=400, detail=policy_err)
@@ -321,7 +312,6 @@ async def change_password_self(
     current_user.force_password_change = False
     current_user.status = "active"
     current_user.password_changed_at = now
-    current_user.temporary_password_expires_at = None
     current_user.auth_sync_status = "synced"
 
     db.add(

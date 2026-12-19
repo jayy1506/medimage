@@ -22,7 +22,6 @@ export interface ManagedUser {
   password_changed_at?: string | null;
   password_reset_at?: string | null;
   password_reset_by?: string | null;
-  temporary_password_expires_at?: string | null;
   last_login_at?: string | null;
   auth_sync_status?: "synced" | "sync_failed" | "pending_reconciliation";
 }

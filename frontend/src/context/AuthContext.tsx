@@ -97,10 +97,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         errorDetail: data.detail || `Session validation failed (HTTP ${res.status})`,
       };
     } catch (err: any) {
-      const msg = typeof err === "string" ? err : err?.message;
       return {
         profile: null,
-        errorDetail: msg || "Unable to reach authentication server.",
+        errorDetail: "Unable to sign in. Please try again.",
       };
     } finally {
       clearTimeout(timer);
@@ -178,6 +177,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (err: any) {
       if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
         throw new Error("Invalid email or password.");
+      }
+      if (err.code === "auth/user-disabled") {
+        throw new Error("Your account has been disabled. Please contact your administrator.");
       }
       if (err.code === "auth/user-not-found") {
         throw new Error("No account exists for this email. Contact your course administrator for an invite.");

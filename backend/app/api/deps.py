@@ -98,7 +98,7 @@ async def get_current_user_allow_pending_password(
     if user.status == "disabled":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Your user account has been deactivated. Contact your department administrator."
+            detail="Your account has been disabled. Please contact your administrator."
         )
 
     return user
