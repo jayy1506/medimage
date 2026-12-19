@@ -3,6 +3,7 @@
 .env
 .env.local
 .env.dev
+.env.staging
 .env.*.local
 .dev.vars
 *.env
