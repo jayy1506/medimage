@@ -60,8 +60,7 @@ async def get_current_user_allow_pending_password(
         match = next(
             (
                 u for u in roster
-                if (u.get("firebase_uid") == firebase_uid or u.get("id") == firebase_uid)
-                or (token_email and (u.get("email") or "").strip().lower() == token_email)
+                if u.get("firebase_uid") == firebase_uid
             ),
             None,
         )
@@ -102,6 +101,11 @@ async def get_current_user_allow_pending_password(
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Your account has been disabled. Please contact your administrator."
+        )
+    if user_status not in ("active", "pending_first_login", "pending_password_change"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your account status is not authorized to access this platform."
         )
 
     return user

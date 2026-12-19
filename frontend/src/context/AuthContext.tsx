@@ -161,11 +161,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (loginRes.status === 429) {
         const lockData = await loginRes.json().catch(() => ({}));
+        const errorCode = lockData.error_code || "LOGIN_TEMPORARILY_LOCKED";
         const err: any = new Error(
           lockData.detail || "Too many unsuccessful login attempts. For your security, login is temporarily unavailable."
         );
-        err.code = "LOGIN_TEMPORARILY_LOCKED";
-        err.retryAfterSeconds = Number(lockData.retry_after_seconds || loginRes.headers.get("Retry-After") || 300);
+        err.code = errorCode;
+        if (errorCode === "LOGIN_TEMPORARILY_LOCKED") {
+          err.retryAfterSeconds = Number(lockData.retry_after_seconds || loginRes.headers.get("Retry-After") || 300);
+        }
         throw err;
       }
 

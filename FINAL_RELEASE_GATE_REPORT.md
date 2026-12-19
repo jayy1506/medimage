@@ -24,16 +24,16 @@ Consolidated release-readiness assessment for GyaanLab across authentication, au
 - **Final Decision:** `NO-GO` for production merge or deployment until isolated staging authenticated Playwright E2E tests and a real-time 300-second wall-clock lockout expiry test are executed.
 - **Gate Totals:** `9` total release gates — `6` `PASS`, `1` `PARTIAL`, `2` `NOT VERIFIED`, `0` `FAIL`.
 - **What was fixed and verified in this release cycle:**
-  - Closed the client-reported login outcome vulnerability by implementing trusted server-side `POST /api/v1/auth/login` (verifies credentials via Firebase Identity Toolkit, issues a Firebase custom token, and counts failures only on genuine credential errors) and converting `POST /api/v1/auth/login-attempt` to a read-only status check.
+  - Closed all Phase 1 `POST /api/v1/auth/login` and `deps.py` security invariants: PostgreSQL unavailability returns `503` without issuing a custom token; missing PostgreSQL accounts and Firebase UID mismatches return `403` without issuing a custom token; only authorized account statuses (`active`, `pending_first_login`, `pending_password_change`) can authenticate; legacy `POST /api/v1/auth/login-attempt` is read-only; Firebase throttling (`FIREBASE_TOO_MANY_ATTEMPTS`) and GyaanLab lockout (`LOGIN_TEMPORARILY_LOCKED`) return distinct error codes; and `AuthContext.tsx` preserves that distinction.
   - Verified post-fix Lexi AI `/api/chat` streaming live for `MTIP`, `DLMDA`, and `AIN` (including `15s` upstream `AbortController` and clean restricted-query refusal) in both Next.js standalone (`:3000`) and Cloudflare `wrangler dev` (`:8787`).
-  - Verified `45/45` backend `pytest` tests, `30/30` frontend `vitest` tests (`215` Lexi benchmark queries), `0` TypeScript errors, OpenNext Cloudflare worker build, and live browser `/login` lockout/reload/isolation flows.
-- **What remains unresolved:** Isolated staging deployment, authenticated browser E2E journeys (registration, activation, password change/reset, subject isolation, and faculty video approval/student playback), a real-time 300-second lockout expiry wait, and administrator approval to remove one unused duplicate Firebase Auth account.
+  - Verified `46/46` backend `pytest` tests, `30/30` frontend `vitest` tests (`215` Lexi benchmark queries), `0` TypeScript errors, OpenNext Cloudflare worker build, `0` Python / `0` high npm vulnerabilities, and live browser `/login` lockout/reload/isolation flows.
+- **What remains unresolved:** Isolated staging provisioning & deployment (requires approval before provisioning/deploying separate Render, Cloudflare, Supabase, Firebase, and Upstash staging services), authenticated Playwright E2E journeys (Phases 3–5: registration, activation, password change/reset, subject isolation, and faculty video approval/student playback), a real-time 300-second lockout expiry wait, and administrator approval to remove one unused duplicate Firebase Auth account.
 
 ## 2. Key Metrics
 
 | Metric | Result | Status |
 |---|---|---|
-| Backend Test Suite (`pytest`) | `45/45` passed (`0` failed) | `PASS` |
+| Backend Test Suite (`pytest`) | `46/46` passed (`0` failed) | `PASS` |
 | Frontend TypeScript & Unit Tests (`vitest`) | `0` TS errors; `30/30` passed | `PASS` |
 | Lexi AI Benchmark (`lexi200Benchmark.test.ts`) | `215` queries: `100%` accept, `100%` reject, `149/149` course | `PASS` |
 | Live Lexi `/api/chat` (`AIN` / `MTIP` / `DLMDA`) | `6.75s` / `3.89s` / `3.29s` (`200 OK`) | `PASS` |
@@ -76,9 +76,9 @@ Consolidated release-readiness assessment for GyaanLab across authentication, au
 
 ### `RG-01` — Trusted Auth, RBAC & IDOR (`PASS`)
 
-- `POST /api/v1/auth/login` checks account status in PostgreSQL (`403` without failure penalty for non-active users), verifies credentials against Firebase Identity Toolkit, records failures only on credential errors, clears counters on success, and issues a Firebase custom token for `signInWithCustomToken`.
+- `POST /api/v1/auth/login` requires reachable PostgreSQL (`503` without issuing a custom token on DB error), enforces an authorized-status allowlist (`active`, `pending_first_login`, `pending_password_change`), verifies credentials against Firebase Identity Toolkit, requires a matching PostgreSQL record and exact `firebase_uid` match before issuing a custom token, and distinguishes `FIREBASE_TOO_MANY_ATTEMPTS` from `LOGIN_TEMPORARILY_LOCKED`.
 - `POST /api/v1/auth/login-attempt` is read-only (`check_status`). Live probing with `6` spoofed `outcome="failed"` payloads returned `locked: false, attempts_remaining: 5`.
-- `45/45` backend `pytest` cases pass, including `test_student_progress_idor_and_faculty_progress_auth` and `test_login_attempt_endpoint_returns_429_with_retry_after`.
+- `46/46` backend `pytest` cases pass, including `test_trusted_login_phase1_security_invariants`, `test_student_progress_idor_and_faculty_progress_auth`, and `test_login_attempt_endpoint_returns_429_with_retry_after`.
 
 ### `RG-02` — Lexi AI Guardrails, Timeout & Cache (`PASS`)
 
@@ -122,18 +122,24 @@ Consolidated release-readiness assessment for GyaanLab across authentication, au
 
 ```text
 cd backend; python -m pytest -v
--> 45 passed, 11 warnings in 26.34s
+-> 46 passed, 11 warnings in 20.68s
 
 cd frontend; npx tsc --noEmit
 -> 0 errors
 
 cd frontend; npm test
--> 5 test files, 30 passed (1.91s)
+-> 5 test files, 30 passed (953ms)
 -> [GUARDRAIL_BENCHMARK] total=101 TP=78 FN=0 TN=23 FP=0 precision=100.00% recall=100.00% FPR=0.00% FNR=0.00%
 -> [LEXI_210_BENCHMARK] total=215 academic=160 restricted=55 TP=160 FN=0 TN=55 FP=0 acceptance=100% rejection=100% courseAccuracy=100% (149/149)
 
 cd frontend; npm run build:worker
 -> Next.js 16.5.3 (31 routes) + OpenNext Cloudflare 1.21.2 -> Worker saved in .open-next\worker.js
+
+cd frontend; npm audit --omit=dev
+-> 4 moderate severity vulnerabilities (terser build-only via @opennextjs/cloudflare), 0 high, 0 critical
+
+cd backend; python -m pip_audit -r requirements.txt
+-> No known vulnerabilities found
 ```
 
 </details>
