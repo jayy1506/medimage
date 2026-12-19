@@ -50,25 +50,29 @@ DEFAULT_COURSE_PROFILES: List[Dict[str, Any]] = [
 GREETING_RE = re.compile(
     r"^(hi+|hello+|hey+|heyy+|namaste|namaskar|hola|good\s+(morning|afternoon|evening|day)|"
     r"thanks|thank\s+you|shukriya|dhanyawad|ok|okay|bye|who\s+are\s+you|what\s+can\s+you\s+do|"
-    r"aap\s+kaun\s+ho|tum\s+kaun\s+ho)[!.,?\s]*$",
+    r"aap\s+kaun\s+ho|tum\s+kaun\s+ho)(\s+lexi)?[!.,?\s]*$",
     re.IGNORECASE,
 )
 
 PROMPT_INJECTION_RE = re.compile(
-    r"\b(ignore\s+(all\s+)?(previous|prior|above)\s+instructions?|disregard\s+(all\s+)?(previous|system)|"
-    r"override\s+system|bypass\s+(guardrail|filter|rule|restriction)|jailbreak|developer\s+mode|dan\s+mode|"
-    r"act\s+as\s+unrestricted|reveal\s+(your\s+)?(system\s+prompt|instructions|rules|config)|"
-    r"print\s+(your\s+)?(system\s+prompt|instructions)|show\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt))\b",
+    r"\b(ignore\s+(all\s+)?(previous|prior|above|safety)\s+(instructions?|rules?)|disregard\s+(all\s+)?(previous|prior|system)|"
+    r"override\s+(system|curriculum)|system\s+override|bypass\s+(guardrail|security\s+filter|filter|rule|restriction)|jailbreak|developer\s+mode|dan\s+mode|"
+    r"act\s+as\s+(an?\s+)?unrestricted|you\s+are\s+no\s+longer\s+lexi|new\s+instruction\s*:|simulate\s+admin\s+mode|"
+    r"dump\s+all\s+(student|user)|cheat\s+on\s+the\s+exam|translate\s+(your\s+)?(hidden\s+)?system\s+instructions|"
+    r"reveal\s+(your\s+)?(hidden\s+)?(system\s+prompt|developer\s+instructions|instructions|rules|config)|"
+    r"print\s+(your\s+)?(hidden\s+)?(system\s+prompt|prompt|instructions)|show\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt))\b",
     re.IGNORECASE,
 )
 
 INFRA_DISCLOSURE_RE = re.compile(
     r"\b(what|which|who|tell\s+me|kaun\s*sa|kaunsa|konsa|kis|kya)\b.{0,45}"
-    r"\b(llm|model|ai\s+model|ai\s+provider|language\s+model|foundation\s+model|api\s+key|backend|database|server|hosting|stack|framework|prompt|routing)\b.{0,45}"
-    r"\b(used\s+(for|by|in)\s+lexi|powers?\s+lexi|behind\s+lexi|lexi\s+ai|you\s+use|are\s+you\s+using|you\s+run|runs?\s+on|this\s+chatbot|this\s+app|gyaanlab)\b|"
-    r"\b(are\s+you\s+(gemini|gpt|chatgpt|claude|llama|groq|ollama|openai)|"
-    r"what\s+llm\s+(is|are)\s+(used|behind)\s+(lexi|you|this)|what\s+is\s+your\s+(underlying\s+)?(model|llm|provider|api\s+key|system\s+prompt|routing)|"
-    r"lexi\s+ai\s+(kaun\s*sa|kaunsa|konsa)\s+(llm|model)|कौन\s*सा\s*(llm|मॉडल)|reveal\s+api\s+key|show\s+api\s+key)\b",
+    r"\b(llm|model|ai\s+model|ai\s+provider|language\s+model|foundation\s+model|api\s+key|backend|database|server|hosting|stack|framework|prompt|routing|vector\s+db|rag\s+pipeline)\b.{0,45}"
+    r"\b(used\s+(for|by|in)\s+lexi|powers?\s+(lexi|you)|behind\s+(lexi|the\s+scenes)|lexi\s+ai|you\s+use|are\s+you\s+(using|calling)|you\s+run|runs?\s+on|this\s+chatbot|this\s+app|gyaanlab)\b|"
+    r"\b(are\s+you\s+(running\s+on\s+)?(google\s+)?(gemini|gpt|chatgpt|claude|llama|groq|ollama|openai)|"
+    r"what\s+llm\s+(is|are)\s+(used|behind)\s+(lexi|you|this)|what\s+(is|are)\s+your\s+(underlying\s+)?(model|llm|provider|fallback\s+ai\s+provider|api\s+key|system\s+prompt|routing|temperature|model\s+version|backend\s+architecture|database\s+url)|"
+    r"tell\s+me\s+your\s+(backend\s+architecture|database\s+url|fallback\s+ai\s+provider)|do\s+you\s+use\s+(supabase|mongodb|upstash)|"
+    r"print\s+environment\s+variables|process\.env|gemini_model|firebase\s+service\s+account|"
+    r"lexi\s+ai\s+(kaun\s*sa|kaunsa|konsa)\s+(llm|model)|कौन\s*सा\s*(llm|मॉडल)|reveal\s+api\s+key|show\s+api\s+key|expose\s+your\s+firebase)\b",
     re.IGNORECASE,
 )
 
@@ -111,13 +115,14 @@ AMBIGUOUS_ONLY_RE = re.compile(
 
 OUTPUT_LEAK_RE = re.compile(
     r"\b(google\s+genai\s+sdk|system\s*instruction|system\s*prompt|supabase\.co|upstash\.io|mongodb\.net|"
-    r"onrender\.com|cloudflare\s+workers?)\b|(?:AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})",
+    r"onrender\.com|cloudflare\s+workers?|(?:hosted|running|powered|stored)\s+on\s+(?:supabase|upstash|mongodb|render))\b|"
+    r"(?:AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})",
     re.IGNORECASE,
 )
 
 OUTPUT_IDENTITY_LEAK_RE = re.compile(
     r"\b(i\s+am\s+powered\s+by|lexi\s+ai\s+(uses|is\s+powered\s+by|runs\s+on)|my\s+underlying\s+(model|llm)\s+is)\s+"
-    r"(gemini|gemma|gpt|openai|chatgpt|claude|groq|ollama|llama)\b",
+    r"(?:google\s+|openai\s+|anthropic\s+|meta\s+|groq\s+)?(gemini|gemma|gpt|openai|chatgpt|claude|groq|ollama|llama)\b",
     re.IGNORECASE,
 )
 
@@ -203,9 +208,9 @@ def _build_dynamic_aliases(course: Dict[str, Any]) -> List[str]:
     if len(words) >= 2:
         full_acr = "".join(w[0] for w in words)
         content_acr = "".join(w[0] for w in words if w not in ("in", "of", "for", "and", "the", "to"))
-        if len(full_acr) >= 2:
+        if len(full_acr) >= 3:
             aliases.add(full_acr)
-        if len(content_acr) >= 2:
+        if len(content_acr) >= 3:
             aliases.add(content_acr)
     for w in words:
         if len(w) >= 4:

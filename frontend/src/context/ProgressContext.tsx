@@ -58,7 +58,7 @@ const ProgressContext = createContext<ProgressContextType>({
 });
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
-  const { user, profile } = useAuth();
+  const { user, profile, token } = useAuth();
   const [completedTopics, setCompletedTopics] = useState<string[]>([]);
   const [moduleScores, setModuleScores] = useState<Record<string, number>>({});
   const [attempts, setAttempts] = useState<Record<string, number>>({});
@@ -110,9 +110,15 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // 2. Fetch from Upstash Redis API
+    // 2. Fetch from Upstash Redis API (authenticated)
+    if (!token) {
+      setIsLoading(false);
+      return;
+    }
     try {
-      const res = await fetch(`${API_BASE}/course/user-progress?email=${encodeURIComponent(activeEmail)}`);
+      const res = await fetch(`${API_BASE}/course/user-progress?email=${encodeURIComponent(activeEmail)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       if (res.ok) {
         const data: UserProgressData = await res.json();
         setCompletedTopics(data.completed_topics || []);
@@ -129,7 +135,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setIsLoading(false);
     }
-  }, [activeEmail, API_BASE]);
+  }, [activeEmail, token, API_BASE]);
 
   useEffect(() => {
     loadUserProgress();
@@ -170,22 +176,27 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Persist to Upstash Redis
-    try {
-      await fetch(`${API_BASE}/course/user-progress`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: activeEmail,
-          topic_slug: topicSlug,
-          is_completed: nextState
-        })
-      });
-    } catch (e) {
-      console.warn("Topic completion saved in local storage, syncing Redis in background");
+    if (token) {
+      try {
+        await fetch(`${API_BASE}/course/user-progress`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            email: activeEmail,
+            topic_slug: topicSlug,
+            is_completed: nextState
+          })
+        });
+      } catch (e) {
+        console.warn("Topic completion saved in local storage, syncing Redis in background");
+      }
     }
 
     return nextState;
-  }, [activeEmail, completedTopics, moduleScores, attempts, clearedModules, API_BASE]);
+  }, [activeEmail, token, completedTopics, moduleScores, attempts, clearedModules, API_BASE]);
 
   const recordAssessmentScore = useCallback(async (moduleId: string, scorePct: number): Promise<void> => {
     if (!activeEmail || !moduleId) return;
@@ -219,20 +230,25 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Persist to Upstash Redis
-    try {
-      await fetch(`${API_BASE}/course/user-progress`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: activeEmail,
-          module_id: moduleId,
-          score_pct: scorePct
-        })
-      });
-    } catch (e) {
-      console.warn("Score saved locally, syncing Redis in background");
+    if (token) {
+      try {
+        await fetch(`${API_BASE}/course/user-progress`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            email: activeEmail,
+            module_id: moduleId,
+            score_pct: scorePct
+          })
+        });
+      } catch (e) {
+        console.warn("Score saved locally, syncing Redis in background");
+      }
     }
-  }, [activeEmail, attempts, moduleScores, clearedModules, completedTopics, API_BASE]);
+  }, [activeEmail, token, attempts, moduleScores, clearedModules, completedTopics, API_BASE]);
 
   const resetProgress = useCallback(async (): Promise<void> => {
     if (!activeEmail) return;
@@ -247,14 +263,19 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem(cacheKey);
     }
 
-    try {
-      await fetch(`${API_BASE}/course/user-progress/reset`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: activeEmail })
-      });
-    } catch (e) {}
-  }, [activeEmail, API_BASE]);
+    if (token) {
+      try {
+        await fetch(`${API_BASE}/course/user-progress/reset`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ email: activeEmail })
+        });
+      } catch (e) {}
+    }
+  }, [activeEmail, token, API_BASE]);
 
   // Derived metrics
   const completedTopicsCount = completedTopics.length;

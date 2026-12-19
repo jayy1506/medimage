@@ -16,6 +16,7 @@ class LockStatus:
     error_code: Optional[str] = None
     attempts_remaining: int = 5
     backend: str = "redis"
+    scope: Optional[str] = None
 
 
 class LoginRateLimiter:
@@ -23,18 +24,26 @@ class LoginRateLimiter:
     Distributed Redis-backed login rate limiter with atomic INCR/EXPIRE/SET-NX
     and a process-local asyncio-locked fallback when Redis is unavailable.
 
-    - Protects both normalized account identifier (email) and client IP.
+    - Account-specific lockouts (5 failed attempts in 300s -> 300s lock for that email only).
+    - Separate IP-based abuse protection (30 failed attempts in 300s -> supports shared campus Wi-Fi).
     - Never restarts the lock timer on retry while already locked.
     - Automatically unlocks after LOGIN_LOCK_DURATION_SECONDS (default 300s).
-    - Never modifies PostgreSQL user.status (admin-disabled accounts stay disabled).
+    - Never modifies PostgreSQL user.status or Firebase disabled state.
     """
 
     def __init__(self) -> None:
         self._mem_lock = asyncio.Lock()
-        # key -> (count, window_expires_at)
         self._mem_fails: Dict[str, Tuple[int, float]] = {}
-        # key -> lock_expires_at
         self._mem_locks: Dict[str, float] = {}
+        self._http_client: Optional[httpx.AsyncClient] = None
+
+    def _get_http_client(self) -> httpx.AsyncClient:
+        if self._http_client is None or self._http_client.is_closed:
+            self._http_client = httpx.AsyncClient(
+                timeout=2.0,
+                limits=httpx.Limits(max_connections=50, max_keepalive_connections=20),
+            )
+        return self._http_client
 
     @staticmethod
     def _norm_email(email: Optional[str]) -> str:
@@ -48,20 +57,12 @@ class LoginRateLimiter:
         clean_email = self._norm_email(email)
         clean_ip = (ip or "unknown").strip() or "unknown"
         ip_hash = self._hash(clean_ip)
-        ip_fail_key = f"auth:login:fail:ip:{ip_hash}"
-        ip_lock_key = f"auth:login:lock:ip:{ip_hash}"
+        ip_fail_key = f"auth:login:v2:fail:ip:{ip_hash}"
+        ip_lock_key = f"auth:login:v2:lock:ip:{ip_hash}"
         if clean_email:
             acct_hash = self._hash(clean_email)
-            return f"auth:login:fail:acct:{acct_hash}", f"auth:login:lock:acct:{acct_hash}", ip_fail_key, ip_lock_key
+            return f"auth:login:v2:fail:acct:{acct_hash}", f"auth:login:v2:lock:acct:{acct_hash}", ip_fail_key, ip_lock_key
         return None, None, ip_fail_key, ip_lock_key
-
-    def _redis_configured(self) -> bool:
-        return bool(
-            settings.UPSTASH_REDIS_REST_URL
-            and settings.UPSTASH_REDIS_REST_TOKEN
-            and "localhost" not in settings.UPSTASH_REDIS_REST_URL
-            or (settings.UPSTASH_REDIS_REST_URL and settings.UPSTASH_REDIS_REST_TOKEN)
-        )
 
     async def _redis_pipeline(self, commands: list) -> Optional[list]:
         if not (settings.UPSTASH_REDIS_REST_URL and settings.UPSTASH_REDIS_REST_TOKEN):
@@ -72,74 +73,78 @@ class LoginRateLimiter:
             "Content-Type": "application/json",
         }
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
-                res = await client.post(url, headers=headers, json=commands)
-                if res.status_code == 200:
-                    return res.json()
+            client = self._get_http_client()
+            res = await client.post(url, headers=headers, json=commands)
+            if res.status_code == 200:
+                return res.json()
         except Exception:
             return None
         return None
 
     async def check_status(self, email: Optional[str], ip: str) -> LockStatus:
         acct_fail, acct_lock, ip_fail, ip_lock = self._keys(email, ip)
-        max_attempts = max(1, int(settings.LOGIN_MAX_FAILED_ATTEMPTS))
+        max_acct = max(1, int(settings.LOGIN_MAX_FAILED_ATTEMPTS))
 
-        # 1. Try distributed Redis
-        cmds = [["TTL", ip_lock], ["GET", ip_fail]]
+        # 1. Distributed Redis
         if acct_lock and acct_fail:
             cmds = [["TTL", acct_lock], ["TTL", ip_lock], ["GET", acct_fail], ["GET", ip_fail]]
-
-        pipe = await self._redis_pipeline(cmds)
-        if pipe is not None:
-            if acct_lock and acct_fail and len(pipe) >= 4:
+            pipe = await self._redis_pipeline(cmds)
+            if pipe is not None and len(pipe) >= 4:
                 acct_ttl = int(pipe[0].get("result") or -2)
                 ip_ttl = int(pipe[1].get("result") or -2)
                 acct_cnt = int(pipe[2].get("result") or 0)
-                ip_cnt = int(pipe[3].get("result") or 0)
-                rem = max(acct_ttl if acct_ttl > 0 else 0, ip_ttl if ip_ttl > 0 else 0)
-                if rem > 0:
-                    return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "redis")
-                return LockStatus(False, 0, None, max(0, max_attempts - max(acct_cnt, ip_cnt)), "redis")
-            elif len(pipe) >= 2:
-                ip_ttl = int(pipe[0].get("result") or -2)
-                ip_cnt = int(pipe[1].get("result") or 0)
+                if acct_ttl > 0:
+                    return LockStatus(True, acct_ttl, "LOGIN_TEMPORARILY_LOCKED", 0, "redis", "account")
                 if ip_ttl > 0:
-                    return LockStatus(True, ip_ttl, "LOGIN_TEMPORARILY_LOCKED", 0, "redis")
-                return LockStatus(False, 0, None, max(0, max_attempts - ip_cnt), "redis")
+                    return LockStatus(True, ip_ttl, "IP_ABUSE_TEMPORARILY_LOCKED", 0, "redis", "ip")
+                return LockStatus(False, 0, None, max(0, max_acct - acct_cnt), "redis", None)
+        else:
+            cmds = [["TTL", ip_lock], ["GET", ip_fail]]
+            pipe = await self._redis_pipeline(cmds)
+            if pipe is not None and len(pipe) >= 2:
+                ip_ttl = int(pipe[0].get("result") or -2)
+                if ip_ttl > 0:
+                    return LockStatus(True, ip_ttl, "IP_ABUSE_TEMPORARILY_LOCKED", 0, "redis", "ip")
+                return LockStatus(False, 0, None, max_acct, "redis", None)
 
         # 2. Secure in-memory fallback
         async with self._mem_lock:
             now = time.time()
-            rem = 0
-            for lk in [k for k in (acct_lock, ip_lock) if k]:
-                exp = self._mem_locks.get(lk, 0.0)
-                if exp > now:
-                    rem = max(rem, min(int(settings.LOGIN_LOCK_DURATION_SECONDS), max(1, math.ceil(exp - now))))
-                elif lk in self._mem_locks:
-                    del self._mem_locks[lk]
-            if rem > 0:
-                return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback")
+            lock_sec = max(1, int(settings.LOGIN_LOCK_DURATION_SECONDS))
+            if acct_lock:
+                acct_exp = self._mem_locks.get(acct_lock, 0.0)
+                if acct_exp > now:
+                    rem = min(lock_sec, max(1, math.ceil(acct_exp - now)))
+                    return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback", "account")
+                self._mem_locks.pop(acct_lock, None)
 
-            max_cnt = 0
-            for fk in [k for k in (acct_fail, ip_fail) if k]:
-                cnt, exp = self._mem_fails.get(fk, (0, 0.0))
+            ip_exp = self._mem_locks.get(ip_lock, 0.0)
+            if ip_exp > now:
+                rem = min(lock_sec, max(1, math.ceil(ip_exp - now)))
+                return LockStatus(True, rem, "IP_ABUSE_TEMPORARILY_LOCKED", 0, "memory_fallback", "ip")
+            self._mem_locks.pop(ip_lock, None)
+
+            acct_cnt = 0
+            if acct_fail:
+                cnt, exp = self._mem_fails.get(acct_fail, (0, 0.0))
                 if exp > now:
-                    max_cnt = max(max_cnt, cnt)
-                elif fk in self._mem_fails:
-                    del self._mem_fails[fk]
-            return LockStatus(False, 0, None, max(0, max_attempts - max_cnt), "memory_fallback")
+                    acct_cnt = cnt
+                else:
+                    self._mem_fails.pop(acct_fail, None)
+            return LockStatus(False, 0, None, max(0, max_acct - acct_cnt), "memory_fallback", None)
 
     async def record_failure(self, email: Optional[str], ip: str) -> LockStatus:
         """
-        Atomically increments failure counters. If already locked, returns remaining TTL
-        WITHOUT restarting the lock timer.
+        Atomically increments account-specific (5 max) and IP-abuse (30 max) counters.
+        If already locked, returns remaining TTL WITHOUT restarting the lock timer.
         """
         current = await self.check_status(email, ip)
         if current.locked:
             return current
 
         acct_fail, acct_lock, ip_fail, ip_lock = self._keys(email, ip)
-        max_attempts = max(1, int(settings.LOGIN_MAX_FAILED_ATTEMPTS))
+        max_acct = max(1, int(settings.LOGIN_MAX_FAILED_ATTEMPTS))
+        max_ip = max(max_acct, int(settings.LOGIN_IP_MAX_FAILED_ATTEMPTS))
         window_sec = max(1, int(settings.LOGIN_OBSERVATION_WINDOW_SECONDS))
         lock_sec = max(1, int(settings.LOGIN_LOCK_DURATION_SECONDS))
 
@@ -154,57 +159,61 @@ class LoginRateLimiter:
             acct_cnt = int(pipe[2].get("result") or 0) if acct_fail and len(pipe) >= 4 else 0
 
             lock_cmds = []
-            if ip_cnt >= max_attempts:
-                lock_cmds.append(["SET", ip_lock, "1", "EX", lock_sec, "NX"])
-                lock_cmds.append(["TTL", ip_lock])
-            if acct_lock and acct_cnt >= max_attempts:
+            triggered_scope = None
+            if acct_lock and acct_cnt >= max_acct:
                 lock_cmds.append(["SET", acct_lock, "1", "EX", lock_sec, "NX"])
                 lock_cmds.append(["TTL", acct_lock])
+                triggered_scope = "account"
+            if ip_cnt >= max_ip:
+                lock_cmds.append(["SET", ip_lock, "1", "EX", lock_sec, "NX"])
+                lock_cmds.append(["TTL", ip_lock])
+                if not triggered_scope:
+                    triggered_scope = "ip"
 
             if lock_cmds:
                 lock_res = await self._redis_pipeline(lock_cmds) or []
                 ttls = [int(item.get("result") or 0) for item in lock_res[1::2]]
                 rem = max([t for t in ttls if t > 0] or [lock_sec])
-                return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "redis")
+                err_code = "LOGIN_TEMPORARILY_LOCKED" if triggered_scope == "account" else "IP_ABUSE_TEMPORARILY_LOCKED"
+                return LockStatus(True, rem, err_code, 0, "redis", triggered_scope)
 
-            return LockStatus(False, 0, None, max(0, max_attempts - max(acct_cnt, ip_cnt)), "redis")
+            return LockStatus(False, 0, None, max(0, max_acct - acct_cnt), "redis", None)
 
         # 2. Secure in-memory fallback (atomic under _mem_lock)
         async with self._mem_lock:
             now = time.time()
-            # Re-check lock inside lock for concurrency safety
-            rem = 0
-            for lk in [k for k in (acct_lock, ip_lock) if k]:
-                exp = self._mem_locks.get(lk, 0.0)
-                if exp > now:
-                    rem = max(rem, min(lock_sec, max(1, math.ceil(exp - now))))
-            if rem > 0:
-                return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback")
+            if acct_lock and self._mem_locks.get(acct_lock, 0.0) > now:
+                rem = min(lock_sec, max(1, math.ceil(self._mem_locks[acct_lock] - now)))
+                return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback", "account")
+            if self._mem_locks.get(ip_lock, 0.0) > now:
+                rem = min(lock_sec, max(1, math.ceil(self._mem_locks[ip_lock] - now)))
+                return LockStatus(True, rem, "IP_ABUSE_TEMPORARILY_LOCKED", 0, "memory_fallback", "ip")
 
-            max_cnt = 0
-            for fk, lk in [(k, l) for k, l in ((acct_fail, acct_lock), (ip_fail, ip_lock)) if k and l]:
-                cnt, exp = self._mem_fails.get(fk, (0, 0.0))
-                if exp <= now:
-                    cnt = 1
-                    exp = now + window_sec
-                else:
-                    cnt += 1
-                self._mem_fails[fk] = (cnt, exp)
-                max_cnt = max(max_cnt, cnt)
-                if cnt >= max_attempts and lk not in self._mem_locks:
-                    self._mem_locks[lk] = now + lock_sec
+            acct_cnt = 0
+            if acct_fail and acct_lock:
+                cnt, exp = self._mem_fails.get(acct_fail, (0, 0.0))
+                cnt = 1 if exp <= now else cnt + 1
+                exp = now + window_sec if exp <= now else exp
+                self._mem_fails[acct_fail] = (cnt, exp)
+                acct_cnt = cnt
+                if cnt >= max_acct:
+                    self._mem_locks[acct_lock] = now + lock_sec
+                    return LockStatus(True, lock_sec, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback", "account")
 
-            for lk in [k for k in (acct_lock, ip_lock) if k]:
-                exp = self._mem_locks.get(lk, 0.0)
-                if exp > now:
-                    rem = max(rem, min(lock_sec, max(1, math.ceil(exp - now))))
-            if rem > 0:
-                return LockStatus(True, rem, "LOGIN_TEMPORARILY_LOCKED", 0, "memory_fallback")
-            return LockStatus(False, 0, None, max(0, max_attempts - max_cnt), "memory_fallback")
+            ip_cnt, ip_exp = self._mem_fails.get(ip_fail, (0, 0.0))
+            ip_cnt = 1 if ip_exp <= now else ip_cnt + 1
+            ip_exp = now + window_sec if ip_exp <= now else ip_exp
+            self._mem_fails[ip_fail] = (ip_cnt, ip_exp)
+            if ip_cnt >= max_ip:
+                self._mem_locks[ip_lock] = now + lock_sec
+                return LockStatus(True, lock_sec, "IP_ABUSE_TEMPORARILY_LOCKED", 0, "memory_fallback", "ip")
+
+            return LockStatus(False, 0, None, max(0, max_acct - acct_cnt), "memory_fallback", None)
 
     async def clear_failures(self, email: Optional[str], ip: str) -> None:
-        acct_fail, acct_lock, ip_fail, ip_lock = self._keys(email, ip)
-        del_keys = [k for k in (acct_fail, acct_lock, ip_fail, ip_lock) if k]
+        # Clear account-specific failure & lock keys on successful auth (do not wipe IP abuse history if other users are abusing)
+        acct_fail, acct_lock, _, _ = self._keys(email, ip)
+        del_keys = [k for k in (acct_fail, acct_lock) if k]
         if del_keys:
             await self._redis_pipeline([["DEL", *del_keys]])
         async with self._mem_lock:

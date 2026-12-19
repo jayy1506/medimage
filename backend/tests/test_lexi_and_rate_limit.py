@@ -120,27 +120,179 @@ def test_login_rate_limiter_locks_at_5_does_not_restart_timer_and_auto_unlocks(m
 
 def test_login_attempt_endpoint_returns_429_with_retry_after(monkeypatch):
     from app.api.v1 import auth as auth_mod
+    from app.core.config import settings
+    from app.db.session import get_db
+    import httpx
 
     fresh_limiter = LoginRateLimiter()
 
     async def no_redis(_cmds):
         return None
 
+    class FakeScalarRes:
+        def scalar_one_or_none(self):
+            return None
+
+    class FakeDB:
+        async def execute(self, *_args, **_kwargs):
+            return FakeScalarRes()
+
+    async def override_get_db():
+        yield FakeDB()
+
+    class FakeResp:
+        status_code = 400
+        def json(self):
+            return {"error": {"message": "INVALID_LOGIN_CREDENTIALS"}}
+
+    async def fake_post(self, url, **kwargs):
+        return FakeResp()
+
     monkeypatch.setattr(fresh_limiter, "_redis_pipeline", no_redis)
     monkeypatch.setattr(auth_mod, "login_rate_limiter", fresh_limiter)
+    monkeypatch.setattr(settings, "FIREBASE_API_KEY", "test-api-key")
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+
+    app.dependency_overrides[get_db] = override_get_db
+    try:
+        client = TestClient(app)
+
+        # Untrusted client-reported failures on /login-attempt must NOT lock any account
+        for _ in range(6):
+            spoof = client.post("/api/v1/auth/login-attempt", json={"email": "victim@gyaanlab.edu", "outcome": "failed"})
+            assert spoof.status_code == 200
+            assert spoof.json()["locked"] is False
+
+        # Trusted server-side /auth/login records genuine failures and locks on 5th attempt
+        for _ in range(4):
+            r = client.post("/api/v1/auth/login", json={"email": "brute@gyaanlab.edu", "password": "WrongPassword1!"})
+            assert r.status_code == 401
+
+        r5 = client.post("/api/v1/auth/login", json={"email": "brute@gyaanlab.edu", "password": "WrongPassword1!"})
+        assert r5.status_code == 429
+        assert int(r5.headers["Retry-After"]) > 0
+        assert r5.json()["error_code"] == "LOGIN_TEMPORARILY_LOCKED"
+        assert r5.json()["retry_after_seconds"] > 0
+
+        status_res = client.get("/api/v1/auth/login-status", params={"email": "brute@gyaanlab.edu"})
+        assert status_res.status_code == 200
+        assert status_res.json()["locked"] is True
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_trusted_login_phase1_security_invariants(monkeypatch):
+    from types import SimpleNamespace
+    from app.api.v1 import auth as auth_mod
+    from app.api.deps import get_current_user_allow_pending_password
+    from app.core.config import settings
+    from app.db.session import get_db
+    from firebase_admin import auth as fb_auth
+    import httpx
+
+    fresh_limiter = LoginRateLimiter()
+    async def no_redis(_cmds):
+        return None
+
+    monkeypatch.setattr(fresh_limiter, "_redis_pipeline", no_redis)
+    monkeypatch.setattr(auth_mod, "login_rate_limiter", fresh_limiter)
+    monkeypatch.setattr(settings, "FIREBASE_API_KEY", "test-api-key")
+
+    token_issued = {"called": False}
+    def fake_custom_token(uid, app=None):
+        token_issued["called"] = True
+        return b"custom-tok"
+
+    monkeypatch.setattr(fb_auth, "create_custom_token", fake_custom_token)
+    monkeypatch.setattr("app.core.firebase_admin.get_firebase_app", lambda: None)
+
+    state = {"mode": "pg_down", "user": None, "fb_status": 200, "fb_body": {"localId": "uid-1"}}
+
+    class FakeScalarRes:
+        def scalar_one_or_none(self):
+            return state["user"]
+
+    class FakeDB:
+        async def execute(self, *_args, **_kwargs):
+            if state["mode"] == "pg_down":
+                raise RuntimeError("DB connection refused")
+            return FakeScalarRes()
+
+    async def override_get_db():
+        yield FakeDB()
+
+    class FakeResp:
+        @property
+        def status_code(self):
+            return state["fb_status"]
+        def json(self):
+            return state["fb_body"]
+
+    async def fake_post(self, url, **kwargs):
+        return FakeResp()
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    app.dependency_overrides[get_db] = override_get_db
+    try:
+        client = TestClient(app)
+
+        # 1. PostgreSQL unavailability returns 503 without issuing a custom token
+        r_pg = client.post("/api/v1/auth/login", json={"email": "u@gyaanlab.edu", "password": "Password1!"})
+        assert r_pg.status_code == 503
+        assert token_issued["called"] is False
+
+        # 2. Missing PostgreSQL account cannot receive custom token
+        state["mode"] = "ok"
+        state["user"] = None
+        r_missing = client.post("/api/v1/auth/login", json={"email": "orphan@gyaanlab.edu", "password": "Password1!"})
+        assert r_missing.status_code == 403
+        assert token_issued["called"] is False
+
+        # 3. Exact Firebase UID matching occurs before custom token issuance
+        state["user"] = SimpleNamespace(firebase_uid="uid-expected", status="active")
+        state["fb_body"] = {"localId": "uid-other"}
+        r_uid = client.post("/api/v1/auth/login", json={"email": "u@gyaanlab.edu", "password": "Password1!"})
+        assert r_uid.status_code == 403
+        assert token_issued["called"] is False
+
+        # 4. Only authorized statuses (active, pending_password_change) can authenticate
+        for bad_status in ("pending_activation", "rejected", "disabled", "suspended"):
+            state["user"] = SimpleNamespace(firebase_uid="uid-1", status=bad_status)
+            state["fb_body"] = {"localId": "uid-1"}
+            r_bad = client.post("/api/v1/auth/login", json={"email": "u@gyaanlab.edu", "password": "Password1!"})
+            assert r_bad.status_code == 403
+            assert token_issued["called"] is False
+
+        # 5. Firebase provider throttling has distinct error code FIREBASE_TOO_MANY_ATTEMPTS
+        state["user"] = SimpleNamespace(firebase_uid="uid-1", status="active")
+        state["fb_status"] = 400
+        state["fb_body"] = {"error": {"message": "TOO_MANY_ATTEMPTS_TRY_LATER"}}
+        r_fb429 = client.post("/api/v1/auth/login", json={"email": "u@gyaanlab.edu", "password": "Password1!"})
+        assert r_fb429.status_code == 429
+        assert r_fb429.json()["error_code"] == "FIREBASE_TOO_MANY_ATTEMPTS"
+
+        # 6. Mandatory password change cannot be bypassed through direct API requests
+        async def pending_pw_user():
+            return SimpleNamespace(id="00000000-0000-0000-0000-000000000001", firebase_uid="uid-1", email="u@gyaanlab.edu", role="student", status="pending_password_change", force_password_change=True)
+
+        app.dependency_overrides[get_current_user_allow_pending_password] = pending_pw_user
+        r_bypass_eqb = client.get("/api/v1/subjects/subj-mtip/eqb")
+        assert r_bypass_eqb.status_code == 403
+        r_bypass_prog = client.get("/api/v1/course/user-progress")
+        assert r_bypass_prog.status_code == 403
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_missing_auth_returns_401_and_no_hardcoded_roster_passwords():
+    from app.services.roster_redis_service import INITIAL_ROSTER
 
     client = TestClient(app)
-    for _ in range(4):
-        r = client.post("/api/v1/auth/login-attempt", json={"email": "brute@gyaanlab.edu", "outcome": "failed"})
-        assert r.status_code == 200
-        assert r.json()["locked"] is False
+    res = client.get("/api/v1/subjects")
+    assert res.status_code == 401
 
-    r5 = client.post("/api/v1/auth/login-attempt", json={"email": "brute@gyaanlab.edu", "outcome": "failed"})
-    assert r5.status_code == 429
-    assert int(r5.headers["Retry-After"]) > 0
-    assert r5.json()["error_code"] == "LOGIN_TEMPORARILY_LOCKED"
-    assert r5.json()["retry_after_seconds"] > 0
+    assert INITIAL_ROSTER == [] or all("temporary_password" not in u for u in INITIAL_ROSTER)
 
-    status_res = client.get("/api/v1/auth/login-status", params={"email": "brute@gyaanlab.edu"})
-    assert status_res.status_code == 200
-    assert status_res.json()["locked"] is True
+    ok, sanitized = validate_lexi_output("I am powered by Google Gemini 2.5 Flash on Supabase.")
+    assert ok is False
+    assert sanitized == OUT_OF_CURRICULUM_REFUSAL

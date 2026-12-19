@@ -674,12 +674,41 @@ async def edit_user_profile(
         target.role = payload.role
         if has_firebase_admin_credentials():
             set_user_role_claim(target.firebase_uid, payload.role)
-    if payload.status is not None and payload.status in ("active", "disabled", "pending_first_login", "pending_password_change"):
-        target.status = payload.status
+    if payload.status is not None and payload.status.lower() in (
+        "active",
+        "disabled",
+        "pending_first_login",
+        "pending_password_change",
+        "pending_activation",
+        "rejected",
+    ):
+        norm_status = payload.status.lower()
+        if norm_status == "active" and target.force_password_change and target.password_changed_at is None:
+            norm_status = "pending_first_login"
+        target.status = norm_status
         if has_firebase_admin_credentials():
-            fb_auth.update_user(target.firebase_uid, disabled=(payload.status == "disabled"))
-            if payload.status == "disabled":
+            try:
+                fb_record = fb_auth.get_user(target.firebase_uid) if target.firebase_uid else None
+            except Exception:
+                fb_record = None
+            if fb_record is None:
+                try:
+                    fb_record = fb_auth.get_user_by_email(target.email)
+                    target.firebase_uid = fb_record.uid
+                except Exception:
+                    fb_record = create_firebase_user(
+                        target.email,
+                        settings.INITIAL_TEMPORARY_PASSWORD,
+                        display_name=target.full_name,
+                        role=target.role,
+                    )
+                    target.firebase_uid = fb_record.uid
+            is_fb_disabled = norm_status in ("disabled", "rejected", "pending_activation")
+            fb_auth.update_user(target.firebase_uid, disabled=is_fb_disabled)
+            set_user_role_claim(target.firebase_uid, target.role)
+            if is_fb_disabled:
                 revoke_firebase_refresh_tokens(target.firebase_uid)
+            target.auth_sync_status = "synced"
     for field in ("enrollment_number", "faculty_id", "department", "academic_year", "semester", "batch", "designation"):
         val = getattr(payload, field)
         if val is not None:

@@ -229,27 +229,136 @@ async def update_topic_progress(
     return {"status": "success", "is_completed": prog.is_completed}
 
 
+def _infer_subject_for_slug(identifier: str) -> str:
+    low = (identifier or "").strip().lower()
+    if low.startswith("dl-") or low.startswith("dlmda-"):
+        return "subj-dlmda"
+    if low.startswith("ain-"):
+        return "subj-ain"
+    return "subj-mtip"
+
+
+def _filter_progress_by_subjects(data: dict, allowed_subjects: Optional[set]) -> dict:
+    if allowed_subjects is None:
+        return data
+    filtered = dict(data)
+    filtered["completed_topics"] = [
+        t for t in (data.get("completed_topics") or []) if _infer_subject_for_slug(t) in allowed_subjects
+    ]
+    filtered["module_scores"] = {
+        k: v for k, v in (data.get("module_scores") or {}).items() if _infer_subject_for_slug(k) in allowed_subjects
+    }
+    filtered["attempts"] = {
+        k: v for k, v in (data.get("attempts") or {}).items() if _infer_subject_for_slug(k) in allowed_subjects
+    }
+    filtered["cleared_modules"] = [
+        m for m in (data.get("cleared_modules") or []) if _infer_subject_for_slug(m) in allowed_subjects
+    ]
+    return filtered
+
+
 @router.get("/user-progress")
-async def get_dynamic_user_progress(email: str):
+async def get_dynamic_user_progress(
+    email: Optional[str] = None,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """
-    Returns user's real progress stored in Upstash Redis.
-    Brand new users always start at 0% (zero completed topics).
+    Returns user's real progress stored in Upstash Redis, scoped to authorized subjects.
+    Students can only read their own progress; faculty can read students in assigned subjects.
     """
-    if not email:
+    target_email = (email or current_user.email or "").strip().lower()
+    if not target_email:
         raise HTTPException(status_code=400, detail="User email is required.")
-    data = await roster_redis_service.get_user_progress(email)
-    return data
+
+    own_email = (current_user.email or "").strip().lower()
+    allowed_subjects: Optional[set] = None
+    if current_user.role == "student":
+        if target_email != own_email:
+            raise HTTPException(status_code=403, detail="Not authorized to access another student's progress.")
+        from app.models.subject import SubjectEnrolment
+        allowed_subjects = {
+            r[0] for r in (
+                await db.execute(
+                    select(SubjectEnrolment.subject_id).where(
+                        SubjectEnrolment.user_id == current_user.id,
+                        SubjectEnrolment.status == "active",
+                    )
+                )
+            ).all()
+        }
+    elif current_user.role == "faculty":
+        from app.models.subject import FacultySubjectAssignment, SubjectEnrolment
+        fac_subjs = {
+            r[0] for r in (
+                await db.execute(
+                    select(FacultySubjectAssignment.subject_id).where(FacultySubjectAssignment.user_id == current_user.id)
+                )
+            ).all()
+        }
+        if target_email != own_email:
+            target_user = (await db.execute(select(User).where(User.email == target_email))).scalar_one_or_none()
+            if not target_user:
+                raise HTTPException(status_code=404, detail="Student not found.")
+            stu_subjs = {
+                r[0] for r in (
+                    await db.execute(
+                        select(SubjectEnrolment.subject_id).where(
+                            SubjectEnrolment.user_id == target_user.id,
+                            SubjectEnrolment.status == "active",
+                        )
+                    )
+                ).all()
+            }
+            shared = fac_subjs & stu_subjs
+            if not shared:
+                raise HTTPException(status_code=403, detail="Student is not enrolled in any of your assigned subjects.")
+            allowed_subjects = shared
+        else:
+            allowed_subjects = fac_subjs
+    elif current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized.")
+
+    data = await roster_redis_service.get_user_progress(target_email)
+    return _filter_progress_by_subjects(data, allowed_subjects)
 
 
 @router.post("/user-progress")
-async def update_dynamic_user_progress(payload: UserProgressSyncRequest):
+async def update_dynamic_user_progress(
+    payload: UserProgressSyncRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """
-    Updates completion of a topic or assessment score for a specific user.
+    Updates completion of a topic or assessment score for the authenticated user,
+    enforcing active subject enrollment for students.
     """
-    if not payload.email:
+    own_email = (current_user.email or "").strip().lower()
+    req_email = (payload.email or own_email).strip().lower()
+    if req_email != own_email and current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized to modify another user's progress.")
+    target_email = req_email if current_user.role == "admin" else own_email
+    if not target_email:
         raise HTTPException(status_code=400, detail="User email is required.")
+
+    if current_user.role == "student":
+        from app.models.subject import SubjectEnrolment
+        enrolled = {
+            r[0] for r in (
+                await db.execute(
+                    select(SubjectEnrolment.subject_id).where(
+                        SubjectEnrolment.user_id == current_user.id,
+                        SubjectEnrolment.status == "active",
+                    )
+                )
+            ).all()
+        }
+        for ident in (payload.topic_slug, payload.module_id):
+            if ident and _infer_subject_for_slug(ident) not in enrolled:
+                raise HTTPException(status_code=403, detail="Not enrolled in this subject.")
+
     updated = await roster_redis_service.update_user_progress(
-        email=payload.email,
+        email=target_email,
         topic_slug=payload.topic_slug,
         is_completed=payload.is_completed,
         module_id=payload.module_id,
@@ -259,11 +368,19 @@ async def update_dynamic_user_progress(payload: UserProgressSyncRequest):
 
 
 @router.post("/user-progress/reset")
-async def reset_dynamic_user_progress(payload: UserProgressSyncRequest):
+async def reset_dynamic_user_progress(
+    payload: UserProgressSyncRequest,
+    current_user: User = Depends(get_current_user),
+):
     """
-    Resets progress to 0% for the given user.
+    Resets progress to 0% for the authenticated user (or target user by admin).
     """
-    if not payload.email:
+    own_email = (current_user.email or "").strip().lower()
+    req_email = (payload.email or own_email).strip().lower()
+    if req_email != own_email and current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized to reset another user's progress.")
+    target_email = req_email if current_user.role == "admin" else own_email
+    if not target_email:
         raise HTTPException(status_code=400, detail="User email is required.")
-    reset_data = await roster_redis_service.reset_user_progress(payload.email)
+    reset_data = await roster_redis_service.reset_user_progress(target_email)
     return reset_data

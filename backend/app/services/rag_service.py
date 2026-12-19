@@ -265,16 +265,16 @@ class RAGService:
             pass
         return None
 
-    async def set_cached_response(self, topic_id: str, prompt: str, data: Dict[str, Any]) -> None:
+    async def set_cached_response(self, topic_id: str, prompt: str, data: Dict[str, Any], ttl_seconds: int = 3600) -> None:
         if not self.redis_url or not self.redis_token:
             return
         key = f"tutor_cache:{self._hash_query(topic_id, prompt)}"
         try:
             async with httpx.AsyncClient(timeout=2.5) as client:
                 await client.post(
-                    f"{self.redis_url}/set/{key}",
+                    f"{self.redis_url.rstrip('/')}",
                     headers={"Authorization": f"Bearer {self.redis_token}"},
-                    json={"value": json.dumps(data), "ex": 604800}
+                    json=["SET", key, json.dumps(data), "EX", max(60, int(ttl_seconds))],
                 )
         except Exception:
             pass

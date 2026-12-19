@@ -18,5 +18,8 @@
     "build:worker": "npm --prefix frontend run build:worker",
     "preview:worker": "npm --prefix frontend run preview:worker",
     "deploy:worker": "npm --prefix frontend run deploy:worker"
+  },
+  "dependencies": {
+    "gitleaks": "^1.0.0"
   }
 }

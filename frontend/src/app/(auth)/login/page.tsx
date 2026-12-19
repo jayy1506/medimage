@@ -34,8 +34,9 @@ export default function LoginPage() {
   const [isAutoFilled, setIsAutoFilled] = useState(false);
   const [lockUntilMs, setLockUntilMs] = useState<number>(0);
   const [lockRemainingSeconds, setLockRemainingSeconds] = useState<number>(0);
+  const [lockedEmail, setLockedEmail] = useState<string>("");
 
-  const LOCK_STORAGE_KEY = "gyaanlab_login_lock_v1";
+  const LOCK_STORAGE_KEY = "gyaanlab_login_lock_v2";
 
   const formatCountdown = (totalSeconds: number) => {
     const safe = Math.max(0, Math.floor(totalSeconds));
@@ -47,11 +48,13 @@ export default function LoginPage() {
   const applyServerLock = (retryAfterSeconds: number, targetEmail?: string) => {
     const sec = Math.max(1, Math.ceil(retryAfterSeconds));
     const until = Date.now() + sec * 1000;
+    const normTarget = (targetEmail || "").trim().toLowerCase();
     setLockUntilMs(until);
     setLockRemainingSeconds(sec);
+    setLockedEmail(normTarget);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({ until, email: (targetEmail || "").trim().toLowerCase() }));
+        localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({ until, email: normTarget }));
       } catch {}
     }
   };
@@ -59,6 +62,7 @@ export default function LoginPage() {
   const clearClientLock = () => {
     setLockUntilMs(0);
     setLockRemainingSeconds(0);
+    setLockedEmail("");
     if (typeof window !== "undefined") {
       try {
         localStorage.removeItem(LOCK_STORAGE_KEY);
@@ -67,63 +71,74 @@ export default function LoginPage() {
   };
 
   const syncBackendLockStatus = async (targetEmail?: string) => {
+    const normTarget = (targetEmail || "").trim().toLowerCase();
+    if (!normTarget || !normTarget.includes("@")) {
+      clearClientLock();
+      return;
+    }
     const apiBase =
       typeof window !== "undefined"
         ? "/api/v1"
         : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
     try {
-      const q = targetEmail ? `?email=${encodeURIComponent(targetEmail.trim().toLowerCase())}` : "";
+      const q = `?email=${encodeURIComponent(normTarget)}`;
       const res = await fetch(`${apiBase}/auth/login-status${q}`);
       if (res.ok) {
         const data = await res.json();
         if (data.locked && Number(data.retry_after_seconds) > 0) {
-          applyServerLock(Number(data.retry_after_seconds), targetEmail);
+          applyServerLock(Number(data.retry_after_seconds), normTarget);
         } else {
           clearClientLock();
         }
       }
     } catch {
-      // Keep existing local countdown display if offline; backend remains authoritative
+      // Backend remains authoritative; do not fabricate locks offline
     }
   };
 
-  // Restore lock countdown on mount & synchronize across browser tabs
+  // Restore lock countdown only if it matches the entered email & sync across tabs
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      const raw = localStorage.getItem(LOCK_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        const rem = Math.ceil((Number(parsed?.until || 0) - Date.now()) / 1000);
-        if (rem > 0) {
-          setLockUntilMs(Number(parsed.until));
-          setLockRemainingSeconds(rem);
-        } else {
-          localStorage.removeItem(LOCK_STORAGE_KEY);
-        }
-      }
-    } catch {}
-    syncBackendLockStatus(email);
+    localStorage.removeItem("gyaanlab_login_lock_v1");
 
     const onStorage = (ev: StorageEvent) => {
       if (ev.key !== LOCK_STORAGE_KEY) return;
       if (!ev.newValue) {
         setLockUntilMs(0);
         setLockRemainingSeconds(0);
+        setLockedEmail("");
         return;
       }
       try {
         const parsed = JSON.parse(ev.newValue);
+        const normCurrent = email.trim().toLowerCase();
+        if (parsed?.email && normCurrent && parsed.email !== normCurrent) return;
         const rem = Math.ceil((Number(parsed?.until || 0) - Date.now()) / 1000);
         if (rem > 0) {
           setLockUntilMs(Number(parsed.until));
           setLockRemainingSeconds(rem);
+          setLockedEmail(String(parsed.email || ""));
         }
       } catch {}
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [email]);
+
+  // Clear previous account's lock state immediately when user changes email, then check backend for new email
+  useEffect(() => {
+    const normCurrent = email.trim().toLowerCase();
+    if (lockedEmail && normCurrent !== lockedEmail) {
+      setLockUntilMs(0);
+      setLockRemainingSeconds(0);
+      setLockedEmail("");
+    }
+    if (!normCurrent || !normCurrent.includes("@")) return;
+    const t = setTimeout(() => {
+      syncBackendLockStatus(normCurrent);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [email]);
 
   // Tick real-time MM:SS countdown while locked and verify unlock with backend
   useEffect(() => {
@@ -274,13 +289,31 @@ export default function LoginPage() {
     }
   };
 
+  const pwdChecks = {
+    minLength: newPassword.length >= 8,
+    hasUpper: /[A-Z]/.test(newPassword),
+    hasLower: /[a-z]/.test(newPassword),
+    hasNumber: /\d/.test(newPassword),
+    hasSpecial: /[!@#$%^&*(),.?":{}|<>\-_+=\[\]\\/'`~;]/.test(newPassword),
+    matches: newPassword.length > 0 && newPassword === confirmNewPassword,
+  };
+  const pwdScore = [pwdChecks.minLength, pwdChecks.hasUpper, pwdChecks.hasLower, pwdChecks.hasNumber, pwdChecks.hasSpecial].filter(Boolean).length;
+  const isPasswordPolicyValid =
+    pwdChecks.minLength &&
+    pwdChecks.hasUpper &&
+    pwdChecks.hasLower &&
+    pwdChecks.hasNumber &&
+    pwdChecks.hasSpecial &&
+    pwdChecks.matches &&
+    newPassword.trim().toLowerCase() !== "feat@123";
+
   const handleFirstLoginPasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!pendingFirstLoginUser) return;
     setErrorMessage("");
 
-    if (newPassword.length < 8 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/\d/.test(newPassword)) {
-      setErrorMessage("Password must be at least 8 characters and include uppercase, lowercase, and a number.");
+    if (!pwdChecks.minLength || !pwdChecks.hasUpper || !pwdChecks.hasLower || !pwdChecks.hasNumber || !pwdChecks.hasSpecial) {
+      setErrorMessage("Your new password must contain at least 8 characters, including one uppercase letter, one lowercase letter, one number and one special character.");
       return;
     }
     if (password && newPassword === password) {
@@ -354,14 +387,14 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {!isResetMode && lockRemainingSeconds > 0 ? (
+          {!isResetMode && lockRemainingSeconds > 0 && (!lockedEmail || lockedEmail === email.trim().toLowerCase()) ? (
             <div
               role="alert"
               className="mb-4 p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold flex items-start gap-2.5"
             >
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
               <span>
-                Too many unsuccessful login attempts. For your security, login is temporarily unavailable. Please try again in{" "}
+                Too many unsuccessful login attempts. Please try again in{" "}
                 <span className="font-mono font-bold tabular-nums">{formatCountdown(lockRemainingSeconds)}</span>.
               </span>
             </div>
@@ -389,6 +422,9 @@ export default function LoginPage() {
               </div>
 
               <div>
+                <p className="text-[11px] text-slate-600 mb-2 leading-relaxed">
+                  Your new password must contain at least 8 characters, including one uppercase letter, one lowercase letter, one number and one special character.
+                </p>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   New Personal Password
                 </label>
@@ -399,10 +435,10 @@ export default function LoginPage() {
                   <input
                     type={showNewPassword ? "text" : "password"}
                     required
-                    minLength={6}
+                    minLength={8}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Minimum 6 characters"
+                    placeholder="Minimum 8 characters"
                     className="block w-full pl-10 pr-10 py-2.5 sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-adani-cyan focus:border-adani-cyan bg-white text-slate-900 placeholder-slate-400 font-mono"
                   />
                   <button
@@ -427,7 +463,7 @@ export default function LoginPage() {
                   <input
                     type={showNewPassword ? "text" : "password"}
                     required
-                    minLength={6}
+                    minLength={8}
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
                     placeholder="Re-enter your new password"
@@ -436,9 +472,53 @@ export default function LoginPage() {
                 </div>
               </div>
 
+              {/* Real-Time Password Strength & Checklist */}
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                  <span>Password strength</span>
+                  <span className={pwdScore >= 5 ? "text-emerald-700" : pwdScore >= 3 ? "text-amber-700" : "text-slate-500"}>
+                    {pwdScore >= 5 ? "Strong" : pwdScore >= 3 ? "Moderate" : "Weak"}
+                  </span>
+                </div>
+                <div className="grid grid-cols-5 gap-1 h-1.5">
+                  {[1, 2, 3, 4, 5].map((lvl) => (
+                    <div
+                      key={lvl}
+                      className={`rounded-full transition-colors ${
+                        pwdScore >= lvl
+                          ? pwdScore >= 5
+                            ? "bg-emerald-500"
+                            : pwdScore >= 3
+                            ? "bg-amber-500"
+                            : "bg-rose-400"
+                          : "bg-slate-200"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-1 text-[11px]">
+                  {[
+                    { ok: pwdChecks.minLength, label: "At least 8 characters" },
+                    { ok: pwdChecks.hasUpper, label: "1 uppercase letter" },
+                    { ok: pwdChecks.hasLower, label: "1 lowercase letter" },
+                    { ok: pwdChecks.hasNumber, label: "1 number" },
+                    { ok: pwdChecks.hasSpecial, label: "1 special character" },
+                    { ok: pwdChecks.matches, label: "Passwords match" },
+                  ].map((item) => (
+                    <li
+                      key={item.label}
+                      className={`flex items-center gap-1.5 ${item.ok ? "text-emerald-700 font-semibold" : "text-slate-500"}`}
+                    >
+                      <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${item.ok ? "text-emerald-600" : "text-slate-300"}`} />
+                      <span>{item.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <button
                 type="submit"
-                disabled={isUpdatingPassword}
+                disabled={isUpdatingPassword || !isPasswordPolicyValid}
                 className="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-adani-navy hover:bg-adani-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-adani-cyan transition-colors disabled:opacity-50"
               >
                 {isUpdatingPassword ? (

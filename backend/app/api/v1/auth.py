@@ -222,9 +222,14 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+class TrustedLoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+
 class LoginAttemptRequest(BaseModel):
     email: Optional[str] = None
-    outcome: str = "failed"
+    outcome: str = "check"
 
 
 @router.get("/login-status")
@@ -238,13 +243,145 @@ async def get_login_status(request: Request, email: Optional[str] = None):
     }
 
 
+@router.post("/login")
+async def trusted_login(
+    payload: TrustedLoginRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Trusted server-side login: checks rate limit, validates PostgreSQL account status
+    (without penalizing pending_activation/disabled/server errors), verifies credentials
+    against Firebase Identity Toolkit, and increments failure counters only on genuine
+    credential rejection.
+    """
+    import httpx
+    from firebase_admin import auth as fb_auth
+    from app.core.config import settings
+    from app.core.firebase_admin import get_firebase_app
+
+    norm_email = str(payload.email).strip().lower()
+    ip = _client_ip(request)
+
+    pre = await login_rate_limiter.check_status(norm_email, ip)
+    if pre.locked:
+        return JSONResponse(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            headers={"Retry-After": str(pre.retry_after_seconds)},
+            content={
+                "detail": "Too many unsuccessful login attempts. For your security, login is temporarily unavailable.",
+                "error_code": "LOGIN_TEMPORARILY_LOCKED",
+                "retry_after_seconds": pre.retry_after_seconds,
+            },
+        )
+
+    try:
+        pg_user = (await db.execute(select(User).where(User.email == norm_email))).scalar_one_or_none()
+    except Exception:
+        raise HTTPException(status_code=503, detail="Unable to sign in. Please try again.")
+
+    if pg_user:
+        st = (pg_user.status or "").strip().lower()
+        if st == "pending_activation":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Your account is pending administrator approval. You will be able to sign in once your account is activated.",
+            )
+        if st == "rejected":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Your account registration was not approved. Please contact your administrator.",
+            )
+        if st == "disabled":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Your account has been disabled. Please contact your administrator.",
+            )
+        if st not in ("active", "pending_first_login", "pending_password_change"):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Your account status is not authorized to sign in. Please contact your administrator.",
+            )
+
+    if not settings.FIREBASE_API_KEY:
+        raise HTTPException(status_code=503, detail="Authentication service not configured.")
+
+    verify_url = f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={settings.FIREBASE_API_KEY}"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            fb_res = await client.post(
+                verify_url,
+                json={"email": norm_email, "password": payload.password, "returnSecureToken": True},
+            )
+    except Exception:
+        raise HTTPException(status_code=503, detail="Unable to sign in. Please try again.")
+
+    if fb_res.status_code != 200:
+        err_msg = ""
+        try:
+            err_msg = fb_res.json().get("error", {}).get("message", "")
+        except Exception:
+            pass
+        if err_msg.startswith("USER_DISABLED"):
+            raise HTTPException(status_code=403, detail="Your account has been disabled. Please contact your administrator.")
+        if err_msg.startswith("TOO_MANY_ATTEMPTS_TRY_LATER"):
+            return JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={
+                    "detail": "Too many requests detected by authentication provider. Please wait a moment before trying again.",
+                    "error_code": "FIREBASE_TOO_MANY_ATTEMPTS",
+                },
+            )
+        if any(
+            err_msg.startswith(code)
+            for code in ("INVALID_PASSWORD", "EMAIL_NOT_FOUND", "INVALID_LOGIN_CREDENTIALS", "INVALID_EMAIL")
+        ):
+            fail_status = await login_rate_limiter.record_failure(norm_email, ip)
+            if fail_status.locked:
+                return JSONResponse(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    headers={"Retry-After": str(fail_status.retry_after_seconds)},
+                    content={
+                        "detail": "Too many unsuccessful login attempts. For your security, login is temporarily unavailable.",
+                        "error_code": "LOGIN_TEMPORARILY_LOCKED",
+                        "retry_after_seconds": fail_status.retry_after_seconds,
+                    },
+                )
+            raise HTTPException(status_code=401, detail="Invalid email or password.")
+        raise HTTPException(status_code=503, detail="Unable to sign in. Please try again.")
+
+    fb_data = fb_res.json()
+    fb_uid = fb_data.get("localId")
+    if not fb_uid:
+        raise HTTPException(status_code=503, detail="Unable to sign in. Please try again.")
+
+    if not pg_user:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Account not authorized in platform database. This course is strictly invite-only.",
+        )
+
+    if (pg_user.firebase_uid or "").strip() != fb_uid:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Account identity mismatch. Please contact your administrator.",
+        )
+
+    await login_rate_limiter.clear_failures(norm_email, ip)
+    custom_tok = fb_auth.create_custom_token(fb_uid, app=get_firebase_app())
+    if isinstance(custom_tok, bytes):
+        custom_tok = custom_tok.decode("utf-8")
+    return {"custom_token": custom_tok}
+
+
 @router.post("/login-attempt")
 async def record_login_attempt(payload: LoginAttemptRequest, request: Request):
+    """
+    Read-only lock check endpoint. Untrusted client-reported failures no longer
+    increment rate-limit counters; failures are recorded exclusively by /auth/login.
+    """
     ip = _client_ip(request)
-    if payload.outcome == "check":
-        status_obj = await login_rate_limiter.check_status(payload.email, ip)
-    else:
-        status_obj = await login_rate_limiter.record_failure(payload.email, ip)
+    status_obj = await login_rate_limiter.check_status(payload.email, ip)
 
     if status_obj.locked:
         return JSONResponse(

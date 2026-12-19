@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   User as FirebaseUser,
   onAuthStateChanged,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signOut as fbSignOut,
   sendPasswordResetEmail,
@@ -152,29 +153,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
     try {
-      // Pre-check distributed application login lock before contacting Firebase
-      try {
-        const preCheck = await fetch(`${API_BASE}/auth/login-attempt`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: normalizedEmail, outcome: "check" }),
-        });
-        if (preCheck.status === 429) {
-          const lockData = await preCheck.json().catch(() => ({}));
-          const err: any = new Error(
-            lockData.detail || "Too many unsuccessful login attempts. For your security, login is temporarily unavailable."
-          );
-          err.code = "LOGIN_TEMPORARILY_LOCKED";
-          err.retryAfterSeconds = Number(lockData.retry_after_seconds || preCheck.headers.get("Retry-After") || 300);
-          throw err;
+      const loginRes = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: normalizedEmail, password: pass }),
+      });
+
+      if (loginRes.status === 429) {
+        const lockData = await loginRes.json().catch(() => ({}));
+        const errorCode = lockData.error_code || "LOGIN_TEMPORARILY_LOCKED";
+        const err: any = new Error(
+          lockData.detail || "Too many unsuccessful login attempts. For your security, login is temporarily unavailable."
+        );
+        err.code = errorCode;
+        if (errorCode === "LOGIN_TEMPORARILY_LOCKED") {
+          err.retryAfterSeconds = Number(lockData.retry_after_seconds || loginRes.headers.get("Retry-After") || 300);
         }
-      } catch (preErr: any) {
-        if (preErr?.code === "LOGIN_TEMPORARILY_LOCKED") throw preErr;
+        throw err;
       }
 
+      if (!loginRes.ok) {
+        const errData = await loginRes.json().catch(() => ({}));
+        throw new Error(errData.detail || "Unable to sign in. Please try again.");
+      }
+
+      const loginData = await loginRes.json();
       const fbAuth = await ensureFirebaseAuth();
       await setPersistence(fbAuth, browserSessionPersistence).catch(() => {});
-      const cred = await signInWithEmailAndPassword(fbAuth, normalizedEmail, pass);
+      const cred = await signInWithCustomToken(fbAuth, loginData.custom_token);
       const idToken = await getIdToken(cred.user, true);
 
       const { profile: userProf, status: sessStatus, errorDetail } = await fetchBackendProfile(idToken);

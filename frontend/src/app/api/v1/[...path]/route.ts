@@ -48,6 +48,12 @@ async function proxyToBackend(
   const accept = req.headers.get("accept");
   if (accept) forwardHeaders.set("accept", accept);
 
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) forwardHeaders.set("x-forwarded-for", xff);
+
+  const encryptedPacket = req.headers.get("x-encrypted-packet");
+  if (encryptedPacket) forwardHeaders.set("x-encrypted-packet", encryptedPacket);
+
   let body: BodyInit | undefined = undefined;
   if (req.method !== "GET" && req.method !== "HEAD") {
     body = await req.arrayBuffer();
@@ -64,6 +70,8 @@ async function proxyToBackend(
     const responseHeaders = new Headers();
     const resContentType = upstreamRes.headers.get("content-type");
     if (resContentType) responseHeaders.set("content-type", resContentType);
+    const retryAfter = upstreamRes.headers.get("retry-after");
+    if (retryAfter) responseHeaders.set("retry-after", retryAfter);
     responseHeaders.set("cache-control", "no-store");
 
     return new Response(upstreamRes.body, {

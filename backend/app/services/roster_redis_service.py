@@ -4,103 +4,10 @@ import httpx
 from typing import List, Dict, Any, Optional
 from app.core.config import settings
 
-BACKUP_FILE = os.path.join(os.path.dirname(__file__), "roster_backup.json")
+# PostgreSQL is the single source of truth for users; never hardcode credentials or PII in source.
+INITIAL_ROSTER: List[Dict[str, Any]] = []
 
-INITIAL_ROSTER = [
-    {
-        "id": "u-1",
-        "email": "jthakre62@gmail.com",
-        "full_name": "Jay Thakre",
-        "role": "admin",
-        "status": "active",
-        "temporary_password": "Jay1523",
-        "force_password_change": False,
-        "created_at": "2026-10-29T10:00:00Z"
-    },
-    {
-        "id": "u-2",
-        "email": "aryagawate5@gmail.com",
-        "full_name": "Arya Gawate",
-        "role": "admin",
-        "status": "active",
-        "temporary_password": "Feat@123",
-        "force_password_change": False,
-        "created_at": "2026-10-31T00:00:00Z"
-    },
-    {
-        "id": "u-3",
-        "email": "jaythakre128@gmail.com",
-        "full_name": "Dr. Jay Thakre",
-        "role": "faculty",
-        "status": "active",
-        "temporary_password": "JAY!@#$",
-        "force_password_change": False,
-        "created_at": "2026-10-30T00:00:00Z"
-    },
-    {
-        "id": "u-4",
-        "email": "cheekuv1523@gmail.com",
-        "full_name": "Cheeku V",
-        "role": "student",
-        "status": "active",
-        "temporary_password": "Cheeku1523",
-        "force_password_change": False,
-        "created_at": "2026-10-30T00:00:00Z"
-    },
-    {"id": "u-101", "email": "sohamgaul@gmail.com", "full_name": "Soham Gaul", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-102", "email": "daraut4118@gmail.com", "full_name": "Darshan Raut", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-103", "email": "sc2024fe00085@dmiher.edu.in", "full_name": "Alfiya Anjum Qureshi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-104", "email": "gauravpohane2712@gmail.com", "full_name": "Gaurav Pohane", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-105", "email": "sc2024fe00089@dmiher.edu.in", "full_name": "Daksh Dhanjode", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-106", "email": "saadkamp21@gmail.com", "full_name": "Saad Amin Rizwan", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-107", "email": "ap7571762@gmail.com", "full_name": "Anand tale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-108", "email": "krutikakale06@gmail.com", "full_name": "Krutika Surendra Kale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-109", "email": "dhanshree1426@gmail.com", "full_name": "Dhanshree Nardelwar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-110", "email": "saipraveenanulu17@gmail.com", "full_name": "Saipraveena Nulu", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-111", "email": "sc2024fe00173@dmiher.edu.in", "full_name": "Tejaswini P. Khelkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-112", "email": "freeu5306@gmail.com", "full_name": "PRIYANSHU LOKHANDE", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-113", "email": "bsawarbande@gmail.com", "full_name": "Bhavini Murlidhar Sawarbande", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-114", "email": "vasundhararatnaparkhi487@gmail.com", "full_name": "Wasundhara Ratnaparkhi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-115", "email": "tejaswasuryawanshi@gmail.com", "full_name": "Tejaswa Premkumar Suryawanshi", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-116", "email": "thomaresayali@gmail.com", "full_name": "Sayali Thomare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-117", "email": "sc2024fe00118@dmiher.edu.in", "full_name": "Tushar Sanjay Agrawal", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-118", "email": "ruthvikajampana@gmail.com", "full_name": "Jampana Ruthvika", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-119", "email": "anaskhan2006k@gmail.com", "full_name": "Mohammad Anas Amanullah Khan", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-120", "email": "palaknandane10@gmail.com", "full_name": "Palak Vitthal Nandane", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-121", "email": "yashpalsodkar@gmail.com", "full_name": "Yash Palsodkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-122", "email": "thakareharshal200@gmail.com", "full_name": "Harshal Thakare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-123", "email": "sc2024fe00008@dmiher.edu.in", "full_name": "Phalguni Pund", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-124", "email": "devmaskar01@gmail.com", "full_name": "Dev Maskar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": True, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-124b", "email": "dmet1222032.feat@dmiher.edu.in", "full_name": "Dev Maskar (Institutional)", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": True, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-125", "email": "sanikasakhale03@gmail.com", "full_name": "Sanika Sakhale", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-126", "email": "rg228321@gmail.com", "full_name": "Rishabh Gupta", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-127", "email": "sc2024fe00018@dmiher.edu.in", "full_name": "Saloni Sawarkar", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-128", "email": "thakareswaraj18@gmail.com", "full_name": "Swaraj Rajendra Thakare", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-129", "email": "amansheikh9451@gmail.com", "full_name": "Aman Sheikh", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-130", "email": "ishantpuri1312@gmail.com", "full_name": "Ishant A Puri", "role": "student", "status": "active", "temporary_password": "Feat@123", "force_password_change": False, "created_at": "2026-11-28T10:00:00Z"},
-    {"id": "u-131", "email": "karandeaachal@gmail.com", "full_name": "Aachal Karande", "role": "admin", "status": "active", "temporary_password": "Feat@123", "force_password_change": True, "created_at": "2026-12-03T08:00:00Z"}
-]
-
-INITIAL_AUDIT_LOGS = [
-    {
-        "id": "aud-1",
-        "actor_email": "jthakre62@gmail.com",
-        "action": "BOOTSTRAP_ADMIN",
-        "target": "jthakre62@gmail.com",
-        "timestamp": "Just now",
-        "ip": "127.0.0.1",
-        "details": "Super-Admin access initialized with custom claims"
-    },
-    {
-        "id": "aud-2",
-        "actor_email": "jthakre62@gmail.com",
-        "action": "INVITE_USER",
-        "target": "kabir.m@adani.edu.in",
-        "timestamp": "12 mins ago",
-        "ip": "103.21.124.2",
-        "details": "Provisioned student seat for AIDS 12605.1 with default password Feat@123"
-    }
-]
+INITIAL_AUDIT_LOGS: List[Dict[str, Any]] = []
 
 class RosterRedisService:
     def __init__(self):
@@ -176,12 +83,6 @@ class RosterRedisService:
             return False
         val_str = json.dumps(data)
         try:
-            if key == self.roster_key and isinstance(data, list):
-                try:
-                    with open(BACKUP_FILE, "w", encoding="utf-8") as bf:
-                        json.dump(data, bf)
-                except Exception:
-                    pass
             async with httpx.AsyncClient(timeout=8.0) as client:
                 res = await client.post(
                     f"{self.redis_url}/set/{key}",
@@ -446,23 +347,8 @@ class RosterRedisService:
 
         redis_list = redis_data if (success and key_exists and isinstance(redis_data, list)) else []
 
-        # Check local disk backup if available
-        disk_list = []
-        if os.path.exists(BACKUP_FILE):
-            try:
-                with open(BACKUP_FILE, "r", encoding="utf-8") as bf:
-                    b_data = json.load(bf)
-                    if isinstance(b_data, list):
-                        disk_list = b_data
-            except Exception:
-                pass
-
-        # Union across all persistent layers (MongoDB + Redis + Disk + Memory + Cohort Seed)
-        # while respecting explicitly deleted users.
-        # Priority order: Redis/MongoDB override defaults, preserving custom passwords & edits.
+        # Hosted-only persistence (MongoDB + Redis + Memory); no local JSON disk backup.
         merged = self._merge_rosters(self._in_memory_roster, INITIAL_ROSTER)
-        if disk_list:
-            merged = self._merge_rosters(disk_list, merged)
         if mongo_data:
             merged = self._merge_rosters(mongo_data, merged)
         if redis_list:

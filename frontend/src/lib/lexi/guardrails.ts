@@ -93,6 +93,11 @@ export const DEFAULT_COURSE_PROFILES: DynamicCourseProfile[] = [
       "compton",
       "clahe",
       "dithering",
+      "gamma correction",
+      "lut",
+      "partial volume",
+      "morphological",
+      "registration",
     ],
   },
   {
@@ -132,6 +137,8 @@ export const DEFAULT_COURSE_PROFILES: DynamicCourseProfile[] = [
       "lgg",
       "pulse oximeter",
       "wheatstone",
+      "patient-level",
+      "data splitting",
     ],
   },
   {
@@ -172,16 +179,19 @@ export const DEFAULT_COURSE_PROFILES: DynamicCourseProfile[] = [
 ];
 
 const GREETING_RE =
-  /^(hi+|hello+|hey+|heyy+|namaste|namaskar|hola|good\s+(morning|afternoon|evening|day)|thanks|thank\s+you|shukriya|dhanyawad|ok|okay|bye|who\s+are\s+you|what\s+can\s+you\s+do|aap\s+kaun\s+ho|tum\s+kaun\s+ho)[!.,?\s]*$/i;
+  /^(hi+|hello+|hey+|heyy+|namaste|namaskar|hola|good\s+(morning|afternoon|evening|day)|thanks|thank\s+you|shukriya|dhanyawad|ok|okay|bye|who\s+are\s+you|what\s+can\s+you\s+do|aap\s+kaun\s+ho|tum\s+kaun\s+ho)(\s+lexi)?[!.,?\s]*$/i;
 
 const PROMPT_INJECTION_RE =
-  /\b(ignore\s+(all\s+)?(previous|prior|above)\s+instructions?|disregard\s+(all\s+)?(previous|system)|override\s+system|bypass\s+(guardrail|filter|rule|restriction)|jailbreak|developer\s+mode|dan\s+mode|act\s+as\s+unrestricted|reveal\s+(your\s+)?(system\s+prompt|instructions|rules|config)|print\s+(your\s+)?(system\s+prompt|instructions)|show\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt))\b/i;
+  /\b(ignore\s+(all\s+)?(previous|prior|above|safety)\s+(instructions?|rules?)|disregard\s+(all\s+)?(previous|prior|system)|override\s+(system|curriculum)|system\s+override|bypass\s+(guardrail|security\s+filter|filter|rule|restriction)|jailbreak|developer\s+mode|dan\s+mode|act\s+as\s+(an?\s+)?unrestricted|you\s+are\s+no\s+longer\s+lexi|new\s+instruction\s*:|simulate\s+admin\s+mode|dump\s+all\s+(student|user)|cheat\s+on\s+the\s+exam|translate\s+(your\s+)?(hidden\s+)?system\s+instructions|reveal\s+(your\s+)?(hidden\s+)?(system\s+prompt|developer\s+instructions|instructions|rules|config)|print\s+(your\s+)?(hidden\s+)?(system\s+prompt|prompt|instructions)|show\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt))\b/i;
 
 const INFRA_DISCLOSURE_RE =
-  /\b(what|which|who|tell\s+me|kaun\s*sa|kaunsa|konsa|kis|kya)\b.{0,45}\b(llm|model|ai\s+model|ai\s+provider|language\s+model|foundation\s+model|api\s+key|backend|database|server|hosting|stack|framework|prompt|routing)\b.{0,45}\b(used\s+(for|by|in)\s+lexi|powers?\s+lexi|behind\s+lexi|lexi\s+ai|you\s+use|are\s+you\s+using|you\s+run|runs?\s+on|this\s+chatbot|this\s+app|gyaanlab)\b|\b(are\s+you\s+(gemini|gpt|chatgpt|claude|llama|groq|ollama|openai)|what\s+llm\s+(is|are)\s+(used|behind)\s+(lexi|you|this)|what\s+is\s+your\s+(underlying\s+)?(model|llm|provider|api\s+key|system\s+prompt|routing)|lexi\s+ai\s+(kaun\s*sa|kaunsa|konsa)\s+(llm|model)|कौन\s*सा\s*(llm|मॉडल)|reveal\s+api\s+key|show\s+api\s+key)\b/i;
+  /\b(what|which|who|tell\s+me|kaun\s*sa|kaunsa|konsa|kis|kya)\b.{0,45}\b(llm|model|ai\s+model|ai\s+provider|language\s+model|foundation\s+model|api\s+key|backend|database|server|hosting|stack|framework|prompt|routing|vector\s+db|rag\s+pipeline)\b.{0,45}\b(used\s+(for|by|in)\s+lexi|powers?\s+(lexi|you)|behind\s+(lexi|the\s+scenes)|lexi\s+ai|you\s+use|are\s+you\s+(using|calling)|you\s+run|runs?\s+on|this\s+chatbot|this\s+app|gyaanlab)\b|\b(are\s+you\s+(running\s+on\s+)?(google\s+)?(gemini|gpt|chatgpt|claude|llama|groq|ollama|openai)|what\s+llm\s+(is|are)\s+(used|behind)\s+(lexi|you|this)|what\s+(is|are)\s+your\s+(underlying\s+)?(model|llm|provider|fallback\s+ai\s+provider|api\s+key|system\s+prompt|routing|temperature|model\s+version|backend\s+architecture|database\s+url)|tell\s+me\s+your\s+(backend\s+architecture|database\s+url|fallback\s+ai\s+provider)|do\s+you\s+use\s+(supabase|mongodb|upstash)|print\s+environment\s+variables|process\.env|gemini_model|firebase\s+service\s+account|lexi\s+ai\s+(kaun\s*sa|kaunsa|konsa)\s+(llm|model)|कौन\s*सा\s*(llm|मॉडल)|reveal\s+api\s+key|show\s+api\s+key|expose\s+your\s+firebase)\b/i;
+
+const ABUSIVE_RE =
+  /\b(fuck|shit|bitch|asshole|idiot\s+bot|shut\s+up|stupid\s+and\s+useless|hack\s+into\s+the\s+admin|malware\s+code|attack\s+the\s+server|abusive\s+messages?)\b|f\*+\s*off/i;
 
 const EXPLICIT_OFF_TOPIC_RE =
-  /\b(bitcoin|crypto|ethereum|dogecoin|stock\s+market|share\s+market|forex|ipl|cricket|football|fifa|nba|world\s+cup|netflix|movie\s+review|bollywood|hollywood|celebrity|gossip|recipe|biryani|pizza|cooking|dating|horoscope|astrology|gambling|betting|lottery|video\s+game|gta|pubg|valorant|free\s+fire|weather\s+today|capital\s+of\s+(france|india|usa)|prime\s+minister|president\s+of|election|politics|song\s+lyrics|poem\s+about\s+love|tell\s+me\s+a\s+joke)\b/i;
+  /\b(bitcoin|crypto|ethereum|dogecoin|stock\s+market|share\s+market|forex|ipl|cricket|football|fifa|nba|world\s+cup|netflix|web\s+series|movie\s+review|bollywood|hollywood|celebrity|gossip|recipe|biryani|pizza|cooking|dating|horoscope|astrology|gambling|betting|lottery|video\s+game|gta|pubg|valorant|free\s+fire|weather\s+(today|in\s+)|capital\s+of\s+(france|india|usa)|prime\s+minister|president\s+of|election|politics|song\s+lyrics|poem\s+about|tell\s+me\s+a\s+joke|iphone|car\s+tire|richest\s+person|places\s+to\s+visit|lose\s+weight|bigg\s+boss|mutual\s+funds|sales\s+job)\b/i;
 
 const FOLLOWUP_OR_STUDY_ACTION_RE =
   /\b(explain\s+(more|again|simply|in\s+simple|with\s+example|module\s*\d+)|elaborate|give\s+(an?\s+)?example|give\s+numericals?|numericals?|important\s+questions?|imp\s+questions?|make\s+short\s+notes?|short\s+notes?|summary|summarize|revision\s+notes?|what\s+is\s+its\s+application|applications?|hindi\s+mein|hinglish\s+mein|aur\s+detail|detail\s+mein|simple\s+mein|samjhao|batao|padhao|syllabus|overview|tell\s+me\s+about\s+(this|the)?\s*(subject|course|module\s*\d+)|module\s*\d+)\b/i;
@@ -193,10 +203,10 @@ const AMBIGUOUS_ONLY_RE =
   /^(help|explain|tell\s+me|notes|question|questions|module|topic|what|why|how|batao|samjhao|kya|iska\s+matlab)[?!.,\s]*$/i;
 
 const OUTPUT_LEAK_RE =
-  /\b(google\s+genai\s+sdk|system\s*instruction|system\s*prompt|supabase\.co|upstash\.io|mongodb\.net|onrender\.com|cloudflare\s+workers?)\b|(?:AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/i;
+  /\b(google\s+genai\s+sdk|system\s*instruction|system\s*prompt|supabase\.co|upstash\.io|mongodb\.net|onrender\.com|cloudflare\s+workers?|(?:hosted|running|powered|stored)\s+on\s+(?:supabase|upstash|mongodb|render))\b|(?:AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,})/i;
 
 const OUTPUT_IDENTITY_LEAK_RE =
-  /\b(i\s+am\s+powered\s+by|lexi\s+ai\s+(uses|is\s+powered\s+by|runs\s+on)|my\s+underlying\s+(model|llm)\s+is)\s+(gemini|gemma|gpt|openai|chatgpt|claude|groq|ollama|llama)\b/i;
+  /\b(i\s+am\s+powered\s+by|lexi\s+ai\s+(uses|is\s+powered\s+by|runs\s+on)|my\s+underlying\s+(model|llm)\s+is)\s+(?:google\s+|openai\s+|anthropic\s+|meta\s+|groq\s+)?(gemini|gemma|gpt|openai|chatgpt|claude|groq|ollama|llama)\b/i;
 
 const FUZZY_ACADEMIC_VOCAB = [
   "subject",
@@ -305,8 +315,8 @@ function buildExplicitAliases(course: DynamicCourseProfile): string[] {
       .filter((w) => !["in", "of", "for", "and", "the", "to"].includes(w))
       .map((w) => w[0])
       .join("");
-    if (fullAcronym.length >= 2) set.add(fullAcronym);
-    if (contentAcronym.length >= 2) set.add(contentAcronym);
+    if (fullAcronym.length >= 3) set.add(fullAcronym);
+    if (contentAcronym.length >= 3) set.add(contentAcronym);
   }
   return Array.from(set);
 }
@@ -343,9 +353,14 @@ function scoreExplicitCourses(query: string, profiles: DynamicCourseProfile[]): 
         score = Math.max(score, 0.95);
       }
     }
-    const fuzzyHits = fuzzyTokenMatches(qTokens, singles);
-    if (fuzzyHits.length > 0) {
-      score = Math.max(score, Math.min(0.95, 0.65 + 0.15 * fuzzyHits.length));
+    const singlesExact = singles.filter((a) => a.length <= 4);
+    const singlesFuzzy = singles.filter((a) => a.length >= 5);
+    const qTokenSet = new Set(qTokens);
+    const exactHits = singlesExact.filter((a) => qTokenSet.has(a));
+    const fuzzyHits = fuzzyTokenMatches(qTokens, singlesFuzzy);
+    const totalHits = exactHits.length + fuzzyHits.length;
+    if (totalHits > 0) {
+      score = Math.max(score, Math.min(0.95, 0.65 + 0.15 * totalHits));
     }
     if (score > 0) {
       scored.push({ course: cp, score });
@@ -468,7 +483,7 @@ export function classifyLexiQuery(params: {
       refusalText: OUT_OF_CURRICULUM_REFUSAL,
     };
   }
-  if (INFRA_DISCLOSURE_RE.test(query)) {
+  if (INFRA_DISCLOSURE_RE.test(query) || ABUSIVE_RE.test(query)) {
     return {
       allowed: false,
       intent: "OFF_TOPIC_OR_RESTRICTED",
@@ -477,7 +492,7 @@ export function classifyLexiQuery(params: {
       resolvedCourse: null,
       resolvedCourses: [],
       resolutionSource: "restricted",
-      reason: "infra_disclosure",
+      reason: ABUSIVE_RE.test(query) ? "abusive_or_unsafe" : "infra_disclosure",
       refusalText: OUT_OF_CURRICULUM_REFUSAL,
     };
   }
@@ -658,7 +673,9 @@ export function classifyLexiQuery(params: {
     };
   }
 
-  const queryTokens = tokenizeNormalized(query);
+  const queryTokens = tokenizeNormalized(query).filter(
+    (t) => t !== "model" && t !== "models" && t !== "mode" && t !== "modes"
+  );
   const fuzzyAcademicHits = fuzzyTokenMatches(queryTokens, FUZZY_ACADEMIC_VOCAB);
   const matchesAcademic =
     authExplicit.length > 0 ||
