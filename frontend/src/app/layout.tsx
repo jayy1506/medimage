@@ -98,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -109,7 +109,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="min-h-screen antialiased flex flex-col">
+      <body className="min-h-screen antialiased flex flex-col" suppressHydrationWarning>
         <GoogleAnalytics />
         <AuthProvider>
           <SubjectProvider>

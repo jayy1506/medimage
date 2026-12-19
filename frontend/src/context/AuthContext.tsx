@@ -152,12 +152,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(true);
     const normalizedEmail = email.trim().toLowerCase();
     try {
+      // Pre-check distributed application login lock before contacting Firebase
+      try {
+        const preCheck = await fetch(`${API_BASE}/auth/login-attempt`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: normalizedEmail, outcome: "check" }),
+        });
+        if (preCheck.status === 429) {
+          const lockData = await preCheck.json().catch(() => ({}));
+          const err: any = new Error(
+            lockData.detail || "Too many unsuccessful login attempts. For your security, login is temporarily unavailable."
+          );
+          err.code = "LOGIN_TEMPORARILY_LOCKED";
+          err.retryAfterSeconds = Number(lockData.retry_after_seconds || preCheck.headers.get("Retry-After") || 300);
+          throw err;
+        }
+      } catch (preErr: any) {
+        if (preErr?.code === "LOGIN_TEMPORARILY_LOCKED") throw preErr;
+      }
+
       const fbAuth = await ensureFirebaseAuth();
       await setPersistence(fbAuth, browserSessionPersistence).catch(() => {});
       const cred = await signInWithEmailAndPassword(fbAuth, normalizedEmail, pass);
       const idToken = await getIdToken(cred.user, true);
 
-      const { profile: userProf, errorDetail } = await fetchBackendProfile(idToken);
+      const { profile: userProf, status: sessStatus, errorDetail } = await fetchBackendProfile(idToken);
+      if (sessStatus === 429) {
+        await fbSignOut(fbAuth).catch(() => {});
+        const err: any = new Error(errorDetail || "Too many unsuccessful login attempts.");
+        err.code = "LOGIN_TEMPORARILY_LOCKED";
+        err.retryAfterSeconds = 300;
+        throw err;
+      }
       if (!userProf) {
         await fbSignOut(fbAuth).catch(() => {});
         setUser(null);
@@ -165,7 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setProfile(null);
         setRole(null);
         throw new Error(
-          errorDetail || "Account is not authorized in the platform database. Contact your administrator."
+          errorDetail || "Unable to sign in. Please try again."
         );
       }
 
@@ -175,17 +202,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setRole(userProf.role);
       return userProf;
     } catch (err: any) {
+      if (err?.code === "LOGIN_TEMPORARILY_LOCKED") {
+        throw err;
+      }
       if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+        try {
+          const failRes = await fetch(`${API_BASE}/auth/login-attempt`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: normalizedEmail, outcome: "failed" }),
+          });
+          if (failRes.status === 429) {
+            const lockData = await failRes.json().catch(() => ({}));
+            const lockErr: any = new Error(
+              lockData.detail || "Too many unsuccessful login attempts. For your security, login is temporarily unavailable."
+            );
+            lockErr.code = "LOGIN_TEMPORARILY_LOCKED";
+            lockErr.retryAfterSeconds = Number(lockData.retry_after_seconds || failRes.headers.get("Retry-After") || 300);
+            throw lockErr;
+          }
+        } catch (rateErr: any) {
+          if (rateErr?.code === "LOGIN_TEMPORARILY_LOCKED") throw rateErr;
+        }
         throw new Error("Invalid email or password.");
       }
       if (err.code === "auth/user-disabled") {
         throw new Error("Your account has been disabled. Please contact your administrator.");
       }
       if (err.code === "auth/user-not-found") {
-        throw new Error("No account exists for this email. Contact your course administrator for an invite.");
+        throw new Error("Invalid email or password.");
       }
       if (err.code === "auth/too-many-requests") {
-        throw new Error("Access temporarily locked due to multiple failed attempts. Please try again later.");
+        const throttleErr: any = new Error(
+          "Too many requests detected by authentication provider. Please wait a moment before trying again."
+        );
+        throttleErr.code = "auth/too-many-requests";
+        throw throttleErr;
       }
       throw err;
     } finally {
@@ -223,16 +275,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error(data.detail || `Password update failed (HTTP ${res.status})`);
     }
 
-    // Force fresh token & profile refresh after Firebase revoke_refresh_tokens
-    if (user) {
-      try {
-        const freshToken = await getIdToken(user, true);
-        setToken(freshToken);
-        await fetchBackendProfile(freshToken);
-      } catch {
-        // Token may require fresh login after revocation; caller handles re-login or redirect
-      }
-    }
+    // Backend revoked refresh tokens after updating Firebase password.
+    // Do not call getIdToken(user, true) here (which would trigger an intermediate
+    // auth/user-token-expired sign-out); the caller immediately reauthenticates with the new password.
     return true;
   };
 

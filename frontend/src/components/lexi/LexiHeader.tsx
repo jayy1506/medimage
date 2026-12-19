@@ -22,7 +22,7 @@ export const LexiHeader: React.FC<LexiHeaderProps> = ({
   onToggleHistoryDrawer,
   showHistoryButton = false,
 }) => {
-  const { mode, setMode, closeChat } = useLexiChat();
+  const { mode, setMode, closeChat, courseScope, setCourseScope, availableCourses } = useLexiChat();
 
   const handleModeChange = (newMode: DisplayMode) => {
     setMode(newMode);
@@ -45,7 +45,22 @@ export const LexiHeader: React.FC<LexiHeaderProps> = ({
       </div>
 
       {/* Controls & Mode Switcher */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
+        {/* Course Context Selector (Auto-detect default + user's assigned courses) */}
+        <select
+          aria-label="Lexi course context"
+          value={courseScope}
+          onChange={(e) => setCourseScope(e.target.value)}
+          className="max-w-[125px] sm:max-w-[160px] text-[11px] font-semibold bg-[var(--lexi-surface-2)] text-[var(--lexi-text)] border border-[var(--lexi-border)]/70 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-[var(--lexi-primary)] truncate"
+          title="Select course context (Auto-detect recommended)"
+        >
+          <option value="auto">Auto-detect</option>
+          {availableCourses.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.short_name || c.name}
+            </option>
+          ))}
+        </select>
         {/* History drawer trigger for Normal Mode */}
         {showHistoryButton && onToggleHistoryDrawer && (
           <button

@@ -8,6 +8,8 @@ import {
   chatStorage,
 } from "@/lib/lexi/storage";
 import { useSubject } from "@/context/SubjectContext";
+import { useAuth } from "@/context/AuthContext";
+import type { SubjectInfo } from "@/data/subjects";
 
 interface LexiChatContextType {
   isOpen: boolean;
@@ -21,6 +23,9 @@ interface LexiChatContextType {
   activeSessionId: string;
   isStreaming: boolean;
   statusText: string;
+  courseScope: string;
+  setCourseScope: (scope: string) => void;
+  availableCourses: SubjectInfo[];
   sendMessage: (
     content: string,
     overrides?: { subjectId?: string; subjectName?: string; eqbContext?: Record<string, unknown> }
@@ -40,12 +45,14 @@ interface LexiChatContextType {
 const LexiChatContext = createContext<LexiChatContextType | undefined>(undefined);
 
 export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { activeSubjectId, activeSubject } = useSubject();
+  const { activeSubjectId, activeSubject, authorizedSubjects } = useSubject();
+  const { token } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setModeState] = useState<DisplayMode>("normal");
   const [previousMode, setPreviousMode] = useState<DisplayMode>("normal");
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string>("");
+  const [courseScope, setCourseScopeState] = useState<string>("auto");
   const [isStreaming, setIsStreaming] = useState(false);
   const [statusText, setStatusText] = useState("");
 
@@ -279,15 +286,38 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
               m.content.trim().length > 0
           )
           .slice(-20)
-          .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 3800) }));
+          .map((m) => ({
+            role: m.role,
+            content: m.content.trim().slice(0, 3800),
+            resolvedCourseId: m.resolvedCourseId || null,
+          }));
+
+        const reqHeaders: Record<string, string> = { "Content-Type": "application/json" };
+        if (token) {
+          reqHeaders.Authorization = `Bearer ${token}`;
+        }
+        const isCourseOrLabPage =
+          typeof window !== "undefined" &&
+          (window.location.pathname.startsWith("/course") ||
+            window.location.pathname.startsWith("/playground"));
+        const effectiveCourseScope = overrides?.subjectId || courseScope || "auto";
+        const pageSubjId = isCourseOrLabPage ? activeSubjectId : undefined;
+        const selectedCourseObj =
+          effectiveCourseScope !== "auto"
+            ? authorizedSubjects.find((s) => s.id === effectiveCourseScope)
+            : isCourseOrLabPage
+            ? activeSubject
+            : undefined;
 
         const resp = await fetch("/api/chat", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: reqHeaders,
           body: JSON.stringify({
             messages: payloadMessages,
-            subjectId: overrides?.subjectId || activeSubjectId,
-            subjectName: overrides?.subjectName || activeSubject?.name,
+            courseScope: effectiveCourseScope,
+            pageSubjectId: pageSubjId,
+            subjectId: overrides?.subjectId || (effectiveCourseScope !== "auto" ? effectiveCourseScope : pageSubjId),
+            subjectName: overrides?.subjectName || selectedCourseObj?.name,
             eqbContext: overrides?.eqbContext,
           }),
           signal: abortController.signal,
@@ -334,6 +364,25 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                                 isCallout:
                                   accumulatedText.startsWith("I couldn't find that") ||
                                   accumulatedText.startsWith("I can only help with questions"),
+                              }
+                            : m
+                        ),
+                      };
+                    })
+                  );
+                } else if (event.type === "course" && event.courseName) {
+                  setSessions((prev) =>
+                    prev.map((s) => {
+                      if (s.id !== updatedSession.id) return s;
+                      return {
+                        ...s,
+                        messages: s.messages.map((m) =>
+                          m.id === assistantMessageId
+                            ? {
+                                ...m,
+                                resolvedCourseId: event.courseId || null,
+                                resolvedCourseName: event.courseName || null,
+                                resolvedCourseCode: event.courseCode || null,
                               }
                             : m
                         ),
@@ -466,6 +515,9 @@ export const LexiChatProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         activeSessionId,
         isStreaming,
         statusText,
+        courseScope,
+        setCourseScope: setCourseScopeState,
+        availableCourses: authorizedSubjects,
         sendMessage,
         stopStreaming,
         createNewSession,

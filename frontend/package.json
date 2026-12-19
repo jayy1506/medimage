@@ -5,8 +5,8 @@
   "scripts": {
     "build": "next build",
     "postinstall": "node ./scripts/patch-next.js",
-    "predev": "node ./scripts/patch-next.js",
-    "prebuild": "node ./scripts/patch-next.js",
+    "predev": "node ./scripts/patch-next.js && node ./scripts/build-knowledge-index.mjs",
+    "prebuild": "node ./scripts/patch-next.js && node ./scripts/build-knowledge-index.mjs",
     "dev": "next dev",
     "start": "next start",
     "lint": "next lint",
