@@ -120,22 +120,43 @@ def test_login_rate_limiter_locks_at_5_does_not_restart_timer_and_auto_unlocks(m
 
 def test_login_attempt_endpoint_returns_429_with_retry_after(monkeypatch):
     from app.api.v1 import auth as auth_mod
+    from app.core.config import settings
+    from app.api import deps as _deps
+    import httpx
 
     fresh_limiter = LoginRateLimiter()
 
     async def no_redis(_cmds):
         return None
 
+    class FakeResp:
+        status_code = 400
+        def json(self):
+            return {"error": {"message": "INVALID_LOGIN_CREDENTIALS"}}
+
+    async def fake_post(self, url, **kwargs):
+        return FakeResp()
+
     monkeypatch.setattr(fresh_limiter, "_redis_pipeline", no_redis)
     monkeypatch.setattr(auth_mod, "login_rate_limiter", fresh_limiter)
+    monkeypatch.setattr(settings, "FIREBASE_API_KEY", "test-api-key")
+    monkeypatch.setattr(_deps, "_PG_UNAVAILABLE_UNTIL", time.time() + 60.0)
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
 
     client = TestClient(app)
-    for _ in range(4):
-        r = client.post("/api/v1/auth/login-attempt", json={"email": "brute@gyaanlab.edu", "outcome": "failed"})
-        assert r.status_code == 200
-        assert r.json()["locked"] is False
 
-    r5 = client.post("/api/v1/auth/login-attempt", json={"email": "brute@gyaanlab.edu", "outcome": "failed"})
+    # Untrusted client-reported failures on /login-attempt must NOT lock any account
+    for _ in range(6):
+        spoof = client.post("/api/v1/auth/login-attempt", json={"email": "victim@gyaanlab.edu", "outcome": "failed"})
+        assert spoof.status_code == 200
+        assert spoof.json()["locked"] is False
+
+    # Trusted server-side /auth/login records genuine failures and locks on 5th attempt
+    for _ in range(4):
+        r = client.post("/api/v1/auth/login", json={"email": "brute@gyaanlab.edu", "password": "WrongPassword1!"})
+        assert r.status_code == 401
+
+    r5 = client.post("/api/v1/auth/login", json={"email": "brute@gyaanlab.edu", "password": "WrongPassword1!"})
     assert r5.status_code == 429
     assert int(r5.headers["Retry-After"]) > 0
     assert r5.json()["error_code"] == "LOGIN_TEMPORARILY_LOCKED"

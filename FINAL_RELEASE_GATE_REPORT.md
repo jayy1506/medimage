@@ -1,36 +1,187 @@
-# GyaanLab — Final Production Release Gate Report
+# GyaanLab Final Production Release Gate Report
 
-**Date:** 2026-12-19  
+Consolidated release-readiness assessment for GyaanLab across authentication, authorization, database integrity, Lexi AI, dependencies, performance, and Cloudflare runtime builds.
+
+**Last updated:** 2026-12-19  
 **Branch:** `fix/auth-db-sync`  
-**Release Decision:** **NO-GO** *(All code-level security, authorization, IDOR, npm high-severity, DB/Firebase reconciliation, and Lexi AI timeout/cache blockers are resolved and verified. Remaining blockers before `GO` are live authenticated Playwright E2E journeys across Auth/Video/Subject-isolation and a real-time 300-second wall-clock lockout expiry test in staging.)*
+**Environment:** Local standalone (`127.0.0.1:3000` + `127.0.0.1:8000`), Cloudflare `wrangler dev` (`127.0.0.1:8787`), hosted Supabase PostgreSQL, Firebase Auth, and Upstash Redis  
+**Release Decision:** `NO-GO`
 
----
+## Table of Contents
 
-## 1. Consolidated Release Gate Matrix
+- [1. Executive Summary](#1-executive-summary)
+- [2. Key Metrics](#2-key-metrics)
+- [3. Completed Work](#3-completed-work)
+- [4. Remaining Issues](#4-remaining-issues)
+- [5. Compact Release Gate Table](#5-compact-release-gate-table)
+- [6. Detailed Findings](#6-detailed-findings)
+- [7. Actual Test Evidence](#7-actual-test-evidence)
+- [8. Deployment Readiness](#8-deployment-readiness)
+- [9. Final Release Decision](#9-final-release-decision)
 
-| Gate ID | Feature / Gate | Expected Behaviour | Actual Behaviour | Test Environment | Supporting Evidence | Status | Remaining Risks |
-|---|---|---|---|---|---|---|---|
-| `RG-01` | Backend Auth, RBAC, IDOR & Assessments | Unauthenticated requests return `401`; cross-student/unassigned progress, curriculum, and mission access return `401`/`403`; exact `firebase_uid` matching enforced (`deps.py`). | `45/45` tests pass (`test_student_progress_idor_and_faculty_progress_auth`, `test_security_audit.py`, `test_auth.py`, `test_multi_subject.py`); exact UID match removes email-fallback UID overwrite. | Local Python `3.13.7` + `pytest 9.1.1` (with mocked Firebase/DB) | `python -m pytest -v` (`45 passed, 0 failed`) | **PASS** | Mocked unit tests require live staging confirmation; `POST /auth/login-attempt` still accepts client-reported `outcome="failed"` (`POST /auth/session` enforces lock check). |
-| `RG-02` | Lexi AI Guardrails, Acronym Fix & Retrieval | `>=95%` academic acceptance & restricted rejection; `"an"`/`"in"` never trigger `subj-ain`; 15s upstream abort prevents hangs; `tutor_cache:*` has TTL. | `30/30` Vitest tests pass; 215-query benchmark achieves `100%` acceptance (`160/160`), `100%` rejection (`55/55`), `100%` (`149/149`) course accuracy; `AbortController` (`15s`) added in `api/chat/route.ts`; `16` Redis `tutor_cache:*` keys set to `EX 3600`. | Local Vitest `5.1.2` + Upstash Redis + standalone Next.js `:3000` | `npm test` (`30 passed`), `EXPIRE` pipeline `[1 x 16]`, `task-7026` live SSE (`DLDMA` `3367ms`, `MTIP` `1989.8ms`, refusals `6.5-7.3ms`) | **PASS** | Live `AIN` query timed out at 25s prior to adding `15s` `AbortController`; post-fix live `AIN` timeout fallback not re-probed. |
-| `RG-03` | Dependency & Secret Security | `0` critical/high npm or Python vulnerabilities; `0` plaintext secrets in current source. | `pip-audit`: `0` Python vulns; `npm audit --omit=dev`: `0` critical, `0` high, `4` moderate (`terser` build-time minifier via `@opennextjs/cloudflare`); `gitleaks --no-git` on `frontend/src` & `backend/app`: `0` leaks; `INITIAL_ROSTER` plaintext credentials & `roster_backup.json` removed. | Local repo + `%TEMP%\gyaanlab-npm-fix` | `pip_audit` (`VULN PKGS: 0`), `npm audit --omit=dev`, `gitleaks` | **PASS** | `10` historical git-history hits (public Supabase/Firebase client keys) remain in git history; `terser` moderate advisory is build-time only. |
-| `RG-04` | Firebase & PostgreSQL Reconciliation | `0` missing Firebase identities; `0` duplicate UIDs; stale duplicate Firebase UID cannot authenticate as PG user. | Legacy PG student (`uid=u-4`) reconciled to new Firebase Auth UID with `force_password_change=True`; `audit_db_integrity.py` reports `112` PG users, `0` missing Firebase Auth, `0` mismatches; `deps.py` requires exact `firebase_uid`. | Hosted Supabase PG + Firebase Auth | `audit_db_integrity.py` (`0` anomalies), `deps.py` | **PASS** | `1` unused duplicate Firebase Auth UID (same `created` & `last_sign_in` timestamp) flagged for admin-approved disable/delete. |
-| `RG-05` | Production & Cloudflare Runtime Builds | TypeScript, Next.js build, and OpenNext Cloudflare build succeed with `0` Turbopack FS warnings. | `npx tsc --noEmit`, `next build` (`16.5.3`, `31` routes), and `opennextjs-cloudflare build` (`1.21.2`, `.open-next\worker.js`) all succeeded; `wrangler dev` served `/api/health`, `/login`, `/api/chat` (`200`). | Local Node + Windows `wrangler 4.171.1` | `task-7129` build log + earlier `wrangler dev` probe | **PASS** | `wrangler dev` runtime probe ran prior to final `api/chat` `AbortController` edit. |
-| `RG-06` | Performance & Redis Pooling | Low error rate and fast P95 under 50 concurrent users. | Pooled `httpx.AsyncClient` improved 50-user throughput from `22.17 req/s` (`10%` error) to `109.85 req/s` (`0.00%` error), reducing `/firebase-config` P95 from `5400ms` to `78ms`; `/login-status` Med/P95 `2000ms`/`2100ms` due to local Upstash DNS/network latency. | Local `uvicorn` `:8012` + `locust 2.47.0` | `task-7011` (`428` reqs, `0` fails) | **PASS** | `100` concurrent users and staging Render-to-Upstash latency not tested. |
-| `RG-07` | Video Approval & MTIP `M01-T01` | All `subj-dlmda` and `subj-mtip` approved resources have valid embeddable `youtube_video_id`; faculty submit -> approve -> student playback verified. | All `34/34` DLMDA and `35/35` PG `learning_resources` (including MTIP `M01-T01`) have valid `youtube_video_id`s & oEmbed `OK`; live browser playback & faculty submit/approve UI flow not run. | Hosted PG + YouTube oEmbed | `audit_db_integrity.py` (`0` missing IDs), `task-6558`, `task-6992` | **NOT VERIFIED** | Actual browser iframe playback & unassigned-student block require live Playwright run. |
-| `RG-08` | Unauthenticated Browser Hydration & Lockout UI | `/login` hydrates with `0` console errors, enforces 5-attempt `MM:SS` countdown, persists on reload, clears on email switch, and redirects `/lexi` & `/course`. | Verified on production standalone `:3000` + FastAPI `:8000` (`0` console errors, `04:59` lockout banner, `04:36` after reload, cleared on email change, `/lexi` & `/course` redirected). | Local standalone Next.js `:3000` + Chrome browser agent | Browser agent `f160102f` report + screenshot `media_0.png` | **PASS** | Full authenticated browser journeys & real-time 300s expiry not yet executed. |
-| `RG-09` | Authenticated Browser E2E & 300s Expiry | Full registration -> activation -> 8-char password change -> reset -> subject assignment/revocation -> real-time 300s lockout expiry. | Not executed in live browser against staging. | N/A | N/A | **NOT VERIFIED** | Blocking gate for `GO` decision. |
+## 1. Executive Summary
 
----
+- **Final Decision:** `NO-GO` for production merge or deployment until isolated staging authenticated Playwright E2E tests and a real-time 300-second wall-clock lockout expiry test are executed.
+- **Gate Totals:** `9` total release gates — `6` `PASS`, `1` `PARTIAL`, `2` `NOT VERIFIED`, `0` `FAIL`.
+- **What was fixed and verified in this release cycle:**
+  - Closed the client-reported login outcome vulnerability by implementing trusted server-side `POST /api/v1/auth/login` (verifies credentials via Firebase Identity Toolkit, issues a Firebase custom token, and counts failures only on genuine credential errors) and converting `POST /api/v1/auth/login-attempt` to a read-only status check.
+  - Verified post-fix Lexi AI `/api/chat` streaming live for `MTIP`, `DLMDA`, and `AIN` (including `15s` upstream `AbortController` and clean restricted-query refusal) in both Next.js standalone (`:3000`) and Cloudflare `wrangler dev` (`:8787`).
+  - Verified `45/45` backend `pytest` tests, `30/30` frontend `vitest` tests (`215` Lexi benchmark queries), `0` TypeScript errors, OpenNext Cloudflare worker build, and live browser `/login` lockout/reload/isolation flows.
+- **What remains unresolved:** Isolated staging deployment, authenticated browser E2E journeys (registration, activation, password change/reset, subject isolation, and faculty video approval/student playback), a real-time 300-second lockout expiry wait, and administrator approval to remove one unused duplicate Firebase Auth account.
 
-## 2. Modified Files on `fix/auth-db-sync`
-- **Backend Security & Auth:** `backend/app/api/deps.py`, `backend/app/api/v1/auth.py`, `backend/app/api/v1/course.py`, `backend/app/api/v1/curriculum.py`, `backend/app/api/v1/faculty.py`, `backend/app/api/v1/missions.py`, `backend/app/services/login_rate_limiter.py`, `backend/app/services/roster_redis_service.py` (and removed `roster_backup.json`).
-- **Lexi AI & Videos:** `frontend/src/lib/lexi/guardrails.ts`, `backend/app/core/lexi_guardrails.py`, `frontend/src/app/api/chat/route.ts`, `backend/app/services/rag_service.py`, `frontend/src/data/dlmdaVideos.ts`, `frontend/src/components/topic/DualPanelViewer.tsx`, `frontend/src/app/faculty/page.tsx`.
-- **Frontend Auth/Proxy & Dependencies:** `frontend/src/context/ProgressContext.tsx`, `frontend/src/app/api/v1/[...path]/route.ts`, `frontend/package.json`, `frontend/package-lock.json`.
-- **Tests & Reports:** `backend/tests/test_lexi_and_rate_limit.py`, `backend/tests/test_security_audit.py`, `frontend/src/__tests__/lexi200Benchmark.test.ts`, `audit_reports/*.md`, `FINAL_RELEASE_GATE_REPORT.md`.
+## 2. Key Metrics
 
----
+| Metric | Result | Status |
+|---|---|---|
+| Backend Test Suite (`pytest`) | `45/45` passed (`0` failed) | `PASS` |
+| Frontend TypeScript & Unit Tests (`vitest`) | `0` TS errors; `30/30` passed | `PASS` |
+| Lexi AI Benchmark (`lexi200Benchmark.test.ts`) | `215` queries: `100%` accept, `100%` reject, `149/149` course | `PASS` |
+| Live Lexi `/api/chat` (`AIN` / `MTIP` / `DLMDA`) | `6.75s` / `3.89s` / `3.29s` (`200 OK`) | `PASS` |
+| Cloudflare `wrangler dev` Runtime Probe | `/api/health`, `/login`, `/api/chat` (`AIN` `6.94s`) `200 OK` | `PASS` |
+| Live `login-attempt` Spoofing Probe | `6` spoofed `failed` payloads: `locked: false` | `PASS` |
+| Production Dependencies (`npm` / `pip`) | `0` high/critical (`4` moderate build-only `terser`) | `PASS` |
+| Redis Pooled Load Test (`50` concurrent users) | `109.85 req/s`, `0.00%` error, `/firebase-config` P95 `78ms` | `PASS` |
+| Authenticated Staging E2E & 300s Wait | Not yet executed in isolated staging | `NOT VERIFIED` |
 
-## 3. Next Steps to Achieve `GO`
-1. Deploy `fix/auth-db-sync` to isolated staging (Render + Cloudflare) with admin approval.
-2. Execute Playwright authenticated E2E suite (registration, activation, password change/reset, subject assignment/revocation, faculty video submit->approve->student playback across MTIP/DLMDA/AIN, Lexi AI isolation, and real-time 300-second lockout expiry).
-3. Obtain admin approval to disable/delete the duplicate unused Firebase Auth record.
+## 3. Completed Work
+
+- **Trusted Authentication & Rate Limiting:** `POST /api/v1/auth/login` verifies credentials server-side before recording failures; `pending_activation`, `rejected`, `disabled`, and `503` transient errors do not increment failure counters; `POST /api/v1/auth/login-attempt` is read-only.
+- **Authorization & IDOR Hardening:** Exact `firebase_uid` matching enforced in `backend/app/api/deps.py`; student progress, faculty student-progress, `curriculum.py`, and `missions.py` routes require authenticated subject-scoped authorization.
+- **Lexi AI Guardrails, Timeout & Cache:** Fixed English `"an"`/`"in"` false-positive course matching, added `15s` upstream `AbortController` in `frontend/src/app/api/chat/route.ts`, and enforced `EX 3600` TTL on `tutor_cache:*` Redis keys.
+- **Database & Dependency Hygiene:** Reconciled `112` PostgreSQL users (`0` missing Firebase Auth records, `0` UID/email mismatches), synced `35/35` PostgreSQL `learning_resources` with valid YouTube video IDs, and eliminated all `5` high-severity npm vulnerabilities.
+- **Browser & Cloudflare Runtime Verification:** Verified `/lexi` and `/course` unauthenticated redirects, `/login` account-specific `429` lockout with `MM:SS` countdown, reload persistence, independent email isolation, and `wrangler dev` worker execution.
+
+## 4. Remaining Issues
+
+1. **Authenticated Browser E2E Suite:** Full authenticated browser flows (registration, pending activation, admin activation without reset, mandatory 8-character password change, admin reset, single/multi/no-subject isolation, and faculty video approval + student playback across MTIP, DLMDA, and AIN) have not yet been executed against an isolated staging environment.
+2. **Real-Time 300-Second Lockout Expiry:** Account lockout (`retry_after_seconds: 300`) and Redis TTL decrement were verified, but a full 300-second wall-clock wait followed by successful post-expiry login remains unexecuted.
+3. **Isolated Staging Deployment:** Separate staging Render + Cloudflare services (with isolated staging PostgreSQL, Firebase, and Redis namespaces) require deployment approval before running staging E2E tests.
+4. **Unused Duplicate Firebase Identity:** One unused duplicate Firebase Auth account awaits administrator approval for disabling or deletion.
+
+## 5. Compact Release Gate Table
+
+| Gate ID | Area | Status | Blocker / Next Action |
+|---|---|---|---|
+| `RG-01` | Trusted Auth, RBAC & IDOR | `PASS` | None (`login-attempt` spoofing closed) |
+| `RG-02` | Lexi AI Guardrails, Timeout & Cache | `PASS` | None (`AIN`/`MTIP`/`DLMDA` live verified) |
+| `RG-03` | Dependency & Secret Security | `PASS` | Monitor `terser` build-only advisory |
+| `RG-04` | Firebase & PostgreSQL Reconciliation | `PARTIAL` | Admin approval for 1 unused Firebase UID |
+| `RG-05` | Production & Cloudflare Runtime | `PASS` | None (`wrangler dev` live verified) |
+| `RG-06` | Performance & Redis Pooling | `PASS` | Optional 100-user staging stress test |
+| `RG-07` | Video Approval & Student Playback | `NOT VERIFIED` | Run live staging faculty/student browser E2E |
+| `RG-08` | Unauthenticated Login & Lockout UI | `PASS` | None (browser verified on `:3000`) |
+| `RG-09` | Authenticated E2E & 300s Expiry | `NOT VERIFIED` | Run staging Playwright E2E + 300s wait |
+
+## 6. Detailed Findings
+
+### `RG-01` — Trusted Auth, RBAC & IDOR (`PASS`)
+
+- `POST /api/v1/auth/login` checks account status in PostgreSQL (`403` without failure penalty for non-active users), verifies credentials against Firebase Identity Toolkit, records failures only on credential errors, clears counters on success, and issues a Firebase custom token for `signInWithCustomToken`.
+- `POST /api/v1/auth/login-attempt` is read-only (`check_status`). Live probing with `6` spoofed `outcome="failed"` payloads returned `locked: false, attempts_remaining: 5`.
+- `45/45` backend `pytest` cases pass, including `test_student_progress_idor_and_faculty_progress_auth` and `test_login_attempt_endpoint_returns_429_with_retry_after`.
+
+### `RG-02` — Lexi AI Guardrails, Timeout & Cache (`PASS`)
+
+- Live `/api/chat` SSE probes on standalone `:3000` after the `15s` `AbortController` fix succeeded for `MTIP` (`3.89s`), `DLMDA` (`3.29s`), `AIN` (`6.75s`, no duplicate fallback output), and restricted queries (`0.0s` refusal).
+- Vitest `lexi200Benchmark.test.ts` passed (`215` queries: `100%` acceptance, `100%` rejection, `149/149` course accuracy). Redis `tutor_cache:*` keys carry `EX 3600` TTL.
+
+### `RG-03` — Dependency & Secret Security (`PASS`)
+
+- `pip-audit` reported `0` Python vulnerabilities. `npm audit --omit=dev` reported `0` high/critical vulnerabilities and `4` moderate `terser` build-time advisories inside `@opennextjs/cloudflare`.
+- `10` historical git-history Gitleaks findings (public client config keys) remain in commit history; tracked working-tree source files contain no plaintext secrets.
+
+### `RG-04` — Firebase & PostgreSQL Reconciliation (`PARTIAL`)
+
+- Read-only `audit_db_integrity.py` confirmed `112` PostgreSQL users, `0` missing Firebase Auth records, and `0` UID/email mismatches.
+- `1` unused duplicate Firebase Auth account requires explicit administrator approval before disabling/deletion.
+
+### `RG-05` — Production & Cloudflare Runtime (`PASS`)
+
+- `npx tsc --noEmit` (`0` errors), `next build` (`16.5.3`, `31` routes), `opennextjs-cloudflare build` (`1.21.2`), and `wrangler dev --port 8787` runtime probes (`/api/health` `200`, `/login` `200`, `/api/chat` `AIN` `200` in `6.94s`, `RESTRICTED` `200` in `0.03s`) all passed.
+
+### `RG-06` — Performance & Redis Pooling (`PASS`)
+
+- `httpx.AsyncClient` pooling in `login_rate_limiter.py` achieved `109.85 req/s` (`0.00%` error) at `50` concurrent users (`locust 2.47.0`), reducing `/api/v1/auth/firebase-config` P95 latency from `5400ms` to `78ms`.
+
+### `RG-07` — Video Approval & Student Playback (`NOT VERIFIED`)
+
+- Database and oEmbed checks confirmed `35/35` PostgreSQL `learning_resources` have valid YouTube video IDs. Live browser faculty submission/approval and enrolled/unassigned student playback across MTIP, DLMDA, and AIN remain to be tested in staging.
+
+### `RG-08` — Unauthenticated Login & Lockout UI (`PASS`)
+
+- Browser verification on standalone `http://127.0.0.1:3000` confirmed `/lexi` and `/course` redirect to `/login`, wrong-password attempts trigger `401` (`429` `Retry-After: 300` on lockout), transient `503` did not count as a failure, the `MM:SS` countdown persisted across reload (`04:58 -> 04:40`), switching to an independent email cleared the banner, and `0` unexpected JS console errors occurred.
+
+### `RG-09` — Authenticated E2E & 300s Expiry (`NOT VERIFIED`)
+
+- Full authenticated Playwright journeys and an unsimulated 300-second wall-clock lockout expiry test must run against isolated staging before `GO`.
+
+## 7. Actual Test Evidence
+
+<details>
+<summary>Automated unit, integration, and build checks (2026-12-19)</summary>
+
+```text
+cd backend; python -m pytest -v
+-> 45 passed, 11 warnings in 26.34s
+
+cd frontend; npx tsc --noEmit
+-> 0 errors
+
+cd frontend; npm test
+-> 5 test files, 30 passed (1.91s)
+-> [GUARDRAIL_BENCHMARK] total=101 TP=78 FN=0 TN=23 FP=0 precision=100.00% recall=100.00% FPR=0.00% FNR=0.00%
+-> [LEXI_210_BENCHMARK] total=215 academic=160 restricted=55 TP=160 FN=0 TN=55 FP=0 acceptance=100% rejection=100% courseAccuracy=100% (149/149)
+
+cd frontend; npm run build:worker
+-> Next.js 16.5.3 (31 routes) + OpenNext Cloudflare 1.21.2 -> Worker saved in .open-next\worker.js
+```
+
+</details>
+
+<details>
+<summary>Live standalone (:3000 + :8000) and Cloudflare wrangler dev (:8787) probes</summary>
+
+```text
+Spoofing probe: POST /api/v1/auth/login-attempt (6x outcome="failed")
+-> 200 {"locked":false,"retry_after_seconds":0,"error_code":null,"attempts_remaining":5}
+
+Trusted lockout probe: POST /api/v1/auth/login (disposable test email, WrongPassword1!)
+-> 401 {"detail":"Invalid email or password."} -> 429 {"detail":"Too many unsuccessful login attempts...","error_code":"LOGIN_TEMPORARILY_LOCKED","retry_after_seconds":300}
+
+Live Lexi /api/chat (standalone :3000):
+-> LEXI_MTIP: status=200 time=3.89s len=3356
+-> LEXI_DLMDA: status=200 time=3.29s len=4157
+-> LEXI_AIN: status=200 time=6.75s len=5159
+-> LEXI_RESTRICTED: status=200 time=0.0s len=161 ("This question is outside your course curriculum. Please ask a question related to your assigned courses.")
+
+Cloudflare wrangler dev (:8787):
+-> /api/health: 200 (11 bytes)
+-> /login: 200 (27712 bytes)
+-> CF_AIN /api/chat: 200 time=6.94s len=4458
+-> CF_RESTRICTED /api/chat: 200 time=0.03s len=161
+```
+
+</details>
+
+<details>
+<summary>Browser verification summary on standalone http://127.0.0.1:3000</summary>
+
+- `/lexi` and `/course` redirected unauthenticated visitors to `/login`.
+- Submitting wrong passwords on `ui.locktest@gyaanlab.edu` produced `401` responses, `1` transient `503` (not counted as a credential failure), and `429` (`Retry-After: 300`) on lockout.
+- Lockout alert `"Too many unsuccessful login attempts. Please try again in 04:58."` and disabled button `"Temporarily Locked (04:58)"` ticked down (`04:58 -> 04:53`) and persisted across page reload (`04:40`).
+- Switching email to `independent.ui@gyaanlab.edu` cleared the lockout banner and re-enabled `"Sign In to Workstation"`.
+- Zero unexpected JavaScript exceptions or runtime console errors.
+
+</details>
+
+## 8. Deployment Readiness
+
+- **Code & Build Readiness:** Ready for isolated staging deployment on branch `fix/auth-db-sync`. Do not merge into `main` or deploy to production yet.
+- **Staging Prerequisites:** Provision isolated staging PostgreSQL, Firebase Auth test project, Upstash Redis namespace, Render backend (`ENVIRONMENT=production`, `FIREBASE_SERVICE_ACCOUNT_B64`), and Cloudflare Worker (`BACKEND_ORIGIN` pointing to staging Render).
+- **Operational Action Required:** Obtain administrator sign-off to disable/delete the `1` unused duplicate Firebase Auth account.
+
+## 9. Final Release Decision
+
+**Decision: `NO-GO`**
+
+Release to production is held until isolated staging deployment is approved and `RG-07` (video workflow) and `RG-09` (authenticated E2E + real-time 300-second lockout expiry) pass with live browser evidence.
