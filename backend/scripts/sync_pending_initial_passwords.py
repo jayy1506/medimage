@@ -130,13 +130,11 @@ async def run_sync(execute: bool) -> int:
         updated_count = 0
         failed_count = 0
         now = datetime.now(timezone.utc)
-        expires_at = now + timedelta(hours=24)
 
         for u in eligible:
             try:
                 update_firebase_user_password(u.firebase_uid, settings.INITIAL_TEMPORARY_PASSWORD)
                 u.force_password_change = True
-                u.temporary_password_expires_at = expires_at
                 u.auth_sync_status = "synced"
                 db.add(
                     AuditLog(

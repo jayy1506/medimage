@@ -21,7 +21,7 @@ export function ResetPasswordModal({
   const [customPassword, setCustomPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [issuedResult, setIssuedResult] = useState<{ message: string; expiresAt: string } | null>(null);
+  const [issuedResult, setIssuedResult] = useState<{ message: string } | null>(null);
 
   if (!target) return null;
 
@@ -45,7 +45,6 @@ export function ResetPasswordModal({
       }
       setIssuedResult({
         message: data.message || "Password reset to configured initial temporary password.",
-        expiresAt: data.temporary_password_expires_at,
       });
       onSuccess(data);
     } catch (err: any) {
@@ -85,8 +84,7 @@ export function ResetPasswordModal({
             <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl space-y-2 text-xs text-amber-900">
               <p className="font-bold">{issuedResult.message}</p>
               <p className="text-[11px] text-amber-800">
-                Existing sessions revoked. User must change password on next login (expires{" "}
-                {new Date(issuedResult.expiresAt).toLocaleString()}).
+                Existing sessions revoked. User must change password on next login.
               </p>
             </div>
             <button

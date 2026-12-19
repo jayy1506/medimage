@@ -457,3 +457,44 @@ def test_forgot_password_autofill_and_bulk_preview_e2e(isolated_env):
     assert rows[0]["full_name"] == "New Student"
     assert rows[0]["valid"] is True
     assert rows[1]["valid"] is False
+
+
+def test_initial_password_never_expires_and_disabled_account_message(isolated_env):
+    from datetime import datetime, timedelta, timezone
+
+    client, fb, users_db, audits_db, state = isolated_env
+    admin_tok = fb.login_token("admin@gyaanlab.edu", "AdminPass@1")
+    admin_hdr = {"Authorization": f"Bearer {admin_tok}"}
+
+    # 1. Create a student and backdate created_at by 30 days (simulating 24h / 7d / 30d elapsed)
+    res = client.post(
+        "/api/v1/admin/roster",
+        headers=admin_hdr,
+        json={"full_name": "Long Pending", "email": "long.pending@gyaanlab.edu", "role": "student"},
+    )
+    assert res.status_code == 201
+    assert "temporary_password_expires_at" not in res.json()["user"]
+    u = users_db["long.pending@gyaanlab.edu"]
+    u.created_at = datetime.now(timezone.utc) - timedelta(days=35)
+
+    # 2. Initial password Feat@123 still works after 30+ days and mandatory change succeeds
+    tok = fb.login_token("long.pending@gyaanlab.edu", "Feat@123")
+    sess = client.post("/api/v1/auth/session", headers={"Authorization": f"Bearer {tok}"})
+    assert sess.status_code == 200
+    assert sess.json()["user"]["force_password_change"] is True
+
+    chg = client.post(
+        "/api/v1/auth/change-password",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={"current_password": "Feat@123", "new_password": "ValidUser#2026", "confirm_password": "ValidUser#2026"},
+    )
+    assert chg.status_code == 200
+    assert chg.json()["force_password_change"] is False
+
+    # 3. Disabled account receives exact error message
+    u.status = "disabled"
+    new_tok = fb.login_token("long.pending@gyaanlab.edu", "ValidUser#2026")
+    disabled_sess = client.post("/api/v1/auth/session", headers={"Authorization": f"Bearer {new_tok}"})
+    assert disabled_sess.status_code == 403
+    assert disabled_sess.json()["detail"] == "Your account has been disabled. Please contact your administrator."
+

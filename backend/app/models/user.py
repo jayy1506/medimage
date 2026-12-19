@@ -28,7 +28,6 @@ class User(Base):
     password_changed_at = Column(DateTime(timezone=True), nullable=True)
     password_reset_at = Column(DateTime(timezone=True), nullable=True)
     password_reset_by = Column(String(255), nullable=True)
-    temporary_password_expires_at = Column(DateTime(timezone=True), nullable=True)
     last_login_at = Column(DateTime(timezone=True), nullable=True)
     auth_sync_status = Column(String(50), nullable=False, default="synced")
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)

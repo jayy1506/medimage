@@ -79,10 +79,10 @@ async def bootstrap_target_schema(target_url: str) -> None:
               ADD COLUMN IF NOT EXISTS password_changed_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS password_reset_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS password_reset_by VARCHAR(255),
-              ADD COLUMN IF NOT EXISTS temporary_password_expires_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ,
               ADD COLUMN IF NOT EXISTS auth_sync_status VARCHAR(50) NOT NULL DEFAULT 'synced';
         """))
+        await conn.execute(text("ALTER TABLE users DROP COLUMN IF EXISTS temporary_password_expires_at;"))
         await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_username_lower ON users (LOWER(username)) WHERE username IS NOT NULL;"))
         await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_enrollment_number ON users (UPPER(enrollment_number)) WHERE enrollment_number IS NOT NULL;"))
         await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_users_faculty_id ON users (UPPER(faculty_id)) WHERE faculty_id IS NOT NULL;"))

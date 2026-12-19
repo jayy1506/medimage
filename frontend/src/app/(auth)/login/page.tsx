@@ -139,13 +139,15 @@ export default function LoginPage() {
       }
     } catch (err: any) {
       if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
-        setErrorMessage("Invalid institutional email or password. Default initial password is Feat@123.");
+        setErrorMessage("Invalid email or password.");
+      } else if (err.code === "auth/user-disabled") {
+        setErrorMessage("Your account has been disabled. Please contact your administrator.");
       } else if (err.code === "auth/user-not-found") {
         setErrorMessage("No account exists for this email. Contact your course administrator for an invite.");
       } else if (err.code === "auth/too-many-requests") {
         setErrorMessage("Access temporarily locked due to multiple failed attempts. Please reset your password or try again later.");
       } else {
-        setErrorMessage(err.message || "Failed to authenticate.");
+        setErrorMessage(err.message || "Unable to sign in. Please try again.");
       }
     } finally {
       setIsLoading(false);
