@@ -1,4 +1,15 @@
-# Medical Text and Image Processing Interactive Learning Platform
+# GyaanLab — Medical AI Interactive Learning
+
+![Next.js](https://img.shields.io/badge/Next.js-3776AB) ![FastAPI](https://img.shields.io/badge/FastAPI-009688) ![Firebase](https://img.shields.io/badge/Firebase-646CFF) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E) ![Gemini](https://img.shields.io/badge/Gemini-8E75C2)
+
+**Curriculum-grounded AI tutor, experimentation and assessment**
+
+[Architecture](docs/ARCHITECTURE.md) · [Setup](docs/SETUP.md) · [Auth](docs/AUTH.md)
+
+---
+
+> Historical course documentation is preserved below. Refer to manifests for current dependency versions.
+
 ### Course: AIDS 12605.1 (B.Tech Semester VI)
 ### Faculty of Engineering and Technology, Adani Institute of Higher Education and Research (Deemed to be University)
 
@@ -6,7 +17,7 @@
 [![Access Control](https://img.shields.io/badge/Access-Invite--Only%20(RBAC)-blue.svg)](docs/AUTH.md)
 [![Zero Local Storage](https://img.shields.io/badge/Storage-Hosted%20DB%20Only%20(Supabase)-orange.svg)](docs/DATABASE.md)
 [![100% Free Tier](https://img.shields.io/badge/Infrastructure-100%25%20Free%20Tier-success.svg)](docs/PRD.md)
-[![Next.js 14](https://img.shields.io/badge/Frontend-Next.js%2014%20(App%20Router)-black.svg)](frontend)
+
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20Python-009688.svg)](backend)
 [![Pyodide Sandbox](https://img.shields.io/badge/Sandbox-Pyodide%20WebAssembly-yellowgreen.svg)](docs/FEATURES.md)
 [![AI Tutor](https://img.shields.io/badge/AI%20Tutor-Lexi%20v2.0%20(Gemini%20%2B%20RAG)-blueviolet.svg)](docs/AI_AGENTS.md)
@@ -423,3 +434,7 @@ Lexi is the institutional, project-centric AI Academic Guide for Medical Text an
 ---
 
 *Developed with pride for the Faculty of Engineering and Technology, Adani Institute of Higher Education and Research.*
+
+---
+
+Maintained by [Jay Thakre](https://github.com/jayy1506).
