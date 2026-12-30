@@ -161,8 +161,8 @@ describe("Multi-Subject & Deep Learning Integration (AIDS 12804.1)", () => {
         pendingAinVids++;
       }
     }
-    expect(approvedAinVids).toBe(18);
-    expect(pendingAinVids).toBe(30);
+    expect(approvedAinVids).toBe(48);
+    expect(pendingAinVids).toBe(0);
 
     expect(AIN_VIRTUAL_LABS.length).toBe(8);
     expect(AIN_PLAYGROUNDS.length).toBe(8);

@@ -496,6 +496,13 @@ export default function FacultyStudioPage() {
         prev.map((v) => {
           const hit = byId.get(v.id);
           if (!hit) return v;
+          const dbHasVideo = Boolean(hit.youtube_video_id);
+          if (!dbHasVideo && v.embeddable && v.url) {
+            return {
+              ...v,
+              reviewStatus: hit.review_status === "rejected" ? "unavailable" : hit.review_status,
+            };
+          }
           return {
             ...v,
             url: hit.video_url || hit.source_url || v.url,
@@ -1981,25 +1988,44 @@ export default function FacultyStudioPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
-                        setAinVideos((prev) =>
-                          prev.map((item) => {
-                            const directUrl = item.url || "";
-                            const canEmbed = Boolean(extractYouTubeVideoId(directUrl));
-                            setTopicVideoOverride(item.id, {
-                              url: directUrl,
-                              externalUrl: item.externalUrl || directUrl,
-                              reviewStatus: "approved",
-                              embeddable: canEmbed,
-                            });
-                            return {
-                              ...item,
-                              reviewStatus: "approved",
-                              embeddable: canEmbed,
-                            };
-                          })
-                        );
-                        showAlert(`Approved all ${ainVideos.length} AI for Neurology video resources.`);
+                      onClick={async () => {
+                        if (!token) return;
+                        try {
+                          await persistBulkVideoReview(
+                            "subj-ain",
+                            ainVideos.map((item) => ({
+                              import_id: item.id,
+                              module_id: item.moduleId || "M1",
+                              topic_id: item.topicCode || item.id,
+                              title: item.title || item.id,
+                              source_url: item.url || item.externalUrl || "https://www.youtube.com",
+                              channel_name: item.channelName,
+                              language: item.language || "English",
+                              review_status: "approved",
+                            })),
+                            token
+                          );
+                          setAinVideos((prev) =>
+                            prev.map((item) => {
+                              const directUrl = item.url || "";
+                              const canEmbed = Boolean(extractYouTubeVideoId(directUrl));
+                              setTopicVideoOverride(item.id, {
+                                url: directUrl,
+                                externalUrl: item.externalUrl || directUrl,
+                                reviewStatus: "approved",
+                                embeddable: canEmbed,
+                              });
+                              return {
+                                ...item,
+                                reviewStatus: "approved",
+                                embeddable: canEmbed,
+                              };
+                            })
+                          );
+                          showAlert(`Approved all ${ainVideos.length} AI for Neurology video resources in database.`);
+                        } catch (err: any) {
+                          showAlert(err?.message || "Failed to approve AI for Neurology videos.");
+                        }
                       }}
                       className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
                     >
