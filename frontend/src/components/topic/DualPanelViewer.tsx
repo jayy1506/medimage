@@ -173,6 +173,13 @@ export default function DualPanelViewer({ topic }: DualPanelViewerProps) {
   const [visualTab, setVisualTab] = useState<"video" | "diagram" | "scan" | "interactive">(
     hasVideoTab ? "video" : "diagram"
   );
+  useEffect(() => {
+    if (hasVideoTab && visualTab === "diagram") {
+      setVisualTab("video");
+    }
+    // Only auto-switch when dbVideos loads and unlocks the video tab
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasVideoTab]);
   const [mobileView, setMobileView] = useState<"theory" | "video" | "scan" | "diagram">("theory");
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
 
